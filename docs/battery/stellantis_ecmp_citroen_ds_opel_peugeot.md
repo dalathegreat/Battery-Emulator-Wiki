@@ -173,6 +173,8 @@ On this PCB inside the battery, place 2x Y capacitors 10nF between:
 - BAT+ and GND
 - BAT- and GND
 
+NOTE: Some Inverters (GoodWe for instance), requires DOUBLING capacitance to get it to work reliably. So place 2x 20nF capacitors, or put 4x 10nF capacitors with two of them in parallel.
+
 ![image](../images/stellantis-ecmp-citroen-ds-opel-peugeot-09.png)
 
 ![image](../images/stellantis-ecmp-citroen-ds-opel-peugeot-10.png)
