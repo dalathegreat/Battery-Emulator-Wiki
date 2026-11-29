@@ -4964,6 +4964,56 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#set_socscaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SET_SOCSCALING
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_voltlimits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SET_VOLTLIMITS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SET_VOLTLIMITS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set_socscaling-and-set_voltlimits-are-not-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SET_SOCSCALING and SET_VOLTLIMITS are not saved
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reset_dtc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RESET_DTC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#set_limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5884,6 +5934,56 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#set_socscaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SET_SOCSCALING
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_voltlimits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SET_VOLTLIMITS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SET_VOLTLIMITS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set_socscaling-and-set_voltlimits-are-not-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SET_SOCSCALING and SET_VOLTLIMITS are not saved
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reset_dtc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RESET_DTC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#set_limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6484,7 +6584,10 @@
 <li><code>TESLA_BMS_RESET</code> - Runs the software BMS Reset of a Tesla battery, the same as the <strong>BMS Reset</strong> button of the More Battery/Cell Info page; see <a href="#tesla-bms-reset-and-soc-reset">Tesla BMS Reset and SOC Reset</a></li>
 <li><code>TESLA_SOC_RESET</code> - Runs the software SOC Reset of a Tesla battery, the same as the <strong>SOC Reset</strong> button of the More Battery/Cell Info page; see <a href="#tesla-bms-reset-and-soc-reset">Tesla BMS Reset and SOC Reset</a></li>
 <li><code>SET_SCALESOC</code> - Sets SOC scaling limits at runtime</li>
+<li><code>SET_SOCSCALING</code> - Sets "Rescale SOC" (on/off and limits) at runtime; see <a href="#set_socscaling">SET_SOCSCALING</a></li>
+<li><code>SET_VOLTLIMITS</code> - Sets the manual charge voltage limits at runtime; see <a href="#set_voltlimits">SET_VOLTLIMITS</a></li>
 <li><code>SET_LIMITS</code> - Sets a temporary charge and/or discharge limit</li>
+<li><code>RESET_DTC</code> - Erases the diagnostic trouble codes of a battery, the same as the <strong>Erase DTC</strong> button; see <a href="#reset_dtc">RESET_DTC</a></li>
 <li><code>ESPNOW_RUN</code> - Runtime control of <a href="../espnow/">ESPNow</a> (payload <code>1</code> = start, <code>0</code> = stop).</li>
 <li><code>SET_BMWI3_SOCHAVR</code> - Sets the BMW i3 SOC Havrla mode; see <a href="#setting-the-bmw-i3-soc-havrla-mode">Setting the BMW i3 SOC Havrla mode</a></li>
 </ul>
@@ -6600,6 +6703,102 @@
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Use case for this is to increase the usable SOC window during winter or when weather is worse and charging is slower, decrease it during summer when charge is faster - all these to increase battery lifespan, but still be able to max out the battery capacity when it's really needed - automated by an external system.</p>
+<h3 id="set_socscaling">SET_SOCSCALING<a class="headerlink" href="#set_socscaling" title="Permanent link">~</a></h3>
+<p>Sets <a href="../webserver_guide/#rescale-soc">Rescale SOC</a> at <strong>runtime</strong>, the same values as on the settings page. Unlike <code>SET_SCALESOC</code>, it can also switch "Rescale SOC" on or off.</p>
+<p>Limits are set in percent, e.g. <code>95.0</code> = 95.0 %.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Data type</th>
+<th>Accepted range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>boolean</td>
+<td><code>true</code>/<code>false</code></td>
+<td>keep current on/off</td>
+</tr>
+<tr>
+<td><code>max_pct</code></td>
+<td>number</td>
+<td>50.0 to 100.0</td>
+<td>keep current max</td>
+</tr>
+<tr>
+<td><code>min_pct</code></td>
+<td>number</td>
+<td>-10.0 to 50.0</td>
+<td>keep current min</td>
+</tr>
+</tbody>
+</table>
+<p>Any parameter can be left out to keep its current value. If a value is outside the accepted range, the whole command is rejected, nothing is changed and a line is written to the log.</p>
+<p>Example payload (Rescale SOC on, max 95.0 %, min 5.0 %), published to <code>battery-emulator-a1b2/command/SET_SOCSCALING</code>:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">"max_pct"</span><span class="p">:</span><span class="w"> </span><span class="mf">95.0</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">"min_pct"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="set_voltlimits">SET_VOLTLIMITS<a class="headerlink" href="#set_voltlimits" title="Permanent link">~</a></h3>
+<p>Sets the <a href="../webserver_guide/#manual-charge-voltage-limits">Manual charge voltage limits</a> at <strong>runtime</strong>, the same values as on the settings page. <code>max_v</code> is <strong>Target charge voltage</strong> and <code>min_v</code> is <strong>Target discharge voltage</strong>.</p>
+<p>Voltages are set in volts, e.g. <code>403.0</code> = 403.0 V.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Data type</th>
+<th>Accepted range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>active</code></td>
+<td>boolean</td>
+<td><code>true</code>/<code>false</code></td>
+<td>keep current on/off</td>
+</tr>
+<tr>
+<td><code>max_v</code></td>
+<td>number</td>
+<td>0.1 to 1000.0</td>
+<td>keep current max</td>
+</tr>
+<tr>
+<td><code>min_v</code></td>
+<td>number</td>
+<td>0.1 to 1000.0</td>
+<td>keep current min</td>
+</tr>
+</tbody>
+</table>
+<p>Any parameter can be left out to keep its current value. If a value is outside the accepted range, or <code>min_v</code> ends up equal to or above <code>max_v</code>, the whole command is rejected, nothing is changed and a line is written to the log.</p>
+<p>Example payload (limits on, max 403.0 V, min 300.0 V), published to <code>battery-emulator-a1b2/command/SET_VOLTLIMITS</code>:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">"max_v"</span><span class="p">:</span><span class="w"> </span><span class="mf">403.0</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">"min_v"</span><span class="p">:</span><span class="w"> </span><span class="mf">300.0</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The firmware only checks the ranges above. It does not check the values against the battery, so make sure they fit your pack. Not all inverters follow voltage based limits, see <a href="../webserver_guide/#manual-charge-voltage-limits">Manual charge voltage limits</a>.</p>
+<h4 id="set_socscaling-and-set_voltlimits-are-not-saved">SET_SOCSCALING and SET_VOLTLIMITS are not saved<a class="headerlink" href="#set_socscaling-and-set_voltlimits-are-not-saved" title="Permanent link">~</a></h4>
+<p>MQTT is meant for temporary changes, not for remote configuration. These commands only change the running values; they are not written to flash. A reboot (also a watchdog restart) restores the values saved on the settings page. To change them permanently, use the settings page.</p>
+<div class="admonition note">
+<p class="admonition-title">NOTE</p>
+<p>The settings page stores all battery limits together when you save one of them with its <strong>Edit</strong> button. The SOC limits (<code>max_pct</code>/<code>min_pct</code>) set with <code>SET_SOCSCALING</code> are kept out of that, the settings page saves its own values for them. The on/off state (<code>active</code>) set with <code>SET_SOCSCALING</code> and all values set with <code>SET_VOLTLIMITS</code> are not: if they are active when you save any battery limit on the settings page, they are saved too.</p>
+</div>
+<p>Publish these commands without the retain flag. The broker hands a retained message out again on every reconnect and after every boot, so the values would be applied again each time.</p>
+<h3 id="reset_dtc">RESET_DTC<a class="headerlink" href="#reset_dtc" title="Permanent link">~</a></h3>
+<p>Erases the diagnostic trouble codes (DTCs) of a battery, the same as the <strong>Erase DTC</strong> button on the More Battery Info page. This can help get a battery going again after the cause of a fault has been fixed, for example a BMW i3 that still holds DTCs after a shutdown or a balancing run and does not return to normal operation. Erasing the codes does not fix the cause.</p>
+<p>The payload is the battery number: <code>1</code>, <code>2</code> or <code>3</code> for a <a href="../battery_2x/">double</a> or triple setup. An empty payload means battery 1. Any other payload is rejected and a line is written to the log.</p>
+<p>Example, erasing the DTCs of the second battery: publish <code>2</code> to <code>battery-emulator-a1b2/command/RESET_DTC</code>.</p>
+<p>The command only does something for batteries that have the <strong>Erase DTC</strong> button. With any other battery, a line is written to the log and nothing is sent.</p>
+<p><code>SET_SOCSCALING</code>, <code>SET_VOLTLIMITS</code> and <code>RESET_DTC</code> are commands only; no Home Assistant buttons or entities are discovered for them.</p>
 <h3 id="set_limits">SET_LIMITS<a class="headerlink" href="#set_limits" title="Permanent link">~</a></h3>
 <p>Sets a <strong>temporary</strong> charge and/or discharge current limit for <code>timeout</code> seconds. While the limit is active it overrides the manual (user-set) limit in settings.</p>
 <p>Limits are set as deciampere, i.e. <code>300</code> = 30.0 A.</p>
@@ -6631,11 +6830,11 @@
 </table>
 <p>If <code>max_charge</code> or <code>max_discharge</code> is omitted (or not an integer), the corresponding limit is disabled. If <code>timeout</code> is omitted, it defaults to 30 seconds.</p>
 <p>Example payload (max charge 30 A, max discharge 40 A, timeout 60 seconds), published to <code>battery-emulator-a1b2/command/SET_LIMITS</code>:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">"max_charge"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">"max_discharge"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">"max_charge"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">"max_discharge"</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">}</span>
 </span></code></pre></div>
 <h4 id="how-the-limit-is-applied-and-expires">How the limit is applied and expires<a class="headerlink" href="#how-the-limit-is-applied-and-expires" title="Permanent link">~</a></h4>
 <ul>
@@ -6680,21 +6879,21 @@
 <h2 id="home-assistant-discovery">Home Assistant Discovery<a class="headerlink" href="#home-assistant-discovery" title="Permanent link">~</a></h2>
 <p>When <a href="../home_assistant/">Home Assistant</a> auto-discovery is enabled, the device publishes retained configuration topics so entities are created automatically. Discovery topics are published under the configurable <strong>Home Assistant auto discovery topic</strong> (default <code>homeassistant</code>); the entity/object portion and the device identity are both derived from the device's hostname.</p>
 <p>All discovery payloads share a common block:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">  </span><span class="p">},</span>
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><code>manufacturer</code> and <code>model</code> are fixed values; <code>identifiers</code> and <code>name</code> are the device's hostname, so each Battery-Emulator on the network appears as its own distinct HA device as long as each has a unique hostname (the default, MAC-based hostname already guarantees this). <code>hw_version</code> is the board name, <code>sw_version</code> the running firmware version, and <code>configuration_url</code> links straight to the device's Web UI from the Home Assistant device page.</p>
 <p>The full set of auto-discovered sensors is generated from the battery, combined-battery and global templates.</p>
@@ -6752,22 +6951,22 @@
 <h3 id="sensor-discovery">Sensor discovery<a class="headerlink" href="#sensor-discovery" title="Permanent link">~</a></h3>
 <p>Topic: <code>&lt;discovery topic&gt;/sensor/&lt;hostname&gt;/&lt;entity_id&gt;/config</code> (battery 2/3 sensors use the <code>_2</code>/<code>_3</code>-suffixed entity id in the topic, e.g. <code>.../SOC_2/config</code>; combined-battery sensors use <code>_multi</code>, e.g. <code>.../SOC_multi/config</code>).</p>
 <p>Example (<code>homeassistant/sensor/battery-emulator-a1b2/SOC/config</code>):</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SoC (scaled)"</span><span class="p">,</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="nt">"state_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/info"</span><span class="p">,</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">"unique_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2_SOC"</span><span class="p">,</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">"default_entity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.battery-emulator-a1b2_SOC"</span><span class="p">,</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="nt">"value_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json.SOC | default(none) }}"</span><span class="p">,</span>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="nt">"unit_of_measurement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"%"</span><span class="p">,</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="nt">"device_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery"</span><span class="p">,</span>
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="nt">"state_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"measurement"</span><span class="p">,</span>
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">  </span><span class="nt">"suggested_display_precision"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span><span class="w"> </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span><span class="w"> </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
-</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
-</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
-</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SoC (scaled)"</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nt">"state_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/info"</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">"unique_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2_SOC"</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">"default_entity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.battery-emulator-a1b2_SOC"</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="nt">"value_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json.SOC | default(none) }}"</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">"unit_of_measurement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"%"</span><span class="p">,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="nt">"device_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery"</span><span class="p">,</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="nt">"state_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"measurement"</span><span class="p">,</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="nt">"suggested_display_precision"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span><span class="w"> </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span><span class="w"> </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The same sensor for a second battery (<code>.../SOC_2/config</code>) differs only in: <code>"name": "SoC (scaled) 2"</code>, <code>"unique_id": "battery-emulator-a1b2_SOC_2"</code>, <code>"default_entity_id": "sensor.battery-emulator-a1b2_SOC_2"</code>, and <code>"state_topic": "battery-emulator-a1b2/info_2"</code> - the <code>value_template</code> stays <code>{{ value_json.SOC | default(none) }}</code>. The combined-battery sensor (<code>.../SOC_multi/config</code>) follows the same pattern with <code>_multi</code> and <code>.../info_multi</code>, and keeps the plain name <code>"SoC (scaled)"</code>.</p>
 <h4 id="how-the-discovery-payload-is-built">How the discovery payload is built<a class="headerlink" href="#how-the-discovery-payload-is-built" title="Permanent link">~</a></h4>
@@ -6782,45 +6981,45 @@
 <h3 id="cell-voltage-discovery">Cell-voltage discovery<a class="headerlink" href="#cell-voltage-discovery" title="Permanent link">~</a></h3>
 <p>Topic: <code>&lt;discovery topic&gt;/sensor/&lt;hostname&gt;/cell_voltage&lt;N&gt;/config</code> (second battery uses a <code>_2_</code> suffix in the topic, third battery <code>_3_</code>).</p>
 <p>Example (<code>homeassistant/sensor/battery-emulator-a1b2/cell_voltage96/config</code>):</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Cell Voltage 96"</span><span class="p">,</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="nt">"default_entity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.battery-emulator-a1b2_battery_voltage_cell96"</span><span class="p">,</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nt">"unique_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2battery-emulator-a1b2__battery_voltage_cell96"</span><span class="p">,</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="nt">"device_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"voltage"</span><span class="p">,</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="nt">"state_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"measurement"</span><span class="p">,</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span><span class="nt">"state_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/spec_data"</span><span class="p">,</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">  </span><span class="nt">"unit_of_measurement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"V"</span><span class="p">,</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="nt">"suggested_display_precision"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">  </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mdi:current-dc"</span><span class="p">,</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">  </span><span class="nt">"value_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json.cell_voltages[95] }}"</span><span class="p">,</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span><span class="w"> </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span><span class="w"> </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Cell Voltage 96"</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">"default_entity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.battery-emulator-a1b2_battery_voltage_cell96"</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">"unique_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2battery-emulator-a1b2__battery_voltage_cell96"</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">"device_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"voltage"</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="nt">"state_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"measurement"</span><span class="p">,</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">  </span><span class="nt">"state_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/spec_data"</span><span class="p">,</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="nt">"unit_of_measurement"</span><span class="p">:</span><span class="w"> </span><span class="s2">"V"</span><span class="p">,</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">  </span><span class="nt">"suggested_display_precision"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">  </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mdi:current-dc"</span><span class="p">,</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">  </span><span class="nt">"value_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json.cell_voltages[95] }}"</span><span class="p">,</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span><span class="w"> </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span><span class="w"> </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Cell-voltage entities update every 60 seconds, matching the <code>spec_data</code> publish cadence.</p>
 <p>Cell-voltage discovery is <strong>retried until the cell count is known</strong>. A battery that has not yet reported how many cells it has does not block the rest of the discovery pack - the per-cell configs are simply published on a later cycle, once the count arrives.</p>
 <p>There are no combined-battery cell-voltage entities. Cells belong to a physical pack, so each pack keeps its own.</p>
 <h3 id="event-discovery">Event discovery<a class="headerlink" href="#event-discovery" title="Permanent link">~</a></h3>
 <p>Topic: <code>&lt;discovery topic&gt;/sensor/&lt;hostname&gt;/event/config</code></p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Event"</span><span class="p">,</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nt">"state_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/events"</span><span class="p">,</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">"unique_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2_event"</span><span class="p">,</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">"default_entity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.battery-emulator-a1b2_event"</span><span class="p">,</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="nt">"value_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json.event_type ~ ' (c:' ~ value_json.count ~ ',m:' ~ value_json.millis ~ ') ' ~ value_json.message }}"</span><span class="p">,</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">"json_attributes_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/events"</span><span class="p">,</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="nt">"json_attributes_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json | tojson }}"</span><span class="p">,</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mdi:information-outline"</span><span class="p">,</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="nt">"entity_category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diagnostic"</span><span class="p">,</span>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span><span class="w"> </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span><span class="w"> </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Event"</span><span class="p">,</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="nt">"state_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/events"</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="nt">"unique_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2_event"</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">"default_entity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.battery-emulator-a1b2_event"</span><span class="p">,</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span><span class="nt">"value_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json.event_type ~ ' (c:' ~ value_json.count ~ ',m:' ~ value_json.millis ~ ') ' ~ value_json.message }}"</span><span class="p">,</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span><span class="nt">"json_attributes_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/events"</span><span class="p">,</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">  </span><span class="nt">"json_attributes_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json | tojson }}"</span><span class="p">,</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">  </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mdi:information-outline"</span><span class="p">,</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">  </span><span class="nt">"entity_category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diagnostic"</span><span class="p">,</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span><span class="w"> </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span><span class="w"> </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="button-command-discovery">Button (command) discovery<a class="headerlink" href="#button-command-discovery" title="Permanent link">~</a></h3>
 <p>In addition to sensors, Home Assistant <strong>Button</strong> entities are auto-discovered for the supported commands, so they can be triggered from the HA dashboard. These are published once on MQTT connect, and only marked as done once <em>all</em> of them went out - a mid-list failure is retried on the next connect rather than leaving the remaining buttons undiscovered.</p>
