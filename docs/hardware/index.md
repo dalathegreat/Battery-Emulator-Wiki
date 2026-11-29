@@ -31,7 +31,9 @@ The [LilyGo T-CAN485](lilygo_t_can485.md) and the [ESP32 DevKit](esp32_devkit_v1
     | Feature | On a small flash board |
     |---|---|
     | [MG 5](../battery/mg5_marvel_r.md) battery | Not offered in the battery list |
+    | [Stellantis ECMPv2 102S & STLA 96S](../battery/stellantis_ecmp_citroen_ds_opel_peugeot.md#compatible-44kwh-82kwh-stla-medium-platform-batteries) battery | Not offered in the battery list |
     | [Degradation reset for Nissan LEAF](../battery/nissan_leaf_e_nv200.md#performing-the-reset) | No reset button, the LEAF battery itself works |
+    | [SOC Havrla for BMW i3](../battery/bmw_i3.md#soc-havrla-voltage-based-soc), with its charge and discharge limits near full and empty, the End-of-charge power and Charge ramp shift settings, the internal resistance estimate and their MQTT values | The BMS SOC and the BMS power limits are always used, the i3 battery itself works |
     | [QNHCK2-16 DC current clamp](../setup/hardware/shunt_qnhck2_16.md) | Not offered in the measurement devices list |
     | "Custom Clamp" shunt | Not offered in the measurement devices list |
     | [CHAdeMO V2X](../battery/wip/chademo_vehicle.md) battery, with its CT clamp and IVT shunt support | Not offered in the battery list |
@@ -42,6 +44,7 @@ The [LilyGo T-CAN485](lilygo_t_can485.md) and the [ESP32 DevKit](esp32_devkit_v1
     | I2C display (SSD1306) | Not offered for the configurable port |
     | Built-in help texts of the [Settings page](../setup/software/webserver_guide.md#settings) | Shown only when the browser has Internet access |
     | Built-in DTC descriptions on the battery pages | Shown only when the browser has Internet access |
+    | Web UI icon in the browser tab (favicon) | The browser shows its default icon |
     | RS485 driver-enable (DE) pin control | Not driven (matters only for an RS485 transceiver that needs it) |
 
 ## Status LED 🟢
