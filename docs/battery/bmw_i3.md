@@ -37,6 +37,9 @@ For this battery type, use the option called "BMW i3" under the "Battery Protoco
 ![image](../images/bmw-i3-02.png){ width="487" height="90" }
 
 ### SOC Havrla (voltage-based SOC)
+
+--8<-- "snippets/small_flash.md"
+
 The SOC reported by the i3 BMS can drift a long way from the real state of charge, especially if the battery is not balanced regularly. SOC Havrla is an alternative SOC that the Battery-Emulator calculates itself from the cell voltages. It is selected with the **SOC Havrla** setting, which is shown on the Settings page when "BMW i3" is the selected battery:
 
 | Mode | What the emulator reports as SOC |
@@ -53,23 +56,33 @@ How it is calculated:
 - The corrected voltage is looked up in a voltage/SOC table for the detected pack size (60, 94 or 120 Ah).
 - Smoothing: when the result is within 5 percentage points of the SOC shown, the shown SOC moves at most 1 % per minute. It does not move against the current, so it does not rise while discharging or fall while charging (above 1 A). Bigger differences, for example right after start-up, are followed faster.
 
-When the setting is on **Auto** or **Enable**, the emulator also does the following. On **Disable** the BMW i3 behaves as before.
+When the setting is on **Auto** or **Enable**, the SOC is sent to the inverter in whole percent, with 1 % hysteresis so it does not flip between two values. For example, 100 % is only shown once SOC Havrla reaches 100.00 %, and it stays at 100 % until SOC Havrla has dropped to 99.00 %.
 
-- The SOC is sent to the inverter in whole percent, with 1 % hysteresis so it does not flip between two values. For example, 100 % is only shown once SOC Havrla reaches 100.00 %, and it stays at 100 % until SOC Havrla has dropped to 99.00 %.
-- Extra charge and discharge current limits close to full and close to empty. They can only lower the limits that the BMS sends, never raise them. A limit is tightened right away, but it is only released again by 1 A per minute (2 A per minute for discharge on the 120 Ah pack).
+The internal resistance estimate and SOC Havrla are shown on the **More Battery Info** page as "Internal resistance" and "SOC Havrla". Even with the setting on Disable, you can compare them with the BMS SOC there before you switch modes.
+
+#### Charge and discharge limits near full and empty
+
+The emulator adds charge and discharge current limits of its own close to full and close to empty. They can only lower the limits that the BMS sends, never raise them. A limit is tightened right away, but it is only released again by 1 A per minute (2 A per minute for discharge on the 120 Ah pack).
 
 | Pack | Charge limit (highest cell) | Discharge limit (lowest cell) |
 | ---- | --------------------------- | ----------------------------- |
-| 60 Ah | 15 A at the 97 % cell voltage, down to 1 A at 99.8 % | 30 A at the 12 % cell voltage, down to 1 A at 10 % |
-| 94 Ah | 25 A at the 97.5 % cell voltage, down to 1 A at 99.8 % | 30 A at the 11 % cell voltage, down to 3 A at 9 % |
-| 120 Ah | 30 A at the 98 % cell voltage, down to 1 A at 99.8 % | 30 A at the 11 % cell voltage, down to 1 A at 5 % |
+| 60 Ah | 15 A at the 97 % cell voltage, down to the end-of-charge power at 99.8 % | 30 A at the 12 % cell voltage, down to 1 A at 10 % |
+| 94 Ah | 25 A at the 97.5 % cell voltage, down to the end-of-charge power at 99.8 % | 30 A at the 11 % cell voltage, down to 5 A at 9 % |
+| 120 Ah | 30 A at the 98 % cell voltage, down to the end-of-charge power at 99.8 % | 30 A at the 11 % cell voltage, down to 1 A at 5 % |
 
-The cell voltages are taken from the voltage/SOC table of the detected pack. For a 60 Ah pack, for example, the charge current is limited from a highest cell of 4.068 V and is down to 1 A at 4.083 V. The current then stays at about 1 A until the pack is full, which gives a short settling phase before balancing. On top of that, charging is limited from 30 A at 98.0 % SOC Havrla down to 1 A at 99.8 %, on all pack sizes.
+- The charge limit from the highest cell voltage works in every SOC Havrla mode, **Disable** included, so it still limits the end of charging when the BMS SOC drifts. The discharge limit only works on **Auto** or **Enable**.
+- The cell voltages are taken from the voltage/SOC table of the detected pack. For a 60 Ah pack, for example, the charge current is limited from a highest cell of 4.068 V and is down to the end-of-charge power at 4.083 V. Charging then stays at that power until the pack is full, which gives a short settling phase before balancing.
+- If the [Max charge current](../setup/software/webserver_guide.md#battery-chargedischarge-limit) set on the Settings page is higher than the start current in the table, the charge limit starts from the Max charge current instead. The ramp keeps its slope and its end and starts at a lower cell voltage, so the limit falls smoothly from the Max charge current rather than jumping down to the start current in the table.
+- On **Auto** or **Enable**, charging is also limited from 30 A at 98.0 % SOC Havrla down to 1 A at 99.8 %, on all pack sizes, and then held at 1 A.
 
-Both values are shown on the **More Battery Info** page as "Internal resistance" and "SOC Havrla". Even with the setting on Disable, you can compare them with the BMS SOC there before you switch modes.
+Two settings, shown on the Settings page under **SOC Havrla** when "BMW i3" is the selected battery, adjust the end of the charge limit:
 
-!!! note "NOTE"
-    SOC Havrla is not available on the LilyGo T-CAN485 and the ESP32 DevKit, as these boards don't have the flash space for it. On those boards the BMS SOC is always used.
+| Setting | Default | What it does |
+| ------- | ------- | ------------ |
+| **End-of-charge power, watt** | 400 W | The charge power the highest cell voltage ramp ends at, and holds until the pack is full. 400 W is about 1 A, the fixed end current before this setting existed. 100-5000 W can be set. The power is turned into a current at the present pack voltage, and kept between 0.1 A and just below the start current in the table. On **Auto** or **Enable**, the SOC Havrla based limit still brings charging down to 1 A from 99.8 %. |
+| **Charge ramp shift, mV** | 0 mV | Moves the whole highest cell voltage ramp, its start and its end, up by this many millivolts, so full power is kept a little longer. 0-10 mV can be set. The end of the ramp is never moved above the max cell voltage of the pack (4.110 V, 4.150 V and 4.210 V for 60, 94 and 120 Ah) minus 10 mV, so the shift is at most 8 mV on the 120 Ah pack, and has no effect on the 94 Ah pack, where the ramp already ends there. |
+
+On the small flash boards none of this is done: the BMS SOC and the power limits of the BMS are always used.
 
 ## Connection diagram
 
