@@ -5589,7 +5589,7 @@
 <p>If one cell is below 2000mV, the function disables instantly. It is not safe to recover such an undercharged cell.</p>
 </div>
 <h2 id="notes-on-soc">Notes on SOC<a class="headerlink" href="#notes-on-soc" title="Permanent link">~</a></h2>
-<p>Some inverters wont charge if SOC is 0.xx%. Use the Scaled SOC feature, and set minSOC to -10%. This will force SOC to appear higher towards t he inverter, and allow it to hopefully charge.</p>
+<p>Some inverters won't charge if SOC is 0.xx%. Use <a href="../../software/webserver_guide/#rescale-soc">Rescale SOC</a> and set <strong>SOC min percentage</strong> to -10%. This makes the SOC appear higher towards the inverter, and hopefully allows it to charge.</p>
 <p><img alt="image" height="191" src="../../../images/recovering-undercharged-battery-04.png" width="309" /></p>
 
 

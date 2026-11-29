@@ -2823,6 +2823,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-fault-codes-dtcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading fault codes (DTCs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-do-i-know-if-i-have-a-crashed-locked-battery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2850,6 +2861,17 @@
     <span class="md-ellipsis">
       
         Cell balancing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell-spread-at-full-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cell spread at full charge
       
     </span>
   </a>
@@ -6036,6 +6058,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reading-fault-codes-dtcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading fault codes (DTCs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-do-i-know-if-i-have-a-crashed-locked-battery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6063,6 +6096,17 @@
     <span class="md-ellipsis">
       
         Cell balancing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell-spread-at-full-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cell spread at full charge
       
     </span>
   </a>
@@ -6215,7 +6259,7 @@
 
 <h2 id="compatible-byd-batteries">Compatible BYD batteries<a class="headerlink" href="#compatible-byd-batteries" title="Permanent link">~</a></h2>
 <p>The code is compatible with a variety of BYD vehicle batteries. Check the product code sticker, and verify that the battery has already been tested with the Battery-Emulator, indicated by the ✅-mark that contactor closing works and the pack has been confirmed working.</p>
-<p>To get contactor closing to function, start BYD battery first, and Battery-Emulator afterwards. If you start Battery-Emulator before the battery, it wont close contactors before you restart the emulator. Also make sure no FAULT events are active when trying to start, this will prevent contactor operation.</p>
+<p>Make sure no FAULT events are active when trying to start, this will prevent contactor operation.</p>
 <table>
 <thead>
 <tr>
@@ -6281,7 +6325,7 @@
 <td style="text-align: center;">135Ah</td>
 <td style="text-align: center;">640V</td>
 <td style="text-align: center;">600 kg</td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> (Type B LV connector)</td>
+<td style="text-align: center;">? (Type B LV connector, not yet tested on firmware 13.3.0 or later)</td>
 </tr>
 <tr>
 <td style="text-align: center;">PE2</td>
@@ -6362,7 +6406,7 @@
 <td style="text-align: center;">135Ah</td>
 <td style="text-align: center;">288V</td>
 <td style="text-align: center;">?</td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> (Type B LV connector)</td>
+<td style="text-align: center;">⚠️ (Type B LV connector, contactor close reported on 13.5.0, native charging untested)</td>
 </tr>
 <tr>
 <td style="text-align: center;">?</td>
@@ -6452,6 +6496,7 @@
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
 <p>If you intend to run two BYD batteries in <a href="../../setup/software/battery_2x/">parallel</a>, make sure they are both the same model!</p>
+<p>With two BYD batteries, the second battery's charge limit can stop the charge before the primary battery finishes, so native charging and balancing may never happen. Support for two batteries is in development.</p>
 </div>
 <h2 id="software-setup">Software setup<a class="headerlink" href="#software-setup" title="Permanent link">~</a></h2>
 <p>Select <strong>BYD Atto 3/Seal/Dolphin</strong> under <strong>Battery Protocol</strong>.</p>
@@ -6465,8 +6510,8 @@
 <p>On a DM pack:</p>
 <ul>
 <li>Contactor control over CAN works as on other BYD packs. Battery-Emulator sends the extra message these packs need before they will close.</li>
-<li><a href="#charging-and-soc-calibration">Native charging and balancing</a> are not available yet; the panel is greyed out and shows <strong>Not available on DM packs</strong>. Use the <a href="#artificial-soc-auto-calibration">artificial SOC auto-calibration</a> and <a href="#manual-soc-and-capacity-calibration">manual calibration</a> instead.</li>
-<li>The BMS does not support the <a href="#insulation-monitor-and-native-charging">automatic insulation monitor disable</a>, so Battery-Emulator does not attempt it.</li>
+<li>From firmware <strong>13.6.0</strong>, <a href="#charging-and-soc-calibration">native charging and balancing</a> work on DM packs as on other BYD packs. This has been confirmed on a VG9, including a full charge, termination and balancing. It has not been confirmed on the VD6 or VM7 yet.</li>
+<li>The BMS does not support the <a href="#insulation-monitor-and-native-charging">automatic insulation monitor disable</a>, so Battery-Emulator does not attempt it. An insulation fault on a DM pack has to be cleared at its source, for example by isolating the pack case from earth.</li>
 <li>The VG9 and VM7 needed HV interlock pins 30 and 31 bridged. A floating collision signal input sets <strong>P1A5100</strong>, but this does not stop the contactors closing.</li>
 </ul>
 <h3 id="example-battery-install-atto-3-p48-battery">Example battery install, Atto 3 P48 battery<a class="headerlink" href="#example-battery-install-atto-3-p48-battery" title="Permanent link">~</a></h3>
@@ -6486,9 +6531,10 @@ The battery chemistry is LFP (LiFePO4). The battery configuration is 126s1p, est
 <img alt="BYD_Atto_BK51_wiring" height="257" src="../../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-08.png" width="489" /></p>
 <p><img alt="image" src="../../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-09.png" /></p>
 <h2 id="lv-connector-type-b">LV Connector Type B<a class="headerlink" href="#lv-connector-type-b" title="Permanent link">~</a></h2>
-<p>This connector appears on newer battery types, such as the PA4. <a href="#dm-phev-packs">DM (PHEV) packs</a> (VD6, VG9, and the Type C VM7 listed here) are supported. Other Type B batteries (PA4, PC5B, PE2) are NOT fully compatible yet. <img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" />
+<p>This connector appears on newer battery types, such as the PA4. <a href="#dm-phev-packs">DM (PHEV) packs</a> (VD6, VG9, and the Type C VM7 listed here) are supported. Other Type B batteries (PA4, PE2) have not been confirmed working yet. A PC5B has been reported to close its contactors on firmware 13.5.0; native charging has not been tested on it.
 Pinout varies between different batteries despite the plug &amp; socket being the same.</p>
 <p><em>Development ongoing, many details can be found in the Discord</em></p>
+<p>Firmware <strong>13.2.0</strong> added support for 200-cell packs such as the PA4. From <strong>13.3.0</strong>, Battery-Emulator can also read diagnostics from Type B packs that use a different diagnostic address. The PA4 has not been tested on these versions yet.</p>
 <table>
 <thead>
 <tr>
@@ -6790,9 +6836,8 @@ Pinout varies between different batteries despite the plug &amp; socket being th
 <p>Battery-Emulator requests the contactors open when equipment stop is active, the inverter withdraws permission to close, or the system enters a <strong>FAULT</strong> state. This includes communication faults after a loss of battery or inverter CAN messages.</p>
 <h3 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">~</a></h3>
 <ul>
-<li>Power the BYD battery first, then Battery-Emulator.</li>
 <li>Losing the web UI or VPN connection does not request a shutdown. The battery remains under the control of the equipment-stop, fault and inverter interlocks.</li>
-<li>Firmware <strong>12.5.0</strong> corrects the link voltage reported to the BMS during precharge. Earlier versions could report full pack voltage too early and cause the BMS to store <strong>P1A3400 Pre-charge Failure</strong>.</li>
+<li>Firmware <strong>12.5.0</strong> corrects the link voltage reported to the BMS during precharge. Earlier versions could report full pack voltage too early and cause the BMS to store <strong>P1A3400 Pre-charge Failure</strong>. Firmware <strong>12.6.0</strong> refines this: Battery-Emulator waits for the BMS to start precharging, and if the battery has not closed within 15 seconds it stops and reports a contactor mismatch.</li>
 </ul>
 <h2 id="contactor-block-modification">Contactor Block Modification<a class="headerlink" href="#contactor-block-modification" title="Permanent link">~</a></h2>
 <p>In the event of the battery being locked, the pre-charge and two contactors can be wired to manually switch on, or preferably to automatically activate via 3 SSRs with the GPIO pins on the Lilygo board (see <a href="../../setup/software/contactor_control_via_gpio_pins/">Contactor control via GPIO pins</a>).
@@ -6847,9 +6892,43 @@ When accessing the internals of the battery, wear the appropriate safety gloves 
 <p><img alt="image" src="../../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-20.png" /></p>
 <p>It is recommended to check your handiwork, by performing an insulation test on the cable after completing the work.</p>
 <p><img alt="image" src="../../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-21.png" /></p>
+<h2 id="reading-fault-codes-dtcs">Reading fault codes (DTCs)<a class="headerlink" href="#reading-fault-codes-dtcs" title="Permanent link">~</a></h2>
+<p><strong>More Battery Info</strong> has <strong>Read DTC</strong> and <strong>Erase DTC</strong> buttons. Read DTC lists the fault codes stored in the BMS, with a description of each.</p>
+<p>Codes that come up often:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">P1A0000</td>
+<td style="text-align: left;">Serious electric leakage (insulation) fault. See <a href="#insulation-monitor-and-native-charging">Insulation monitor and native charging</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">P1A3400</td>
+<td style="text-align: left;">Pre-charge failure.</td>
+</tr>
+<tr>
+<td style="text-align: left;">P1AC000</td>
+<td style="text-align: left;">Collision alarm from the airbag ECU: the pack is crash-locked. See <a href="#how-do-i-unlock-a-crashed-battery">How do I unlock a crashed battery?</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">P1A5100</td>
+<td style="text-align: left;">Collision signal fault. Seen on DM packs with the collision input left floating; it does not stop the contactors closing.</td>
+</tr>
+<tr>
+<td style="text-align: left;">P1AC400</td>
+<td style="text-align: left;">Serious cell imbalance.</td>
+</tr>
+</tbody>
+</table>
+<p>The BMS keeps a code marked active until it next restarts, even after the fault has cleared. To see what is failing right now, press <strong>Erase DTC</strong> (it reads the codes again automatically), wait a few minutes, then press <strong>Read DTC</strong>. On a pack out of a car, communication codes for car modules that are not there, such as U014100 and U02A200, come back straight away. This is expected.</p>
 <h2 id="how-do-i-know-if-i-have-a-crashed-locked-battery">How do I know if I have a crashed &amp; locked battery?<a class="headerlink" href="#how-do-i-know-if-i-have-a-crashed-locked-battery" title="Permanent link">~</a></h2>
 <p>Contactors failing to close does not, by itself, confirm that the battery is crash-locked. Check the startup order, CAN communication, active faults and inverter permission first. The <strong>More Battery Info</strong> page shows the contactor state reported by the BMS.</p>
-<p>A BMS SOC reading that stays fixed while the battery is charging or discharging can also be a sign of a locked pack. Use this alongside the other checks rather than treating it as proof on its own.</p>
+<p>A BMS SOC reading that stays fixed while the battery is charging or discharging can also be a sign of a locked pack. Use this alongside the other checks rather than treating it as proof on its own. A stored <strong>P1AC000</strong> code (see <a href="#reading-fault-codes-dtcs">Reading fault codes</a>) is a strong sign that the pack is crash-locked.</p>
 <h2 id="charging-and-soc-calibration">Charging and SOC calibration<a class="headerlink" href="#charging-and-soc-calibration" title="Permanent link">~</a></h2>
 <p>From firmware <strong>12.5.0</strong>, Battery-Emulator lets the BYD BMS finish charging itself, as it would in the car. This gives the BMS the full-charge event it needs to recalibrate its own SOC and SOH.</p>
 <p>Native charging is <strong>enabled by default</strong>. You can find it on <strong>More Battery Info</strong>, under <strong>Native SOC calibration, charge termination &amp; balancing</strong>.</p>
@@ -6857,18 +6936,17 @@ When accessing the internals of the battery, wear the appropriate safety gloves 
 <p>The panel shows the charge session state and the highest cell voltage and cell spread recorded at the last native charge termination.</p>
 <div class="admonition note">
 <p class="admonition-title">Primary battery only</p>
-<p>In firmware <strong>12.5.0</strong>, native charging and the automatic balancing contactor cycle are available on the primary battery only. They are not available on the second battery.</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">DM (PHEV) packs</p>
-<p>Native charging and balancing are not available on <a href="#dm-phev-packs">DM packs</a>.</p>
+<p>Native charging and the automatic balancing contactor cycle are available on the primary battery only. They are not available on the second battery.</p>
 </div>
 <h3 id="cell-balancing">Cell balancing<a class="headerlink" href="#cell-balancing" title="Permanent link">~</a></h3>
 <p>From firmware <strong>12.5.0</strong>, Battery-Emulator can briefly disconnect the battery after a native full charge to trigger the BMS to start balancing.</p>
-<p>To use this, leave native charging enabled and turn on <strong>Balancing enabled</strong> in the same panel. Balancing is <strong>off by default</strong>. <strong>Hold for</strong> sets how long the contactors stay open, with a default of <strong>30 minutes</strong>.  Through experimentation on the Discord, users have reported this to work with as little as 3 minutes open time. Press <strong>Save</strong> after changing the hold time.</p>
-<p>During this hold, the battery cannot supply or accept power. Once the hold ends, Battery-Emulator closes the contactors again. The BMS can then continue balancing while the battery is in use; it does not need to remain disconnected for the whole balancing period. The panel shows the hold state and remaining time while the battery is held open.</p>
-<p>Testing so far shows that the BMS selects the highest-voltage cells at the end of charging and balances those cells for around <strong>17-18 hours</strong>. Further full-charge cycles let it work through other cells, so an uneven pack may take several cycles to improve. The open time is what triggers the BMS to start balancing; it is not the total balancing time.</p>
+<p>To use this, leave native charging enabled and turn on <strong>Balancing enabled</strong> in the same panel. Balancing is <strong>off by default</strong>. <strong>Hold for</strong> sets how long the contactors stay open, with a default of <strong>30 minutes</strong>. Use at least <strong>5 minutes</strong>. A 2-minute hold did not start balancing in testing; 5 minutes and longer have worked every time. Press <strong>Save</strong> after changing the hold time.</p>
+<p>During this hold, the battery cannot supply or accept power. Once the hold ends, Battery-Emulator closes the contactors again. The BMS then continues balancing with the contactors closed, whether the battery is charging, discharging or idle; it does not need to remain disconnected for the whole balancing period. The panel shows the hold state and remaining time while the battery is held open.</p>
+<p>Testing so far shows that the BMS selects the highest-voltage cells at the moment charging ends (between 5 and 27 cells have been seen) and balances each of them for around <strong>17 hours</strong>, then stops. The next full charge selects the next-highest cells, so an uneven pack works through its cells over several cycles. How far the battery is discharged between charges makes no difference. The open time is what triggers the BMS to start balancing; it is not the total balancing time. No balancing happens while the contactors are open; it starts once they close again.</p>
 <p>If the battery will not close again, Battery-Emulator makes a limited number of retries, then leaves it open and reports a contactor mismatch for you to investigate.</p>
+<h3 id="cell-spread-at-full-charge">Cell spread at full charge<a class="headerlink" href="#cell-spread-at-full-charge" title="Permanent link">~</a></h3>
+<p>The panel and the balance timers page show the cell spread (<strong>Delta at Full</strong>) at the moment charging ended. A spread of 300 mV or more here is normal for LFP cells: in the last few percent of a charge, small differences between cells turn into large voltage differences. The same pack measured 7-10 mV mid-charge.</p>
+<p>BYD's own imbalance check (code <strong>P1AC400</strong> in the Atto 3 diagnostic manual) measures the spread at 40-60% SOC and flags it above 90 mV. Judge the pack's balance there, not at full charge.</p>
 <h3 id="full-charge-with-soc-scaling">Full charge with SOC scaling<a class="headerlink" href="#full-charge-with-soc-scaling" title="Permanent link">~</a></h3>
 <p>With <strong>SOC scaling</strong> enabled (for example 20-80%), the inverter sees 100% before the battery is actually full, so the BMS never finishes a native charge. It then never recalibrates its SOC and SOH, and never starts balancing.</p>
 <p><strong>Full charge every</strong> in the same panel fixes this. Enter how many days (1-30) to allow between native full charges and press <strong>Save</strong>. <strong>0</strong> turns it off, which is the default.</p>
@@ -6882,18 +6960,29 @@ When accessing the internals of the battery, wear the appropriate safety gloves 
 <p>Things to be aware of:</p>
 <ul>
 <li>When the window is raised, the SOC the inverter sees drops. With a 20-80% window at 80% real SOC, it goes from 100% to 75%. Inverter or home automation rules that react to SOC may act on this.</li>
+<li>While the window is raised, the <a href="../../setup/software/webserver_guide/#rescale-soc">Settings page</a> shows <strong>SOC max percentage</strong> as <em>100.0 (battery override, saved 80.0)</em>.</li>
 <li>If there is not enough charge to reach full, for example on a cloudy day, the window stays raised and the next charge carries on.</li>
 <li>After the termination, the inverter shows 100% until the real SOC falls back below your maximum. The lower your maximum, the longer this lasts.</li>
 <li>The count is kept in memory only, to avoid regular flash writes, so it starts again from zero whenever Battery-Emulator restarts. If it restarts more often than the set number of days, the window is never raised.</li>
+<li>A maximum set over <a href="../../setup/software/mqtt/#set_scalesoc">MQTT</a> while the window is raised takes effect once the full charge has ended. A minimum applies immediately.</li>
 <li>Primary battery only, like native charging.</li>
 </ul>
 <h3 id="checking-the-balance-timers">Checking the balance timers<a class="headerlink" href="#checking-the-balance-timers" title="Permanent link">~</a></h3>
-<p>Open <strong>More Battery Info → Cell Balance Timers</strong>, then press <strong>Read Timers</strong>. This reads the total balancing hours recorded by the BMS for each cell.</p>
-<p>Take a reading before a balancing cycle, then read again the following day using the same browser. The page compares the readings and highlights cells whose totals have increased.</p>
-<p>These are lifetime counters, so they show that balancing happened between readings. They do not show which cells are balancing right now. Readings are taken manually, and the comparison history is saved in your browser.</p>
+<p>Open <strong>More Battery Info → Cell Balance Timers</strong>. The page reads the total balancing hours the BMS has recorded for each cell. These are lifetime counters: they show that balancing happened between two readings, not which cells are balancing right now.</p>
+<ul>
+<li><strong>Read Timers</strong> takes a reading now.</li>
+<li><strong>Automatic readings</strong> (off by default) takes a reading after each completed charge, so you can see which cells the BMS balanced after each one.</li>
+<li><strong>By Charge</strong> shows the cells balanced after a chosen charge, <strong>Since Last Read</strong> compares with your previous reading, and <strong>Lifetime</strong> shows the totals.</li>
+<li>The summary shows the number of completed charges, the cell spread at full charge, and how many cells were balanced.</li>
+<li><strong>Charge history</strong> lists each completed charge, and <strong>Export CSV</strong> saves it.</li>
+</ul>
+<p>History is kept in your browser. Battery-Emulator itself keeps the last three charges until it restarts.</p>
 <h3 id="insulation-monitor-and-native-charging">Insulation monitor and native charging<a class="headerlink" href="#insulation-monitor-and-native-charging" title="Permanent link">~</a></h3>
 <p>The BMS will refuse a native charge session while it reports an insulation fault. The <strong>Isolation resistance monitor</strong> section on More Battery Info shows the monitor status and controls.</p>
-<p>If automatic monitor disable is enabled, firmware <strong>12.5.0</strong> reapplies it when the BMS turns monitoring back on after the contactors open. This also covers the contactor cycle used for balancing. Disabling the monitor does not repair an insulation fault. DM packs do not support disabling the monitor.</p>
+<p>Automatic monitor disable is <strong>on by default</strong>. Firmware <strong>12.5.0</strong> reapplies it when the BMS turns monitoring back on after the contactors open. This also covers the contactor cycle used for balancing. Disabling the monitor does not repair an insulation fault. DM packs do not support disabling the monitor.</p>
+<p>On a stationary install, the most common cause of an insulation fault (<strong>P1A0000</strong>) is the pack case being earthed, for example through a metal mounting frame, while the inverter runs its own isolation test. The BMS's monitor is more sensitive than the inverter's and reports the inverter's test as a fault. The BMS then limits discharge to around 20 kW and ends charge sessions early. Keeping the monitor disabled avoids this. Otherwise, isolate the pack case from earth.</p>
+<p>Once the fault has been stored, erasing DTCs or restarting Battery-Emulator does not remove the power limit. Switch the battery's 12 V supply off and on again.</p>
+<p>If you isolate the case, treat it as live until you have measured it. A floating case has been measured at around 50 V to earth.</p>
 <p><span id="soc-drift-overtime"></span></p>
 <h2 id="soc-drift-and-older-calibration-options">SOC drift and older calibration options<a class="headerlink" href="#soc-drift-and-older-calibration-options" title="Permanent link">~</a></h2>
 <p>The BMS's reported SOC can drift over time, particularly if it does not get a chance to complete a full charge. With native charging enabled, the BMS can correct its own SOC when it finishes charging.</p>
@@ -6919,6 +7008,7 @@ When accessing the internals of the battery, wear the appropriate safety gloves 
 <li>Check <strong>Target capacity</strong>. This defaults to the capacity read from the BMS, and changing it affects the reported SOH.</li>
 <li>Press <strong>Calibrate SOC</strong> to write the values.</li>
 </ol>
+<p>A native full charge recalibrates the capacity as well as the SOC, so a capacity you write here is replaced by the BMS's own figure at the next native charge termination.</p>
 <p>The screenshot below shows the controls in an older firmware version; the labels and layout have since changed.</p>
 <p><img alt="Manual SOC calibration controls in an older firmware version" height="199" src="../../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-22.png" width="493" /></p>
 <h2 id="how-do-i-unlock-a-crashed-battery">How do I unlock a crashed battery?<a class="headerlink" href="#how-do-i-unlock-a-crashed-battery" title="Permanent link">~</a></h2>
@@ -6928,8 +7018,12 @@ When accessing the internals of the battery, wear the appropriate safety gloves 
 <p>To be able to unlock, you need separate control over B+ and IGN pin going towards battery (The two 12V pins on the battery). These need to be powered on/off in a specific sequence.</p>
 </div>
 <ul>
+<li>On the Type A connector:<ul>
 <li>Pin 4 12v+ BMS</li>
 <li>Pin 5 12v+ ignition</li>
+</ul>
+</li>
+<li>On Type B connectors the ignition pin is different: pins 5 and 29 on the PC5B, pin 8 on the VD6 and VG9. Pin 4 is the constant 12V on all of them. See the <a href="#pinout-comparison">pinout comparison</a>.</li>
 <li>Also make sure 12V supply has at least 12.8V and 2A available before starting the unlock procedure</li>
 </ul>
 <h3 id="more-battery-info-unlock">More Battery Info Unlock<a class="headerlink" href="#more-battery-info-unlock" title="Permanent link">~</a></h3>
