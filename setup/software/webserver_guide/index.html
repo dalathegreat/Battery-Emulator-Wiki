@@ -6778,6 +6778,7 @@
 <li><strong>Inverter allows contactor closing</strong>: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)</li>
 <li><strong>2ⁿᵈ / 3ʳᵈ battery allowed to join</strong>: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel</li>
 <li><strong>Contactors control</strong>: when Battery Emulator drives the contactors itself (<a href="../contactor_control_via_gpio_pins/">contactor control via GPIO</a>), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or <strong>Economized</strong> with <a href="../contactor_control_via_gpio_pins/#pwm-control-for-lower-power-draw">PWM control</a>), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows <strong>non-exclusive</strong>: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.</li>
+<li>The date and time, such as <strong>2026-11-18 08:08:21 UTC</strong>: Battery Emulator's clock, ticking. Shown only once the inverter has set it, which only <a href="../../../inverter/fronius/#battery-emulators-clock">Fronius</a> does, over <strong>BYD HVS/HVM over Modbus</strong>.</li>
 </ul>
 <p>If a <a href="../../chargers/">charger</a> is configured, an 🟧 orange card shows its state and output values.</p>
 <h3 id="buttons">Buttons<a class="headerlink" href="#buttons" title="Permanent link">~</a></h3>
@@ -7001,9 +7002,9 @@
 <td>See <a href="../../../inverter/deye/#notes-on-protocol-violation">Deye</a></td>
 </tr>
 <tr>
-<td><strong>Accept reboot command from inverter</strong>, <strong>Fronius Primo, 450V maxvoltage cap</strong>, <strong>WatchDog Timeout</strong>, <strong>Inverter time (UTC)</strong></td>
+<td><strong>Accept reboot command from inverter</strong>, <strong>Fronius Primo, 450V maxvoltage cap</strong>, <strong>WatchDog Timeout</strong></td>
 <td>BYD Modbus</td>
-<td>See <a href="../../../inverter/fronius/#other-settings">Fronius</a>. The last two only display what the inverter has sent.</td>
+<td>See <a href="../../../inverter/fronius/#other-settings">Fronius</a>. The last one only displays what the inverter has sent.</td>
 </tr>
 <tr>
 <td><strong>Reported cell count</strong>, <strong>module count</strong>, <strong>cells per module</strong>, <strong>voltage level</strong>, <strong>Ah capacity</strong></td>
