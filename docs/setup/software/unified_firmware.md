@@ -29,7 +29,32 @@ These boards have ready-made configuration files in the main repository, under [
 !!! warning "T-2CAN and T-2CAN FD"
     The two T-2CAN files describe different hardware, not a choice: pick the one that matches the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure.
 
-For any other ESP32-S3 board, start from the file closest to it, change the pins and upload it: the [configuration file](#the-configuration-file) section below describes every option. Boards built around the original ESP32 (the Stark CMR, DFRobot Edge101, LilyGo T-CAN485 and ESP32 DevKit) keep their own firmware builds.
+For any other ESP32-S3 board, start from the file closest to it and change the pins - the [configuration file](#the-configuration-file) section below describes every option - then [flash it with the firmware](#flashing-over-usb-with-the-web-installer) as a custom file, or upload it to a running board. Boards built around the original ESP32 (the Stark CMR, DFRobot Edge101, LilyGo T-CAN485 and ESP32 DevKit) keep their own firmware builds.
+
+## Installing
+
+The firmware comes as `BE_<version>_UnifiedESP32-S3.factory.bin`, the complete image for flashing over USB, and `BE_<version>_UnifiedESP32-S3.ota.bin`, for updating a board that already runs Battery-Emulator.
+
+### Flashing over USB with the web installer
+
+The [BE-Web-Installer](https://dalathegreat.github.io/BE-Web-Installer/) writes the firmware and your board's configuration file in a single step, so the board starts with all its hardware in use right away, without passing through [minimal mode](#minimal-mode). It runs in Chrome or Edge.
+
+1. Connect the board to the computer with a USB cable. Some boards only take a new firmware with their BOOT button held down: hold it while plugging in, and release it once flashing has started.
+2. Open the BE-Web-Installer and choose a release.
+3. Choose the image ending in `UnifiedESP32-S3.factory.bin`. A **Choose a board configuration** selector appears below it.
+4. Choose your board. The list shows the [supported boards](#supported-boards) by the names in their files; for the T-2CAN, take the one with the CAN controller fitted to yours. The other choices are:
+    - **None, configure later in the web UI** flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its [Hardware configuration page](#the-hardware-configuration-page).
+    - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a supported board. The installer only checks that it is a configuration file for the ESP32-S3 - JSON of up to 16 KB, with `"config_version": 1`, a `board` with `"mcu": "esp32s3"`, and `ports`. The board checks the rest when it starts, and lists what it finds on the Hardware configuration page.
+5. Press **Connect**, select the board's serial port, and install. Select **Erase device** when asked, for a clean start: it clears every setting stored on the board, the Wi-Fi credentials included. Without erasing, the settings are kept, and so is a configuration stored by an earlier installation - unless you chose a new one in step 4, which always replaces it.
+6. When flashing is done, the board starts with the configuration you chose. Connect it to your network as the installer describes; the Hardware configuration page then shows the configuration in use.
+
+### Flashing over USB from a terminal
+
+Flash the `UnifiedESP32-S3.factory.bin` image as described under [Manual installation](software_installation.md#manual-installation-via-terminal). This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](#the-hardware-configuration-page), and the board reboots with all its hardware in use.
+
+### Updating over the air
+
+On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
 
 ## The configuration file
 
@@ -84,6 +109,8 @@ Plus the options of each type, listed in the [port reference](#port-reference).
 
 Every port type, with its pins - written as `gpio.<role>` below - and its options. `pull` and `active_low` are explained under [Inputs and outputs](#inputs-and-outputs), and the bus ids under [Buses](#buses).
 
+Each type ends with an example: one entry of the `ports` list, with every key and the options at their defaults, ready to paste. Set the pins to your board's wiring - the numbers are only examples, and examples of different types may use the same ones - and delete the optional pins your board does not have. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The device examples sit on the buses of the [`i2c`](#i2c) and [`spi`](#spi) examples, `i2c_1` and `spi_1`.
+
 ### `statusled`
 
 Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and compatible).
@@ -94,6 +121,18 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 | `led_count` | 1-8 | 1 | Number of LEDs chained on the pin. The first one is the status LED. |
 | `max_brightness` | 1-255 | 40 | Brightness ceiling. |
 | `color_order` | `rgb`, `grb` | `rgb` | `grb` swaps red and green, for LEDs such as the WS2812D-F5 fitted to some LilyGo T-2CAN boards, which otherwise show red when all is well. |
+
+```json
+{
+  "type": "statusled",
+  "name": "statusled",
+  "enabled": true,
+  "led_count": 1,
+  "max_brightness": 40,
+  "color_order": "rgb",
+  "gpio": { "pin": 38 }
+}
+```
 
 ### `i2c`
 
@@ -106,6 +145,17 @@ An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_
 | `gpio.scl` | GPIO | required | Clock line. |
 | `freq_hz` | 1000-800000 | 400000 | Bus clock in Hz, for every device on the bus. Lower it for long wires, or for a bus that relies on the chip's internal pull-up resistors, which are weak (about 45 kΩ). Above 400 kHz a warning is shown: the display and the DAC are not specified for more. |
 
+```json
+{
+  "type": "i2c",
+  "id": "i2c_1",
+  "name": "i2c",
+  "enabled": true,
+  "freq_hz": 400000,
+  "gpio": { "sda": 1, "scl": 2 }
+}
+```
+
 ### `display_ssd1306`
 
 SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus.
@@ -116,6 +166,18 @@ SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus.
 | `address` | 0x08-0x77 | looks at 0x3C, then 0x3D | I2C address, as a number or as a string such as `"0x3C"`, since JSON has no hexadecimal numbers. |
 | `rotate_180` | `true`, `false` | `false` | Turns the picture upside down, for a display mounted that way. |
 
+```json
+{
+  "type": "display_ssd1306",
+  "name": "display_ssd1306",
+  "enabled": true,
+  "bus": "i2c_1",
+  "rotate_180": false
+}
+```
+
+`address` is left out, so the display is looked for at 0x3C, then at 0x3D. To set it, add for example `"address": "0x3D"`.
+
 ### `precharge_dac`
 
 The MCP4725 digital-to-analog converter that sets the vehicle-side precharge voltage for the [Chargebyte CCS](../../battery/wip/ccs_bidirectional_charging.md) battery. Without this port, that battery runs with the precharge voltage uncontrolled.
@@ -124,6 +186,16 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
 |---|---|---|---|
 | `bus` | bus id | required | The `i2c` port it sits on, which it may share with the display. |
 | `address` | 0x08-0x77 | 0x61 | I2C address, as a number or a string such as `"0x60"`, set by the DAC's A0 pin. |
+
+```json
+{
+  "type": "precharge_dac",
+  "name": "precharge_dac",
+  "enabled": true,
+  "bus": "i2c_1",
+  "address": "0x61"
+}
+```
 
 ### `contactor_control`
 
@@ -136,6 +208,16 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
 | `gpio.precharge` | GPIO | required | Precharge contactor. |
 | `active_low` | `true`, `false`, or a list of `positive`, `negative`, `precharge` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
 
+```json
+{
+  "type": "contactor_control",
+  "name": "contactor_control",
+  "enabled": true,
+  "active_low": false,
+  "gpio": { "positive": 15, "negative": 16, "precharge": 17 }
+}
+```
+
 ### `contactor_second_battery`
 
 Contactor output for the [second battery](battery_2x.md).
@@ -145,6 +227,16 @@ Contactor output for the [second battery](battery_2x.md).
 | `gpio.pin` | GPIO | required | Contactor output. |
 | `active_low` | `true`, `false` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
 
+```json
+{
+  "type": "contactor_second_battery",
+  "name": "contactor_second_battery",
+  "enabled": true,
+  "active_low": false,
+  "gpio": { "pin": 18 }
+}
+```
+
 ### `contactor_third_battery`
 
 Contactor output for the [third battery](battery_3x.md).
@@ -153,6 +245,16 @@ Contactor output for the [third battery](battery_3x.md).
 |---|---|---|---|
 | `gpio.pin` | GPIO | required | Contactor output. |
 | `active_low` | `true`, `false` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
+
+```json
+{
+  "type": "contactor_third_battery",
+  "name": "contactor_third_battery",
+  "enabled": true,
+  "active_low": false,
+  "gpio": { "pin": 21 }
+}
+```
 
 ### `bms_power`
 
@@ -165,6 +267,18 @@ Switches the 12 V supply of the battery's BMS, for the [periodic BMS reset](../h
 | `always_on` | `true`, `false` | `false` | Keeps BMS power switched on all the time, for boards where the BMS should never be cut. |
 | `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of GPIO0-21. |
 
+```json
+{
+  "type": "bms_power",
+  "name": "bms_power",
+  "enabled": true,
+  "active_low": false,
+  "always_on": false,
+  "reset_hold": false,
+  "gpio": { "pin": 14 }
+}
+```
+
 ### `precharge_control`
 
 Automatic precharge with a HIA4V1 module, plus an inverter disconnect contactor. It usually uses the same pins as [`contactor_control`](#contactor_control), so only one of the two can be enabled.
@@ -173,6 +287,15 @@ Automatic precharge with a HIA4V1 module, plus an inverter disconnect contactor.
 |---|---|---|---|
 | `gpio.hia4v1` | GPIO | required | HIA4V1 precharge module control. |
 | `gpio.inverter_disconnect` | GPIO | required | Inverter disconnect contactor. |
+
+```json
+{
+  "type": "precharge_control",
+  "name": "precharge_control",
+  "enabled": true,
+  "gpio": { "hia4v1": 17, "inverter_disconnect": 15 }
+}
+```
 
 ### `sma_enable`
 
@@ -185,6 +308,17 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
 | `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). |
 | `active_low` | `true`, `false` | `false` | `true` when the inverter allows the contactors to close by pulling the input low, for example through an inverting optocoupler. |
 
+```json
+{
+  "type": "sma_enable",
+  "name": "sma_enable",
+  "enabled": true,
+  "pull": "none",
+  "active_low": false,
+  "gpio": { "pin": 40, "led": 39 }
+}
+```
+
 ### `nativecan`
 
 The ESP32-S3's own CAN controller, with an external transceiver.
@@ -195,6 +329,16 @@ The ESP32-S3's own CAN controller, with an external transceiver.
 | `gpio.rx` | GPIO | required | From the transceiver's RX output. |
 | `gpio.se` | GPIO | none | Transceiver silent/standby control, driven low for normal operation. |
 | `active_low` | `true`, `false`, or `["se"]` | `false` | Drives `se` high instead, see [Inputs and outputs](#inputs-and-outputs). |
+
+```json
+{
+  "type": "nativecan",
+  "name": "nativecan",
+  "enabled": true,
+  "active_low": false,
+  "gpio": { "tx": 4, "rx": 5, "se": 6 }
+}
+```
 
 ### `spi`
 
@@ -208,6 +352,18 @@ An SPI bus, shared by the [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) and [
 | `gpio.miso` | GPIO | required | Data from the devices to the ESP32-S3 (SDO on the MCP2518FD). |
 | `spi_bus` | `fspi`, `hspi` | whichever is free | Which of the two SPI controllers runs the bus. |
 
+```json
+{
+  "type": "spi",
+  "id": "spi_1",
+  "name": "spi",
+  "enabled": true,
+  "gpio": { "sck": 12, "mosi": 11, "miso": 13 }
+}
+```
+
+`spi_bus` is left out, so the bus gets whichever SPI controller is free. To choose one, add `"spi_bus": "fspi"` or `"spi_bus": "hspi"`.
+
 ### `mcp2515`
 
 MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
@@ -219,6 +375,18 @@ MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
 | `gpio.int` | GPIO | required | Interrupt. |
 | `gpio.rst` | GPIO | none | Reset. |
 | `freq_hz` | 8000000, 16000000, 20000000 | detected | The controller's crystal frequency, in Hz. |
+
+```json
+{
+  "type": "mcp2515",
+  "name": "mcp2515",
+  "enabled": true,
+  "bus": "spi_1",
+  "gpio": { "cs": 10, "int": 9, "rst": 8 }
+}
+```
+
+`freq_hz` is left out, so the crystal frequency is detected. To set it, add for example `"freq_hz": 16000000`.
 
 ### `mcp2518fd`
 
@@ -232,6 +400,20 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 | `gpio.int` | GPIO | required | Interrupt. |
 | `freq_hz` | 4000000, 20000000, 40000000 | detected | The controller's crystal or oscillator frequency, in Hz. |
 | `clkodiv` | 0-3 | 3 | Divider of the controller's clock output pin: 0 = 1, 1 = 2, 2 = 4, 3 = 10. |
+
+```json
+{
+  "type": "mcp2518fd",
+  "name": "mcp2518fd",
+  "enabled": true,
+  "interface": 1,
+  "bus": "spi_1",
+  "clkodiv": 3,
+  "gpio": { "cs": 41, "int": 42 }
+}
+```
+
+`freq_hz` is left out, so the frequency is detected. To set it, add for example `"freq_hz": 40000000`.
 
 ### `rs485`
 
@@ -248,6 +430,17 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 | `de_active_high` | `true`, `false` | `true` | Whether driving `de_re` high transmits. |
 | `active_low` | `true`, `false`, or a list of `en`, `se`, `pin_5v_en` | `false` | Drives those pins low instead, see [Inputs and outputs](#inputs-and-outputs). `de_re` keeps `de_active_high`. |
 
+```json
+{
+  "type": "rs485",
+  "name": "rs485",
+  "enabled": true,
+  "de_active_high": true,
+  "active_low": false,
+  "gpio": { "tx": 47, "rx": 48, "de_re": 39, "en": 6, "se": 8, "pin_5v_en": 21 }
+}
+```
+
 ### `e_stop`
 
 [Equipment stop](equipment_stop.md) button input. Whether the switch is latching or momentary stays a setting in the web interface.
@@ -256,6 +449,16 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 |---|---|---|---|
 | `gpio.pin` | GPIO | required | Button input. |
 | `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. |
+
+```json
+{
+  "type": "e_stop",
+  "name": "e_stop",
+  "enabled": true,
+  "pull": "none",
+  "gpio": { "pin": 40 }
+}
+```
 
 ### `longpress_reset`
 
@@ -266,6 +469,16 @@ The button for the [long-press functions](boot_button_functions.md), usually the
 | `gpio.pin` | GPIO | required | Button input; the button pulls it low. |
 | `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). |
 
+```json
+{
+  "type": "longpress_reset",
+  "name": "longpress_reset",
+  "enabled": true,
+  "pull": "up",
+  "gpio": { "pin": 0 }
+}
+```
+
 ### `battery_wakeup`
 
 Wake-up outputs for the batteries whose BMS has to be woken by a signal.
@@ -274,6 +487,15 @@ Wake-up outputs for the batteries whose BMS has to be woken by a signal.
 |---|---|---|---|
 | `gpio.wup1` | GPIO | required | First wake-up output. |
 | `gpio.wup2` | GPIO | none | Second wake-up output. |
+
+```json
+{
+  "type": "battery_wakeup",
+  "name": "battery_wakeup",
+  "enabled": true,
+  "gpio": { "wup1": 1, "wup2": 2 }
+}
+```
 
 ### `chademo`
 
@@ -288,6 +510,15 @@ Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) batter
 | `gpio.lock` | GPIO | required | Connector lock. |
 | `gpio.ct` | GPIO1-10 | none | Current transformer, an analog input. |
 
+```json
+{
+  "type": "chademo",
+  "name": "chademo",
+  "enabled": true,
+  "gpio": { "pin2": 16, "pin4": 4, "pin7": 47, "pin10": 15, "lock": 40, "ct": 5 }
+}
+```
+
 ### `current_sensor_adc`
 
 Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnhck2_16.md) clamp. The QNHCK2-16 is only offered in the web interface when this port is enabled.
@@ -295,6 +526,15 @@ Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnh
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `gpio.pin` | GPIO1-10 | required | Sensor output. |
+
+```json
+{
+  "type": "current_sensor_adc",
+  "name": "current_sensor_adc",
+  "enabled": true,
+  "gpio": { "pin": 7 }
+}
+```
 
 ### `sdcard`
 
@@ -304,6 +544,18 @@ SD card on an SPI bus, for the SD card logging options. The bus may carry no CAN
 |---|---|---|---|
 | `bus` | bus id | required | The `spi` port it sits on. |
 | `gpio.cs` | GPIO | required | Chip select. |
+
+```json
+{
+  "type": "sdcard",
+  "name": "sdcard",
+  "enabled": true,
+  "bus": "spi_1",
+  "gpio": { "cs": 39 }
+}
+```
+
+With an `mcp2515` or `mcp2518fd` on `spi_1`, give the SD card a second `spi` port with pins of its own, and name that one in `bus`.
 
 ## Working with ports
 
@@ -413,23 +665,6 @@ A configuration for an ESP32-S3 DevKitC with a CAN transceiver on the native CAN
 ```
 
 The [files in the main repository](https://github.com/dalathegreat/Battery-Emulator/tree/main/web_data/board-config) are complete examples for real boards, including alternative wirings, and the README there has more background on the format.
-
-## Installing
-
-### With the web installer
-
-1. Open the [BE-Web-Installer](https://dalathegreat.github.io/BE-Web-Installer/) and choose a release.
-2. Choose the image ending in `UnifiedESP32-S3.factory.bin`. A **Choose a board configuration** selector appears below it.
-3. Pick your board from the list, or one of:
-    - **None, configure later in the web UI**, to flash the firmware alone and upload a configuration afterwards;
-    - **Custom configuration file from disk...**, to flash a file of your own.
-4. Install. The installer writes the configuration next to the firmware, so the board starts fully configured.
-
-### Manually, or by OTA
-
-The release files for this build are named `BE_<version>_UnifiedESP32-S3.factory.bin` and `BE_<version>_UnifiedESP32-S3.ota.bin`. Flash the factory image as described on the [Software installation](software_installation.md#manual-installation-via-terminal) page, or, on an ESP32-S3 board already running Battery-Emulator, install the `.ota.bin` through an [OTA update](ota_update.md). After an OTA update all settings are kept.
-
-Either way, the board starts without a configuration, in [minimal mode](#minimal-mode). Upload the configuration file for your board on the [Hardware configuration page](#the-hardware-configuration-page), and it reboots with all its hardware in use.
 
 ## Minimal mode
 
