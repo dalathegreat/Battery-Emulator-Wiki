@@ -15,6 +15,7 @@ There are many hardware kits that can run the Battery-Emulator software. Amount 
 | [LilyGo T-2CAN](lilygo_t_2can.md) | Dual isolated CAN | 2 (+ 1 add-on) | ⭐⭐⭐ | ✅ | ✅
 | [LilyGo T-2CANFD](lilygo_t_2can.md) | Isolated CAN & Isolated CAN-FD | 2 (+ 1 add-on) | ⭐⭐⭐ | ✅ | ✅
 | [Waveshare ESP32-S3-RS485-CAN](waveshare_esp32_s3_rs485_can.md) | CAN & Modbus, DIN rail mount | 1 (+ 1 add-on) | ⭐⭐ | ✅ | ✅
+| [Waveshare ESP32-S3-CAN-2CH](waveshare_esp32_s3_can_2ch.md) | Dual isolated CAN, DIN rail mount, [Unified firmware](#unified-firmware) only | 2 | ⭐⭐ | ✅ | ✅
 | [DFRobot Edge101](dfrobot_edge101.md) | CAN & Modbus, metal enclosure, Massive I/O, DIN rail mount | 1 | ⭐⭐ | ✅ | ❌
 | [3LB](https://github.com/malcolmputer/3lb) | Open source triple-CAN (fully isolated) | 3 (+ ? add-on) | ⚠️ | ❔ | ❌
 | [LilyGo T-CAN485](lilygo_t_can485.md)   | CAN & Modbus! | 1 (+ 1 add-on) | ⭐ | [Reduced](#small-flash-boards) | ❌

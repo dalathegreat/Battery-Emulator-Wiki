@@ -24,7 +24,7 @@ These boards have ready-made configuration files in the main repository, under [
 | [LilyGo T-2CAN FD](../../hardware/lilygo_t_2can.md) (MCP2518FD) | [`lilygo-t2can-mcp2518fd.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd.json) |
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | [`waveshare-esp32s3-rs485-can.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json) |
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md), wired for three batteries with two MCP2518FD CAN FD add-ons | [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) |
-| Waveshare ESP32-S3-CAN-2CH | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
+| [Waveshare ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md) | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
 
 !!! warning "T-2CAN and T-2CAN FD"
     The two T-2CAN files describe different hardware, not a choice: pick the one that matches the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure.
