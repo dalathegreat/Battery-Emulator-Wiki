@@ -109,7 +109,10 @@ Plus the options of each type, listed in the [port reference](#port-reference).
 
 Every port type, with its pins - written as `gpio.<role>` below - and its options. `pull` and `active_low` are explained under [Inputs and outputs](#inputs-and-outputs), and the bus ids under [Buses](#buses).
 
-Each type ends with an example to paste into the `ports` list, with every key and the options at their defaults. Set the pins to your board's wiring - the numbers are only examples, and examples of different types may use the same ones - and delete the optional pins your board does not have. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The display and DAC examples sit on the bus of the [`i2c`](#i2c) example, `i2c_1`, and the CAN controller examples on that of the [`spi`](#spi) example, `spi_1`. The SD card cannot share a bus with CAN controllers, so its example brings an `spi` port of its own, `spi_2`.
+Each type ends with an example to paste into the `ports` list, with every key and the options at their defaults. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The display and DAC examples sit on the bus of the [`i2c`](#i2c) example, `i2c_1`, and the CAN controller examples on that of the [`spi`](#spi) example, `spi_1`. The SD card cannot share a bus with CAN controllers, so its example brings an `spi` port of its own, `spi_2`.
+
+!!! note "Pin numbers"
+    The pin numbers in the examples are only examples, and examples of different types may use the same pins. Adjust them to the wiring of your board, and delete the optional pins it does not have. The configuration files of the [supported boards](#supported-boards) show the pins each of those boards uses.
 
 ### `statusled`
 
