@@ -47,9 +47,9 @@ The hardware can be bought via sites like AliExpress, or the official [LilyGo st
 | 15 | CHAdeMO pin 10 |
 | 16 | CHAdeMO pin 2 |
 | 17 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
-| 18 | [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) — or battery wake-up 1 (Configurable port = I2C Display or [E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)) |
+| 18 | [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) — or battery wake-up 1 (Configurable port = I2C Display or [E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)) |
 | 21 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
-| 35 | [Status LED](index.md#status-led-) (addressable) |
+| 35 | [Status LED](index.md#status-led) (addressable) |
 | 36 | [Equipment stop](../setup/software/equipment_stop.md) input (Configurable port = WUP1 / WUP2 or I2C Display) |
 | 37 | [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDO — header add-on on an FD board, first FD interface on a non-FD board |
 | 38 | [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SCK — header add-on on an FD board, first FD interface on a non-FD board |

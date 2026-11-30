@@ -63,7 +63,7 @@ Examples of additional safety features implemented on Battery Emulator side:
 - Maximum and minimum cell voltage is sampled, and if one cell goes too high or too low `FAULT` state is triggered.
 - State of health % is sampled, if it is below 25% the code stops and informs the user that it is time to recycle the battery.
 - BMS fault codes are sampled, if any serious code is set, the code enters `FAULT` state (For instance the factory `LB_Failsafe_Status` on [Nissan LEAF packs](battery/nissan_leaf_e_nv200.md)).
-- In case of a high voltage leak to battery casing ([Protective earth](setup/installation_guidelines.md#protective-earth)), the code enters FAULT state.
+- In case of a high voltage leak to battery casing ([Protective earth](setup/hardware/wiring_tips_hv.md#protective-earth)), the code enters FAULT state.
 - High voltage wiring is unhooked during operation. This will trigger interlock messages, and the code enters `FAULT` state.
 
 !!! info "IMPORTANT"

@@ -23,10 +23,10 @@ This board is a more **future-proof** alternative compared to the [LilyGo T-CAN4
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
 | 1 | [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor — or I2C display SDA (I2C Display SSD1306) |
-| 2 | [Status LED](index.md#status-led-) (default) — or I2C display SCL (I2C Display SSD1306) |
+| 2 | [Status LED](index.md#status-led) (default) — or I2C display SCL (I2C Display SSD1306) |
 | 3 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
 | 4 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
-| 5 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) |
+| 5 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) |
 | 6 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output; held at its driven level across a firmware-initiated reset/OTA reboot |
 | 7 | [Equipment stop](../setup/software/equipment_stop.md) input |
 | 8 | [Second battery](../setup/software/battery_2x.md) contactors output — or battery wake-up 1 (WUP1) |

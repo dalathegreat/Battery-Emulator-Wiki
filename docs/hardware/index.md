@@ -63,7 +63,7 @@ Some boards have a built-in LED that is used to signal current status. Most boar
 
 The Status LED pulse pattern can be **Classic** (the default), it breathes evenly over a 3 s cycle, just showing the emulator is alive. **Energy Flow** follows power: a slow rise with a quick drop while charging, a slow fade with a snap back while discharging, and Classic's even breathing when idle. **Heartbeat** pulses a double "lub-dub" over a dim glow, at 35 BPM when OK and 70 BPM on a warning.
 
-By visiting the [Events page](../setup/software/webserver_guide/#events) in the Webserver UI, you can see which specific warnings/faults are active.
+By visiting the [Events page](../setup/software/webserver_guide.md#events) in the Webserver UI, you can see which specific warnings/faults are active.
 
 ## Connectivity 🛜
 
@@ -72,4 +72,4 @@ The board has wifi, and supports running a [Webserver that you can connect to fo
 For those into [home automation](../setup/software/home_assistant.md), the code is also supports [MQTT](../setup/software/mqtt.md). 
 
 ## Optional screen via ESPNow 🖥️
-No Battery-Emulator hardware comes with displays by default. If you want to add a local display to your system, the best option is to add a [ESPNow](../setup/software/espnow.md/) compatible microcontroller, which will wirelessly connect to the Battery-Emulator board and display statistics.
+No Battery-Emulator hardware comes with displays by default. If you want to add a local display to your system, the best option is to add a [ESPNow](../setup/software/espnow.md) compatible microcontroller, which will wirelessly connect to the Battery-Emulator board and display statistics.

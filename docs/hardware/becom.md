@@ -32,7 +32,7 @@ Both battery buses are **CAN FD**, each handled by its own MCP2518FD controller 
 | 2 | Battery wake-up 1 (WUP1) |
 | 3 | SMA inverter contactor enable input |
 | 4 | [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor (expansion socket J5, pin 23) |
-| 5 | [Status LED](index.md#status-led-) |
+| 5 | [Status LED](index.md#status-led) |
 | 8 | Native CAN TX (inverter CAN) |
 | 9 | Second [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) (CAN FD battery 2): INT |
 | 10 | First [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) (CAN FD battery 1): INT |
@@ -47,7 +47,7 @@ Both battery buses are **CAN FD**, each handled by its own MCP2518FD controller 
 | 21 | Second [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) (CAN FD battery 2): CS |
 | 37 | [Second battery](../setup/software/battery_2x.md) contactors output (battery 2 negative contactor) |
 | 41 | Battery wake-up 2 (WUP2) |
-| 45 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) (battery 1 precharge) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) |
+| 45 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) (battery 1 precharge) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) |
 | 46 | [Equipment stop](../setup/software/equipment_stop.md) input — tied permanently low in hardware v1 |
 | 47 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) (battery 1 positive) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
 | 48 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
