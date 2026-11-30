@@ -210,7 +210,7 @@ The texts are fetched from GitHub by the browser and cached for an hour, so they
 | **Password** | The password of your home Wi-Fi network, 8-63 characters. The stored password is never shown, leave the field blank to keep it. |
 | **Hostname** | Letters, numbers, `_` and `-`. Leave it blank to use the default `battery-emulator-a1b2`. It is also the SSID of the access point, the mDNS name and the [MQTT](mqtt.md) topic name. As it is used as the SSID, keep it within 32 characters. |
 | **Use static IP address** | Use fixed addresses instead of the ones given by your router's DHCP server. Ticking it while the board is connected fills in the addresses currently in use, so making the current address permanent is just a matter of saving. Fill in **Local IP**, **Gateway** and **Subnet mask**; leave **DNS server** blank to use the gateway, which is correct on most home networks. If the addresses are invalid, the board falls back to DHCP. |
-| **NTP server** | The time server the [clock](#clock) is synced from, as a hostname or an IP address. When your router hands out an NTP server over DHCP, it shows greyed in the field, and is used as long as the field is left empty. Type another server to use that one instead, for example when using a static IP address, as there is no DHCP then. Pick one physically close to you, such as your country's zone of the [NTP pool](https://www.ntppool.org/zone/@), for example `de.pool.ntp.org`. With the field empty and no server from DHCP, the clock is not synced. Not available on the [small flash boards](../../hardware/index.md#small-flash-boards). |
+| **NTP server** | The time server Battery Emulator's clock is synced from, as a hostname or an IP address. See [Clock](#clock) for where it comes from by default, and which one to choose. Not available on the [small flash boards](../../hardware/index.md#small-flash-boards). |
 | **Broadcast Wi-Fi Access Point** | Enabled by default. See [B: Through the access point](#b-through-the-access-point). |
 | **Access Point password** | 8-63 characters, leave it blank to keep the current one. Change it from the default `123456789`! |
 | **Wifi channel 0-14** | Force a specific Wi-Fi channel, 0 (default) finds it automatically |
@@ -219,15 +219,17 @@ The texts are fetched from GitHub by the browser and cached for an hour, so they
 
 Battery Emulator keeps a clock for the time on the [main page](#system-status), the timestamps of the [general log](#debug-options) and of [syslog](#remote-syslog), and the dates of the faults it reports to a [Fronius](../../inverter/fronius.md#battery-emulators-clock) inverter. Two sources can set it:
 
-- **NTP**, from the **NTP server** above: a few seconds after the board joins your home Wi-Fi, then once an hour. A sync that fails is retried within a few minutes. It only runs while the board is connected to your home network, never with just its access point up.
+- **NTP**: a few seconds after the board joins your home Wi-Fi, then once an hour. A sync that fails is retried within a few minutes. It only runs while the board is connected to your home network, never with just its access point up.
 - **The inverter**: a [Fronius](../../inverter/fronius.md#battery-emulators-clock) sends its time once an hour over **BYD HVS/HVM over Modbus**.
+
+By default the NTP server is retrieved from DHCP, as many modern DHCP servers are able to hand out an NTP server address to the local devices, along with their IP address. The one handed out shows greyed in the **NTP server** field above. It can be overridden by typing another server in the field, which is also the way to have one when using a static IP address, as there is no DHCP then. Pick one physically close to you, such as your country's zone of the [NTP pool](https://www.ntppool.org/zone/@), for example `de.pool.ntp.org`. With the field empty and no server handed out by DHCP, the clock is not synced.
 
 NTP wins: while it works, the inverter's time is ignored. The inverter's time only sets the clock once NTP has not done so for 2 hours, for example without Internet access. The general log shows **Clock set from NTP server ...** with the first sync after a boot and each time NTP takes over again, and **Clock set from the inverter's time** when the inverter sets the clock first or takes over from NTP.
 
 The clock keeps running through a restart of Battery Emulator, such as a reboot from the web UI, a crash or an OTA update, if it was set in the 2 hours before. After a power cycle the time is lost until NTP or the inverter sets it again: until then the main page shows no time, and the log lines carry the uptime.
 
 !!! note "Always UTC"
-    Battery Emulator's time is always UTC: it has no time zone or daylight saving time setting, and the web interface shows UTC too. Converting to local time is left to the user interface you view the data with, such as Home Assistant or your syslog server.
+    Battery Emulator's time is always UTC: it has no time zone or daylight saving time setting, and the web interface shows UTC too. Converting to local time is left to the user interface: a potential new web interface, part of the plans for future development, may support it.
 
 On the [small flash boards](../../hardware/index.md#small-flash-boards) there is no NTP: only a Fronius inverter can set the clock, and log lines always carry the uptime.
 
