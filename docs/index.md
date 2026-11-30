@@ -35,7 +35,7 @@ See the [Frequently Asked Questions](setup/frequently_asked_questions.md) list f
 - Order a Battery-Emulator board or module [compatible hardware](hardware/index.md) :robot: 
 - Follow the [installation guidelines](setup/installation_guidelines.md) section for how to install and commission your battery properly :notebook: 
 
-[![video](https://img.youtube.com/vi/sR3t7j0R9Z0/0.jpg)](https://www.youtube.com/watch?v=sR3t7j0R9Z0)
+[![video](images/index-01.jpg)](https://www.youtube.com/watch?v=sR3t7j0R9Z0)
 
 ## What about safety? ⚠️ ℹ️
 
