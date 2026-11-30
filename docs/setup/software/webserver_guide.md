@@ -5,7 +5,7 @@ title: "Webserver guide"
 Battery Emulator has a built-in web interface. With it you can check the battery status, change the configuration, update the software over-the-air, check events, monitor the cell voltages and much more. It makes commissioning a new system easy, and it is the preferred way to monitor a newly set up battery.
 
 !!! info "IMPORTANT"
-    Never expose Battery Emulator to the internet without a firewall. **Never ever port forward it** to be accessible directly on a WAN port! Use a VPN to the site to access its web interface over an encrypted channel. The web interface uses plain HTTP, so nothing you send to it is encrypted.
+    Never expose Battery Emulator to the internet without a firewall. **Never ever port forward it** to be accessible directly on a WAN port! Use a private VPN to the site to access its web interface over an encrypted channel. The web interface uses plain HTTP, so nothing you send to it is encrypted. Without password protection the board [refuses requests from outside the local network](#without-password-protection), but treat that only as a safety net.
 
 ## Connecting to the web interface
 
@@ -104,7 +104,7 @@ The colour of the card shows the state of the system:
 
 When there is a warning or an error, check the [Events](#events) page to see what went wrong. The [status LED](../../hardware/index.md#status-led) of the board follows the same colours.
 
-With a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, a combined card on top shows the whole installation, which is what the inverter sees, and one card per battery pack below it shows that pack's own data, unscaled, with the power limits its own BMS asked for. See [How the packs become one virtual battery](battery_2x.md#how-the-packs-become-one-virtual-battery) for details.
+With a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, a combined card on top shows the whole installation, which is what the inverter sees, and one card per battery pack below it shows that pack's own data, unscaled, with the power limits its own BMS asked for. The combined card's charge limit can be higher than any single pack's ([Parallel headroom tracking](battery_2x.md#parallel-headroom-tracking)). See [How the packs become one virtual battery](battery_2x.md#how-the-packs-become-one-virtual-battery) for details.
 
 Next to the **Max discharge current** and **Max charge current** you can see what is setting the limit:
 
@@ -138,6 +138,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
 - **2ⁿᵈ / 3ʳᵈ battery allowed to join**: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel
 - **Contactors control**: when Battery Emulator drives the contactors itself ([contactor control via GPIO](contactor_control_via_gpio_pins.md)), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or **Economized** with [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw)), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows **non-exclusive**: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.
+- The date and time, such as **2026-11-18 08:08:21 UTC**: Battery Emulator's clock, ticking. Shown only once the inverter has set it, which only [Fronius](../../inverter/fronius.md#battery-emulators-clock) does, over **BYD HVS/HVM over Modbus**.
 
 If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows its state and output values.
 
@@ -179,7 +180,7 @@ The page recovers automatically as soon as the connection is reestablished. When
 The Settings page holds all the configuration of Battery Emulator. It is made of two parts:
 
 - **The settings form** (the cards from Network config to Debug options). Changes made here are stored by the **Save** button at the bottom of the page, and most of them take effect only after a reboot: after saving, the message **Settings saved. Reboot to take the new settings into use.** appears at the top and at the bottom of the page, with a **Reboot** button.
-- **The battery limits and actions** below the form (the green card, starting with Rescale SOC). These are changed one by one with their **Edit** or **Start** buttons, are stored right away and take effect immediately, without a reboot. See [Battery limits and actions](#battery-limits-and-actions).
+- **The battery limits and actions** below the form (the green card, starting with Rescale SOC). These are changed one by one with their **Edit**, **Enable**/**Disable** or **Start** buttons, are stored right away and take effect immediately, without a reboot. See [Battery limits and actions](#battery-limits-and-actions).
 
 Most fields only appear when they are relevant: options of a specific battery, inverter or component appear when that one is selected, and the details of an option appear once it is ticked. Below the form, a grey card shows the interfaces the running battery, inverter and measurement device use.
 
@@ -222,11 +223,31 @@ The login uses HTTP Basic authentication. This protection level is not particula
 !!! note "NOTE"
     If you forget the password, a [factory reset with the BOOT button](boot_button_functions.md#factory-reset) clears it, together with all other settings.
 
+#### Without password protection
+
+While password protection is off, the web interface only answers devices on the local network, and only when they reach it by a local name or address. Anything else gets a page saying so (HTTP 403), and the [general log](#debug-options) shows a warning, at most once a minute, with the address and the name that were refused.
+
+A request counts as local when both of these hold:
+
+| Checked | Accepted |
+|---|---|
+| The address of the connecting device | A private address (`10.x.x.x`, `172.16.x.x`-`172.31.x.x`, `192.168.x.x`), a link-local address (`169.254.x.x`) or an address in the board's own subnet. Never the router (gateway) itself, and never a carrier-grade NAT address (`100.64.x.x`-`100.127.x.x`). |
+| The name or address in the browser's address bar | The board's own IP address, on the home network or on its access point; its hostname, alone or followed by any domain (`battery-emulator-a1b2`, `battery-emulator-a1b2.local`, `battery-emulator-a1b2.fritz.box`); any name without a dot; or a name ending in `.local`, `.lan`, `.home`, `.home.arpa`, `.internal` or `.localdomain`. |
+
+This refuses a port forward whether it is reached by your public IP address or by a dynamic DNS name, also on routers that hand forwarded connections over with their own address. It refuses a few setups inside the home network too:
+
+- Opening the board through your public address or dynamic DNS name from inside the network. Use its local IP address or hostname instead.
+- A local DNS name under a real domain that does not start with the board's hostname, for example `solar.example.com`. Use the IP address or the hostname, or turn password protection on.
+- A reverse proxy that passes the original public name on to the board.
+
+!!! warning "WARNING"
+    This is a safety net against exposing the board by accident, not access control. A proxy, tunnel or NAT that rewrites both the address and the name looks local. Turning password protection on lifts the restriction entirely: from then on the login is the only thing between the internet and the board, and it travels over plain HTTP. For remote access this is still not safe enough, use a VPN as described at the top of this page.
+
 ### Battery config
 
-![image](../../images/webserver-guide-15.png){ width="570" height="164" }
+![image](../../images/webserver-guide-01.png)
 
-Select the integration of your battery from the **Battery** dropdown list, and the **Battery interface** the battery is wired to. Each battery has its own [page in this wiki](../../battery/index.md) with the wiring and the settings it needs. **Battery chemistry** sets the cell chemistry the system assumes; integrations that know the chemistry of their battery override it.
+Select the integration of your battery from the **Battery** dropdown list, the **Battery interface** the battery is wired to, and any battery-specific settings that may be required. Each battery has its own [page in this wiki](../../battery/index.md) with the wiring and the settings it needs. 
 
 An interesting type is the [Fake battery for testing purposes](../../battery/fake_battery.md), which simulates a single, double or triple battery towards the inverter and the integration platforms. Its voltage and SOH are set for each pack on the [More battery info](#more-battery-info) page.
 
@@ -234,7 +255,7 @@ Depending on the battery selected, more options appear:
 
 | Option | Shown for | Description |
 |---|---|---|
-| **BMS starting sequence request**, **Automatic current offset correction**, **Interlock required** | Nissan LEAF | See [Nissan LEAF software configuration](../../battery/nissan_leaf_e_nv200.md#software-configuration). Changing the starting sequence request offers to reset the BMS right away, as the BMS only reads it while starting up. |
+| **Balancing strategy**, **Automatic current offset correction**, **Interlock required** | Nissan LEAF | See [Nissan LEAF software configuration](../../battery/nissan_leaf_e_nv200.md#software-configuration). Changing the starting sequence request offers to reset the BMS right away, as the BMS only reads it while starting up. |
 | **Digital HVIL (2024+)**, **Right hand drive**, **Country code**, **Map region**, **Chassis type**, **Pack type** | Tesla Model 3/Y, Tesla Model S/X | See [Tesla Model 3/Y](../../battery/tesla_model_3_y.md#software-configuration) |
 | Power limits | Daly BMS | See [Daly BMS configuration](../../battery/bms/daly_smartbms.md#battery-emulator-configuration) |
 | **Manual charging power, watt**, **Manual discharge power, watt** | Integrations whose battery does not report usable power limits | The continuous charge and discharge power allowed. Do not set them too high! |
@@ -243,6 +264,7 @@ Depending on the battery selected, more options appear:
 | **Battery max/min design voltage (V)**, **Cell max/min design voltage (mV)** | BMS type integrations (Orion, SIMPBMS, Daly, RJXZS etc.) and some others | The safe voltage range of the whole pack and of a single cell, used as charge target and protection limits |
 | **Pylon CAN baudrate (kbps)** | Pylon HV battery | 500 kbps for most batteries, 250 kbps for some |
 | **Double battery** with **2ⁿᵈ interface**, then **Triple battery** with **3ʳᵈ interface** | Integrations that support [double](battery_2x.md) or [triple](battery_3x.md) batteries | Run two or three packs in parallel, each on a CAN interface of its own |
+| **Parallel headroom tracking** | Double or triple battery | Raises the combined charge limit above the lowest pack limit, to what the packs take together. Off by default. See [Parallel headroom tracking](battery_2x.md#parallel-headroom-tracking) |
 
 ### Inverter config { #inverter-config }
 
@@ -257,9 +279,9 @@ Depending on the protocol selected, more options appear right below:
 | **Sofar Battery ID (0-15)** | Sofar | Battery ID, for running several packs in parallel. See [Sofar](../../inverter/sofar.md) |
 | **Pylon, send group**, **30k offset**, **invert byteorder**, **manufacturer name** | Pylon HV | Compatibility options needed by some inverters using this protocol, for example [Sofar](../../inverter/sofar.md#which-protocol-to-use), [Hoymiles](../../inverter/hoymiles.md) or [Deye](../../inverter/deye.md#note-on-pylon) |
 | **Deye avoid over/undercharge fix** | BYD CAN | See [Deye](../../inverter/deye.md#notes-on-protocol-violation) |
-| **Accept reboot command from inverter**, **Fronius Primo, 450V maxvoltage cap**, **WatchDog Timeout**, **Inverter time (UTC)** | BYD Modbus | See [Fronius](../../inverter/fronius.md#other-settings). The last two only display what the inverter has sent. |
+| **Accept reboot command from inverter**, **Fronius Primo, 450V maxvoltage cap**, **WatchDog Timeout** | BYD Modbus | See [Fronius](../../inverter/fronius.md#other-settings). The last one only displays what the inverter has sent. |
 | **Reported cell count**, **module count**, **cells per module**, **voltage level**, **Ah capacity** | Ferroamp, Pylon HV, Solxpow (module count also Solax) | Override what is reported to the inverter, 0 keeps the default |
-| **Reported battery type** | Solax | See [Solax battery type information](../../inverter/solax.md#battery-type-information-2026) |
+| **Reported battery type** | Solax | See [Solax battery type information](../../inverter/solax.md#battery-type-information) |
 | **FoxESS battery type**, **subtype**, **module count** | FoxESS | Override what is reported to the inverter, 0 keeps the default |
 | **Battery model** | Sungrow | See [Sungrow SBRXXX protocol](../../inverter/sungrow.md#sungrow-sbrxxx-protocol) |
 | **Inverter Contactor Workaround** | Kostal, Solax | See [Notes on CAN controlled contactors](../../inverter/solax.md#notes-on-can-controlled-contactors) |
@@ -273,7 +295,7 @@ The following options apply to all inverters:
 - **Start tapering at SOC, percent** (50-99, default 95): the (scaled) SOC where charge power tapering begins.
 - **Float charge power, W** (0-2000, default 400): the minimum charge power held during tapering until 100% SOC is reached. Recommended to set it to 5-10% of the inverter's max power for a single battery (for double and triple, you can increase the value accordingly). 0 disables this, tapering will go linearly to 0 W. It is never applied when the battery or the safety layer itself allows no charging.
 
-The log shows a line when tapering engages. Both options can be used on their own or together.
+The log shows a line when tapering engages. Both options can be used on their own or together. With a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, both work on the combined limits of all packs, after [parallel headroom tracking](battery_2x.md#parallel-headroom-tracking) has raised the charge limit.
 
 !!! info "IMPORTANT"
     Remember to set [Max charge current and Max discharge current](#battery-chargedischarge-limit) correctly to match your setup for these options to work properly! Both options start from the power these limits allow.
@@ -289,7 +311,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 
 | Setting | Description |
 |---|---|
-| **Charger** and **Charger interface** | An optional HV charger controlled by the Emulator. See [Chargers](../chargers/index.md) and [Charger settings](#charger-settings). |
+| **Charger** and **Charger interface** | An optional HV charger controlled by the Emulator. See [Chargers](../chargers/index.md) and [Charger settings](#charger-settings). Not available on the [small flash boards](../../hardware/index.md#small-flash-boards). |
 | **Measurement** and **Interface** | An optional current measurement device: a [BMW SBox](../../battery/bms/shunt_bmw_sbox.md), the [QNHCK2-16 DC current clamp](../hardware/shunt_qnhck2_16.md#configuration), the CT clamp of a [CHAdeMO](../../battery/wip/chademo_vehicle.md) setup (**Custom Clamp**), or the current measured by the inverter (**Using inverter values**, only for the BYD CAN inverter protocol). Only the types usable with the selected battery and inverter are listed. |
 
 ### Hardware config
@@ -300,7 +322,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 | **Contactor control via GPIO**, **Precharge time ms**, **Use Normally Closed logic** | See [Contactor control via GPIO](contactor_control_via_gpio_pins.md#software-setup) |
 | **2ⁿᵈ / 3ʳᵈ battery contactor control via GPIO** | See [Double battery](battery_2x.md#gpio-controlled-contactors) |
 | **PWM contactor control**, **PWM Frequency Hz**, **PWM Hold** | See [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw) |
-| **Periodic BMS reset**, **Every**, **Defer reset if SOC less than 15%**, **Skip reset for one period if balancing** | See [Periodic BMS reset](../hardware/periodic_bms_reset.md#timed-trigger) |
+| **Periodic BMS Power reset**, **Every**, **Defer reset if SOC less than 15%**, **Skip reset for one period if balancing** | See [Periodic BMS Power reset](../hardware/periodic_bms_reset.md#timed-trigger) |
 | **External precharge via HIA4V1** and its options | See [External precharge](../hardware/high_voltage_source.md#software-configuration) |
 | **Measure CPU temperature**, **CPU temperature calibration offset (°C)** | Shows the CPU temperature on the main page. The reading of the internal sensor can be corrected with an offset, measured with a separate thermometer. |
 | **Status LED pattern** | How the [status LED](../../hardware/index.md#status-led) animates: **Classic** pulses steadily, **Energy Flow** pulses differently while charging, discharging or idle, **Heartbeat** beats faster on a warning or an error. The LilyGo T-2CAN also offers GRB versions, for LEDs with a different colour order. |
@@ -312,7 +334,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 |---|---|
 | **Start ESPNow at boot**, **ESPNow receiver MACs** | See [ESPNow](espnow.md#enabling-it) |
 | **Enable MQTT** and its options | See [MQTT](mqtt.md#enabling-mqtt) |
-| **Allow remote BMS reset via MQTT** | See [Periodic BMS reset](../hardware/periodic_bms_reset.md#remote-trigger-through-mqtt) |
+| **Allow remote BMS Power reset** | See [Periodic BMS Power reset](../hardware/periodic_bms_reset.md#remote-trigger-through-mqtt) |
 | **Home Assistant autodiscovery** and its options | See [Home Assistant Discovery](mqtt.md#home-assistant-discovery) |
 
 ### Debug options
@@ -355,7 +377,7 @@ See the page about [CAN logging](../can_related/can_logging.md) for more informa
 
 ### Battery limits and actions
 
-![image](../../images/webserver-guide-04.png)
+![image](../../images/webserver-guide-09.png)
 
 These values are changed with their **Edit** button, which asks for the new value. They are stored and take effect immediately, no saving or reboot is needed. The ⓘ icons explain them on the page.
 
@@ -367,9 +389,13 @@ How much energy can your battery store? Some batteries autodetect this via CAN c
 
 If enabled, the system rescales the SOC% between the configured **SOC min percentage** (-10 to 50, default 20) and **SOC max percentage** (50 to 100, default 80): the inverter sees 0% when the real SOC reaches the minimum, and 100% when it reaches the maximum. By not using the entire battery, the amount of cycles the battery can last increases. Good practice is to use this feature, and restrict SOC% between 20-80%, however, scaling SOC max too low may cause oscillations when charge approaches the scaled 100%. If you run into this, enable [Ramp up charge limits gradually](#inverter-config) in **Inverter config** and raise SOC max percentage to 100%.
 
-![image](../../images/webserver-guide-18.png)
+Turn it on or off with the **Enable**/**Disable** button, which asks for confirmation first. **SOC min percentage** must stay below **SOC max percentage**, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message. At boot, a saved value outside these ranges, or a minimum not below the maximum, is replaced by its default.
+
+![image](../../images/webserver-guide-10.png)
 
 For [double](battery_2x.md) and [triple](battery_3x.md) setups SOC scaling is applied once, to the installation aggregated total, per-pack values remain unchanged. The scaling can also be changed through [MQTT](mqtt.md#set_scalesoc).
+
+While something else holds the window, the page shows the value in use with the saved one next to it: *(remote override, saved 80.0)* after an MQTT `SET_SCALESOC`, until the next reboot, or *(battery override, saved 80.0)* while a [BYD Atto 3 full charge](../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more.md#full-charge-with-soc-scaling) has raised the top of the window to 100%.
 
 !!! note "Chemistry"
     For some battery chemistries (LFP especially), rescaling SOC% prevents the battery from top-balancing properly. For these chemistries it is recommended to rescale only the bottom section with **SOC min percentage** (e.g. using 20-100%).
@@ -393,13 +419,13 @@ These settings cap the current that can go in/out of the battery (0-1000 A). Eve
 
 #### Manual charge voltage limits
 
-Disabled by default. This option can be enabled to manually limit the min/max voltage in the system, with **Target charge voltage** (default 450.0 V) and **Target discharge voltage** (default 300.0 V). Note that not all inverters are compatible with voltage based limits, the setting was primarily developed for BYD CAN (see for example [Deye](../../inverter/deye.md#manual-charge-voltage-limits)). If left disabled, the system will automatically use the entire voltage range of your battery (unless Rescale SOC is enabled).
+Disabled by default. This option can be enabled with its **Enable** button (the page asks for confirmation, and the button then reads **Disable**) to manually limit the min/max voltage in the system, with **Target charge voltage** (default 450.0 V) and **Target discharge voltage** (default 300.0 V). Note that not all inverters are compatible with voltage based limits, the setting was primarily developed for BYD CAN (see for example [Deye](../../inverter/deye.md#manual-charge-voltage-limits)). If left disabled, the system will automatically use the entire voltage range of your battery (unless Rescale SOC is enabled).
 
-![image](../../images/webserver-guide-07.png)
+![image](../../images/webserver-guide-11.png)
 
-#### Periodic BMS reset
+#### Periodic BMS Power reset
 
-**Periodic BMS reset off time** (1-600 s, default 30) sets how long the BMS stays powered off during a reset, and **Perform a BMS reset now** starts a reset on demand. Both are shown when **Periodic BMS reset** or **Allow remote BMS reset via MQTT** is enabled. See the dedicated page for [Periodic BMS reset](../hardware/periodic_bms_reset.md#on-demand-trigger).
+**Periodic BMS Power reset OFF time** (1-600 s, default 30) sets how long the BMS stays powered off during a reset, and **Perform a BMS Power reset now** starts a reset on demand. Both are shown when **Periodic BMS Power reset** or **Allow remote BMS Power reset** is enabled. See the dedicated page for [Periodic BMS Power reset](../hardware/periodic_bms_reset.md#on-demand-trigger).
 
 #### Undercharged emergency recovery mode
 

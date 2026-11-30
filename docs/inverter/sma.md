@@ -10,6 +10,8 @@ title: "SMA"
 * Sunny Boy Storage 3.7 (SBS3.7-10) ✅
 * Sunny Boy Storage 5.0 (SBS5.0-10) ✅
 * Sunny Boy Storage 6.0 (SBS6.0-10) ✅
+* Sunny Boy Storage 8.0 (SBS8.0-10) ✅
+* Sunny Boy Storage 9.9 (SBS9.9-10) ✅
 
 !!! note "NOTE"
       The inverter contains a 120 Ohm terminating resistor on CAN-L/H pins. The SBS2.5-1VL-10 inverter has a slightly different protocol than the other SBS inverters.
@@ -150,10 +152,10 @@ A known working solution to restart the inverter is:
 
 Choose the appropriate option as **Inverter Protocol** setting:
 
-- Sunny Boy Storage: **SMA SBS compatible BYD Battery-Box HVS**
-- Sunny Boy Smart Energy: **SMA compatible BYD Battery-Box HVS**
-- Sunny Tripower Smart Energy: **SMA compatible BYD Battery-Box HVS**
-- Sunny Island: **SMA Low Voltage (48V) protocol via CAN**
+- Sunny Boy Storage: **BYD HVS over SMA-SBS CAN**
+- Sunny Boy Smart Energy: **BYD HVS over SMA CAN**
+- Sunny Tripower Smart Energy: **BYD HVS over SMA CAN**
+- Sunny Island: **SMA LV (48V) via CAN**
 
 ## Inverter setup
 
