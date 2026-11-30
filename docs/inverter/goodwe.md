@@ -30,9 +30,7 @@ Some Goodwe inverters have dual battery ports. You can connect two independent B
 ## Communication wiring
 The GoodWe inverter works via CAN. The Battery-Emulator board can have both a CAN battery and a CAN inverter connected on the same pins.
 
-ℹ️ Always check the termination resistance of the system! That way you know if resistor needs to be removed or not.
-
-ℹ️ Grounding is extremely important for GoodWe inverters. Make sure the battery case is connected to protective earth, and the shield part of the twisted pair CAN is connected to PE also! Failing to do this will result in CAN errors.
+--8<-- "snippets/grounding_termination.md"
 
 ## Installation instructions
 Good idea to watch the installation video from GoodWe's training services, on how to install a BYD battery: [youtube](https://www.youtube.com/watch?v=RLzMI-2JOB0)
@@ -82,7 +80,7 @@ When turning the system on, follow this startup procedure. Work quick, to avoid 
 
 ## Which protocol to use
 
-For this inverter type, use the option called "BYD Battery-Box Premium HVS over CAN Bus" under the "Inverter Protocol" setting.
+For this inverter type, use the option called "BYD HVS/HVM over CAN" under the "Inverter Protocol" setting.
 
 ![GoodWe Settings](../images/goodwe-03.jpg)
 

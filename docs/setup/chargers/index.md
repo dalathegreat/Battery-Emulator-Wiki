@@ -1,5 +1,7 @@
 ---
 title: "Compatible chargers"
-hide:
-  - toc
 ---
+
+--8<-- "snippets/small_flash.md"
+
+Select from the menu.

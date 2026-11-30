@@ -9,7 +9,7 @@ The LilyGo T-CAN485 is what the Battery-Emulator originally started development 
 ![image](../images/lilygo-t-can485-02.png)
 
 !!! warning "WARNING"
-    This board has limited flash memory. Starting from 2027, it might not get new integrations added to it. All other hardware choices are better suited for those seeking new feature development and new integrations.
+    This board has limited flash memory. Starting from 2027, it might not get new integrations added to it. All other hardware choices are better suited for those seeking new feature development and new integrations. Its firmware is already built without some features, see [Small flash boards](index.md#small-flash-boards).
 
     A good replacement is [Waveshare ESP32‐S3‐RS485‐CAN](waveshare_esp32_s3_rs485_can.md). For CAN components, the new [T-2CAN](lilygo_t_2can.md) board is a good choice.
 
@@ -24,14 +24,14 @@ The hardware can be bought via sites like [AliExpress](https://www.aliexpress.co
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
 | 2 | SD card MISO (Configurable port = µSD Card, default) |
 | 4 | [Status LED](index.md#status-led-) (addressable) |
-| 5 | MCP2515 MOSI / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDI — or SMA inverter contactor enable input (SMA enable pin = Pin 5, default) — or CHAdeMO pin 10 |
-| 12 | MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SCK — or CHAdeMO pin 2 |
+| 5 | MCP2515 MOSI / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDI — or SMA inverter contactor enable input (SMA enable pin = Pin 5, default) |
+| 12 | MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SCK |
 | 13 | SD card CS (Configurable port = µSD Card) |
 | 14 | SD card SCLK (µSD Card) — or I2C display SCL (Configurable port = I2C Display SSD1306) |
-| 15 | SD card MOSI (µSD Card) — or I2C display SDA (I2C Display SSD1306) — or [second battery](../setup/software/battery_2x.md) contactors output — or CHAdeMO current transducer input (ADC2_CH3) |
+| 15 | SD card MOSI (µSD Card) — or I2C display SDA (I2C Display SSD1306) — or [second battery](../setup/software/battery_2x.md) contactors output |
 | 16 | 5 V boost regulator enable |
 | 17 | RS485 transceiver enable |
-| 18 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([BMS Power](../setup/hardware/periodic_bms_reset.md) pin = Pin 18, default) — or MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) CS — or CHAdeMO lock |
+| 18 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([BMS Power](../setup/hardware/periodic_bms_reset.md) pin = Pin 18, default) — or MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) CS |
 | 19 | RS485 SE (transceiver shutdown) |
 | 21 | RS485 RX |
 | 22 | RS485 TX |
@@ -41,18 +41,18 @@ The hardware can be bought via sites like [AliExpress](https://www.aliexpress.co
 | 27 | Native CAN TX |
 | 32 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or battery wake-up 2 (WUP2) |
 | 33 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or SMA inverter contactor enable input (SMA enable pin = Pin 33) |
-| 34 | MCP2515 MISO / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDO — or CHAdeMO pin 7 |
-| 35 | MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) INT — or [Equipment stop](../setup/software/equipment_stop.md) input — or CHAdeMO pin 4 |
+| 34 | MCP2515 MISO / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDO |
+| 35 | MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) INT — or [Equipment stop](../setup/software/equipment_stop.md) input |
 
 !!! note "NOTE"
-    Thhe binary for this board builds with `SMALL_FLASH_DEVICE`, which compiles out the I2C display, so on the stock firmware the Configurable port dropdown only offers µSD Card.
+    The binary for this board builds with `SMALL_FLASH_DEVICE`, which compiles out the I2C display, so on the stock firmware the Configurable port dropdown only offers µSD Card.
 
 The hardware has more details on LilyGo's Github page [github/Xinyuan-LilyGO](https://github.com/Xinyuan-LilyGO/T-CAN485)
 
 !!! tip "TIP"
     You can improve Wi-Fi signal quality on the LilyGo board by adding an external antenna. You can easily salvage one with socket and cable from an old router. There is a SMD resistor that needs to be moved in order for the board to use the external antenna.
     
-    ![image](../../images/webserver-guide-02.png)
+    ![image](../images/webserver-guide-02.png)
 
 ## Expanding the board
 
