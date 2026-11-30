@@ -6899,7 +6899,7 @@
 </tr>
 <tr>
 <td><strong>NTP server</strong></td>
-<td>The time server the <a href="#clock">clock</a> is synced from, as a hostname or an IP address. When your router hands out an NTP server over DHCP, it shows greyed in the field, and is used as long as the field is left empty. Type another server to use that one instead, for example when using a static IP address, as there is no DHCP then. Pick one physically close to you, such as your country's zone of the <a href="https://www.ntppool.org/zone/@">NTP pool</a>, for example <code>de.pool.ntp.org</code>. With the field empty and no server from DHCP, the clock is not synced. Not available on the <a href="../../../hardware/#small-flash-boards">small flash boards</a>.</td>
+<td>The time server Battery Emulator's clock is synced from, as a hostname or an IP address. See <a href="#clock">Clock</a> for where it comes from by default, and which one to choose. Not available on the <a href="../../../hardware/#small-flash-boards">small flash boards</a>.</td>
 </tr>
 <tr>
 <td><strong>Broadcast Wi-Fi Access Point</strong></td>
@@ -6918,14 +6918,15 @@
 <h4 id="clock">Clock<a class="headerlink" href="#clock" title="Permanent link">~</a></h4>
 <p>Battery Emulator keeps a clock for the time on the <a href="#system-status">main page</a>, the timestamps of the <a href="#debug-options">general log</a> and of <a href="#remote-syslog">syslog</a>, and the dates of the faults it reports to a <a href="../../../inverter/fronius/#battery-emulators-clock">Fronius</a> inverter. Two sources can set it:</p>
 <ul>
-<li><strong>NTP</strong>, from the <strong>NTP server</strong> above: a few seconds after the board joins your home Wi-Fi, then once an hour. A sync that fails is retried within a few minutes. It only runs while the board is connected to your home network, never with just its access point up.</li>
+<li><strong>NTP</strong>: a few seconds after the board joins your home Wi-Fi, then once an hour. A sync that fails is retried within a few minutes. It only runs while the board is connected to your home network, never with just its access point up.</li>
 <li><strong>The inverter</strong>: a <a href="../../../inverter/fronius/#battery-emulators-clock">Fronius</a> sends its time once an hour over <strong>BYD HVS/HVM over Modbus</strong>.</li>
 </ul>
+<p>By default the NTP server is retrieved from DHCP, as many modern DHCP servers are able to hand out an NTP server address to the local devices, along with their IP address. The one handed out shows greyed in the <strong>NTP server</strong> field above. It can be overridden by typing another server in the field, which is also the way to have one when using a static IP address, as there is no DHCP then. Pick one physically close to you, such as your country's zone of the <a href="https://www.ntppool.org/zone/@">NTP pool</a>, for example <code>de.pool.ntp.org</code>. With the field empty and no server handed out by DHCP, the clock is not synced.</p>
 <p>NTP wins: while it works, the inverter's time is ignored. The inverter's time only sets the clock once NTP has not done so for 2 hours, for example without Internet access. The general log shows <strong>Clock set from NTP server ...</strong> with the first sync after a boot and each time NTP takes over again, and <strong>Clock set from the inverter's time</strong> when the inverter sets the clock first or takes over from NTP.</p>
 <p>The clock keeps running through a restart of Battery Emulator, such as a reboot from the web UI, a crash or an OTA update, if it was set in the 2 hours before. After a power cycle the time is lost until NTP or the inverter sets it again: until then the main page shows no time, and the log lines carry the uptime.</p>
 <div class="admonition note">
 <p class="admonition-title">Always UTC</p>
-<p>Battery Emulator's time is always UTC: it has no time zone or daylight saving time setting, and the web interface shows UTC too. Converting to local time is left to the user interface you view the data with, such as Home Assistant or your syslog server.</p>
+<p>Battery Emulator's time is always UTC: it has no time zone or daylight saving time setting, and the web interface shows UTC too. Converting to local time is left to the user interface: a potential new web interface, part of the plans for future development, may support it.</p>
 </div>
 <p>On the <a href="../../../hardware/#small-flash-boards">small flash boards</a> there is no NTP: only a Fronius inverter can set the clock, and log lines always carry the uptime.</p>
 <h3 id="web-server-authentication">Web interface access<a class="headerlink" href="#web-server-authentication" title="Permanent link">~</a></h3>
