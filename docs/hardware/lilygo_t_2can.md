@@ -4,6 +4,9 @@ title: "LilyGo T‐2CAN"
 
 **MCU / flash:** ESP32-S3 (Xtensa LX7 dual-core, 240 MHz), 16 MB flash, 8 MB PSRAM. 
 
+!!! tip "Unified firmware"
+    This board can run the [Unified firmware](../setup/software/unified_firmware.md), the single binary for all ESP32-S3 boards, which takes the board's wiring from a configuration file. Configuration files for this board: [`lilygo-t2can-mcp2515.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515.json) for the T-2CAN and [`lilygo-t2can-mcp2518fd.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd.json) for the T-2CAN FD.
+
 The LilyGo T-2CAN is a dual CAN board, excellent for integrations that require separate CAN controllers. It is very easy to use this board on multi-CAN systems compared to the LilyGo T‐CAN485. The CAN interfaces are both galvanically isolated, making it safe to use with inverters such as Solax.
 
 **There are two versions of the T-2CAN:**

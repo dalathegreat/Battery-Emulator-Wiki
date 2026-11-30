@@ -4,6 +4,9 @@ title: "Waveshare ESP32‐S3‐RS485‐CAN"
 
 **MCU / flash:** ESP32-S3 R8 (Xtensa LX7 dual-core, 240 MHz) with 8 MB octal/OPI PSRAM, 16 MB flash. 
 
+!!! tip "Unified firmware"
+    This board can run the [Unified firmware](../setup/software/unified_firmware.md), the single binary for all ESP32-S3 boards, which takes the board's wiring from a configuration file. Configuration files for this board: [`waveshare-esp32s3-rs485-can.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json) and [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) for the board wired for three batteries with two MCP2518FD CAN FD add-ons.
+
 The **Waveshare ESP32-S3-RS485-CAN** is an affordable and easy-to-source board. 
  - It supports 1x CAN channel and 1x RS485 port.
  - It comes with a DIN-mountable case and accepts an input voltage between 7-36V.

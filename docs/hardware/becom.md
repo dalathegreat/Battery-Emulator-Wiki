@@ -4,6 +4,9 @@ title: "BECom"
 
 **MCU / flash:** ESP32-S3 (Xtensa LX7 dual-core, 240 MHz), 16 MB flash.
 
+!!! tip "Unified firmware"
+    This board can run the [Unified firmware](../setup/software/unified_firmware.md), the single binary for all ESP32-S3 boards, which takes the board's wiring from a configuration file. Configuration file for this board: [`becom.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/becom.json).
+
 The BECom (**B**attery **E**mulator **Com**panion) hardware is an open source hardware design created specifically for the Battery-Emulator project. It aims to replace the devkit-plus-adapters approach with a single purpose-built board: everything a typical stationary storage install needs — two battery CAN FD buses, contactor drivers, isolated inverter comms, a 12 V native power supply and an optional battery backup — is already on the board and wired to pluggable screw terminals.
 
 ![image](../images/becom-03.png)
