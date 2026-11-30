@@ -109,7 +109,7 @@ Plus the options of each type, listed in the [port reference](#port-reference).
 
 Every port type, with its pins - written as `gpio.<role>` below - and its options. `pull` and `active_low` are explained under [Inputs and outputs](#inputs-and-outputs), and the bus ids under [Buses](#buses).
 
-Each type ends with an example: one entry of the `ports` list, with every key and the options at their defaults, ready to paste. Set the pins to your board's wiring - the numbers are only examples, and examples of different types may use the same ones - and delete the optional pins your board does not have. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The device examples sit on the buses of the [`i2c`](#i2c) and [`spi`](#spi) examples, `i2c_1` and `spi_1`.
+Each type ends with an example to paste into the `ports` list, with every key and the options at their defaults. Set the pins to your board's wiring - the numbers are only examples, and examples of different types may use the same ones - and delete the optional pins your board does not have. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The display and DAC examples sit on the bus of the [`i2c`](#i2c) example, `i2c_1`, and the CAN controller examples on that of the [`spi`](#spi) example, `spi_1`. The SD card cannot share a bus with CAN controllers, so its example brings an `spi` port of its own, `spi_2`.
 
 ### `statusled`
 
@@ -125,7 +125,7 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 ```json
 {
   "type": "statusled",
-  "name": "statusled",
+  "name": "Status LED",
   "enabled": true,
   "led_count": 1,
   "max_brightness": 40,
@@ -136,7 +136,7 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 
 ### `i2c`
 
-An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_dac`](#precharge_dac) ports that name it.
+An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_dac`](#precharge_dac) ports that name it. See [Buses](#buses).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -149,7 +149,7 @@ An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_
 {
   "type": "i2c",
   "id": "i2c_1",
-  "name": "i2c",
+  "name": "I2C (GPIO1/2)",
   "enabled": true,
   "freq_hz": 400000,
   "gpio": { "sda": 1, "scl": 2 }
@@ -169,7 +169,7 @@ SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus.
 ```json
 {
   "type": "display_ssd1306",
-  "name": "display_ssd1306",
+  "name": "SSD1306-compatible I2C display",
   "enabled": true,
   "bus": "i2c_1",
   "rotate_180": false
@@ -190,7 +190,7 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
 ```json
 {
   "type": "precharge_dac",
-  "name": "precharge_dac",
+  "name": "Precharge DAC (Chargebyte CCS)",
   "enabled": true,
   "bus": "i2c_1",
   "address": "0x61"
@@ -211,7 +211,7 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
 ```json
 {
   "type": "contactor_control",
-  "name": "contactor_control",
+  "name": "Primary battery contactors",
   "enabled": true,
   "active_low": false,
   "gpio": { "positive": 15, "negative": 16, "precharge": 17 }
@@ -230,7 +230,7 @@ Contactor output for the [second battery](battery_2x.md).
 ```json
 {
   "type": "contactor_second_battery",
-  "name": "contactor_second_battery",
+  "name": "Second battery contactors",
   "enabled": true,
   "active_low": false,
   "gpio": { "pin": 18 }
@@ -249,7 +249,7 @@ Contactor output for the [third battery](battery_3x.md).
 ```json
 {
   "type": "contactor_third_battery",
-  "name": "contactor_third_battery",
+  "name": "Third battery contactors",
   "enabled": true,
   "active_low": false,
   "gpio": { "pin": 21 }
@@ -270,7 +270,7 @@ Switches the 12 V supply of the battery's BMS, for the [periodic BMS reset](../h
 ```json
 {
   "type": "bms_power",
-  "name": "bms_power",
+  "name": "BMS power",
   "enabled": true,
   "active_low": false,
   "always_on": false,
@@ -291,7 +291,7 @@ Automatic precharge with a HIA4V1 module, plus an inverter disconnect contactor.
 ```json
 {
   "type": "precharge_control",
-  "name": "precharge_control",
+  "name": "HIA4V1 precharge control",
   "enabled": true,
   "gpio": { "hia4v1": 17, "inverter_disconnect": 15 }
 }
@@ -311,7 +311,7 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
 ```json
 {
   "type": "sma_enable",
-  "name": "sma_enable",
+  "name": "SMA inverter contactor enable",
   "enabled": true,
   "pull": "none",
   "active_low": false,
@@ -333,7 +333,7 @@ The ESP32-S3's own CAN controller, with an external transceiver.
 ```json
 {
   "type": "nativecan",
-  "name": "nativecan",
+  "name": "CAN",
   "enabled": true,
   "active_low": false,
   "gpio": { "tx": 4, "rx": 5, "se": 6 }
@@ -356,7 +356,7 @@ An SPI bus, shared by the [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) and [
 {
   "type": "spi",
   "id": "spi_1",
-  "name": "spi",
+  "name": "SPI (CAN add-ons)",
   "enabled": true,
   "gpio": { "sck": 12, "mosi": 11, "miso": 13 }
 }
@@ -379,7 +379,7 @@ MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
 ```json
 {
   "type": "mcp2515",
-  "name": "mcp2515",
+  "name": "CAN add-on",
   "enabled": true,
   "bus": "spi_1",
   "gpio": { "cs": 10, "int": 9, "rst": 8 }
@@ -404,7 +404,7 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 ```json
 {
   "type": "mcp2518fd",
-  "name": "mcp2518fd",
+  "name": "CAN FD add-on",
   "enabled": true,
   "interface": 1,
   "bus": "spi_1",
@@ -433,7 +433,7 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 ```json
 {
   "type": "rs485",
-  "name": "rs485",
+  "name": "RS485",
   "enabled": true,
   "de_active_high": true,
   "active_low": false,
@@ -453,7 +453,7 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 ```json
 {
   "type": "e_stop",
-  "name": "e_stop",
+  "name": "Equipment stop",
   "enabled": true,
   "pull": "none",
   "gpio": { "pin": 40 }
@@ -472,7 +472,7 @@ The button for the [long-press functions](boot_button_functions.md), usually the
 ```json
 {
   "type": "longpress_reset",
-  "name": "longpress_reset",
+  "name": "Start AP/Wipe Net/Reset button",
   "enabled": true,
   "pull": "up",
   "gpio": { "pin": 0 }
@@ -491,7 +491,7 @@ Wake-up outputs for the batteries whose BMS has to be woken by a signal.
 ```json
 {
   "type": "battery_wakeup",
-  "name": "battery_wakeup",
+  "name": "Battery wake-up",
   "enabled": true,
   "gpio": { "wup1": 1, "wup2": 2 }
 }
@@ -513,7 +513,7 @@ Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) batter
 ```json
 {
   "type": "chademo",
-  "name": "chademo",
+  "name": "CHAdeMO connector",
   "enabled": true,
   "gpio": { "pin2": 16, "pin4": 4, "pin7": 47, "pin10": 15, "lock": 40, "ct": 5 }
 }
@@ -530,7 +530,7 @@ Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnh
 ```json
 {
   "type": "current_sensor_adc",
-  "name": "current_sensor_adc",
+  "name": "Current sensor input",
   "enabled": true,
   "gpio": { "pin": 7 }
 }
@@ -547,15 +547,22 @@ SD card on an SPI bus, for the SD card logging options. The bus may carry no CAN
 
 ```json
 {
-  "type": "sdcard",
-  "name": "sdcard",
+  "type": "spi",
+  "id": "spi_2",
+  "name": "SPI (SD card)",
   "enabled": true,
-  "bus": "spi_1",
-  "gpio": { "cs": 39 }
+  "gpio": { "sck": 39, "mosi": 40, "miso": 47 }
+},
+{
+  "type": "sdcard",
+  "name": "SD card",
+  "enabled": true,
+  "bus": "spi_2",
+  "gpio": { "cs": 48 }
 }
 ```
 
-With an `mcp2515` or `mcp2518fd` on `spi_1`, give the SD card a second `spi` port with pins of its own, and name that one in `bus`.
+The first entry is the card's own bus, `spi_2`: the card cannot share `spi_1` with the CAN controllers.
 
 ## Working with ports
 
