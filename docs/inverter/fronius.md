@@ -82,7 +82,7 @@ In the inverter, select the battery type that matches the version. The main page
 
 **Version 1** makes the battery look like a BYD Battery-Box Premium HVS/HVM. It is the established way of connecting Battery Emulator to a Fronius inverter. Earlier releases offered it as the inverter protocol *BYD HVS/HVM over Modbus*: after updating, such a setup shows up as Fronius Generic Storage with Version 1, and nothing needs changing.
 
-**Version 2** uses the newer version of the same Fronius protocol. The battery appears under its own name, the inverter decides when the contactors close and open, and Battery Emulator's faults show up in the inverter's event log.
+**Version 2** uses the newer version of the same Fronius protocol. The battery appears under its own name, and the inverter decides when the contactors close and open.
 
 #### Comparison
 
@@ -93,13 +93,12 @@ In the inverter, select the battery type that matches the version. The main page
 | **Lowest SOC the inverter discharges to** | 5%, fixed by the inverter | 1%, set by Battery Emulator |
 | **Contactors** | Closed by Battery Emulator shortly after it starts, then kept closed | Closed and opened as the inverter asks, see [Contactors follow the inverter](#contactors-follow-the-inverter) |
 | **Battery size** | Capacity reported to the inverter capped at about 58 kWh, power limits at 30 kW | No caps (not yet tested above 58 kWh) |
-| **Battery Emulator faults** | The inverter only sees that the battery is in fault | Each fault becomes an entry in the inverter's event log, see [Faults in the inverter's event log](#faults-in-the-inverter-event-log) |
 | **Insulation test** | The battery is never included | Optional, see [Settings for Version 2](#settings-for-fronius-generic-storage) |
 | **Status** | Established | New, tested so far on a Symo GEN24 6.0 with firmware 1.42.9-1 |
 
 #### Which one to choose
 
-- Choose **Version 2** if you want to use the battery down to 1% instead of 5%, have a battery bigger than 58 kWh or 30 kW, want Battery Emulator's faults in the inverter's event log, show the real battery type in SolarWeb, or want the contactors to open while the inverter doesn't need the battery (if no backup power is configured in the inverter).
+- Choose **Version 2** if you want to use the battery down to 1% instead of 5%, have a battery bigger than 58 kWh or 30 kW, show the real battery type in SolarWeb, or want the contactors to open while the inverter doesn't need the battery (if no backup power is configured in the inverter).
 - Choose **Version 1** if you prefer the classic setup faking a *BYD Battery-Box Premium HV*, or if your inverter firmware doesn't offer **BYD HVS+/HVM+/HVB, UL Battery** in its list of batteries.
 
 !!! warning "WARNING"
@@ -171,7 +170,8 @@ After Battery Emulator starts, the contactors close only once the inverter asks 
 !!! note "NOTE"
     If you intend to use the [Periodic Reset](../setup/hardware/periodic_bms_reset.md) option with your battery, make sure to enable the "Defer reset if SOC less than 15%" option to avoid charging from grid if you reached the reserved level, and if Battery Emulator would want to do that at night.
 
-Besides the these, Version 2 adds:{#settings-for-fronius-generic-storage}
+Besides these, Version 2 adds:
+{#settings-for-fronius-generic-storage}
 
 **Include battery in insulation test**: when enabled, the inverter includes the battery's DC path in its insulation measurement, by closing its contactors. This only matters actually when **no backup power is configured in the inverter**: with backup power it keeps the battery Active at all times, ready for a grid outage, and since the contactors stay closed continuously, the insulation test will include the batteries anyway. The inverter reads this setting only when it sets up the battery, so restart the inverter after changing it, or remove and re-add the battery. OFF by default.
 
@@ -249,7 +249,7 @@ Important to note when shutting down is to not open any DC breakers/isolators un
 
 ## Faults in the inverter's event log {#faults-in-the-inverter-event-log}
 
-Battery Emulator reports these events to the inverter, with the codes it has for the BYD HVS/HVM. The inverter's event log shows each with a short text, and Solar.web with a cause and a solution:
+With either Storage protocol version, Battery Emulator reports these events to the inverter, with the codes it has for the BYD HVS/HVM. The inverter's event log shows each with a short text, and Solar.web with a cause and a solution:
 
 | Code | Shown in the inverter as | Cause in Solar.web | Battery Emulator events |
 |---|---|---|---|
