@@ -1,0 +1,131 @@
+---
+title: "Example build: GivEnergy LV inverter with a Seplos-BMS battery"
+---
+
+This is how I replaced a GivEnergy battery with a Fogstar ECO 16.1 kWh (Seplos BMS 3.0) on a GivEnergy Gen 3 hybrid inverter. It has two parts: the least you need, and the DIN-rail box I actually built, which is more than most people need.
+
+The protocol, settings and pin-outs are on the [GivEnergy LV](../../inverter/givenergy_lv.md) and [Growatt LV](../../battery/growatt_lv.md) pages. This page is about the hardware.
+
+## The minimum
+
+![The minimum wiring](../../images/givenergy-lv-01.png)
+
+| Part | Notes |
+|---|---|
+| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Comes in a DIN-rail case. Has RS485, CAN and screw terminals |
+| USB-C supply and cable | Powers the board. A phone charger does |
+| Two RJ45 screw-terminal sockets, or two cut patch leads | To reach the pins without crimping anything |
+| A patch lead | From the board's CAN socket to the battery's inverter port |
+
+1. Flash Battery-Emulator onto the board over USB and join it to your Wi-Fi.
+2. Set the termination jumpers inside the board's case: CAN on, RS485 off.
+3. Wire pins 4 and 5 of one socket to the board's H and L. A patch lead from that socket goes to the battery's inverter port.
+4. Wire pins 6 and 7 of the other socket to the board's A+ and B−. The RJ45 plug on the inverter's battery cable, the one that was in the GivEnergy battery, goes into that socket.
+5. Set the battery's BMS to its Growatt CAN protocol.
+6. Choose the two protocols and the other settings on the [GivEnergy LV](../../inverter/givenergy_lv.md#settings) page.
+7. Check that Battery-Emulator shows the pack's voltage, state of charge and cells before you connect the inverter.
+
+The battery's power cables go straight to the inverter, as they did with the GivEnergy battery.
+
+Powering from USB has one consequence: if that supply goes off, the inverter loses the battery until it comes back. Powering the board from the battery itself avoids that, which is one reason for the box below.
+
+## The over-engineered build
+
+I wanted three things the minimum doesn't give: a DC breaker between the battery and the inverter, the board powered from the battery so it comes up and goes down with it, and everything in one sealed box.
+
+<!-- TODO(Jon): a photo of the finished box. -->
+
+![The DIN box: layout and cables](../../images/givenergy-lv-02.png)
+
+### Parts
+
+Every part is given by its maker's number, so the list still works if a shop link goes dead.
+
+| Part | Maker's number | What it does | Where |
+|---|---|---|---|
+| ESP32 board | Waveshare ESP32-S3-RS485-CAN | Runs Battery-Emulator | [Waveshare](https://www.waveshare.com/esp32-s3-rs485-can.htm) |
+| DC breaker, 2-pole, 100 A | Heschen HSB6C-DC D100 | Isolates the inverter from the battery | [Heschen](https://heschen.com/products/heschen-dc-miniature-circuit-breaker-hsb6c-dc-2-poles-dc500v-d80a-d100a-d125a-photovoltaic-circuit-breaker-for-solar-pv-system-solar-panels-grid-system-35mm-din-rail-mounting) |
+| Terminal blocks, 16 mm², 3-conductor, 2 off | WAGO 2216-1301 (grey) and the blue version | Join the battery cable to the breaker, and tap off the supply for the board | [WAGO](https://www.wago.com/gb/d/2216-1301), [RS](https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758) |
+| End plates for the terminal blocks, 2 off | WAGO, orange, 1 mm | Insulate the open side of each block | |
+| Fuse holder and 2 A fuse | TE DL25/18.SF.CC.1, Class CC | Protects the thin feed to the DC-DC converter | |
+| DC-DC converter, 48 V to 12 V | Mean Well DDR-15L-12 | Powers the board from the battery | [Rapid](https://www.rapidonline.com/mean-well-ddr-15l-12-converter-rail-mount-12v-dc-1-25a-15w-1-output-05-0283) |
+| Enclosure | 8-module IP65 DIN box, about 200 × 155 × 93 mm | | |
+| Conduit adaptors, 2 off | 25 mm corrugated conduit, M25 thread | The GivEnergy cable's conduit is 25 mm outside, 20 mm inside | |
+| RJ45 screw-terminal sockets, 2 off | | Comms without crimping | |
+| Cable, 16 mm² tri-rated, 1 m red and 1 m black | | The two links from the terminal blocks to the breaker | |
+| Ferrules, 16 mm² | 12 mm pin for the breaker, 18 mm pin (E16-18) for the WAGOs | | |
+| Battery cable | GivEnergy's own plug-to-lug cable | Cut in two; see below | |
+
+<!-- TODO(Jon): add the shops you bought from (Amazon, Farnell and so on) in the last column. I only found the links above. -->
+
+The 144 mm of rail in an 8-module box takes all of it, with 138 mm used:
+
+| Breaker | WAGO + | plate | WAGO − | plate | Fuse | DC-DC | Waveshare |
+|---|---|---|---|---|---|---|---|
+| 54 mm | 12 mm | 1 mm | 12 mm | 1 mm | 17.5 mm | 17.5 mm | 23.3 mm |
+
+- All the 16 mm² work is at one end, so the heavy cables never cross the signal side.
+- The supply for the board is tapped on the battery side of the breaker, so the board stays up with the breaker open.
+- The fuse holder sits next to the terminal blocks, so the unfused thin wire is a few centimetres long.
+
+### The GivEnergy cable
+
+The GivEnergy battery cable is one run of two 16 mm² cores and a signal cable inside corrugated conduit. At the inverter it has a single plug that carries the power and the RS485 together. At the battery it has two M8 lugs and an RJ45 plug. So the inverter's RS485 only comes out through this cable.
+
+I cut the cable in two and brought both halves into the box:
+
+- **The plug half** goes to the inverter. Its 16 mm² cores land on the breaker. Its signal cable is one screened twisted pair, white-brown on pin 6 (A+) and brown on pin 7 (B−). Check yours with a meter from the plug's pins before you trust the colours.
+- **The lug half** goes to the battery. Its 16 mm² cores land on the terminal blocks, and its lugs fit the Fogstar's M8 posts. Its signal cable isn't used: CAN goes to the battery on its own patch lead.
+
+Before cutting, measure both runs with the battery and the box in their final places, and check pins 6 and 7 from end to end with a meter. Cut where the measurement says, which may not be the middle.
+
+### Wiring
+
+**Power, 16 mm².** Battery + and − to the single clamp of each WAGO. A link from each WAGO to the breaker's battery side. The breaker's inverter side to the plug half. Ferrule every end, and pull-test each one. The breaker's terminals take 3.5 Nm. Go round again after ten minutes, since the strands settle.
+
+**Supply for the board, 1.5 mm².** From the + WAGO's spare clamp to the fuse holder, from the fuse holder to the converter's +Vin, and from the − WAGO's spare clamp to −Vin. Then the converter's +Vo and −Vo to the board's VCC and GND.
+
+**Comms.** As in the minimum above.
+
+Keep the power and the signal wiring apart, and tie the signal pairs to something other than a 16 mm² core.
+
+### Things that caught me out
+
+- **The DC-DC converter's output face is mirrored from its input face.** On the DDR-15L, the output is +Vo on the left and the input is −Vin on the left. I had the 12 V pair reversed at first. The board stayed dark and was unharmed. Meter the pair before it goes into the board.
+- **The conduit is 25 mm, not 20 mm.** It measures 20 mm inside.
+- **The inverter's RS485 is on pins 6 and 7,** and in the plug half it is a single screened pair, not a Cat5.
+- **The board has two power terminals, VCC and GND.** There is no ground terminal for the RS485 or CAN side.
+
+### First power-up
+
+With the inverter's plug out and the breaker open:
+
+1. Check polarity with a meter from each lug to its terminal block and to the breaker, and check there is no continuity between + and −.
+2. Fit the lugs to the battery with the battery off.
+3. Fit the 2 A fuse and switch the battery on. Check for pack voltage across the terminal blocks and at the converter's input, and 12 V at the board, + on VCC.
+4. Plug the patch lead into the battery's inverter port. Battery-Emulator should show the pack's voltage, state of charge and all the cells.
+5. Check the inverter side of the open breaker is dead.
+
+### Switching on and off
+
+**On:**
+
+1. Battery off.
+2. Plug in at the inverter.
+3. Close the breaker.
+4. Switch the battery on. Its BMS pre-charges the inverter's capacitors and then connects. The board comes up at the same moment and answers the inverter within a few seconds.
+
+Closing the breaker onto a live battery would skip the pre-charge and draw a large inrush into the inverter's capacitors, which is why the battery goes on last.
+
+**Off:** stop charge and discharge in the app, switch the battery off, then open the breaker.
+
+Never open the fuse holder under load. It isn't a switch, and the breaker doesn't isolate it, because the tap is on the battery side. Switch the battery off first.
+
+### Settings I use
+
+| Setting | Value |
+|---|---|
+| Max charge current, Max discharge current | 70 A. The WAGO 2216 is rated 76 A, and the inverter runs about 3% over the discharge limit |
+| Manual charge voltage limits | 56.8 V and 48.0 V |
+| SoC window | 0 to 100% |
+| Inverter reserve | 9% |
