@@ -4,42 +4,107 @@ title: "Fisker Ocean"
 
 # Fisker Ocean
 
-!!! warning "Work in progress"
-    This battery is not yet supported by Battery-Emulator, it can't be selected in the Settings. This page collects what is known so far for a future integration, so it may be incomplete or untested. Can you help? See [data needed for a new battery integration](../../setup/contributing/data_needed_for_new_battery_integration.md).
+The Fisker Ocean was produced between 2022-2024 and came with three battery variants. A checkbox indicates that the variant has been tested and confirmed working.
 
-The Fisker Ocean was produced between 2022-2024, and came with three battery variants.
+- 113 kWh NMC ✅
+- 106 kWh NMC (same protocol, not yet confirmed by users)
+- 73 kWh LFP (not supported)
 
-- 73kWH  LFP
-- 113kWh NMC
-- 106kWh NMC
+The type label on the battery specifies the capacity. Development and long-run bench testing have been carried out on the 113 kWh NMC pack.
 
-The type label on the battery specifies the capacity
-
-![image](../../images/fisker-ocean-01.png)
+![image](../images/fisker-ocean-01.png)
 
 ## Battery overview
 
-![image](../../images/fisker-ocean-02.png)
+![image](../images/fisker-ocean-02.png)
 
-The front connectors has coolant ports, HV and LV connectors. On the back of the battery there is another HV connection.
+The front connectors have coolant ports, HV and LV connectors. On the back of the battery there is another HV connection.
 
-![image](../../images/fisker-ocean-03.png)
+![image](../images/fisker-ocean-03.png)
+
+## Hardware requirements
+
+The Fisker Ocean BMS communicates over **CAN-FD**. Standard (classic) CAN hardware on its own is not sufficient. The integration has been developed and tested on **Stark CMR** hardware.
+
+## Software configuration
+
+For this battery type, use the option called **"Fisker Ocean 106/113kWh battery"** under the "Battery Protocol" setting, and configure the CAN interface for CAN-FD.
+
+Charge and discharge limits are currently set manually in Battery Emulator. The original BMS dynamic charge/discharge limits have not yet been decoded, so you must configure appropriate limits for your installation and inverter. Once these limits are identified from the battery CAN messages, Battery Emulator can be updated to follow the BMS limits automatically.
+
+Before energising the high-voltage system, confirm that Battery Emulator correctly reports:
+
+- Battery voltage and current
+- State of charge
+- Minimum and maximum cell temperatures
+- Individual cell voltages
+- Diagnostic trouble codes
 
 ## Low voltage connector
 
 The low voltage connector has three CAN channels. The following pins are required:
 
-- KL30: Brown/Red wire (permanent 12V)
-- KL15: Brown/Blue wire (246mA draw)
-- GND: Black/White (chassis)
-- CAN H: Blue wire → CANHB
-- CAN L: Violet wire → CANLB
+| Connection | Wire colour | Function |
+|---|---|---|
+| KL30 | Brown/Red | Permanent 12 V |
+| KL15 | Brown/Blue | Ignition supply (246 mA draw) |
+| GND | Black/White | Chassis ground |
+| CAN H | Blue | CAN High → CANHB |
+| CAN L | Violet | CAN Low → CANLB |
 
-![battery pinout1 ](../../images/fisker-ocean-04.jpeg)
+| Parameter | Value |
+|----------|-------|
+| CAN type | CAN-FD |
+| Contactor Control | CAN-controlled |
 
-![image](../../images/fisker-ocean-05.png)
+![battery pinout1 ](../images/fisker-ocean-04.jpeg)
 
-#### DTCs
+![image](../images/fisker-ocean-05.png)
+
+## Contactor operation
+
+The original Fisker BMS controls the internal high-voltage contactors. Battery Emulator keeps the pack awake and requests contactor closure over CAN.
+
+The current implementation requires contactor closure to be requested **manually** through the Battery Emulator interface after each restart; the wake traffic starts on a Close Contactors request and stops on Open Contactors. Automatic contactor closure following an emulator restart is not implemented yet.
+
+## High voltage isolation monitoring
+
+Depending on the inverter, the inverter and the Fisker BMS may each run their own high-voltage isolation-monitoring systems. These can interfere with each other: each injects or measures signals relative to ground, so one monitor can make the other interpret the installation as having an isolation fault even when neither system would report a fault on its own. In the tested installation this caused the BMS to open the contactors a short time after start-up.
+
+The experimental stationary-storage arrangement under test isolates the BMS from the battery enclosure so the two isolation-monitoring systems no longer fight each other. This involves accessing the BMS beneath the upper battery cover and using insulating stand-offs to prevent electrical contact between the BMS mounting and the enclosure. This is **not** the same as disconnecting the battery enclosure's protective earth, which must remain connected.
+
+!!! warning "WARNING"
+    This modification affects the battery's high-voltage isolation-monitoring function. The BMS may then be unable to detect a dangerous insulation breakdown between the high-voltage system and the battery enclosure, chassis or earth, which can conceal a potentially lethal electric-shock condition.
+
+    Treat this only as an experimental stationary-storage modification. The arrangement must be assessed by a suitably qualified person to ensure that protective earthing, high-voltage insulation monitoring and other safety functions remain effective. Do not return a modified battery to a vehicle or pass it to another person as an unmodified pack. This modification has not been independently validated for general installations.
+
+The isolation resistance and related measurements reported by the BMS can be read on the More Battery Info page (see Diagnostics below) and are useful when assessing this arrangement. For general guidance on interpreting insulation-measurement values, see the [Insulation monitoring](../setup/hardware/insulation_monitoring.md) page.
+
+## Cell balancing
+
+An additional CAN message is transmitted to put the BMS into the operating mode in which it manages cell balancing. This should allow the original BMS to balance automatically once its internal conditions are met.
+
+Status: balancing support is implemented, but successful balancing has **not yet been independently confirmed**.
+
+## Diagnostics
+
+Battery Emulator supports diagnostic communication with the Fisker BMS over UDS. Diagnostic trouble codes can be **read and cleared** from the More Battery Info page.
+
+The More Battery Info page also shows a decoded table of the BMS UDS `0x22` ReadDataByIdentifier signals (pack voltage and current, per-cell SOC, module and chip temperatures, individual channel/cell voltages, isolation resistance, contactor-ageing counters, VIN and more), presented in engineering units to assist with troubleshooting and development.
+
+## Known limitations
+
+- The 106 kWh NMC pack shares the protocol but has not yet been confirmed by users.
+- The 73 kWh LFP pack is not supported.
+- Dynamic charge and discharge limits from the original BMS are not yet decoded; limits must be set manually.
+- Cell-balancing operation requires independent confirmation.
+- Automatic contactor closure after an emulator restart is not implemented.
+- Parallel (double/triple) battery operation has not been validated.
+- The BMS isolation arrangement requires an appropriate electrical-safety assessment.
+
+## Diagnostic trouble codes
+
+The BMS exposes the following DTCs over UDS (code; name - description; raw ID):
 
 * U120088;ACANBusOffFlt - Bus off;0xd20088 
 * U025582;ACANComFlt - Alive / Sequence Incorrect / Not Updated;0xc25582
@@ -220,4 +285,3 @@ The low voltage connector has three CAN channels. The following pins are require
 * U025583;VCUComFlt;0xc25583
 * P160301;NTCImPlausMinorFlt;0x160301
 * P160303;NTCImPlausSeriousFlt;0x160303
-
