@@ -1030,17 +1030,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#faults-in-the-inverter-event-log" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Faults in the inverter's event log
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -1131,6 +1120,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faults-in-the-inverter-event-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Faults in the inverter's event log
+      
+    </span>
+  </a>
   
 </li>
       
@@ -5917,17 +5917,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#faults-in-the-inverter-event-log" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Faults in the inverter's event log
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -6018,6 +6007,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faults-in-the-inverter-event-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Faults in the inverter's event log
+      
+    </span>
+  </a>
   
 </li>
       
@@ -6146,9 +6146,9 @@
 <h2 id="types-of-compatible-fronius-inverters">Types of compatible Fronius inverters<a class="headerlink" href="#types-of-compatible-fronius-inverters" title="Permanent link">~</a></h2>
 <p>The code works with the following Fronius inverters:</p>
 <ul>
-<li>Fronius Primo Gen24 Plus (all sizes) ✅</li>
-<li>Fronius Symo Gen24 Plus (all sizes) ✅</li>
-<li>Fronius Symo Gen24 Plus SC 12.0 ✅</li>
+<li>Fronius Primo GEN24 Plus (all sizes) ✅</li>
+<li>Fronius Symo GEN24 Plus (all sizes) ✅</li>
+<li>Fronius Symo GEN24 Plus SC 12.0 ✅</li>
 <li>Fronius Symo Hybrid 3.0/4.0/5.0-3-S ✅ (ℹ️ Legacy, no longer available)</li>
 <li>Fronius Verto Plus (all sizes) ✅</li>
 </ul>
@@ -6175,7 +6175,7 @@
 <p>Keep this amperage limit in mind when choosing a battery for the Fronius!</p>
 <div class="admonition note">
 <p class="admonition-title">Software limits <img alt="💾" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f4be.svg" title=":floppy_disk:" /></p>
-<p>There is a non-Plus variant of Gen24 available, for this you have to purchase a battery license before you can add a battery to the configuration. In <strong>System &gt; Information &gt; License</strong> you should see something like below. Contact your installer incase "Battery Operation" feature is missing!</p>
+<p>There is a non-Plus variant of GEN24 available, for this you have to purchase a battery license before you can add a battery to the configuration. In <strong>System &gt; Information &gt; License</strong> you should see something like below. Contact your installer incase "Battery Operation" feature is missing!</p>
 <p><img alt="activefeats" src="/Battery-Emulator-Wiki/images/fronius-01.png" /></p>
 <p>This can also be seen from the label on the inverter, incase "Plus" is missing:</p>
 <p><img alt="bild" src="/Battery-Emulator-Wiki/images/fronius-02.png" /></p>
@@ -6219,7 +6219,7 @@
 </tbody>
 </table>
 <p><strong>Version 1</strong> makes the battery look like a BYD Battery-Box Premium HVS/HVM. It is the established way of connecting Battery Emulator to a Fronius inverter. Earlier releases offered it as the inverter protocol <em>BYD HVS/HVM over Modbus</em>: after updating, such a setup shows up as Fronius Generic Storage with Version 1, and nothing needs changing.</p>
-<p><strong>Version 2</strong> uses the newer version of the same Fronius protocol. The battery appears under its own name, the inverter decides when the contactors close and open, and Battery Emulator's faults show up in the inverter's event log.</p>
+<p><strong>Version 2</strong> uses the newer version of the same Fronius protocol. The battery appears under its own name, and the inverter decides when the contactors close and open.</p>
 <h4 id="comparison">Comparison<a class="headerlink" href="#comparison" title="Permanent link">~</a></h4>
 <table>
 <thead>
@@ -6256,11 +6256,6 @@
 <td>No caps (not yet tested above 58 kWh)</td>
 </tr>
 <tr>
-<td><strong>Battery Emulator faults</strong></td>
-<td>The inverter only sees that the battery is in fault</td>
-<td>Each fault becomes an entry in the inverter's event log, see <a href="#faults-in-the-inverter-event-log">Faults in the inverter's event log</a></td>
-</tr>
-<tr>
 <td><strong>Insulation test</strong></td>
 <td>The battery is never included</td>
 <td>Optional, see <a href="#settings-for-fronius-generic-storage">Settings for Version 2</a></td>
@@ -6274,7 +6269,7 @@
 </table>
 <h4 id="which-one-to-choose">Which one to choose<a class="headerlink" href="#which-one-to-choose" title="Permanent link">~</a></h4>
 <ul>
-<li>Choose <strong>Version 2</strong> if you want to use the battery down to 1% instead of 5%, have a battery bigger than 58 kWh or 30 kW, want Battery Emulator's faults in the inverter's event log, show the real battery type in SolarWeb, or want the contactors to open while the inverter doesn't need the battery (if no backup power is configured in the inverter).</li>
+<li>Choose <strong>Version 2</strong> if you want to use the battery down to 1% instead of 5%, have a battery bigger than 58 kWh or 30 kW, show the real battery type in SolarWeb, or want the contactors to open while the inverter doesn't need the battery (if no backup power is configured in the inverter).</li>
 <li>Choose <strong>Version 1</strong> if you prefer the classic setup faking a <em>BYD Battery-Box Premium HV</em>, or if your inverter firmware doesn't offer <strong>BYD HVS+/HVM+/HVB, UL Battery</strong> in its list of batteries.</li>
 </ul>
 <div class="admonition warning">
@@ -6341,62 +6336,16 @@
 <p class="admonition-title">New</p>
 <p>Version 2 is new. So far it has been tested on a Symo GEN24 6.0 with firmware 1.42.9-1. If you try it on another model or firmware, please report back how it works.</p>
 </div>
-<h4 id="faults-in-the-inverter-event-log">Faults in the inverter's event log<a class="headerlink" href="#faults-in-the-inverter-event-log" title="Permanent link">~</a></h4>
-<p>Battery Emulator reports its faults (events at error level) to the inverter, which lists them in its event log with the texts it has for BYD batteries:</p>
-<table>
-<thead>
-<tr>
-<th>Battery Emulator event</th>
-<th>Shown in the inverter as</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CAN_BATTERY_MISSING</td>
-<td>The battery control unit (BCU) cannot communicate with all the battery modules</td>
-</tr>
-<tr>
-<td>CELL_CRITICAL_UNDER_VOLTAGE</td>
-<td>Cell Under Voltage 3</td>
-</tr>
-<tr>
-<td>CELL_CRITICAL_OVER_VOLTAGE</td>
-<td>Cell Over Voltage 3</td>
-</tr>
-<tr>
-<td>BATTERY_OVERHEAT</td>
-<td>Charge Over Temperature 3</td>
-</tr>
-<tr>
-<td>THERMAL_RUNAWAY</td>
-<td>Cell Failure</td>
-</tr>
-<tr>
-<td>INTERNAL_OPEN_FAULT</td>
-<td>Battery Break</td>
-</tr>
-<tr>
-<td>HVIL_FAILURE</td>
-<td>Hardware fault at the battery control unit (BCU)</td>
-</tr>
-<tr>
-<td>AUTOMATIC_PRECHARGE_FAILURE</td>
-<td>Pre-charge Fault</td>
-</tr>
-</tbody>
-</table>
-<p>Where an event also exists for a 2nd or 3rd battery, those are reported too, except a missing 2nd or 3rd battery, which is only a warning. Events at warning or info level, such as BATTERY_ISOLATION or CELL_DEVIATION_HIGH, are not reported.</p>
-<p>Each fault is reported once, dated by <a href="#battery-emulators-clock">Battery Emulator's clock</a>, which follows the inverter's. After a power cycle that clock waits for the inverter's next time, which can take up to an hour. Faults that occur before then are held, and show up in the inverter's event log as soon as the time arrives, dated when they occurred. Battery Emulator holds the last 10 faults this way.</p>
 <h2 id="other-settings">Settings<a class="headerlink" href="#other-settings" title="Permanent link">~</a></h2>
 <p><img alt="image" src="../../images/fronius-22.png" /></p>
 <p><strong>Accept reboot command from inverter</strong>, as the name says, when a non-zero <code>RebootCommand</code> is written by the inverter to Modbus register <code>407</code> (<code>507</code> with Version 2) will trigger the reboot of the emulator, pausing charge/discharge and opening the contactors first. Disabled by default, will raise an event. If you get this event, it's recommended to reboot Battery Emulator as soon as possible.</p>
 <p><strong>Fronius Primo, 450V maxvoltage cap</strong>: see <a href="#invalid-battery-size-detected">Invalid battery size detected</a>.</p>
-<p><strong>WatchDog Timeout</strong> is set by the inverter when it powers up, and is 60s by default. This is the time interval the inverter and Battery Emulator check each other for correct operation. It's persistently saved to flash. It's displayed purely for informational reasons, just like <strong>Inverter time (UTC)</strong>, which is communicated by the inverter once per hour (shows "not yet received" after boot, until the first packets arrive). Battery Emulator sets its own clock from it, see <a href="#battery-emulators-clock">Battery Emulator's clock</a>.</p>
+<p><strong>WatchDog Timeout</strong> is set by the inverter when it powers up, and is 60s by default. This is the time interval the inverter and Battery Emulator check each other for correct operation. It's persistently saved to flash. It's displayed purely for informational reasons.</p>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
 <p>If you intend to use the <a href="../../setup/hardware/periodic_bms_reset/">Periodic Reset</a> option with your battery, make sure to enable the "Defer reset if SOC less than 15%" option to avoid charging from grid if you reached the reserved level, and if Battery Emulator would want to do that at night.</p>
 </div>
-<p>Besides the these, Version 2 adds:{#settings-for-fronius-generic-storage}</p>
+<p id="settings-for-fronius-generic-storage">Besides these, Version 2 adds:</p>
 <p><strong>Include battery in insulation test</strong>: when enabled, the inverter includes the battery's DC path in its insulation measurement, by closing its contactors. This only matters actually when <strong>no backup power is configured in the inverter</strong>: with backup power it keeps the battery Active at all times, ready for a grid outage, and since the contactors stay closed continuously, the insulation test will include the batteries anyway. The inverter reads this setting only when it sets up the battery, so restart the inverter after changing it, or remove and re-add the battery. OFF by default.</p>
 <p><strong>Inverter Contactor Workaround</strong>: with <strong>No Workaround</strong> (the default) the contactors follow the inverter as described above. <strong>Keep contactors always closed</strong> keeps them closed regardless, and <strong>Lock contactors closed after first close request</strong> keeps them closed from the first time the inverter asks for the battery. The state reported to the inverter follows its requests either way.</p>
 <p><strong>Inverter type</strong> shows the name and firmware version the inverter has sent, for example <em>Fronius Symo GEN24 6.0, firmware 1.42.9-1</em>. The inverter only sends them while it has not detected the battery yet. They are purely informational, so Battery Emulator does not save them, and a reboot clears them. <strong>Requested operating mode</strong> shows the last mode the inverter asked for. Both read "not yet received" until the inverter has sent them.</p>
@@ -6412,8 +6361,8 @@
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Fronius: Inverter has seen STANDBY, contactors may open (4012 ms)
 </span></code></pre></div>
 <h2 id="battery-emulators-clock">Battery Emulator's clock<a class="headerlink" href="#battery-emulators-clock" title="Permanent link">~</a></h2>
-<p>Battery Emulator has no network time, so with either version it sets its clock from the time the inverter sends once an hour. Once set, the time (UTC) is shown at the bottom of the main page's <a href="../../setup/software/webserver_guide/#system-status">status card</a>, and Version 2 dates the <a href="#faults-in-the-inverter-event-log">faults it reports</a> by it.</p>
-<p>The clock keeps running through a restart of Battery Emulator, such as <strong>Reboot Emulator</strong>, a crash or the inverter's reboot command, if the inverter sent its time in the 2 hours before. It may then be slightly off until the inverter's next time corrects it. After a power cycle the clock is not set, and the main page shows no time until the inverter sends it, which can take up to an hour.</p>
+<p>Battery Emulator has no network time, so with either version it sets its clock from the time the inverter sends once an hour. Once synced, the time (UTC) is shown at the bottom of the main page's <a href="../../setup/software/webserver_guide/#system-status">status card</a>, and the <a href="#faults-in-the-inverter-event-log">faults it reports</a> are dated by it.</p>
+<p>The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash, an OTA or the inverter's reboot command, if the inverter sent its time in the 2 hours before. It may then be slightly off until the inverter's next time corrects it. After a power cycle the time is lost, and the clock cannot be set until the inverter transmits the time again, which can take up to an hour. The main page shows no time until the sync happens.</p>
 <h2 id="notes-on-scaled-soc-fronius-minmax-soc">Notes on Scaled SOC + Fronius min/max SOC<a class="headerlink" href="#notes-on-scaled-soc-fronius-minmax-soc" title="Permanent link">~</a></h2>
 <p>In the Fronius settings it is possible to configure "SoC Minimum" and "SoC Maximum" values. If you are using the <a href="../../setup/software/webserver_guide/#rescale-soc">Rescale SOC</a> functionality in the Battery-Emulator, you will be applying double-rescaling of the usable capacity. It is recommended to always leave in Fronius the "SoC Maximum" to 100%, and adjust the "SOC max percentage" setting in Battery Emulator instead, to be able to take advantage of the "Charge power tapering based on SOC" which avoids power oscillations.</p>
 <p>Avoid double-rescaling:</p>
@@ -6460,6 +6409,118 @@
 <li>Turn off the Battery DC isolator switch</li>
 <li>Turn off the Solar DC isolator switch</li>
 </ol>
+<h2 id="faults-in-the-inverter-event-log">Faults in the inverter's event log<a class="headerlink" href="#faults-in-the-inverter-event-log" title="Permanent link">~</a></h2>
+<p>With either Storage protocol version, Battery Emulator reports these events to the inverter, with the codes it has for the BYD HVS/HVM. The inverter's event log shows each with a short text, and Solar.web with a cause and a solution:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Shown in the inverter as</th>
+<th>Cause in Solar.web</th>
+<th>Battery Emulator events</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BYD2-0</code></td>
+<td>The battery control unit (BCU) cannot communicate with one of the battery modules</td>
+<td>The battery control unit (BCU) cannot communicate with one of the battery modules</td>
+<td>CAN_BATTERY_MISSING of the 2nd or 3rd battery (warning)</td>
+</tr>
+<tr>
+<td><code>BYD2-1</code></td>
+<td>The battery control unit (BCU) cannot communicate with all the battery modules</td>
+<td>BCU communication error</td>
+<td>CAN_BATTERY_MISSING (error)</td>
+</tr>
+<tr>
+<td><code>BYD2-7</code></td>
+<td>Over current during discharge detected</td>
+<td>The discharge current is too high</td>
+<td>DISCHARGE_LIMIT_EXCEEDED (info)</td>
+</tr>
+<tr>
+<td><code>BYD2-13</code></td>
+<td>Cell Under Voltage 3</td>
+<td>Undervoltage of the cells, voltage below 2.0 V</td>
+<td>CELL_UNDER_VOLTAGE (warning), BATTERY_UNDERVOLTAGE (warning)</td>
+</tr>
+<tr>
+<td><code>BYD2-18</code></td>
+<td>Charge Over Current</td>
+<td>The charging current is too high</td>
+<td>CHARGE_LIMIT_EXCEEDED (info)</td>
+</tr>
+<tr>
+<td><code>BYD2-24</code></td>
+<td>Cell Over Voltage 3</td>
+<td>Cell-Overvoltage</td>
+<td>CELL_OVER_VOLTAGE (warning), CELL_CRITICAL_OVER_VOLTAGE (error), BATTERY_OVERVOLTAGE (warning)</td>
+</tr>
+<tr>
+<td><code>BYD2-27</code></td>
+<td>Charge Over Temperature 3</td>
+<td>The maximum cell temperature is more than 70 degrees centigrade</td>
+<td>BATTERY_OVERHEAT (error), THERMAL_RUNAWAY (error)</td>
+</tr>
+<tr>
+<td><code>BYD2-29</code></td>
+<td>Charge Under Temperature 3</td>
+<td>The minimum cell temperature is lower than -10 degrees centigrade</td>
+<td>BATTERY_FROZEN (info), BATTERY_COLD (info)</td>
+</tr>
+<tr>
+<td><code>BYD2-32</code></td>
+<td>Battery Imbalance</td>
+<td>Voltage differences between the cells</td>
+<td>CELL_DEVIATION_HIGH (warning)</td>
+</tr>
+<tr>
+<td><code>BYD2-38</code></td>
+<td>Cell Failure</td>
+<td>The minimum cell voltage is lower than 1.5 V</td>
+<td>CELL_CRITICAL_UNDER_VOLTAGE (error)</td>
+</tr>
+<tr>
+<td><code>BYD2-44</code></td>
+<td>BCU_Main Circuit Failure</td>
+<td>The battery can't be discharged</td>
+<td>BATTERY_DISCHG_STOP_REQ (error), BATTERY_CHG_DISCHG_STOP_REQ (error)</td>
+</tr>
+<tr>
+<td><code>BYD2-45</code></td>
+<td>Battery Break</td>
+<td>Battery main switch has tripped</td>
+<td>CONTACTOR_OPEN (warning), BYD_CONTACTOR_FORCE_OPEN (error), BATTERY_FUSE (warning), ERROR_OPEN_CONTACTOR (info), EQUIPMENT_STOP (error)</td>
+</tr>
+<tr>
+<td><code>BYD2-46</code></td>
+<td>Communication error between inverter and battery</td>
+<td>A restart process has been initiated</td>
+<td>MODBUS_INVERTER_MISSING (error), and after an unexpected restart its cause: RESET_UNKNOWN, RESET_PANIC, RESET_INT_WDT, RESET_TASK_WDT, RESET_WDT, RESET_BROWNOUT, RESET_EFUSE, RESET_PWR_GLITCH or RESET_CPU_LOCKUP (info or warning)</td>
+</tr>
+<tr>
+<td><code>BYD2-47</code></td>
+<td>Hardware fault at the battery control unit (BCU)</td>
+<td>Internal hardware failure at the battery control unit (BCU)</td>
+<td>CONTACTOR_WELDED (warning), WATER_INGRESS (error)</td>
+</tr>
+<tr>
+<td><code>BYD2-48</code></td>
+<td>Pre-charge Fault - Fault2</td>
+<td>Precharging takes too long</td>
+<td>PRECHARGE_FAILURE (info), AUTOMATIC_PRECHARGE_FAILURE (error), CONTACTOR_WATCHDOG_FAILED (warning)</td>
+</tr>
+<tr>
+<td><code>BYD2-49</code></td>
+<td>DCBusFault</td>
+<td>Faulty wiring of the battery supply line</td>
+<td>INTERNAL_OPEN_FAULT (error), HVIL_FAILURE (error), BATTERY_ISOLATION (warning)</td>
+</tr>
+</tbody>
+</table>
+<p>Errors go to the inverter as a <code>Fault2</code>, warnings and info events as a <code>Fault1</code>. Where an event also exists for a 2nd or 3rd battery, those are reported with the same code, except CAN_BATTERY_MISSING. No other event is reported.</p>
+<p>Each fault is reported once, dated by <a href="#battery-emulators-clock">Battery Emulator's clock</a>, which follows the inverter's. After a power cycle that clock waits for the inverter's next time, which can take up to an hour. Faults that occur before then are held, and show up in the inverter's event log as soon as the time arrives, dated when they occurred. Battery Emulator holds the last 10 faults this way.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">~</a></h2>
 <h3 id="day-to-day-monitoring">Day to day monitoring<a class="headerlink" href="#day-to-day-monitoring" title="Permanent link">~</a></h3>
 <p>The performance of the system can be tracked with the app "Solar.web". This app gives direct info on current output/input, SOC% level of battery, graphs, and more. No settings can be changed via this app, but it is a great tool for visualizations and quick status checks. You can also see at a glance if an inverter firmware update becomes available for you.</p>
@@ -6514,31 +6575,31 @@
 <p><img alt="image" src="../../images/fronius-25.png" /></p>
 <p>These errors are caused by protocol version mismatch between the inverter and Battery Emulator. Choose the correct battery type for the protocol version selected in Battery Emulator.</p>
 <h2 id="off-gridbackup-configuration">Off-Grid/Backup Configuration<a class="headerlink" href="#off-gridbackup-configuration" title="Permanent link">~</a></h2>
-<p>Symo/Primo Gen24 inverters that are smaller than 6.0kW are <strong>not</strong> compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the PVpoint outlet to get power out of the battery.</p>
-<p>A Smart-Meter is mandatory for battery use when connected to a grid (or generator). However, the Gen24 can run 'Off-Grid' if configured specifically for this scenario and limitations. </p>
-<p>To run the Gen24 as off-grid but have the facility to connect to a grid (or generator) at some point, then you must follow the Full-Backup configuration design as documented by Fronius. </p>
-<p>If you intend to never connect the inverter to a grid source (or generator), then you can hard wire the Gen24 in Full-Backup mode. In both cases, the smart-meter <strong>MUST NOT</strong> be detected when running in Full-Backup mode. </p>
-<p>If needed for a future grid or generator power source, the smart-meter can be wired in as per normal ready for a grid or generator input, but the modbus comms (D+) must be disconnected to ensure it does not send data to the Gen24. If the gen24 detects a smart-meter when running in full-backup, then it assumes the grid is connected and will shutdown the inverter and not work reliably.  </p>
-<p>To hard wire the Gen24 as off-grid and 'cold-start' using the EV battery pack or PV, I/O pins 6 and 7 need to be jumpered to the V+ on the I/O connector as shown below. </p>
+<p>Symo/Primo GEN24 inverters that are smaller than 6.0kW are <strong>not</strong> compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the PVpoint outlet to get power out of the battery.</p>
+<p>A Smart-Meter is mandatory for battery use when connected to a grid (or generator). However, the GEN24 can run 'Off-Grid' if configured specifically for this scenario and limitations. </p>
+<p>To run the GEN24 as off-grid but have the facility to connect to a grid (or generator) at some point, then you must follow the Full-Backup configuration design as documented by Fronius. </p>
+<p>If you intend to never connect the inverter to a grid source (or generator), then you can hard wire the GEN24 in Full-Backup mode. In both cases, the smart-meter <strong>MUST NOT</strong> be detected when running in Full-Backup mode. </p>
+<p>If needed for a future grid or generator power source, the smart-meter can be wired in as per normal ready for a grid or generator input, but the modbus comms (D+) must be disconnected to ensure it does not send data to the GEN24. If the gen24 detects a smart-meter when running in full-backup, then it assumes the grid is connected and will shutdown the inverter and not work reliably.  </p>
+<p>To hard wire the GEN24 as off-grid and 'cold-start' using the EV battery pack or PV, I/O pins <code>6</code> and <code>7</code> need to be jumpered to the <code>V+</code> on the I/O connector as shown below: </p>
 <p><img alt="sshot" src="/Battery-Emulator-Wiki/images/fronius-15.png" /></p>
-<p>Additionally, Full-Backup mode needs to be configured on the Gen24 as follows:</p>
+<p>Additionally, Full-Backup mode needs to be configured on the GEN24 as follows:</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/fronius-16.png" /></p>
-<p>Pin0 is not used when hard wiring for full backup. Pin0 is used for automatic switchover to full-backup int the event of a grid failure. Follow the Fronius documentation for this type of configuration. </p>
-<p>The Fronius Gen24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. </p>
+<p><code>Pin0</code> is not used when hard wiring for full backup. Pin0 is used for automatic switchover to full-backup int the event of a grid failure. Follow the Fronius documentation for this type of configuration. </p>
+<p>The Fronius GEN24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. </p>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
-<p>When running as Full-Backup, the inverter will run by default at 53Hz. As such, no other inverter can be active on the AC circuit. Only the Gen24 can be providing power! If you need additional power, then a true Micro-Grid should be used (AC coupling with Victron etc).</p>
+<p>When running as Full-Backup, the inverter will run by default at 53Hz. As such, no other inverter can be active on the AC circuit. Only the GEN24 can be providing power! If you need additional power, then a true Micro-Grid should be used (AC coupling with Victron etc).</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">IMPORTANT</p>
-<p>Fronius officially supports a maximum of 2000h off-grid (full-backup) per year on the Gen24. Exceeding this hour count voids the warranty. There are no reports of any inverters shutting down after 2000hours. </p>
-<p>To get around this off-grid limitation, you can create a microgrid using a 48V battery that powers a small inverter, and then connect the Gen24 to this microgrid. Then it will be essentially offgrid, without incrementing the 2000h max counter. Example of this running successfully has been done with a Victron a 7.2kwh(LV) , and FroniusGen24 with a 75Kwh battery(HV). A smart meter is required if running as a true micro-grid.</p>
+<p>Fronius officially supports a maximum of 2000h off-grid (full-backup) per year on the GEN24. Exceeding this hour count voids the warranty. There are no reports of any inverters shutting down after 2000hours. </p>
+<p>To get around this off-grid limitation, you can create a microgrid using a 48V battery that powers a small inverter, and then connect the GEN24 to this microgrid. Then it will be essentially offgrid, without incrementing the 2000h max counter. Example of this running successfully has been done with a Victron a 7.2kwh(LV) , and FroniusGEN24 with a 75Kwh battery(HV). A smart meter is required if running as a true micro-grid.</p>
 </div>
 <p>All normal earthing requirements when running in 'off-grid' must still be followed. Consult a qualified electrician for advice. </p>
 <h2 id="advanced-control-of-energy-spot-price-scheduled-chargedischarge-etc">Advanced control of energy (Spot price, scheduled charge/discharge etc.)<a class="headerlink" href="#advanced-control-of-energy-spot-price-scheduled-chargedischarge-etc" title="Permanent link">~</a></h2>
-<p>Once you have your battery connected to the Fronius, it is possible to add additional hardware into the mix for advanced control of how energy should flow in the system. This is useful for those with spot-price electricity, or a nightly tariff. Below are some examples you can utilize to control the Fronius Gen24 directly via Modbus TCP.</p>
+<p>Once you have your battery connected to the Fronius, it is possible to add additional hardware into the mix for advanced control of how energy should flow in the system. This is useful for those with spot-price electricity, or a nightly tariff. Below are some examples you can utilize to control the Fronius GEN24 directly via Modbus TCP.</p>
 <ul>
-<li>You can setup forced nightly charging via the webinterface of the Gen24 (Requires connecting to the inverter directly, not available via SolarWeb). This is very useful if you have a cheap night tariff, and want to charge the battery during the night and use the energy during the day</li>
+<li>You can setup forced nightly charging via the webinterface of the GEN24 (Requires connecting to the inverter directly, not available via SolarWeb). This is very useful if you have a cheap night tariff, and want to charge the battery during the night and use the energy during the day</li>
 <li><a href="https://github.com/Netgalleria/arska-node/">Arska-node</a> reads Nordpool electricity prices (from EntsoE/Elering) and renewal energy forecast (solar from Open Meteo, solar/wind from Finnish FMI) as well as local real-time net power consumption/sales (smart meter HAN P1-port -tested in FI, Shelly 3EM). Based on this and time based data (+ optional ds18b20) the system updates variables (<a href="https://github.com/Netgalleria/arska-node/wiki/Channels#variables">github/Netgalleria</a>) which are used in channel rules deciding whether the channel should be up/down/charging/discharging. Arska has also basic load management functionality (limits loads if consumption exceeds given limits). So far users have used the system mainly to optimise self-consumption of PV production and for scheduling flexible consumption at the cheapest time and selling any surplus when the price is high. Arska has controlled (through GPIO, Shelly and Tasmota relays) water boilers and (underfloor) heating. According to the developer, version 1.3 controls the Fronius GEN24 charging/discharging parameters (nWRte, OutWRte, StorCtl_Mod) based on given channel rules.</li>
 <li>Info on how to <a href="https://www.libe.net/byd-modbus">control Fronius Modbus via Homeassistant (German)</a></li>
 <li><a href="https://github.com/atbore-phx/sbam/tree/main">SBAM: Charge Fronius battery using SolCast weather forecast</a></li>
