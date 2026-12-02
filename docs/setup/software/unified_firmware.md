@@ -58,6 +58,20 @@ Flash the `UnifiedESP32-S3.factory.bin` image as described under [Manual install
 
 On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
 
+For such a board, upload the file of its [supported board](#supported-boards) with the *Default* pin layout. It describes the board the way the board-specific firmware does with its GPIO option left at the default - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:
+
+| Board | Enabled | Disabled, on the same pins |
+|---|---|---|
+| LilyGo T-2CAN, T-2CAN FD | Battery wake-up | Current sensor input |
+| LilyGo T-2CAN, T-2CAN FD | Second and third battery contactors | CHAdeMO |
+| BECom, Waveshare ESP32-S3-RS485-CAN | Primary battery contactors | HIA4V1 precharge control |
+| Waveshare ESP32-S3-RS485-CAN | Second battery contactors, SMA inverter contactor enable | Battery wake-up |
+
+If you used the other one, or had moved functions with the board-specific firmware's GPIO option - *Configurable port* on the T-2CAN, *GPIO 1/2 function* on the Waveshare - enable and disable the matching ports before uploading the file: the notes in the file say which ports share pins. Two things differ on purpose:
+
+- The BECom's BMS power output is driven inverted, as its hardware needs; the board-specific firmware does not invert it.
+- The T-2CAN's GRB LED modes have no counterpart: set the status LED's `color_order` to `grb` instead, and choose the LED mode again.
+
 ## The configuration file
 
 A configuration file is a JSON document. Each shipped file names the JSON schema it follows in its `$schema` key, so editors such as VS Code offer completion and point out typos while you edit.
