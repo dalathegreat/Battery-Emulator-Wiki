@@ -21,17 +21,17 @@ These boards have ready-made configuration files in the main repository, under [
 |---|---|---|
 | [BECom](../../hardware/becom.md) | Default | [`becom.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/becom.json) |
 | [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) (MCP2515) | Default (WUP1 / WUP2) | [`lilygo-t2can-mcp2515.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515.json) |
-| [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) (MCP2515) | Default (I2C Display (SSD1306)) | [`lilygo-t2can-mcp2515_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515_i2c-display.json) |
+| [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) (MCP2515) | Default (I2C Display) | [`lilygo-t2can-mcp2515_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515_i2c-display.json) |
 | [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) (MCP2515) | Default (E-Stop / BMS Power) | [`lilygo-t2can-mcp2515_estop-bms-power.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515_estop-bms-power.json) |
 | [LilyGo T-2CAN FD](../../hardware/lilygo_t_2can.md) (MCP2518FD) | Default (WUP1 / WUP2) | [`lilygo-t2can-mcp2518fd.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd.json) |
-| [LilyGo T-2CAN FD](../../hardware/lilygo_t_2can.md) (MCP2518FD) | Default (I2C Display (SSD1306)) | [`lilygo-t2can-mcp2518fd_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd_i2c-display.json) |
+| [LilyGo T-2CAN FD](../../hardware/lilygo_t_2can.md) (MCP2518FD) | Default (I2C Display) | [`lilygo-t2can-mcp2518fd_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd_i2c-display.json) |
 | [LilyGo T-2CAN FD](../../hardware/lilygo_t_2can.md) (MCP2518FD) | Default (E-Stop / BMS Power) | [`lilygo-t2can-mcp2518fd_estop-bms-power.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd_estop-bms-power.json) |
-| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Default (Status LED (GPIO2)) | [`waveshare-esp32s3-rs485-can.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json) |
-| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Default (I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL)) | [`waveshare-esp32s3-rs485-can_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_i2c-display.json) |
+| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Default (Status LED) | [`waveshare-esp32s3-rs485-can.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json) |
+| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Default (I2C Display) | [`waveshare-esp32s3-rs485-can_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_i2c-display.json) |
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Triple battery: wired for three batteries, with two MCP2518FD CAN FD add-ons | [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) |
 | [Waveshare ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md) | Default | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
 
-A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its GPIO option setting where it has one, named after the choice; see [Updating over the air](#updating-over-the-air).
+A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its GPIO option setting where it has one, named after that choice; see [Updating over the air](#updating-over-the-air).
 
 !!! warning "T-2CAN and T-2CAN FD"
     The T-2CAN and T-2CAN FD files describe different hardware, not a choice: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure.
@@ -63,23 +63,26 @@ Flash the `UnifiedESP32-S3.factory.bin` image as described under [Manual install
 
 On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
 
-For such a board, upload the file of its [supported board](#supported-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has a GPIO option setting, take the file named after the choice it was set to:
+For such a board, upload the file of its [supported board](#supported-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has a GPIO option setting, take the file for the choice it was set to:
 
-| Board | Setting in the board-specific firmware | Pin layout |
-|---|---|---|
-| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | *Default (WUP1 / WUP2)*, *Default (I2C Display (SSD1306))* or *Default (E-Stop / BMS Power)* |
-| Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | *Default (Status LED (GPIO2))* or *Default (I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL))* |
+| Board | Setting in the board-specific firmware | Choice | Pin layout |
+|---|---|---|---|
+| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | WUP1 / WUP2 | *Default (WUP1 / WUP2)* |
+| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | I2C Display (SSD1306) | *Default (I2C Display)* |
+| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | E-Stop / BMS Power | *Default (E-Stop / BMS Power)* |
+| Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | Status LED (GPIO2) | *Default (Status LED)* |
+| Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
 
 Where the board-specific firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:
 
 | Board | Enabled | Disabled, on the same pins |
 |---|---|---|
 | LilyGo T-2CAN, T-2CAN FD | Whatever the layout puts on GPIO1: battery wake-up, the display or the equipment stop | Current sensor input |
-| LilyGo T-2CAN, T-2CAN FD: *Default (I2C Display (SSD1306))* and *Default (E-Stop / BMS Power)* | Battery wake-up, moved to the bottom header | HIA4V1 precharge control |
+| LilyGo T-2CAN, T-2CAN FD: *Default (I2C Display)* and *Default (E-Stop / BMS Power)* | Battery wake-up, moved to the bottom header | HIA4V1 precharge control |
 | LilyGo T-2CAN, T-2CAN FD | Second and third battery contactors | CHAdeMO |
 | BECom, Waveshare ESP32-S3-RS485-CAN | Primary battery contactors | HIA4V1 precharge control |
 | Waveshare ESP32-S3-RS485-CAN | Second battery contactors, SMA inverter contactor enable | Battery wake-up |
-| Waveshare ESP32-S3-RS485-CAN: *Default (I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL))* | The display | Current sensor input |
+| Waveshare ESP32-S3-RS485-CAN: *Default (I2C Display)* | The display | Current sensor input |
 
 If you used the other one, enable and disable the matching ports before uploading the file: the notes in the file say which ports share pins. Two things differ on purpose:
 
