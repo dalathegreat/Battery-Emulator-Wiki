@@ -17,14 +17,16 @@ Because the description lives in a file rather than in the firmware:
 
 These boards have ready-made configuration files in the main repository, under [`web_data/board-config`](https://github.com/dalathegreat/Battery-Emulator/tree/main/web_data/board-config):
 
-| Board | Configuration file |
-|---|---|
-| [BECom](../../hardware/becom.md) | [`becom.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/becom.json) |
-| [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) (MCP2515) | [`lilygo-t2can-mcp2515.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515.json) |
-| [LilyGo T-2CAN FD](../../hardware/lilygo_t_2can.md) (MCP2518FD) | [`lilygo-t2can-mcp2518fd.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd.json) |
-| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | [`waveshare-esp32s3-rs485-can.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json) |
-| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md), wired for three batteries with two MCP2518FD CAN FD add-ons | [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) |
-| [Waveshare ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md) | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
+| Board | Pin layout | Configuration file |
+|---|---|---|
+| [BECom](../../hardware/becom.md) | Default | [`becom.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/becom.json) |
+| [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) (MCP2515) | Default | [`lilygo-t2can-mcp2515.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515.json) |
+| [LilyGo T-2CAN FD](../../hardware/lilygo_t_2can.md) (MCP2518FD) | Default | [`lilygo-t2can-mcp2518fd.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd.json) |
+| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Default | [`waveshare-esp32s3-rs485-can.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json) |
+| [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Triple battery: wired for three batteries, with two MCP2518FD CAN FD add-ons | [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) |
+| [Waveshare ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md) | Default | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
+
+A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*.
 
 !!! warning "T-2CAN and T-2CAN FD"
     The two T-2CAN files describe different hardware, not a choice: pick the one that matches the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure.
@@ -42,7 +44,7 @@ The [BE-Web-Installer](https://dalathegreat.github.io/BE-Web-Installer/) writes 
 1. Connect the board to the computer with a USB cable. Some boards only take a new firmware with their BOOT button held down: hold it while plugging in, and release it once flashing has started.
 2. Open the BE-Web-Installer and choose a release.
 3. Choose the image ending in `UnifiedESP32-S3.factory.bin`. A **Choose a board configuration** selector appears below it.
-4. Choose your board. The list shows the [supported boards](#supported-boards) by the names in their files; for the T-2CAN, take the one with the CAN controller fitted to yours. The other choices are:
+4. Choose your board. The list shows the [supported boards](#supported-boards) by name and pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*; for the T-2CAN, take the one with the CAN controller fitted to yours. The other choices are:
     - **None, configure later in the web UI** flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its [Hardware configuration page](#the-hardware-configuration-page).
     - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a supported board. The installer only checks that it is a configuration file for the ESP32-S3 - JSON of up to 16 KB, with `"config_version": 1`, a `board` with `"mcu": "esp32s3"`, and `ports`. The board checks the rest when it starts, and lists what it finds on the Hardware configuration page.
 5. Press **Connect**, select the board's serial port, and install. Select **Erase device** when asked, for a clean start: it clears every setting stored on the board, the Wi-Fi credentials included. Without erasing, the settings are kept, and so is a configuration stored by an earlier installation - unless you chose a new one in step 4, which always replaces it.
@@ -66,10 +68,18 @@ A configuration file is a JSON document. Each shipped file names the JSON schema
   "config_version": 1,
   "board": {
     "name": "My ESP32-S3 board",
+    "pin_layout": "Default",
     "mcu": "esp32s3"
   },
   "ports": [
-    { "type": "statusled", "name": "Status LED", "enabled": true, "gpio": { "pin": 38 } }
+    {
+      "type": "statusled",
+      "name": "Status LED",
+      "enabled": true,
+      "gpio": {
+        "pin": 38
+      }
+    }
   ]
 }
 ```
@@ -87,6 +97,7 @@ The `board` object:
 | Key | Required | Description |
 |---|---|---|
 | `name` | yes | Shown in the web interface and in the boot log. Up to 48 characters. |
+| `pin_layout` | no | Which wiring of the board the file describes, for example `Default` or `Triple battery`. Shown after the name, as in *Waveshare ESP32-S3-RS485-CAN - Triple battery*, so that files for the same board can be told apart. Up to 48 characters. |
 | `mcu` | yes | The chip the file is written for: `esp32s3`. A file for another chip is refused. |
 | `revision` | no | Free text hardware revision or variant, for example `v2` or `MCP2518FD`. Up to 32 characters. |
 | `notes` | no | Free text, shown on the Hardware configuration page. Up to 240 characters. |
@@ -133,7 +144,9 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
   "led_count": 1,
   "max_brightness": 40,
   "color_order": "rgb",
-  "gpio": { "pin": 38 }
+  "gpio": {
+    "pin": 38
+  }
 }
 ```
 
@@ -155,7 +168,10 @@ An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_
   "name": "I2C (GPIO1/2)",
   "enabled": true,
   "freq_hz": 400000,
-  "gpio": { "sda": 1, "scl": 2 }
+  "gpio": {
+    "sda": 1,
+    "scl": 2
+  }
 }
 ```
 
@@ -217,7 +233,11 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
   "name": "Primary battery contactors",
   "enabled": true,
   "active_low": false,
-  "gpio": { "positive": 15, "negative": 16, "precharge": 17 }
+  "gpio": {
+    "positive": 15,
+    "negative": 16,
+    "precharge": 17
+  }
 }
 ```
 
@@ -236,7 +256,9 @@ Contactor output for the [second battery](battery_2x.md).
   "name": "Second battery contactors",
   "enabled": true,
   "active_low": false,
-  "gpio": { "pin": 18 }
+  "gpio": {
+    "pin": 18
+  }
 }
 ```
 
@@ -255,7 +277,9 @@ Contactor output for the [third battery](battery_3x.md).
   "name": "Third battery contactors",
   "enabled": true,
   "active_low": false,
-  "gpio": { "pin": 21 }
+  "gpio": {
+    "pin": 21
+  }
 }
 ```
 
@@ -278,7 +302,9 @@ Switches the 12 V supply of the battery's BMS, for the [periodic BMS reset](../h
   "active_low": false,
   "always_on": false,
   "reset_hold": false,
-  "gpio": { "pin": 14 }
+  "gpio": {
+    "pin": 14
+  }
 }
 ```
 
@@ -296,7 +322,10 @@ Automatic precharge with a HIA4V1 module, plus an inverter disconnect contactor.
   "type": "precharge_control",
   "name": "HIA4V1 precharge control",
   "enabled": true,
-  "gpio": { "hia4v1": 17, "inverter_disconnect": 15 }
+  "gpio": {
+    "hia4v1": 17,
+    "inverter_disconnect": 15
+  }
 }
 ```
 
@@ -318,7 +347,10 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
   "enabled": true,
   "pull": "none",
   "active_low": false,
-  "gpio": { "pin": 40, "led": 39 }
+  "gpio": {
+    "pin": 40,
+    "led": 39
+  }
 }
 ```
 
@@ -339,7 +371,11 @@ The ESP32-S3's own CAN controller, with an external transceiver.
   "name": "CAN",
   "enabled": true,
   "active_low": false,
-  "gpio": { "tx": 4, "rx": 5, "se": 6 }
+  "gpio": {
+    "tx": 4,
+    "rx": 5,
+    "se": 6
+  }
 }
 ```
 
@@ -361,7 +397,11 @@ An SPI bus, shared by the [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) and [
   "id": "spi_1",
   "name": "SPI (CAN add-ons)",
   "enabled": true,
-  "gpio": { "sck": 12, "mosi": 11, "miso": 13 }
+  "gpio": {
+    "sck": 12,
+    "mosi": 11,
+    "miso": 13
+  }
 }
 ```
 
@@ -385,7 +425,11 @@ MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
   "name": "CAN add-on",
   "enabled": true,
   "bus": "spi_1",
-  "gpio": { "cs": 10, "int": 9, "rst": 8 }
+  "gpio": {
+    "cs": 10,
+    "int": 9,
+    "rst": 8
+  }
 }
 ```
 
@@ -412,7 +456,10 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
   "interface": 1,
   "bus": "spi_1",
   "clkodiv": 3,
-  "gpio": { "cs": 41, "int": 42 }
+  "gpio": {
+    "cs": 41,
+    "int": 42
+  }
 }
 ```
 
@@ -440,7 +487,14 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
   "enabled": true,
   "de_active_high": true,
   "active_low": false,
-  "gpio": { "tx": 47, "rx": 48, "de_re": 39, "en": 6, "se": 8, "pin_5v_en": 21 }
+  "gpio": {
+    "tx": 47,
+    "rx": 48,
+    "de_re": 39,
+    "en": 6,
+    "se": 8,
+    "pin_5v_en": 21
+  }
 }
 ```
 
@@ -459,7 +513,9 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
   "name": "Equipment stop",
   "enabled": true,
   "pull": "none",
-  "gpio": { "pin": 40 }
+  "gpio": {
+    "pin": 40
+  }
 }
 ```
 
@@ -478,7 +534,9 @@ The button for the [long-press functions](boot_button_functions.md), usually the
   "name": "Start AP/Wipe Net/Reset button",
   "enabled": true,
   "pull": "up",
-  "gpio": { "pin": 0 }
+  "gpio": {
+    "pin": 0
+  }
 }
 ```
 
@@ -496,7 +554,10 @@ Wake-up outputs for the batteries whose BMS has to be woken by a signal.
   "type": "battery_wakeup",
   "name": "Battery wake-up",
   "enabled": true,
-  "gpio": { "wup1": 1, "wup2": 2 }
+  "gpio": {
+    "wup1": 1,
+    "wup2": 2
+  }
 }
 ```
 
@@ -518,7 +579,14 @@ Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) batter
   "type": "chademo",
   "name": "CHAdeMO connector",
   "enabled": true,
-  "gpio": { "pin2": 16, "pin4": 4, "pin7": 47, "pin10": 15, "lock": 40, "ct": 5 }
+  "gpio": {
+    "pin2": 16,
+    "pin4": 4,
+    "pin7": 47,
+    "pin10": 15,
+    "lock": 40,
+    "ct": 5
+  }
 }
 ```
 
@@ -535,7 +603,9 @@ Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnh
   "type": "current_sensor_adc",
   "name": "Current sensor input",
   "enabled": true,
-  "gpio": { "pin": 7 }
+  "gpio": {
+    "pin": 7
+  }
 }
 ```
 
@@ -554,14 +624,20 @@ SD card on an SPI bus, for the SD card logging options. The bus may carry no CAN
   "id": "spi_2",
   "name": "SPI (SD card)",
   "enabled": true,
-  "gpio": { "sck": 39, "mosi": 40, "miso": 47 }
+  "gpio": {
+    "sck": 39,
+    "mosi": 40,
+    "miso": 47
+  }
 },
 {
   "type": "sdcard",
   "name": "SD card",
   "enabled": true,
   "bus": "spi_2",
-  "gpio": { "cs": 48 }
+  "gpio": {
+    "cs": 48
+  }
 }
 ```
 
@@ -591,12 +667,39 @@ Two options appear on several ports:
 SPI and I2C devices sit on a **bus port**. An [`spi`](#spi) port gives a bus its clock and data pins, an [`i2c`](#i2c) port its SDA and SCL pins, and each has an `id`. A device port names the bus it sits on by that id in `bus`, and lists only its own pins:
 
 ```json
-{ "type": "spi", "id": "spi_can", "name": "SPI (CAN FD)", "enabled": true,
-  "gpio": { "sck": 12, "mosi": 11, "miso": 13 } },
-{ "type": "mcp2518fd", "name": "CAN FD Battery 1", "enabled": true, "interface": 1,
-  "bus": "spi_can", "gpio": { "cs": 14, "int": 10 } },
-{ "type": "mcp2518fd", "name": "CAN FD Battery 2", "enabled": true, "interface": 2,
-  "bus": "spi_can", "gpio": { "cs": 21, "int": 9 } }
+{
+  "type": "spi",
+  "id": "spi_can",
+  "name": "SPI (CAN FD)",
+  "enabled": true,
+  "gpio": {
+    "sck": 12,
+    "mosi": 11,
+    "miso": 13
+  }
+},
+{
+  "type": "mcp2518fd",
+  "name": "CAN FD Battery 1",
+  "enabled": true,
+  "interface": 1,
+  "bus": "spi_can",
+  "gpio": {
+    "cs": 14,
+    "int": 10
+  }
+},
+{
+  "type": "mcp2518fd",
+  "name": "CAN FD Battery 2",
+  "enabled": true,
+  "interface": 2,
+  "bus": "spi_can",
+  "gpio": {
+    "cs": 21,
+    "int": 9
+  }
+}
 ```
 
 - An `id` is made of letters, digits, `_` and `-`, up to 32 characters. It must be unique among the enabled ports, but disabled alternatives may share one, so the devices follow whichever wiring of the bus is enabled.
@@ -647,29 +750,88 @@ A configuration for an ESP32-S3 DevKitC with a CAN transceiver on the native CAN
   "config_version": 1,
   "board": {
     "name": "ESP32-S3 DevKitC with CAN add-ons",
+    "pin_layout": "Default",
     "mcu": "esp32s3",
     "revision": "v1",
     "notes": "SN65HVD230 on GPIO4/5 for the inverter, MCP2518FD breakout for the battery."
   },
   "ports": [
-    { "type": "statusled", "name": "Status LED", "enabled": true, "gpio": { "pin": 38 } },
-    { "type": "longpress_reset", "name": "BOOT button", "enabled": true, "gpio": { "pin": 0 } },
-    { "type": "nativecan", "name": "CAN (inverter)", "enabled": true, "gpio": { "tx": 4, "rx": 5 } },
     {
-      "type": "spi", "id": "spi_can", "name": "SPI (CAN FD breakout)", "enabled": true,
-      "gpio": { "sck": 12, "mosi": 11, "miso": 13 }
+      "type": "statusled",
+      "name": "Status LED",
+      "enabled": true,
+      "gpio": {
+        "pin": 38
+      }
     },
     {
-      "type": "mcp2518fd", "name": "CAN FD (battery)", "enabled": true, "interface": 1,
-      "bus": "spi_can", "gpio": { "cs": 10, "int": 9 }
+      "type": "longpress_reset",
+      "name": "BOOT button",
+      "enabled": true,
+      "gpio": {
+        "pin": 0
+      }
     },
     {
-      "type": "contactor_control", "name": "Contactors", "enabled": true, "active_low": true,
+      "type": "nativecan",
+      "name": "CAN (inverter)",
+      "enabled": true,
+      "gpio": {
+        "tx": 4,
+        "rx": 5
+      }
+    },
+    {
+      "type": "spi",
+      "id": "spi_can",
+      "name": "SPI (CAN FD breakout)",
+      "enabled": true,
+      "gpio": {
+        "sck": 12,
+        "mosi": 11,
+        "miso": 13
+      }
+    },
+    {
+      "type": "mcp2518fd",
+      "name": "CAN FD (battery)",
+      "enabled": true,
+      "interface": 1,
+      "bus": "spi_can",
+      "gpio": {
+        "cs": 10,
+        "int": 9
+      }
+    },
+    {
+      "type": "contactor_control",
+      "name": "Contactors",
+      "enabled": true,
+      "active_low": true,
       "notes": "Relay module with active-low inputs.",
-      "gpio": { "positive": 15, "negative": 16, "precharge": 17 }
+      "gpio": {
+        "positive": 15,
+        "negative": 16,
+        "precharge": 17
+      }
     },
-    { "type": "bms_power", "name": "BMS power", "enabled": true, "gpio": { "pin": 18 } },
-    { "type": "e_stop", "name": "Equipment stop", "enabled": false, "pull": "up", "gpio": { "pin": 7 } }
+    {
+      "type": "bms_power",
+      "name": "BMS power",
+      "enabled": true,
+      "gpio": {
+        "pin": 18
+      }
+    },
+    {
+      "type": "e_stop",
+      "name": "Equipment stop",
+      "enabled": false,
+      "pull": "up",
+      "gpio": {
+        "pin": 7
+      }
+    }
   ]
 }
 ```
@@ -686,7 +848,7 @@ The board also falls back to minimal mode when a stored file no longer loads at 
 
 Open it with the **Hardware configuration** button on the [Settings page](webserver_guide.md#settings) - or on the main page in minimal mode - or at `/hardware` on the board's address. It shows:
 
-- **The board's name**, with the revision and notes from the file.
+- **The board's name**, followed by its pin layout when the file gives one - for example *Waveshare ESP32-S3-RS485-CAN - Triple battery* - with the revision and notes from the file below it.
 - **Every port the file describes**, in file order, with the pins each one claims and its status:
     - **active** - enabled and applied;
     - **not enabled** - described in the file but switched off, so its pins stay free for other ports;
