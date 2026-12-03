@@ -23,9 +23,10 @@ Please add your inverter and firmware if you try it.
 
 - A board with both RS485 and CAN, for example the [Waveshare ESP32-S3-RS485-CAN](../hardware/waveshare_esp32_s3_rs485_can.md).
 - A battery that Battery-Emulator reads over CAN, for example one that speaks [Growatt LV](../battery/growatt_lv.md). Battery-Emulator drives only one RS485 port, and the inverter takes it, so the battery can't be an RS485 one.
+- GivEnergy's plug-to-lug battery cable, the kind with two lugs and an RJ45 plug at the battery end. If your GivEnergy battery's cable has a plug at both ends, you need to buy a plug-to-lug one. See [Inverter side: RS485](#inverter-side-rs485).
 - A USB-C supply for the board, and four signal wires.
 
-That is the whole of it. The battery's power cables to the inverter stay as they are. The [example build](../setup/hardware/givenergy_lv_example_build.md) shows this minimum, and then a DIN-rail box that also carries the battery current through a breaker.
+That is the whole of it. The cable's lugs go onto the new battery, so the power runs straight from the battery to the inverter as it did before. The [example build](../setup/hardware/givenergy_lv_example_build.md) shows this minimum, and then a DIN-rail box that also carries the battery current through a breaker.
 
 ## Which protocol to use
 
@@ -37,7 +38,14 @@ Use the option called "GivEnergy LV battery via RS485" under the "Inverter Proto
 
 ### Inverter side: RS485
 
-The inverter's battery cable ends in an RJ45 plug at the battery. Only two of its cores are used:
+On the Gen 3 hybrid the RS485 shares the inverter's battery plug with the power, so it only comes out through GivEnergy's battery cable. That cable comes in two kinds:
+
+- **Plug-to-lug (GIV-PL):** two lugs and an RJ45 plug at the battery end. The RJ45 carries the RS485. This is the cable you need.
+- **Plug-to-plug:** the same kind of plug at both ends, for GivEnergy batteries that have a socket. It has no RJ45, and its plug won't fit another maker's battery.
+
+If yours is plug-to-plug, buy a plug-to-lug cable. Cutting the battery-end plug off would also free the cores, but buying one leaves the original whole, so the GivEnergy battery can go back as it was.
+
+Only two of the RJ45's cores are used:
 
 | RJ45 pin | Signal | Board terminal |
 |---|---|---|
@@ -73,7 +81,7 @@ The H1 (CAN) and H2 (RS485) headers inside the case set the two 120 ohm terminat
 |---|---|---|
 | Inverter Protocol | GivEnergy LV battery via RS485 | |
 | Battery Protocol | your battery's CAN protocol | e.g. "Growatt LV (GBLI-series) battery via CAN, 500kbit/s" |
-| GivEnergy, battery serial | 10 letters or digits, or empty | The serial the inverter and the GivEnergy app will show. Use your old battery's serial if you want its history to carry on. Empty gives a default |
+| GivEnergy, battery serial | 10 letters or digits, or empty | The serial the inverter and the GivEnergy app will show. Use your old battery's serial if you want its history to carry on in monitoring that names the battery by its serial, such as Home Assistant with GivTCP. Empty gives a default |
 | Max charge current, Max discharge current | to suit your cables and battery | Battery-Emulator's default is 30 A for both. The value sent is the lower of this and the battery's own limit, and never more than 90 A |
 | Manual charge voltage limits | on, with both values set | See below |
 | Accept reboot command from inverter | off, unless you want it | With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later |

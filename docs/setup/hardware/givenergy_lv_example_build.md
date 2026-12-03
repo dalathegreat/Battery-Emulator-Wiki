@@ -14,18 +14,19 @@ The protocol, settings and pin-outs are on the [GivEnergy LV](../../inverter/giv
 |---|---|
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Comes in a DIN-rail case. Has RS485, CAN and screw terminals |
 | USB-C supply and cable | Powers the board. A phone charger does |
+| GivEnergy plug-to-lug battery cable (GIV-PL) | The one with two lugs and an RJ45 plug at the battery end. If your GivEnergy battery's cable has a plug at both ends, see [the GivEnergy cable](#the-givenergy-cable) |
 | Two RJ45 screw-terminal sockets, or two cut patch leads | To reach the pins without crimping anything |
 | A patch lead | From the board's CAN socket to the battery's inverter port |
 
 1. Flash Battery-Emulator onto the board over USB and join it to your Wi-Fi.
 2. Set the termination jumpers inside the board's case: CAN on, RS485 off.
 3. Wire pins 4 and 5 of one socket to the board's H and L. A patch lead from that socket goes to the battery's inverter port.
-4. Wire pins 6 and 7 of the other socket to the board's A+ and B−. The RJ45 plug on the inverter's battery cable, the one that was in the GivEnergy battery, goes into that socket.
+4. Wire pins 6 and 7 of the other socket to the board's A+ and B−. The RJ45 plug at the battery end of the GivEnergy cable goes into that socket.
 5. Set the battery's BMS to its Growatt CAN protocol.
 6. Choose the two protocols and the other settings on the [GivEnergy LV](../../inverter/givenergy_lv.md#settings) page.
 7. Check that Battery-Emulator shows the pack's voltage, state of charge and cells before you connect the inverter.
 
-The battery's power cables go straight to the inverter, as they did with the GivEnergy battery.
+The cable's two lugs go onto the new battery, so the power runs straight from the battery to the inverter as it did before.
 
 Powering from USB has one consequence: if that supply goes off, the inverter loses the battery until it comes back. Powering the board from the battery itself avoids that, which is one reason for the box below.
 
@@ -54,7 +55,7 @@ Every part is given by its maker's number, so the list still works if a shop lin
 | RJ45 screw-terminal sockets, 2 off | | Comms without crimping | |
 | Cable, 16 mm² tri-rated, 1 m red and 1 m black | | The two links from the terminal blocks to the breaker | |
 | Ferrules, 16 mm² | 12 mm pin for the breaker, 18 mm pin (E16-18) for the WAGOs | | |
-| Battery cable | GivEnergy's own plug-to-lug cable | Cut in two; see below | |
+| Battery cable | GivEnergy GIV-PL, plug-to-lug | A new one, cut in two; see below | |
 
 <!-- TODO(Jon): add the shops you bought from (Amazon, Farnell and so on) in the last column. I only found the links above. -->
 
@@ -70,9 +71,11 @@ The 144 mm of rail in an 8-module box takes all of it, with 138 mm used:
 
 ### The GivEnergy cable
 
-The GivEnergy battery cable is one run of two 16 mm² cores and a signal cable inside corrugated conduit. At the inverter it has a single plug that carries the power and the RS485 together. At the battery it has two M8 lugs and an RJ45 plug. So the inverter's RS485 only comes out through this cable.
+The build needs GivEnergy's plug-to-lug battery cable (GIV-PL). It is one run of two 16 mm² cores and a signal cable inside corrugated conduit. At the inverter it has a single plug that carries the power and the RS485 together. At the battery it has two M8 lugs and an RJ45 plug. So the inverter's RS485 only comes out through this cable.
 
-I cut the cable in two and brought both halves into the box:
+Not every GivEnergy battery is on one. Some are on a plug-to-plug cable, which has the same kind of plug at both ends and no RJ45. If yours is, buy a plug-to-lug cable. The [GivEnergy LV](../../inverter/givenergy_lv.md#inverter-side-rs485) page has more on the two kinds.
+
+My GivEnergy battery was already on a plug-to-lug cable. I bought a second one to cut and left the first whole, so the old battery could go back as it was if the build came to a dead end. I cut the new cable in two and brought both halves into the box:
 
 - **The plug half** goes to the inverter. Its 16 mm² cores land on the breaker. Its signal cable is one screened twisted pair, white-brown on pin 6 (A+) and brown on pin 7 (B−). Check yours with a meter from the plug's pins before you trust the colours.
 - **The lug half** goes to the battery. Its 16 mm² cores land on the terminal blocks, and its lugs fit the Fogstar's M8 posts. Its signal cable isn't used: CAN goes to the battery on its own patch lead.
