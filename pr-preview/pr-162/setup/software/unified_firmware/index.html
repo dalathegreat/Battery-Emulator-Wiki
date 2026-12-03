@@ -8083,8 +8083,9 @@
 <p>The Unified firmware works like the board-specific builds, with these differences:</p>
 <ul>
 <li><strong>Interface selectors</strong> on the Settings page only list the interfaces the configuration file describes, named by the file: a port named <code>CAN_2</code> shows up as, for example, <code>CAN_2 (Add-on CAN via GPIO MCP2515)</code>.</li>
-<li><strong>No GPIO option selectors.</strong> The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.</li>
 <li><strong>Status LED colours</strong>: the order of red and green is set in the file (see <a href="#statusled"><code>statusled</code></a>), and the LED modes are the same on every board.</li>
+<li><strong>Factory reset</strong> also erases the board configuration, since it is not stored with the other settings. The board then restarts in minimal mode.</li>
+<li><strong>No GPIO option selectors.</strong> The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.</li>
 <li>
 <p><strong>Only the settings the board can use.</strong> The Settings page leaves out a setting for hardware the file does not describe, with the fields beneath it. A value saved for it earlier is kept, but ignored until the port is back:</p>
 <table>
@@ -8141,8 +8142,7 @@
 </tr>
 </tbody>
 </table>
-<p>The battery and inverter lists leave out the integrations that cannot run without a port: <em>BMW i3</em> and <em>Stellantis CMP Smart Car Battery</em> without <code>battery_wakeup</code> (and a second BMW i3 pack without its <code>wup2</code> pin), <em>Chademo V2X mode</em> without <code>chademo</code> and <code>contactor_control</code>, <em>Chargebyte CCS V2X</em> without <code>contactor_control</code> and <code>bms_power</code>, and <em>BYD H over SMA CAN</em>, <em>BYD HVS over SMA CAN</em> and <em>BYD HVS over SMA-SBS CAN</em> without <code>sma_enable</code>. A saved choice stays in its list, marked with the ports it needs.
-- <strong>Factory reset</strong> also erases the board configuration, since it is not stored with the other settings. The board then restarts in minimal mode.</p>
+<p>The battery and inverter lists leave out the integrations that cannot run without a port: <em>BMW i3</em> and <em>Stellantis CMP Smart Car Battery</em> without <code>battery_wakeup</code> (and a second BMW i3 pack without its <code>wup2</code> pin), <em>Chademo V2X mode</em> without <code>chademo</code> and <code>contactor_control</code>, <em>Chargebyte CCS V2X</em> without <code>contactor_control</code> and <code>bms_power</code>, and <em>BYD H over SMA CAN</em>, <em>BYD HVS over SMA CAN</em> and <em>BYD HVS over SMA-SBS CAN</em> without <code>sma_enable</code>. A saved choice stays in its list, marked with the ports it needs.</p>
 </li>
 </ul>
 
