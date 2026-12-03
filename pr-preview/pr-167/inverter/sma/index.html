@@ -1281,6 +1281,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#battery-emulators-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Battery Emulator's clock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inverter-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5861,6 +5872,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#battery-emulators-clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Battery Emulator's clock
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inverter-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6105,6 +6127,9 @@ If the inverter, which likes to see only BYD CAN frames, sees standard automotiv
 <li>Sunny Tripower Smart Energy: <strong>BYD HVS over SMA CAN</strong></li>
 <li>Sunny Island: <strong>SMA LV (48V) via CAN</strong></li>
 </ul>
+<h2 id="battery-emulators-clock">Battery Emulator's clock<a class="headerlink" href="#battery-emulators-clock" title="Permanent link">~</a></h2>
+<p>Battery Emulator has no network time, so it sets its clock from the time the SMA sends to the battery over <strong>BYD HVS over SMA CAN</strong>, <strong>BYD HVS over SMA-SBS CAN</strong> and <strong>BYD H over SMA CAN</strong> (not over <strong>SMA LV (48V) via CAN</strong>). The inverter sends its time several times a second. Battery Emulator takes the first time it receives, and after that at most one an hour. Once synced, the time (UTC) is shown at the bottom of the main page's <a href="../../setup/software/webserver_guide/#system-status">status card</a>.</p>
+<p>The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle the time is lost until the inverter sends it again, which it does as soon as it talks to Battery Emulator.</p>
 <h2 id="inverter-setup">Inverter setup<a class="headerlink" href="#inverter-setup" title="Permanent link">~</a></h2>
 <p>The SMA inverter is sensitive when you try to install the battery. Pairing the battery in the installation assistant is sometimes tricky.</p>
 <h3 id="sunny-boy-storage_1">Sunny Boy Storage<a class="headerlink" href="#sunny-boy-storage_1" title="Permanent link">~</a></h3>
