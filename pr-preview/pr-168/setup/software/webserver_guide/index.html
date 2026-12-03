@@ -7188,35 +7188,10 @@
 <p>How much energy can your battery store? Some batteries autodetect this via CAN communication, this setting is invisible for them, but for battery types that do not, it is good to manually define the value (1-400000 Wh, default 30000) so that your inverter knows how large the battery is.</p>
 <h4 id="rescale-soc">Rescale SOC<a class="headerlink" href="#rescale-soc" title="Permanent link">~</a></h4>
 <p>If enabled, the system rescales the SOC% between the configured <strong>SOC min percentage</strong> (-10 to 50, default 20) and <strong>SOC max percentage</strong> (50 to 100, default 80): the inverter sees 0% when the real SOC reaches the minimum, and 100% when it reaches the maximum. By not using the entire battery, the amount of cycles the battery can last increases. Good practice is to use this feature, and restrict SOC% between 20-80%, however, scaling SOC max too low may cause oscillations when charge approaches the scaled 100%. If you run into this, enable <a href="#inverter-config">Ramp up charge limits gradually</a> in <strong>Inverter config</strong> and raise SOC max percentage to 100%.</p>
-<p>Turn it on or off with the <strong>Enable</strong>/<strong>Disable</strong> button, which asks for confirmation first. <strong>SOC min percentage</strong> must stay below <strong>SOC max percentage</strong>, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message. At boot, a saved value outside these ranges, or a minimum not below the maximum, is replaced by its default.</p>
+<p>Turn it on or off with the <strong>Enable</strong>/<strong>Disable</strong> button, which asks for confirmation first. <strong>SOC min percentage</strong> must stay below <strong>SOC max percentage</strong>, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/webserver-guide-10.png" /></p>
-<p>While it is enabled, the main page shows only the scaled values, with <strong>SOC scaling enabled</strong> above the charging status. The grey card above this one lists the real values beside the scaled ones, as they were when the page was opened, for example:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Real</th>
-<th>Scaled</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>SOC</strong></td>
-<td>54.30%</td>
-<td>54.78%</td>
-</tr>
-<tr>
-<td><strong>Total capacity</strong></td>
-<td>30.0 kWh</td>
-<td>27.0 kWh</td>
-</tr>
-<tr>
-<td><strong>Remaining capacity</strong></td>
-<td>16.3 kWh</td>
-<td>14.8 kWh</td>
-</tr>
-</tbody>
-</table>
+<p>While it is enabled, the main page shows the scaled values, with <strong>SOC scaling enabled</strong> above the charging status. The grey card above this one immediately lists the real values beside the scaled ones, as they were when the page was opened, for example:</p>
+<p><img width="808" height="306" alt="image" src="https://github.com/user-attachments/assets/fd4d40f3-0d55-488b-85b3-b926fb144e9b" /></p>
 <p>For <a href="../battery_2x/">double</a> and <a href="../battery_3x/">triple</a> setups SOC scaling is applied once, to the installation aggregated total, per-pack values remain unchanged. The table shows the figures of the combined battery. The scaling can also be changed through <a href="../mqtt/#set_scalesoc">MQTT</a>.</p>
 <p>While something else holds the window, the page shows the value in use with the saved one next to it: <em>(remote override, saved 80.0)</em> after an MQTT <code>SET_SCALESOC</code>, until the next reboot, or <em>(battery override, saved 80.0)</em> while a <a href="../../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/#full-charge-with-soc-scaling">BYD Atto 3 full charge</a> has raised the top of the window to 100%.</p>
 <div class="admonition note">
