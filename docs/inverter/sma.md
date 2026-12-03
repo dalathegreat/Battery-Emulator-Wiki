@@ -157,6 +157,12 @@ Choose the appropriate option as **Inverter Protocol** setting:
 - Sunny Tripower Smart Energy: **BYD HVS over SMA CAN**
 - Sunny Island: **SMA LV (48V) via CAN**
 
+## Battery Emulator's clock {#battery-emulators-clock}
+
+Battery Emulator has no network time, so it sets its clock from the time the SMA sends to the battery over **BYD HVS over SMA CAN**, **BYD HVS over SMA-SBS CAN** and **BYD H over SMA CAN** (not over **SMA LV (48V) via CAN**). The inverter sends its time several times a second. Battery Emulator takes the first time it receives, and after that at most one an hour. Once synced, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status).
+
+The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle the time is lost until the inverter sends it again, which it does as soon as it talks to Battery Emulator.
+
 ## Inverter setup
 
 The SMA inverter is sensitive when you try to install the battery. Pairing the battery in the installation assistant is sometimes tricky.
