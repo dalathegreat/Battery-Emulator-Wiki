@@ -8140,9 +8140,41 @@
 <td>Custom Clamp current measurement</td>
 <td>The <code>ct</code> pin of <a href="#chademo"><code>chademo</code></a></td>
 </tr>
+<tr>
+<td>Double battery, with the <em>BMW i3</em></td>
+<td>The <code>wup2</code> pin of <a href="#battery_wakeup"><code>battery_wakeup</code></a></td>
+</tr>
 </tbody>
 </table>
-<p>The battery and inverter lists leave out the integrations that cannot run without a port: <em>BMW i3</em> and <em>Stellantis CMP Smart Car Battery</em> without <code>battery_wakeup</code> (and a second BMW i3 pack without its <code>wup2</code> pin), <em>Chademo V2X mode</em> without <code>chademo</code> and <code>contactor_control</code>, <em>Chargebyte CCS V2X</em> without <code>contactor_control</code> and <code>bms_power</code>, and <em>BYD H over SMA CAN</em>, <em>BYD HVS over SMA CAN</em> and <em>BYD HVS over SMA-SBS CAN</em> without <code>sma_enable</code>. A saved choice stays in its list, marked with the ports it needs.</p>
+</li>
+<li>
+<p><strong>A note for a battery or inverter that needs a port.</strong> The battery and inverter lists offer every integration, but some cannot run without a port. While one of them is selected, a note under the list names the ports the file does not enable, with a link to the Hardware configuration page. The choice can still be saved, but the integration cannot run until the file enables those ports:</p>
+<table>
+<thead>
+<tr>
+<th>Integration</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>BMW i3</em>, <em>Stellantis CMP Smart Car Battery</em></td>
+<td><a href="#battery_wakeup"><code>battery_wakeup</code></a></td>
+</tr>
+<tr>
+<td><em>Chademo V2X mode</em></td>
+<td><a href="#chademo"><code>chademo</code></a> and <a href="#contactor_control"><code>contactor_control</code></a></td>
+</tr>
+<tr>
+<td><em>Chargebyte CCS V2X</em></td>
+<td><a href="#contactor_control"><code>contactor_control</code></a> and <a href="#bms_power"><code>bms_power</code></a></td>
+</tr>
+<tr>
+<td><em>BYD H over SMA CAN</em>, <em>BYD HVS over SMA CAN</em>, <em>BYD HVS over SMA-SBS CAN</em></td>
+<td><a href="#sma_enable"><code>sma_enable</code></a></td>
+</tr>
+</tbody>
+</table>
 </li>
 </ul>
 
