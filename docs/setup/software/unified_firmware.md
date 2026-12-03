@@ -899,5 +899,21 @@ The Unified firmware works like the board-specific builds, with these difference
 - **Interface selectors** on the Settings page only list the interfaces the configuration file describes, named by the file: a port named `CAN_2` shows up as, for example, `CAN_2 (Add-on CAN via GPIO MCP2515)`.
 - **No GPIO option selectors.** The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.
 - **Status LED colours**: the order of red and green is set in the file (see [`statusled`](#statusled)), and the LED modes are the same on every board.
-- **SD card logging** settings appear only when the file describes an SD card, and the **QNHCK2-16** current sensor is only offered when it describes the analog current sensor input.
+- **Only the settings the board can use.** The Settings page leaves out a setting for hardware the file does not describe, with the fields beneath it. A value saved for it earlier is kept, but ignored until the port is back:
+
+    | Setting | Needs |
+    |---|---|
+    | Equipment stop button | [`e_stop`](#e_stop) |
+    | Contactor control via GPIO, with its precharge time and Normally Closed logic | [`contactor_control`](#contactor_control) |
+    | 2ⁿᵈ battery contactor control via GPIO | [`contactor_second_battery`](#contactor_second_battery) |
+    | 3ʳᵈ battery contactor control via GPIO | [`contactor_third_battery`](#contactor_third_battery) |
+    | PWM contactor control | One of the three contactor ports, with its setting on |
+    | Periodic BMS Power reset, Allow remote BMS Power reset, and the BMS reset rows below the settings | [`bms_power`](#bms_power) |
+    | External precharge via HIA4V1 | [`precharge_control`](#precharge_control) |
+    | Status LED pattern | [`statusled`](#statusled) |
+    | General and CAN message logging to SD card | [`sdcard`](#sdcard) |
+    | QNHCK2-16 current measurement | [`current_sensor_adc`](#current_sensor_adc) |
+    | Custom Clamp current measurement | The `ct` pin of [`chademo`](#chademo) |
+
+    The battery and inverter lists leave out the integrations that cannot run without a port: *BMW i3* and *Stellantis CMP Smart Car Battery* without `battery_wakeup` (and a second BMW i3 pack without its `wup2` pin), *Chademo V2X mode* without `chademo` and `contactor_control`, *Chargebyte CCS V2X* without `contactor_control` and `bms_power`, and *BYD H over SMA CAN*, *BYD HVS over SMA CAN* and *BYD HVS over SMA-SBS CAN* without `sma_enable`. A saved choice stays in its list, marked with the ports it needs.
 - **Factory reset** also erases the board configuration, since it is not stored with the other settings. The board then restarts in minimal mode.
