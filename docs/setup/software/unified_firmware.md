@@ -915,5 +915,13 @@ The Unified firmware works like the board-specific builds, with these difference
     | General and CAN message logging to SD card | [`sdcard`](#sdcard) |
     | QNHCK2-16 current measurement | [`current_sensor_adc`](#current_sensor_adc) |
     | Custom Clamp current measurement | The `ct` pin of [`chademo`](#chademo) |
+    | Double battery, with the *BMW i3* | The `wup2` pin of [`battery_wakeup`](#battery_wakeup) |
 
-    The battery and inverter lists leave out the integrations that cannot run without a port: *BMW i3* and *Stellantis CMP Smart Car Battery* without `battery_wakeup` (and a second BMW i3 pack without its `wup2` pin), *Chademo V2X mode* without `chademo` and `contactor_control`, *Chargebyte CCS V2X* without `contactor_control` and `bms_power`, and *BYD H over SMA CAN*, *BYD HVS over SMA CAN* and *BYD HVS over SMA-SBS CAN* without `sma_enable`. A saved choice stays in its list, marked with the ports it needs.
+- **A note for a battery or inverter that needs a port.** The battery and inverter lists offer every integration, but some cannot run without a port. While one of them is selected, a note under the list names the ports the file does not enable, with a link to the Hardware configuration page. The choice can still be saved, but the integration cannot run until the file enables those ports:
+
+    | Integration | Needs |
+    |---|---|
+    | *BMW i3*, *Stellantis CMP Smart Car Battery* | [`battery_wakeup`](#battery_wakeup) |
+    | *Chademo V2X mode* | [`chademo`](#chademo) and [`contactor_control`](#contactor_control) |
+    | *Chargebyte CCS V2X* | [`contactor_control`](#contactor_control) and [`bms_power`](#bms_power) |
+    | *BYD H over SMA CAN*, *BYD HVS over SMA CAN*, *BYD HVS over SMA-SBS CAN* | [`sma_enable`](#sma_enable) |
