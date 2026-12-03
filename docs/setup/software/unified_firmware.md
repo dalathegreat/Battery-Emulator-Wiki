@@ -897,8 +897,9 @@ The quickest way to adapt the configuration is to download the active file from 
 The Unified firmware works like the board-specific builds, with these differences:
 
 - **Interface selectors** on the Settings page only list the interfaces the configuration file describes, named by the file: a port named `CAN_2` shows up as, for example, `CAN_2 (Add-on CAN via GPIO MCP2515)`.
-- **No GPIO option selectors.** The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.
 - **Status LED colours**: the order of red and green is set in the file (see [`statusled`](#statusled)), and the LED modes are the same on every board.
+- **Factory reset** also erases the board configuration, since it is not stored with the other settings. The board then restarts in minimal mode.
+- **No GPIO option selectors.** The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.
 - **Only the settings the board can use.** The Settings page leaves out a setting for hardware the file does not describe, with the fields beneath it. A value saved for it earlier is kept, but ignored until the port is back:
 
     | Setting | Needs |
@@ -916,4 +917,3 @@ The Unified firmware works like the board-specific builds, with these difference
     | Custom Clamp current measurement | The `ct` pin of [`chademo`](#chademo) |
 
     The battery and inverter lists leave out the integrations that cannot run without a port: *BMW i3* and *Stellantis CMP Smart Car Battery* without `battery_wakeup` (and a second BMW i3 pack without its `wup2` pin), *Chademo V2X mode* without `chademo` and `contactor_control`, *Chargebyte CCS V2X* without `contactor_control` and `bms_power`, and *BYD H over SMA CAN*, *BYD HVS over SMA CAN* and *BYD HVS over SMA-SBS CAN* without `sma_enable`. A saved choice stays in its list, marked with the ports it needs.
-- **Factory reset** also erases the board configuration, since it is not stored with the other settings. The board then restarts in minimal mode.
