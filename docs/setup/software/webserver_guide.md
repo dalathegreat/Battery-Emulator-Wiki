@@ -91,7 +91,7 @@ The configured **Inverter protocol**, **Battery protocol** (marked ② or ③ fo
 
 The live data of the battery, as transmitted to the inverter: SOC, SOH (**Unknown** until the battery has reported it), voltage, current, power, total and remaining capacity, the maximum charge and discharge power and current allowed, the lowest and highest cell voltage and the difference between them (**Cell delta**, shown red if it exceeds what the battery integration considers safe), the minimum and maximum temperature, and finally whether the battery is charging, discharging or idle. Some integrations also show the state of the battery's BMS (**Battery BMS status**).
 
-With [Rescale SOC](#rescale-soc) active, **Scaled SOC**, **Scaled total capacity** and **Scaled remaining capacity** are shown, with the real values in brackets.
+With [Rescale SOC](#rescale-soc) active, the SOC, total capacity and remaining capacity on the card are the scaled values the inverter receives, and **SOC scaling enabled** is shown above the charging status. The real values are listed next to the scaled ones on the [Settings](#rescale-soc) page.
 
 The colour of the card shows the state of the system:
 
@@ -182,7 +182,7 @@ The Settings page holds all the configuration of Battery Emulator. It is made of
 - **The settings form** (the cards from Network config to Debug options). Changes made here are stored by the **Save** button at the bottom of the page, and most of them take effect only after a reboot: after saving, the message **Settings saved. Reboot to take the new settings into use.** appears at the top and at the bottom of the page, with a **Reboot** button.
 - **The battery limits and actions** below the form (the green card, starting with Rescale SOC). These are changed one by one with their **Edit**, **Enable**/**Disable** or **Start** buttons, are stored right away and take effect immediately, without a reboot. See [Battery limits and actions](#battery-limits-and-actions).
 
-Most fields only appear when they are relevant: options of a specific battery, inverter or component appear when that one is selected, and the details of an option appear once it is ticked. Below the form, a grey card shows the interfaces the running battery, inverter and measurement device use.
+Most fields only appear when they are relevant: options of a specific battery, inverter or component appear when that one is selected, and the details of an option appear once it is ticked. Below the form, a grey card shows the interfaces the running battery, inverter and measurement device use. While [Rescale SOC](#rescale-soc) is enabled, the same card also shows the real and the scaled SOC and capacities, under a hairline.
 
 When saving, the page checks your input: the browser marks fields with an invalid format, and saving is refused if two batteries are assigned to the same CAN interface (each battery needs a CAN interface of its own, only the [Fake battery](../../battery/fake_battery.md) can share one), or if the web interface passwords don't match.
 
@@ -389,11 +389,15 @@ How much energy can your battery store? Some batteries autodetect this via CAN c
 
 If enabled, the system rescales the SOC% between the configured **SOC min percentage** (-10 to 50, default 20) and **SOC max percentage** (50 to 100, default 80): the inverter sees 0% when the real SOC reaches the minimum, and 100% when it reaches the maximum. By not using the entire battery, the amount of cycles the battery can last increases. Good practice is to use this feature, and restrict SOC% between 20-80%, however, scaling SOC max too low may cause oscillations when charge approaches the scaled 100%. If you run into this, enable [Ramp up charge limits gradually](#inverter-config) in **Inverter config** and raise SOC max percentage to 100%.
 
-Turn it on or off with the **Enable**/**Disable** button, which asks for confirmation first. **SOC min percentage** must stay below **SOC max percentage**, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message. At boot, a saved value outside these ranges, or a minimum not below the maximum, is replaced by its default.
+Turn it on or off with the **Enable**/**Disable** button, which asks for confirmation first. **SOC min percentage** must stay below **SOC max percentage**, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message.
 
 ![image](../../images/webserver-guide-10.png)
 
-For [double](battery_2x.md) and [triple](battery_3x.md) setups SOC scaling is applied once, to the installation aggregated total, per-pack values remain unchanged. The scaling can also be changed through [MQTT](mqtt.md#set_scalesoc).
+While it is enabled, the main page shows the scaled values, with **SOC scaling enabled** above the charging status. The grey card above this one immediately lists the real values beside the scaled ones, as they were when the page was opened, for example:
+
+<img width="808" height="306" alt="image" src="https://github.com/user-attachments/assets/fd4d40f3-0d55-488b-85b3-b926fb144e9b" />
+
+For [double](battery_2x.md) and [triple](battery_3x.md) setups SOC scaling is applied once, to the installation aggregated total, per-pack values remain unchanged. The table shows the figures of the combined battery. The scaling can also be changed through [MQTT](mqtt.md#set_scalesoc).
 
 While something else holds the window, the page shows the value in use with the saved one next to it: *(remote override, saved 80.0)* after an MQTT `SET_SCALESOC`, until the next reboot, or *(battery override, saved 80.0)* while a [BYD Atto 3 full charge](../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more.md#full-charge-with-soc-scaling) has raised the top of the window to 100%.
 
