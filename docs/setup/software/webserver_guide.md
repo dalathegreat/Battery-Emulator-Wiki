@@ -389,17 +389,13 @@ How much energy can your battery store? Some batteries autodetect this via CAN c
 
 If enabled, the system rescales the SOC% between the configured **SOC min percentage** (-10 to 50, default 20) and **SOC max percentage** (50 to 100, default 80): the inverter sees 0% when the real SOC reaches the minimum, and 100% when it reaches the maximum. By not using the entire battery, the amount of cycles the battery can last increases. Good practice is to use this feature, and restrict SOC% between 20-80%, however, scaling SOC max too low may cause oscillations when charge approaches the scaled 100%. If you run into this, enable [Ramp up charge limits gradually](#inverter-config) in **Inverter config** and raise SOC max percentage to 100%.
 
-Turn it on or off with the **Enable**/**Disable** button, which asks for confirmation first. **SOC min percentage** must stay below **SOC max percentage**, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message. At boot, a saved value outside these ranges, or a minimum not below the maximum, is replaced by its default.
+Turn it on or off with the **Enable**/**Disable** button, which asks for confirmation first. **SOC min percentage** must stay below **SOC max percentage**, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message.
 
 ![image](../../images/webserver-guide-10.png)
 
-While it is enabled, the main page shows only the scaled values, with **SOC scaling enabled** above the charging status. The grey card above this one lists the real values beside the scaled ones, as they were when the page was opened, for example:
+While it is enabled, the main page shows the scaled values, with **SOC scaling enabled** above the charging status. The grey card above this one immediately lists the real values beside the scaled ones, as they were when the page was opened, for example:
 
-|   | Real | Scaled |
-|---|---|---|
-| **SOC** | 54.30% | 54.78% |
-| **Total capacity** | 30.0 kWh | 27.0 kWh |
-| **Remaining capacity** | 16.3 kWh | 14.8 kWh |
+<img width="808" height="306" alt="image" src="https://github.com/user-attachments/assets/fd4d40f3-0d55-488b-85b3-b926fb144e9b" />
 
 For [double](battery_2x.md) and [triple](battery_3x.md) setups SOC scaling is applied once, to the installation aggregated total, per-pack values remain unchanged. The table shows the figures of the combined battery. The scaling can also be changed through [MQTT](mqtt.md#set_scalesoc).
 
