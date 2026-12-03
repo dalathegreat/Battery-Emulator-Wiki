@@ -63,7 +63,7 @@ The battery contains a terminating resistor.
 
 ### Waveshare ESP32-S3-RS485-CAN
 
-[Waveshare ESP32-S3-RS485-CAN](/docs/hardware/waveshare_esp32_s3_rs485_can.md) is the new recommended hardware.
+[Waveshare ESP32-S3-RS485-CAN](../hardware/waveshare_esp32_s3_rs485_can.md) is the new recommended hardware.
 
 ![Fronius Dacia Spring Waveshare ESP32-S3-RS485-CAN](../images/Fronius_Dacia_Spring_Waveshare.jpg)
 
