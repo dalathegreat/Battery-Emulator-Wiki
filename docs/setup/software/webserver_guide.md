@@ -138,7 +138,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
 - **2ⁿᵈ / 3ʳᵈ battery allowed to join**: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel
 - **Contactors control**: when Battery Emulator drives the contactors itself ([contactor control via GPIO](contactor_control_via_gpio_pins.md)), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or **Economized** with [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw)), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows **non-exclusive**: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.
-- The date and time, such as **2026-11-18 08:08:21 UTC**: Battery Emulator's clock, ticking. Shown only once the inverter has set it, which only [Fronius](../../inverter/fronius.md#battery-emulators-clock) does, over **BYD HVS/HVM over Modbus**.
+- The date and time, such as **2026-11-18 08:08:21 UTC**: Battery Emulator's [clock](#clock), ticking. Shown only once NTP, or a [Fronius](../../inverter/fronius.md#battery-emulators-clock) inverter over **BYD HVS/HVM over Modbus**, has set it.
 
 If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows its state and output values.
 
@@ -209,10 +209,29 @@ The texts are fetched from GitHub by the browser and cached for an hour, so they
 | **SSID** | The name of your home Wi-Fi network, up to 32 characters |
 | **Password** | The password of your home Wi-Fi network, 8-63 characters. The stored password is never shown, leave the field blank to keep it. |
 | **Hostname** | Letters, numbers, `_` and `-`. Leave it blank to use the default `battery-emulator-a1b2`. It is also the SSID of the access point, the mDNS name and the [MQTT](mqtt.md) topic name. As it is used as the SSID, keep it within 32 characters. |
-| **Use static IP address** | Use fixed addresses instead of the ones given by your router's DHCP server. Ticking it while the board is connected fills in the addresses currently in use, so making the current address permanent is just a matter of saving. Fill in **Local IP**, **Gateway** and **Subnet mask**; leave **DNS server** blank to use the gateway, which is correct on most home networks. If the addresses are invalid, the board falls back to DHCP. |
+| **Use static IP address** | Use fixed addresses instead of the ones given by your router's DHCP server. Ticking it while the board is connected fills in the addresses currently in use, and the **NTP server** handed out by DHCP if there is one, so making the current address permanent is just a matter of saving. Fill in **Local IP**, **Gateway** and **Subnet mask**; leave **DNS server** blank to use the gateway, which is correct on most home networks. If the addresses are invalid, the board falls back to DHCP. |
+| **NTP server** | The time server Battery Emulator's clock is synced from, as a hostname or an IP address. See [Clock](#clock) for where it comes from by default, and which one to choose. Not available on the [small flash boards](../../hardware/index.md#small-flash-boards). |
 | **Broadcast Wi-Fi Access Point** | Enabled by default. See [B: Through the access point](#b-through-the-access-point). |
 | **Access Point password** | 8-63 characters, leave it blank to keep the current one. Change it from the default `123456789`! |
 | **Wifi channel 0-14** | Force a specific Wi-Fi channel, 0 (default) finds it automatically |
+
+#### Clock { #clock }
+
+Battery Emulator keeps a clock for the time on the [main page](#system-status), the timestamps of the [general log](#debug-options) and of [syslog](#remote-syslog), and the dates of the faults it reports to a [Fronius](../../inverter/fronius.md#battery-emulators-clock) inverter. Two sources can set it:
+
+- **NTP**: a few seconds after the board joins your home Wi-Fi, then once an hour. A sync that fails is retried within a few minutes. It only runs while the board is connected to your home network, never with just its access point up.
+- **The inverter**: a [Fronius](../../inverter/fronius.md#battery-emulators-clock) sends its time once an hour over **BYD HVS/HVM over Modbus**.
+
+By default the NTP server is retrieved from DHCP, as many modern DHCP servers are able to hand out an NTP server address to the local devices, along with their IP address. The one handed out shows greyed in the **NTP server** field above. It can be overridden by typing another server in the field: pick one physically close to you, such as your country's zone of the [NTP pool](https://www.ntppool.org/zone/@), for example `de.pool.ntp.org`. As there is no DHCP with a static IP address, ticking **Use static IP address** fills in the server DHCP handed out, as it does with the addresses; unticking it again before saving empties the field, so it keeps following DHCP. With the field empty and no server handed out by DHCP, the clock is not synced.
+
+NTP wins: while it works, the inverter's time is ignored. The inverter's time only sets the clock once NTP has not done so for 2 hours, for example without Internet access. The general log shows **Clock set from NTP server ...** with the first sync after a boot and each time NTP takes over again, and **Clock set from the inverter's time** when the inverter sets the clock first or takes over from NTP.
+
+The clock keeps running through a restart of Battery Emulator, such as a reboot from the web UI, a crash or an OTA update, if it was set in the 2 hours before. After a power cycle the time is lost until NTP or the inverter sets it again: until then the main page shows no time, and the log lines carry the uptime.
+
+!!! note "Always UTC"
+    Battery Emulator's time is always UTC: it has no time zone or daylight saving time setting, and the web interface shows UTC too. Converting to local time is left to the user interface: a potential new web interface, part of the plans for future development, may support it.
+
+The [small flash boards](../../hardware/index.md#small-flash-boards) have no NTP, so only the inverter can set their clock. Once it has, their log lines and syslog carry the UTC time too.
 
 ### Web interface access { #web-server-authentication }
 
@@ -341,7 +360,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 
 **Performance profiling on main page** shows detailed performance metrics on the [main page](#system-information). Only needed when asked by developers.
 
-The other options control where the logs go. Battery Emulator keeps two independent log streams: **general logging** (human-readable status/debug text) and **CAN message logging** (the raw bus traffic, see [CAN logging](../can_related/can_logging.md)). General logging can be sent to the webserver [Log](#log) page, to USB serial, to an SD card and to a remote syslog server, while CAN message logging can be written to USB serial or to an SD card. The webserver and USB serial general logging exclude each other: ticking one unticks the other. Every general log line sent to the webserver, USB or SD card is prefixed with the uptime (`seconds.milliseconds`).
+The other options control where the logs go. Battery Emulator keeps two independent log streams: **general logging** (human-readable status/debug text) and **CAN message logging** (the raw bus traffic, see [CAN logging](../can_related/can_logging.md)). General logging can be sent to the webserver [Log](#log) page, to USB serial, to an SD card and to a remote syslog server, while CAN message logging can be written to USB serial or to an SD card. The webserver and USB serial general logging exclude each other: ticking one unticks the other. Every general log line sent to the webserver, USB or SD card is prefixed with the uptime (`seconds.milliseconds`), and once the [clock](#clock) is set, with the UTC time instead, without the year: `11.29 21:20:00.123` (month.day).
 
 !!! note "NOTE"
     Logging is entirely optional and off by default. Enable only the destinations you actually need — each one adds processing overhead, and USB serial in particular is best left off during normal operation. Like the other settings, they take effect after a reboot.
@@ -364,9 +383,9 @@ On the boards with a µSD slot ([LilyGo T-CAN485](../../hardware/lilygo_t_can485
 
 **General logging to syslog server** forwards each general log line as a UDP **syslog** datagram in **RFC 5424** format to a server of your choice — handy for aggregating logs from a permanently installed system into an existing logging/monitoring setup. Configure the **Syslog server** (IP address or hostname), the **Syslog UDP port** (default 514) and the **Syslog facility** (0–23, default 1 = user).
 
-Each line is tagged with a syslog **severity**: lines that originate from an event carry that event's level (error → *err*, warning → *warning*, firmware update → *notice*, info → *info*), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to *notice*, and all other lines are sent as *debug* unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. The timestamp field is left empty (NILVALUE `-`), so the receiving syslog server stamps each message on arrival.
+Each line is tagged with a syslog **severity**: lines that originate from an event carry that event's level (error → *err*, warning → *warning*, firmware update → *notice*, info → *info*), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to *notice*, and all other lines are sent as *debug* unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. Once the [clock](#clock) is set, the timestamp field carries the UTC time the line was logged at, such as `2026-11-29T21:20:00.123Z`. Before that, it is left empty (NILVALUE `-`), so the receiving syslog server stamps the message on arrival.
 
-Datagrams are sent while the board is connected to the home network, or while a device is connected to its access point. Lines logged before that, for example during boot or while the network connection briefly drops, are kept in a 4 KB backlog and sent in a batch once the connection is up, each prefixed with the uptime it was logged at (`[boot +12.345s]`). If the backlog fills up, the earliest lines are kept and a warning reports how many lines were dropped.
+Datagrams are sent while the board is connected to the home network, or while a device is connected to its access point. Lines logged before that, for example during boot or while the network connection briefly drops, are kept in a 4 KB backlog and sent in a batch once the connection is up, each with the time it was logged at: in the timestamp field once the clock is set, otherwise as an uptime prefix (`[boot +12.345s]`). If the backlog fills up, the earliest lines are kept and a warning reports how many lines were dropped.
 
 !!! tip "TIP"
     If you own a Synology NAS, in the Log Center set up a Log Receiving entry in **IETF** format.

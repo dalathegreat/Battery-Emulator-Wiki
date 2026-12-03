@@ -83,9 +83,9 @@ For this inverter type, use the option called **BYD HVS/HVM over Modbus** under 
 
 ### Battery Emulator's clock {#battery-emulators-clock}
 
-Battery Emulator has no network time, so it sets its clock from the time the inverter sends once an hour. Once synced, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status), and the [faults it reports](#faults-in-the-inverter-event-log) are dated by it.
+The inverter sends its time once an hour, and Battery Emulator sets its [clock](../setup/software/webserver_guide.md#clock) from it unless NTP keeps the clock. NTP wins: the inverter's time is only taken when NTP has not set the clock for 2 hours, such as without Internet access or without an NTP server, and always on the [small flash boards](../hardware/index.md#small-flash-boards), which have no NTP. Once set, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status), and the [faults it reports](#faults-in-the-inverter-event-log) are dated by it.
 
-The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash, an OTA or the inverter's reboot command, if the inverter sent its time in the 2 hours before. It may then be slightly off until the inverter's next time corrects it. After a power cycle the time is lost, and the clock cannot be set until the inverter transmits the time again, which can take up to an hour. The main page shows no time until the sync happens.
+The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash, an OTA or the inverter's reboot command, if it was set in the 2 hours before. It may then be slightly off until the next sync corrects it. After a power cycle the time is lost: NTP sets it again a few seconds after the board joins Wi-Fi, but without NTP the clock waits for the inverter to transmit its time again, which can take up to an hour. The main page shows no time until the clock is set.
 
 ### Notes on Scaled SOC + Fronius min/max SOC
 
@@ -158,7 +158,7 @@ Battery Emulator reports these events to the inverter, with the codes it has for
 
 Errors go to the inverter as a `Fault2`, warnings and info events as a `Fault1`. Where an event also exists for a 2nd or 3rd battery, those are reported with the same code, except CAN_BATTERY_MISSING. No other event is reported.
 
-Each fault is reported once, dated by [Battery Emulator's clock](#battery-emulators-clock), which follows the inverter's. After a power cycle that clock waits for the inverter's next time, which can take up to an hour. Faults that occur before then are held, and show up in the inverter's event log as soon as the time arrives, dated when they occurred. Battery Emulator holds the last 10 faults this way.
+Each fault is reported once, dated by [Battery Emulator's clock](#battery-emulators-clock), set by NTP or the inverter. After a power cycle that clock waits for NTP, or without NTP for the inverter's next time, which can take up to an hour. Faults that occur before then are held, and show up in the inverter's event log as soon as the time arrives, dated when they occurred. Battery Emulator holds the last 10 faults this way.
 
 ## Troubleshooting
 
