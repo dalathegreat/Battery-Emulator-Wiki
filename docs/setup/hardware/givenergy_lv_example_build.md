@@ -34,9 +34,11 @@ Powering from USB has one consequence: if that supply goes off, the inverter los
 
 I wanted three things the minimum doesn't give: a DC breaker between the battery and the inverter, the board powered from the battery so it comes up and goes down with it, and everything in one sealed box.
 
-<!-- TODO(Jon): a photo of the finished box. -->
+![The finished box on the wall, with the lid closed](../../images/givenergy-lv-05.jpg){ width="500" height="450" }
 
 ![The DIN box: layout and cables](../../images/givenergy-lv-02.png)
+
+![Inside the box, part-wired. From the left: the DC breaker, the two power terminals, the fuse holder, the DC-DC converter and the Waveshare](../../images/givenergy-lv-06.jpg){ width="700" height="513" }
 
 ### Parts
 

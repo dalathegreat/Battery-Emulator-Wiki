@@ -4,7 +4,7 @@ title: "GivEnergy LV"
 
 GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485. The battery's BMS answers the inverter's Modbus polls. With this protocol, Battery-Emulator takes the BMS's place, so a third-party LV battery can stand in for a GivEnergy one.
 
-<!-- TODO(Jon): a photo of the finished installation would go well here. -->
+![A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left](../images/givenergy-lv-03.jpg){ width="500" height="607" }
 
 ## Compatible inverters
 
@@ -53,6 +53,8 @@ Only two of the RJ45's cores are used:
 | 7 | RS485 B− | B− |
 
 Count the pins with the clip away from you and the contacts up, 1 to 8 from left to right. The cable has no ground core for the RS485, and the board doesn't need one.
+
+![The RJ45 plug on the GivEnergy cable, held with the contacts up. Its only two cores go to pins 6 and 7](../images/givenergy-lv-04.jpg){ width="260" height="273" }
 
 The bus runs at 9600 baud, 8N1. At that speed over a few metres the RS485 link doesn't need termination, so leave the board's RS485 120 ohm termination off.
 
