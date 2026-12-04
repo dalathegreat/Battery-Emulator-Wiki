@@ -97,7 +97,7 @@ You don't need "Charge power tapering based on SOC" or "Ramp up charge limits gr
 - The charge and discharge limits are the battery's own, after your settings, capped at 90 A.
 - When the battery stops charge, it sends a charge limit of zero and no alarm. The inverter stops charging on that alone.
 - It raises the "full" alarm bit only for an over-voltage or a fault, because the inverter treats that bit as a BMS over-voltage. An over-voltage here is the pack at your target charge voltage, or a pack or cell over-voltage event.
-- It raises the "empty" alarm bit when the battery stops discharge, and the separate bits for over-current and for high and low temperature when the battery reports those.
+- It raises the "empty" alarm bit when the battery stops discharge.
 - It passes through the cycle count, the rated capacity, and the highest and lowest temperature when the battery reports them.
 - It stays silent until the battery has reported a voltage, so for the first seconds after a restart the inverter sees no battery. It then replies about 75 ms after each request, as a real battery does.
 
@@ -118,6 +118,7 @@ During a calibration the inverter ignores the battery's current limits. It disch
 
 - The heating interface that GivEnergy BMS firmware 3021 and later offer isn't emulated. The heating status always reads as off.
 - With more than one battery on Battery-Emulator, the capacities come from the combined energy and not from a rated capacity.
+- The alarm bits a GivEnergy battery sets for over-current and for high and low temperature aren't raised. If the battery stops for one of those, the inverter stops with it, but the GivEnergy app doesn't show the reason.
 
 ## More information
 
