@@ -206,7 +206,7 @@ Alternatively, the same capacitors can be installed on the OUTSIDE of the batter
 CAN needs to be on separate GND plane compared to inverter. Use a CAN opto isolator, or a board that has isolation between CAN chips like for instance the LilyGo T-2CAN. You can also add a CAN Bus isolator, links in the [Lightning strike wiki page](../setup/hardware/lightning_strike.md)
 
 #### Step 4 Insulate RS485 bus from inverter
-If you have a RS485 inverter, it is equally important to isolate the RS485 channel. For instance, The Waveshare ESP32‐S3‐RS485‐CAN has no separation between RS485 and CAN which will cause isolation fault and contactor opening. Use a proper galvanic isolated RS485 module to achieve proper isolator.
+If you have a RS485 inverter, it is equally important to isolate the RS485 channel. For instance, The Waveshare ESP32‐S3‐RS485‐CAN has no separation between RS485 and CAN which will cause isolation fault and contactor opening. Use a proper galvanic isolated RS485 module to achieve proper isolator. For instance the "XY-S485 Industrial Isolated TTL to RS485 Converter Module 3.0-5.5V Auto Flow Control For MCU Long-distance Serial Communication" often found on sites like Aliexpress.
 
 ### Unlocking the battery
 Under the "More Battery Info" page you can run collision unlock, contactor stuck unlock, and isolation error unlocking procedures. Remember to press the "Open contactors" button via the main page before running these requests, otherwise they wont work.
