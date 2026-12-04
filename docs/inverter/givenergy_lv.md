@@ -86,7 +86,7 @@ The H1 (CAN) and H2 (RS485) headers inside the case set the two 120 ohm terminat
 | Manual charge voltage limits | on, with both values set | See below |
 | Accept reboot command from inverter | off, unless you want it | With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later |
 
-**Manual charge voltage limits.** With this on, Battery-Emulator reports the battery full when the pack reaches the target charge voltage, and empty when it falls to the target discharge voltage. Each stays set until the pack voltage moves 2 V back. Set both values before you turn it on. The defaults of 450 V and 300 V are for high-voltage batteries, and with them a 48 V pack always reads as empty. For a 16-cell LFP pack, 56.8 V (3.55 V a cell) and 48.0 V suit.
+**Manual charge voltage limits.** With this on, Battery-Emulator stops charge when the pack reaches the target charge voltage, and stops discharge when it falls to the target discharge voltage. Each stop holds until the pack voltage moves 2 V back. While the pack is at or above the target charge voltage it also raises the "full" alarm bit, which the GivEnergy app shows as a "BMS over-voltage" notice. If the battery's BMS ends the charge below that voltage, the bit never goes out. Set both values before you turn it on. The defaults of 450 V and 300 V are for high-voltage batteries, and with them a 48 V pack always reads as empty. For a 16-cell LFP pack, 56.8 V (3.55 V a cell) and 48.0 V suit.
 
 You don't need "Charge power tapering based on SOC" or "Ramp up charge limits gradually". The battery's BMS shapes the end of the charge with its own current limit, and Battery-Emulator passes that on.
 
@@ -95,7 +95,9 @@ You don't need "Charge power tapering based on SOC" or "Ramp up charge limits gr
 - It answers as battery 1. Slots 2 to 5 answer as empty, as a single real battery does.
 - It reports BMS firmware 3022. Above 3010 the inverter takes its charge and discharge limits from holding registers 26 and 27.
 - The charge and discharge limits are the battery's own, after your settings, capped at 90 A.
-- It raises the "full" alarm bit when the battery stops charge and the "empty" bit when it stops discharge, and the separate bits for over-current and for high and low temperature when the battery reports those.
+- When the battery stops charge, it sends a charge limit of zero and no alarm. The inverter stops charging on that alone.
+- It raises the "full" alarm bit only for an over-voltage or a fault, because the inverter treats that bit as a BMS over-voltage. An over-voltage here is the pack at your target charge voltage, or a pack or cell over-voltage event.
+- It raises the "empty" alarm bit when the battery stops discharge, and the separate bits for over-current and for high and low temperature when the battery reports those.
 - It passes through the cycle count, the rated capacity, and the highest and lowest temperature when the battery reports them.
 - It stays silent until the battery has reported a voltage, so for the first seconds after a restart the inverter sees no battery. It then replies about 75 ms after each request, as a real battery does.
 
@@ -110,13 +112,12 @@ You don't need "Charge power tapering based on SOC" or "Ramp up charge limits gr
 
 Don't start a battery calibration from the GivEnergy app or from Home Assistant. It isn't needed, because the state of charge comes from the battery's own BMS.
 
-During a calibration the inverter ignores the battery's current limits. It discharges until the battery reports "empty" and then charges until it reports "full", and nothing on the inverter times it out. Battery-Emulator raises those two bits when the battery stops, which is what ends each stage. To cancel one, write 0 to the inverter's battery calibration register (holding register 29).
+During a calibration the inverter ignores the battery's current limits. It discharges until the battery reports "empty" and then charges until it reports "full", and nothing on the inverter times it out. Battery-Emulator raises "empty" when the battery stops discharge, which ends the first stage. It raises "full" only for an over-voltage, so the charge stage carries on after the battery has asked for zero, until the pack reaches your target charge voltage. To cancel a calibration, write 0 to the inverter's battery calibration register (holding register 29).
 
 ## Known limitations
 
 - The heating interface that GivEnergy BMS firmware 3021 and later offer isn't emulated. The heating status always reads as off.
 - With more than one battery on Battery-Emulator, the capacities come from the combined energy and not from a rated capacity.
-- The inverter may show a "BMS over-voltage" notice while the battery sits full. It is the "full" bit, not a fault.
 
 ## More information
 
