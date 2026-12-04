@@ -38,12 +38,20 @@ Use the option called "GivEnergy LV battery via RS485" under the "Inverter Proto
 
 ### Inverter side: RS485
 
-On the Gen 3 hybrid the RS485 shares the inverter's battery plug with the power, so it only comes out through GivEnergy's battery cable. That cable comes in two kinds:
+On the Gen 3 hybrid the RS485 shares the inverter's battery plug with the power, so it only comes out through GivEnergy's battery cable.
+
+![The plug at the inverter end of GivEnergy's battery cable. It carries the power and the RS485 together](../images/givenergy-lv-08.jpg){ width="400" height="302" }
+
+That cable comes in two kinds:
 
 - **Plug-to-lug (GIV-PL):** two lugs and an RJ45 plug at the battery end. The RJ45 carries the RS485. This is the cable you need.
 - **Plug-to-plug:** the same kind of plug at both ends, for GivEnergy batteries that have a socket. It has no RJ45, and its plug won't fit another maker's battery.
 
 If yours is plug-to-plug, buy a plug-to-lug cable. Cutting the battery-end plug off would also free the cores, but buying one leaves the original whole, so the GivEnergy battery can go back as it was.
+
+![A plug-to-lug cable laid out, here with a DC isolator fitted in line. The inverter's plug is on the left, and the two lugs and the thin signal lead are on the right](../images/givenergy-lv-07.jpg){ width="600" height="452" }
+
+![The battery end of that cable: two lugs and the signal lead. On this cable the signal lead ends in two bare cores](../images/givenergy-lv-09.jpg){ width="400" height="261" }
 
 Only two of the RJ45's cores are used:
 
