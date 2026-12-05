@@ -5826,11 +5826,11 @@
   <h1>GivEnergy LV</h1>
 
 <p>GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485. The battery's BMS answers the inverter's Modbus polls. With this protocol, Battery-Emulator takes the BMS's place, so a third-party LV battery can stand in for a GivEnergy one.</p>
-<p><img alt="A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left" height="607" src="../../images/givenergy-lv-03.jpg" width="500" /></p>
 <div class="admonition warning">
 <p class="admonition-title">Don't start a battery calibration</p>
 <p>Don't start a GivEnergy battery calibration from the app, the portal or Home Assistant. During a calibration the inverter ignores the current limits that Battery-Emulator sends. It isn't needed, because the battery's own BMS works out the state of charge. See <a href="#battery-calibration">Battery calibration</a>.</p>
 </div>
+<p><img alt="A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left" height="607" src="../../images/givenergy-lv-03.jpg" width="500" /></p>
 <h2 id="compatible-inverters">Compatible inverters<a class="headerlink" href="#compatible-inverters" title="Permanent link">~</a></h2>
 <table>
 <thead>
@@ -5871,7 +5871,7 @@
 <li>GivEnergy's plug-to-lug battery cable, the kind with two lugs and an RJ45 plug at the battery end. If your GivEnergy battery's cable has a plug at both ends, you need to buy a plug-to-lug one. See <a href="#inverter-side-rs485">Inverter side: RS485</a>.</li>
 <li>A USB-C supply for the board, and four signal wires.</li>
 </ul>
-<p>That is the whole of it. The cable's lugs go onto the new battery, so the power runs straight from the battery to the inverter as it did before. The <a href="../../setup/hardware/givenergy_lv_example_build/">example build</a> shows this minimum, and then a DIN-rail box that also carries the battery current through a breaker.</p>
+<p>That is the whole of the communications hardware. Appropriate DC overcurrent protection, isolation, protective earthing and battery cabling are still required. The cable's lugs go onto the new battery, so the power runs straight from the battery to the inverter as it did before. The <a href="../../setup/hardware/givenergy_lv_example_build/">example build</a> shows this minimum, and then a DIN-rail box that also carries the battery current through a breaker.</p>
 <h2 id="which-protocol-to-use">Which protocol to use<a class="headerlink" href="#which-protocol-to-use" title="Permanent link">~</a></h2>
 <p>Use the option called "GivEnergy LV battery via RS485" under the "Inverter Protocol" setting.</p>
 <h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">~</a></h2>
