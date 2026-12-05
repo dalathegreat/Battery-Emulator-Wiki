@@ -5730,8 +5730,8 @@
   <h1>Periodic BMS Power reset</h1>
 
 <h2 id="why-is-periodic-reset-needed">Why is Periodic Reset needed?<a class="headerlink" href="#why-is-periodic-reset-needed" title="Permanent link">~</a></h2>
-<p>Some EV batteries are not able to operate 24/7 nonstop under all conditions. Over time the SOC% will become less and less accurate, and in some integrations like the Nissan LEAF, even the GIDS (Wh remaining) becomes confused (see <a href="https://github.com/dalathegreat/Battery-Emulator/issues/86">Issue 86</a>). Balancing also becomes a problem on some packs.</p>
-<p>The solution is to periodically reset the 12V power going into the BMS. The purpose is to force the BMS to recalculate SOC and clear drift/memory leaks by removing its power for a configured time. </p>
+<p>Some EV batteries are not able to operate as turned on 24/7 nonstop under all conditions. Since they were designed to operate in a car, they expect to be turned off from time to time. Without that, various symptoms may appear, like over time the SOC% will become less and less accurate, and in some integrations like the Nissan LEAF, even the GIDS (Wh remaining) becomes confused (<a href="https://github.com/dalathegreat/Battery-Emulator/issues/86">more details</a>). Balancing also becomes a problem on some packs.</p>
+<p>The solution is to periodically reset the 12V IGN input going into the BMS. Just like when you would normally turn off the vehicle. The purpose is to force the BMS to recalculate SOC and clear drift/memory leaks by removing its power for a configured time. </p>
 <h3 id="batteries-that-benefit-from-periodic-reset">Batteries that benefit from Periodic Reset<a class="headerlink" href="#batteries-that-benefit-from-periodic-reset" title="Permanent link">~</a></h3>
 <ul>
 <li><a href="../../../battery/nissan_leaf_e_nv200/">Nissan LEAF</a></li>
