@@ -8,7 +8,7 @@ The Fisker Ocean was produced between 2022-2024 and came with three battery vari
 
 - 113 kWh NMC ✅
 - 106 kWh NMC (same protocol, not yet confirmed by users)
-- 73 kWh LFP (not supported)
+- 73 kWh LFP (not currently supported)
 
 The type label on the battery specifies the capacity. Development and long-run bench testing have been carried out on the 113 kWh NMC pack.
 
@@ -22,43 +22,40 @@ The type label on the battery specifies the capacity. Development and long-run b
 |----------|-------|
 | Pack Size (L × W × H) | To be recorded |
 | Weight | To be recorded |
+| Nominal voltage | 379.4 V (type plate) |
+| Cells in series | 102 |
 
 > **Battery holder frame design:** To be recorded
 
 ### Special considerations
 
 - The BMS communicates over **CAN-FD**. Standard (classic) CAN hardware on its own is not sufficient. The integration has been developed and tested on **Stark CMR** hardware.
-- The original BMS controls the internal high-voltage contactors. Battery Emulator keeps the pack awake and requests contactor closure over CAN. Closure must currently be requested **manually** from the Battery Emulator interface after each restart: the wake traffic starts on a Close Contactors request and stops on Open Contactors.
-- Charge and discharge limits must be set manually (see Software configuration).
+- The original BMS controls the internal high-voltage contactors. Battery Emulator keeps the pack awake and requests contactor closure over CAN.
 - An additional CAN message puts the BMS into the operating mode in which it manages cell balancing. Balancing support is implemented, but successful balancing has **not yet been independently confirmed**.
-- The 106 kWh NMC pack shares the protocol but has not yet been confirmed by users. The 73 kWh LFP pack is not supported.
+- The 106 kWh NMC pack shares the protocol but has not yet been confirmed by users. The 73 kWh LFP pack is not currently supported.
 - Parallel (double/triple) battery operation has not been validated.
 - The BMS and some inverters each run their own high-voltage isolation monitoring, which can conflict. See below.
 
 #### High voltage isolation monitoring
 
-Depending on the inverter, the inverter and the Fisker BMS may each run their own high-voltage isolation-monitoring systems. These can interfere with each other: each injects or measures signals relative to ground, so one monitor can make the other interpret the installation as having an isolation fault even when neither system would report a fault on its own. In the tested installation this caused the BMS to open the contactors a short time after start-up.
+Depending on the inverter, the inverter and the Fisker BMS may each run their own high-voltage isolation monitoring. These can interfere with each other, so one makes the other report an isolation fault that neither would report on its own. In the tested installation this caused the BMS to open the contactors a short time after start-up.
 
-The experimental stationary-storage arrangement under test isolates the BMS from the battery enclosure so the two isolation-monitoring systems no longer fight each other. This involves accessing the BMS beneath the upper battery cover and using insulating stand-offs to prevent electrical contact between the BMS mounting and the enclosure. This is **not** the same as disconnecting the battery enclosure's protective earth, which must remain connected.
+The arrangement under test isolates the BMS from the battery enclosure: the BMS is accessed beneath the upper battery cover, and insulating stand-offs prevent electrical contact between the BMS mounting and the enclosure. The battery enclosure's protective earth must remain connected.
+
+You will also need to use an isolated 12V power supply (a 2-pin power supply with no earth pin) to power the BMS as well as the Battery Emulator hardware (unless you are using isolated CAN). Otherwise there is a current path between the battery casing earth and the negative of the 12V system.
+
+For further information about how insulation measurement values should be interpreted, check out the [Insulation monitoring](../setup/hardware/insulation_monitoring.md) page.
 
 !!! warning "WARNING"
-    This modification affects the battery's high-voltage isolation-monitoring function. The BMS may then be unable to detect a dangerous insulation breakdown between the high-voltage system and the battery enclosure, chassis or earth, which can conceal a potentially lethal electric-shock condition.
+    This is an experimental stationary-storage modification. It affects the BMS's ability to detect an insulation breakdown between the high-voltage system and the enclosure, which can conceal a potentially lethal shock hazard. Do not return a modified battery to a vehicle or pass it on as an unmodified pack.
 
-    Treat this only as an experimental stationary-storage modification. The arrangement must be assessed by a suitably qualified person to ensure that protective earthing, high-voltage insulation monitoring and other safety functions remain effective. Do not return a modified battery to a vehicle or pass it to another person as an unmodified pack. This modification has not been independently validated for general installations.
+**Obligatory warning - taking the cover off a high voltage battery is dangerous, even where the high-voltage parts inside are covered. Take care: wear insulating gloves and check the voltage on all terminals before touching them.**
 
 ## Software configuration
 
 For this battery type, use the option called **"Fisker Ocean 106/113kWh battery"** under the "Battery Protocol" section, and configure the CAN interface for CAN-FD.
 
-Charge and discharge current limits must be set manually in the Battery settings, appropriate for your installation and inverter. Battery Emulator does not yet follow the original BMS charge/discharge limits. Decoding of the BMS limit messages is **experimental**: they have not been confirmed to be reported reliably in all conditions, so they are not used by the released integration.
-
-Before energising the high-voltage system, confirm that Battery Emulator correctly reports:
-
-- Battery voltage and current
-- State of charge
-- Minimum and maximum cell temperatures
-- Individual cell voltages
-- Diagnostic trouble codes
+Charge and discharge current limits are currently set manually in the Battery settings, appropriate for your installation and inverter. Work is ongoing to confirm the charge/discharge limits reported by the original BMS. With sensible manual limits, operation remains well within safe limits and Battery Emulator's built-in protections still apply; following the BMS-reported limits, once confirmed, will add a further layer of protection.
 
 ## Part numbers
 
@@ -85,6 +82,10 @@ The low voltage connector has three CAN channels. The following pins are require
 
 ![image](../images/fisker-ocean-05.png)
 
+![Fisker Ocean low voltage connector on the battery](../images/fisker-ocean-08.jpg){ width="600" }
+
+The battery has a built-in CAN terminating resistor.
+
 | Parameter | Value |
 |----------|-------|
 | 12V Consumption — Peak Start | Under 10 A |
@@ -94,16 +95,34 @@ The low voltage connector has three CAN channels. The following pins are require
 
 ## Wiring, High voltage connector
 
-The front connectors have coolant ports, HV and LV connectors. On the back of the battery there is another HV connection.
+The front of the battery has the coolant ports, the low voltage connector, two separate HV connectors and a smaller auxiliary HV connector for the vehicle's solar panel. The back of the battery has a single combined HV connector (the rear motor output).
 
-Either the front or the rear HV connection can be used. Whichever is used, all HV interlock (HVIL) circuits must still be completed.
+The HV output can be used at either end: the two front HV connectors or the rear combined connector. The solar panel connector cannot be used as the HV output. Whichever is used, all HV interlock (HVIL) circuits must still be completed.
 
 ![image](../images/fisker-ocean-03.png)
+
+**Front, two separate HV connectors:**
+
+![Fisker Ocean front HV connectors](../images/fisker-ocean-06.jpg){ width="700" }
+
+**Front, auxiliary HV connector (solar panel, not usable as HV output):**
+
+![Fisker Ocean front solar panel HV connector](../images/fisker-ocean-07.jpg){ width="600" }
+
+**Back, combined HV connector (rear motor output):**
+
+![Fisker Ocean rear combined HV connector](../images/fisker-ocean-09.png){ width="700" }
+
+Make sure to jumper the HVIL loop in the unused high-voltage connectors, including the solar panel connector, and block access to them, as they can carry full pack voltage. A waterproof cover is highly recommended.
 
 | Parameter | Value |
 |----------|-------|
 | Interlock Required | Yes |
-| Number of Interlocks | To be recorded |
+| Number of Interlocks | 6 (one in each HV connector, plus two on the low voltage connector: an interlock and the service disconnect) |
+
+### 3D-printable parts
+
+You can print your own covers for the unused battery connectors, check out the [3D‐printable parts page](../setup/hardware/list_of_3d_printable_parts.md). No Fisker Ocean covers are listed there yet. If you design a waterproof cover for the unused HV connectors, please share the files so they can be added.
 
 ## Troubleshooting tips
 
