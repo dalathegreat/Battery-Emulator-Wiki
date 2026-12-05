@@ -112,5 +112,6 @@ plugins:
           'battery/stellantis_smp_platform.md': 'battery/wip/stellantis_smp_platform.md'
           'battery/taycan_e_tron.md': 'battery/wip/taycan_e_tron.md'
           'inverter/huawei_sun2000.md': 'inverter/wip/huawei_sun2000.md'
+          'inverter/wip/givenergy_lv.md': 'inverter/givenergy_lv.md'
           'inverter/vevor.md': 'inverter/wip/vevor.md'
 
