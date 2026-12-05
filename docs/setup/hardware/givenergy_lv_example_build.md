@@ -17,7 +17,7 @@ The protocol, settings and pin-outs are on the [GivEnergy LV](../../inverter/giv
 | GivEnergy plug-to-lug battery cable (GIV-PL) | The one with two lugs and an RJ45 plug at the battery end. If your GivEnergy battery's cable has a plug at both ends, see [the GivEnergy cable](#the-givenergy-cable) |
 | An RJ45 patch lead | With one plug cut off, it goes from the battery's inverter port to the board. The lead that came with the battery will do |
 
-The board is about £25 in the UK, and it may be all you need to buy. A plug-to-lug cable, if you don't have one, is about £66. The [parts list](#parts) below has links for both.
+The board is about £25 from a UK seller, and it may be all you need to buy. A plug-to-lug cable, if you don't have one, is about £66. The [parts list](#parts) below has links for both.
 
 1. Flash Battery-Emulator onto the board over USB and join it to your Wi-Fi.
 2. Set the termination jumpers inside the board's case: CAN on, RS485 off.
@@ -59,7 +59,9 @@ Every part is given by its maker's number, so the list still works if a shop lin
 | Ferrules, 16 mm² | 12 mm pin for the breaker, 18 mm pin (E16-18) for the WAGOs | | |
 | Battery cable | GivEnergy GIV-PL, plug-to-lug | A new one, cut in two; see below | [City Plumbing](https://www.cityplumbing.co.uk/p/givenergy-plug-to-lug-cable-for-2-6kwh-and-5-2kwh-batteries/p/128322) |
 
-In autumn 2026 the parts for the box cost me about £125, and the GivEnergy cable was another £66. The fuse holder is a Class CC one, so it takes only Class CC fuses.
+In autumn 2026 the parts for the box cost me about £125 from the UK suppliers above, and the GivEnergy cable was another £66. Generic versions of most of the parts are half that or less on AliExpress. A DIN-rail isolated DC-DC converter with an 18 to 75 V input and a 12 V output, for example, is about £8 there, against about £19 for the Mean Well.
+
+The fuse holder is a Class CC one, so it takes only Class CC fuses.
 
 The 144 mm of rail in an 8-module box takes all of it, with 138 mm used:
 
