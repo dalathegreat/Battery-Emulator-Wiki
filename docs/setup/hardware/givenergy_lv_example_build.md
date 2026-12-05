@@ -82,6 +82,8 @@ The 144 mm of rail in an 8-module box takes all of it, with 138 mm used:
 - The supply for the board is tapped on the battery side of the breaker, so the board stays up with the breaker open.
 - The fuse holder sits next to the terminal blocks, so the unfused thin wire is a few centimetres long.
 
+A UKK80A or UKK125A distribution block in place of each WAGO would be cheaper: a UKK80A is about £2.50 on AliExpress, and it needs no end plate. I didn't have the room. A UKK80A is about 30 mm wide, against 13 mm for a WAGO and its plate, so the pair would take the rail to about 172 mm. A 12-module box would take them. On a UKK80A the input and two of the outputs take 16 mm², and the other four outputs take 2.5 to 6 mm², so the supply for the board would be in 2.5 mm².
+
 ### The GivEnergy cable
 
 The build needs GivEnergy's plug-to-lug battery cable (GIV-PL). It is one run of two 16 mm² cores and a signal cable inside corrugated conduit. At the inverter it has a single plug that carries the power and the RS485 together. At the battery it has two M8 lugs and an RJ45 plug. So the inverter's RS485 only comes out through this cable.
