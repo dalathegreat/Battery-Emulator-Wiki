@@ -17,7 +17,7 @@ The protocol, settings and pin-outs are on the [GivEnergy LV](../../inverter/giv
 | GivEnergy plug-to-lug battery cable (GIV-PL) | The one with two lugs and an RJ45 plug at the battery end. If your GivEnergy battery's cable has a plug at both ends, see [the GivEnergy cable](#the-givenergy-cable) |
 | An RJ45 patch lead | With one plug cut off, it goes from the battery's inverter port to the board. The lead that came with the battery will do |
 
-The board is about £25 from a UK seller, and it may be all you need to buy. A plug-to-lug cable, if you don't have one, is about £66. The [parts list](#parts) below has links for both.
+The board is about £25 from Amazon UK or about £19 from AliExpress, and it may be all you need to buy. A plug-to-lug cable, if you don't have one, is about £66. The [parts list](#parts) below has links for both.
 
 1. Flash Battery-Emulator onto the board over USB and join it to your Wi-Fi.
 2. Set the termination jumpers inside the board's case: CAN on, RS485 off.
@@ -47,21 +47,30 @@ Every part is given by its maker's number, so the list still works if a shop lin
 
 | Part | Maker's number | What it does | Where |
 |---|---|---|---|
-| ESP32 board | Waveshare ESP32-S3-RS485-CAN | Runs Battery-Emulator | [Amazon UK](https://www.amazon.co.uk/dp/B0FMYL5SZX), [Waveshare](https://www.waveshare.com/esp32-s3-rs485-can.htm) |
-| DC breaker, 2-pole, 100 A, non-polarised | Heschen HSB6C-DC D100 | Isolates the inverter from the battery. The current flows both ways, so it must not be a polarised one | [Amazon UK](https://www.amazon.co.uk/dp/B0BFKWVRBF), [Heschen](https://heschen.com/products/heschen-dc-miniature-circuit-breaker-hsb6c-dc-2-poles-dc500v-d80a-d100a-d125a-photovoltaic-circuit-breaker-for-solar-pv-system-solar-panels-grid-system-35mm-din-rail-mounting) |
-| Terminal blocks, 16 mm², 3-conductor, 2 off | WAGO 2216-1301 (grey) and 2216-1304 (blue) | Join the battery cable to the breaker, and tap off the supply for the board | Amazon UK, [RS](https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758), [WAGO](https://www.wago.com/gb/d/2216-1301) |
+| ESP32 board | Waveshare ESP32-S3-RS485-CAN | Runs Battery-Emulator | [Amazon UK](https://www.amazon.co.uk/dp/B0FMYL5SZX), [AliExpress](https://www.aliexpress.com/item/1005009787046655.html), [Waveshare](https://www.waveshare.com/esp32-s3-rs485-can.htm) |
+| DC breaker, 2-pole, 100 A, non-polarised | Heschen HSB6C-DC D100, the 10 kA one | Isolates the inverter from the battery. The current flows both ways, so it must not be a polarised one. Heschen's own site lists a polarised 4.5 kA breaker under the same model number, so check the listing says non-polarised | [Amazon UK](https://www.amazon.co.uk/dp/B0BFKWVRBF) |
+| Terminal blocks, 16 mm², 3-conductor, 2 off | WAGO 2216-1301 (grey) and 2216-1304 (blue) | Join the battery cable to the breaker, and tap off the supply for the board | Amazon UK, [RS](https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758) (pack of 20), [WAGO](https://www.wago.com/gb/rail-mount-terminal-blocks/3-conductor-through-terminal-block/p/2216-1301) |
 | End plates for the terminal blocks, 2 off | WAGO, orange, 1 mm | Insulate the open side of each block | Amazon UK, with the blocks |
-| Fuse holder and 2 A fuse | TE DL25/18.SF.CC.1, with a Multicomp Pro MP015690 Class CC fuse | Protects the thin feed to the DC-DC converter | Farnell, order codes 4576376 and 4692165 |
-| DC-DC converter, 48 V to 12 V | Mean Well DDR-15L-12 | Powers the board from the battery | Farnell, order code 3002988, [Rapid](https://www.rapidonline.com/mean-well-ddr-15l-12-converter-rail-mount-12v-dc-1-25a-15w-1-output-05-0283) |
+| Fuse holder and 2 A fuse | TE DL25/18.SF.CC.1, with a Multicomp Pro MP015690 Class CC fuse | Protects the thin feed to the DC-DC converter | Farnell: [holder, 4576376](https://uk.farnell.com/te-connectivity/1snf100031r0000/cc-modular-fuse-holder-30a/dp/4576376) and [fuse, 4692165](https://uk.farnell.com/multicomp-pro/mp015690/fuse-fast-acting-2a-300vdc/dp/4692165) |
+| DC-DC converter, 48 V to 12 V | Mean Well DDR-15L-12 | Powers the board from the battery | [Farnell, 3002988](https://uk.farnell.com/mean-well/ddr-15l-12/dc-dc-converter-12v-1-25a/dp/3002988), [Rapid](https://www.rapidonline.com/mean-well-ddr-15l-12-converter-rail-mount-12v-dc-1-25a-15w-1-output-05-0283) |
 | Enclosure | 8-module IP65 DIN box, about 200 × 155 × 93 mm | | [Amazon UK](https://www.amazon.co.uk/dp/B0BGS7GZ2B) |
 | Conduit adaptors, 2 off | 25 mm corrugated conduit, M25 thread | The GivEnergy cable's conduit is 25 mm outside, 20 mm inside | |
 | Cable, 16 mm² tri-rated, 1 m red and 1 m black | Superlec TRI16RD and TRI16BK | The two links from the terminal blocks to the breaker | [Superlec](https://www.superlecdirect.com/cables/tri-rated-cables/) |
 | Ferrules, 16 mm² | 12 mm pin for the breaker, 18 mm pin (E16-18) for the WAGOs | | |
 | Battery cable | GivEnergy GIV-PL, plug-to-lug | A new one, cut in two; see below | [City Plumbing](https://www.cityplumbing.co.uk/p/givenergy-plug-to-lug-cable-for-2-6kwh-and-5-2kwh-batteries/p/128322) |
 
-In autumn 2026 the parts for the box cost me about £125 from the UK suppliers above, and the GivEnergy cable was another £66. Generic versions of most of the parts are half that or less on AliExpress. A DIN-rail isolated DC-DC converter with an 18 to 75 V input and a 12 V output, for example, is about £8 there, against about £19 for the Mean Well.
+In autumn 2026 the parts for the box cost me about £125 from the UK suppliers above, and the GivEnergy cable was another £66. With generic DIN-rail parts from AliExpress the box comes to about £80. In December 2026 the prices there were:
 
-The fuse holder is a Class CC one, so it takes only Class CC fuses.
+| Part | AliExpress | What I paid |
+|---|---|---|
+| 2-pole 100 A DC breaker | about £11 | £20 |
+| DIN-rail isolated DC-DC converter, 18 to 75 V in, 12 V out | about £8 | £19 |
+| DIN-rail fuse holder for 10 × 38 mm fuses | about £3 | £7 |
+| 16 mm² DIN-rail terminal blocks | about £4 for five | £5 each |
+| 8-module IP65 box | about £10 | £12 |
+| The Waveshare board | about £19 | £25 |
+
+The TE fuse holder is a Class CC one, so it takes only Class CC fuses.
 
 The 144 mm of rail in an 8-module box takes all of it, with 138 mm used:
 
