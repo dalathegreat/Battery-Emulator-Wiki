@@ -15,13 +15,14 @@ The protocol, settings and pin-outs are on the [GivEnergy LV](../../inverter/giv
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Comes in a DIN-rail case. Has RS485, CAN and screw terminals |
 | USB-C supply and cable | Powers the board. A phone charger does |
 | GivEnergy plug-to-lug battery cable (GIV-PL) | The one with two lugs and an RJ45 plug at the battery end. If your GivEnergy battery's cable has a plug at both ends, see [the GivEnergy cable](#the-givenergy-cable) |
-| Two RJ45 screw-terminal sockets, or two cut patch leads | To reach the pins without crimping anything |
-| A patch lead | From the board's CAN socket to the battery's inverter port |
+| An RJ45 patch lead | With one plug cut off, it goes from the battery's inverter port to the board. The lead that came with the battery will do |
+
+The board is about £25 in the UK, and it may be all you need to buy. A plug-to-lug cable, if you don't have one, is about £66. The [parts list](#parts) below has links for both.
 
 1. Flash Battery-Emulator onto the board over USB and join it to your Wi-Fi.
 2. Set the termination jumpers inside the board's case: CAN on, RS485 off.
-3. Wire pins 4 and 5 of one socket to the board's H and L. A patch lead from that socket goes to the battery's inverter port.
-4. Wire pins 6 and 7 of the other socket to the board's A+ and B−. The RJ45 plug at the battery end of the GivEnergy cable goes into that socket.
+3. Cut one plug off the patch lead. Wire the pin 4 and pin 5 cores at the cut end to the board's H and L, and put the plug that is left into the battery's inverter port. On a standard patch lead pin 4 is blue and pin 5 is white-blue, but check with a meter. Insulate the other six cores and leave them unconnected.
+4. Cut the RJ45 plug off the signal lead at the battery end of the GivEnergy cable. Wire the core that was on pin 6 to the board's A+ and the core that was on pin 7 to B−. Note which core is on which pin before you cut.
 5. Set the battery's BMS to its Growatt CAN protocol.
 6. Choose the two protocols and the other settings on the [GivEnergy LV](../../inverter/givenergy_lv.md#settings) page.
 7. Check that Battery-Emulator shows the pack's voltage, state of charge and cells before you connect the inverter.
@@ -46,20 +47,19 @@ Every part is given by its maker's number, so the list still works if a shop lin
 
 | Part | Maker's number | What it does | Where |
 |---|---|---|---|
-| ESP32 board | Waveshare ESP32-S3-RS485-CAN | Runs Battery-Emulator | [Waveshare](https://www.waveshare.com/esp32-s3-rs485-can.htm) |
-| DC breaker, 2-pole, 100 A | Heschen HSB6C-DC D100 | Isolates the inverter from the battery | [Heschen](https://heschen.com/products/heschen-dc-miniature-circuit-breaker-hsb6c-dc-2-poles-dc500v-d80a-d100a-d125a-photovoltaic-circuit-breaker-for-solar-pv-system-solar-panels-grid-system-35mm-din-rail-mounting) |
-| Terminal blocks, 16 mm², 3-conductor, 2 off | WAGO 2216-1301 (grey) and the blue version | Join the battery cable to the breaker, and tap off the supply for the board | [WAGO](https://www.wago.com/gb/d/2216-1301), [RS](https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758) |
-| End plates for the terminal blocks, 2 off | WAGO, orange, 1 mm | Insulate the open side of each block | |
-| Fuse holder and 2 A fuse | TE DL25/18.SF.CC.1, Class CC | Protects the thin feed to the DC-DC converter | |
-| DC-DC converter, 48 V to 12 V | Mean Well DDR-15L-12 | Powers the board from the battery | [Rapid](https://www.rapidonline.com/mean-well-ddr-15l-12-converter-rail-mount-12v-dc-1-25a-15w-1-output-05-0283) |
-| Enclosure | 8-module IP65 DIN box, about 200 × 155 × 93 mm | | |
+| ESP32 board | Waveshare ESP32-S3-RS485-CAN | Runs Battery-Emulator | [Amazon UK](https://www.amazon.co.uk/dp/B0FMYL5SZX), [Waveshare](https://www.waveshare.com/esp32-s3-rs485-can.htm) |
+| DC breaker, 2-pole, 100 A, non-polarised | Heschen HSB6C-DC D100 | Isolates the inverter from the battery. The current flows both ways, so it must not be a polarised one | [Amazon UK](https://www.amazon.co.uk/dp/B0BFKWVRBF), [Heschen](https://heschen.com/products/heschen-dc-miniature-circuit-breaker-hsb6c-dc-2-poles-dc500v-d80a-d100a-d125a-photovoltaic-circuit-breaker-for-solar-pv-system-solar-panels-grid-system-35mm-din-rail-mounting) |
+| Terminal blocks, 16 mm², 3-conductor, 2 off | WAGO 2216-1301 (grey) and 2216-1304 (blue) | Join the battery cable to the breaker, and tap off the supply for the board | Amazon UK, [RS](https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758), [WAGO](https://www.wago.com/gb/d/2216-1301) |
+| End plates for the terminal blocks, 2 off | WAGO, orange, 1 mm | Insulate the open side of each block | Amazon UK, with the blocks |
+| Fuse holder and 2 A fuse | TE DL25/18.SF.CC.1, with a Multicomp Pro MP015690 Class CC fuse | Protects the thin feed to the DC-DC converter | Farnell, order codes 4576376 and 4692165 |
+| DC-DC converter, 48 V to 12 V | Mean Well DDR-15L-12 | Powers the board from the battery | Farnell, order code 3002988, [Rapid](https://www.rapidonline.com/mean-well-ddr-15l-12-converter-rail-mount-12v-dc-1-25a-15w-1-output-05-0283) |
+| Enclosure | 8-module IP65 DIN box, about 200 × 155 × 93 mm | | [Amazon UK](https://www.amazon.co.uk/dp/B0BGS7GZ2B) |
 | Conduit adaptors, 2 off | 25 mm corrugated conduit, M25 thread | The GivEnergy cable's conduit is 25 mm outside, 20 mm inside | |
-| RJ45 screw-terminal sockets, 2 off | | Comms without crimping | |
-| Cable, 16 mm² tri-rated, 1 m red and 1 m black | | The two links from the terminal blocks to the breaker | |
+| Cable, 16 mm² tri-rated, 1 m red and 1 m black | Superlec TRI16RD and TRI16BK | The two links from the terminal blocks to the breaker | [Superlec](https://www.superlecdirect.com/cables/tri-rated-cables/) |
 | Ferrules, 16 mm² | 12 mm pin for the breaker, 18 mm pin (E16-18) for the WAGOs | | |
-| Battery cable | GivEnergy GIV-PL, plug-to-lug | A new one, cut in two; see below | |
+| Battery cable | GivEnergy GIV-PL, plug-to-lug | A new one, cut in two; see below | [City Plumbing](https://www.cityplumbing.co.uk/p/givenergy-plug-to-lug-cable-for-2-6kwh-and-5-2kwh-batteries/p/128322) |
 
-<!-- TODO(Jon): add the shops you bought from (Amazon, Farnell and so on) in the last column. I only found the links above. -->
+In autumn 2026 the parts for the box cost me about £125, and the GivEnergy cable was another £66. The fuse holder is a Class CC one, so it takes only Class CC fuses.
 
 The 144 mm of rail in an 8-module box takes all of it, with 138 mm used:
 
@@ -80,7 +80,7 @@ Not every GivEnergy battery is on one. Some are on a plug-to-plug cable, which h
 My GivEnergy battery was already on a plug-to-lug cable. I bought a second one to cut and left the first whole, so the old battery could go back as it was if the build came to a dead end. I cut the new cable in two and brought both halves into the box:
 
 - **The plug half** goes to the inverter. Its 16 mm² cores land on the breaker. Its signal cable is one screened twisted pair, white-brown on pin 6 (A+) and brown on pin 7 (B−). Check yours with a meter from the plug's pins before you trust the colours.
-- **The lug half** goes to the battery. Its 16 mm² cores land on the terminal blocks, and its lugs fit the Fogstar's M8 posts. Its signal cable isn't used: CAN goes to the battery on its own patch lead.
+- **The lug half** goes to the battery. Its 16 mm² cores land on the terminal blocks, and its lugs fit the Fogstar's M8 posts. Its signal cable isn't used: CAN goes to the battery on a separate lead.
 
 Before cutting, measure both runs with the battery and the box in their final places, and check pins 6 and 7 from end to end with a meter. Cut where the measurement says, which may not be the middle.
 
@@ -90,7 +90,7 @@ Before cutting, measure both runs with the battery and the box in their final pl
 
 **Supply for the board, 1.5 mm².** From the + WAGO's spare clamp to the fuse holder, from the fuse holder to the converter's +Vin, and from the − WAGO's spare clamp to −Vin. Then the converter's +Vo and −Vo to the board's VCC and GND.
 
-**Comms.** As in the minimum above.
+**Comms.** Cutting the cable leaves the signal pair in the plug half with bare ends. Strip them and wire them straight to the board's A+ and B−. For CAN I used the RJ45 lead that came with the Fogstar and cut one plug off. The plug that is left goes into the battery's inverter port, and the pin 4 and pin 5 cores at the cut end go to H and L.
 
 Keep the power and the signal wiring apart, and tie the signal pairs to something other than a 16 mm² core.
 
@@ -108,7 +108,7 @@ With the inverter's plug out and the breaker open:
 1. Check polarity with a meter from each lug to its terminal block and to the breaker, and check there is no continuity between + and −.
 2. Fit the lugs to the battery with the battery off.
 3. Fit the 2 A fuse and switch the battery on. Check for pack voltage across the terminal blocks and at the converter's input, and 12 V at the board, + on VCC.
-4. Plug the patch lead into the battery's inverter port. Battery-Emulator should show the pack's voltage, state of charge and all the cells.
+4. Plug the CAN lead into the battery's inverter port. Battery-Emulator should show the pack's voltage, state of charge and all the cells.
 5. Check the inverter side of the open breaker is dead.
 
 ### Switching on and off
