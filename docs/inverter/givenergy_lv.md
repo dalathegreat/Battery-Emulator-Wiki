@@ -4,7 +4,7 @@ title: "GivEnergy LV"
 
 GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485. The battery's BMS answers the inverter's Modbus polls. With this protocol, Battery-Emulator takes the BMS's place, so a third-party LV battery can stand in for a GivEnergy one.
 
-This integration provides a route for existing GivEnergy inverter owners to replace failed batteries, expand storage capacity and extend the useful life of their equipment without relying on the availability of proprietary GivEnergy batteries.
+GivEnergy went into administration in April 2026. This integration provides a route for existing GivEnergy inverter owners to replace failed batteries, expand storage capacity and extend the useful life of their equipment without relying on the availability of proprietary GivEnergy batteries.
 
 !!! warning "Don't start a battery calibration"
     Don't start a GivEnergy battery calibration from the app, the portal or Home Assistant. During a calibration the inverter ignores the current limits that Battery-Emulator sends. It isn't needed, because the battery's own BMS works out the state of charge. See [Battery calibration](#battery-calibration).
