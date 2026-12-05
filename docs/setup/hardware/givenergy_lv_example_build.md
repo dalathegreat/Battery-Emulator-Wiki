@@ -8,7 +8,7 @@ The protocol, settings and pin-outs are on the [GivEnergy LV](../../inverter/giv
 
 ## The minimum
 
-!!! warning ""
+!!! warning "Communications only"
     The minimum configuration describes the communications hardware only. Appropriate DC overcurrent protection, isolation, protective earthing and battery cabling are still required.
 
 ![The minimum wiring](../../images/givenergy-lv-01.png)
