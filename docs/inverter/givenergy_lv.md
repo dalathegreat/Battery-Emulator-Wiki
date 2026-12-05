@@ -6,6 +6,9 @@ GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485
 
 ![A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left](../images/givenergy-lv-03.jpg){ width="500" height="607" }
 
+!!! warning "Don't start a battery calibration"
+    Don't start a GivEnergy battery calibration from the app, the portal or Home Assistant. During a calibration the inverter ignores the current limits that Battery-Emulator sends. It isn't needed, because the battery's own BMS works out the state of charge. See [Battery calibration](#battery-calibration).
+
 ## Compatible inverters
 
 | Inverter | Firmware | State |
@@ -120,7 +123,7 @@ You don't need "Charge power tapering based on SOC" or "Ramp up charge limits gr
 
 ## Battery calibration
 
-Don't start a battery calibration from the GivEnergy app or from Home Assistant. It isn't needed, because the state of charge comes from the battery's own BMS.
+Don't start a battery calibration from the GivEnergy app, the GivEnergy portal or Home Assistant. It isn't needed, because the state of charge comes from the battery's own BMS.
 
 During a calibration the inverter ignores the battery's current limits. It discharges until the battery reports "empty" and then charges until it reports "full", and nothing on the inverter times it out. Battery-Emulator raises "empty" when the battery stops discharge, which ends the first stage. It raises "full" only for an over-voltage, so the charge stage carries on after the battery has asked for zero, until the pack reaches your target charge voltage. To cancel a calibration, write 0 to the inverter's battery calibration register (holding register 29).
 
