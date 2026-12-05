@@ -5769,7 +5769,7 @@
 </tr>
 </tbody>
 </table>
-<p>The board is about £25 from a UK seller, and it may be all you need to buy. A plug-to-lug cable, if you don't have one, is about £66. The <a href="#parts">parts list</a> below has links for both.</p>
+<p>The board is about £25 from Amazon UK or about £19 from AliExpress, and it may be all you need to buy. A plug-to-lug cable, if you don't have one, is about £66. The <a href="#parts">parts list</a> below has links for both.</p>
 <ol>
 <li>Flash Battery-Emulator onto the board over USB and join it to your Wi-Fi.</li>
 <li>Set the termination jumpers inside the board's case: CAN on, RS485 off.</li>
@@ -5786,6 +5786,7 @@
 <p><img alt="The finished box on the wall, with the lid closed" height="450" src="../../../images/givenergy-lv-05.jpg" width="500" /></p>
 <p><img alt="The DIN box: layout and cables" src="../../../images/givenergy-lv-02.png" /></p>
 <p><img alt="Inside the box, part-wired. From the left: the DC breaker, the two power terminals, the fuse holder, the DC-DC converter and the Waveshare" height="513" src="../../../images/givenergy-lv-06.jpg" width="700" /></p>
+<p><img alt="Inside the finished box on the wall, with the system running. Both halves of the GivEnergy cable come in at the bottom" height="525" src="../../../images/givenergy-lv-11.jpg" width="700" /></p>
 <h3 id="parts">Parts<a class="headerlink" href="#parts" title="Permanent link">~</a></h3>
 <p>Every part is given by its maker's number, so the list still works if a shop link goes dead.</p>
 <table>
@@ -5802,19 +5803,19 @@
 <td>ESP32 board</td>
 <td>Waveshare ESP32-S3-RS485-CAN</td>
 <td>Runs Battery-Emulator</td>
-<td><a href="https://www.amazon.co.uk/dp/B0FMYL5SZX">Amazon UK</a>, <a href="https://www.waveshare.com/esp32-s3-rs485-can.htm">Waveshare</a></td>
+<td><a href="https://www.amazon.co.uk/dp/B0FMYL5SZX">Amazon UK</a>, <a href="https://www.aliexpress.com/item/1005009787046655.html">AliExpress</a>, <a href="https://www.waveshare.com/esp32-s3-rs485-can.htm">Waveshare</a></td>
 </tr>
 <tr>
 <td>DC breaker, 2-pole, 100 A, non-polarised</td>
-<td>Heschen HSB6C-DC D100</td>
-<td>Isolates the inverter from the battery. The current flows both ways, so it must not be a polarised one</td>
-<td><a href="https://www.amazon.co.uk/dp/B0BFKWVRBF">Amazon UK</a>, <a href="https://heschen.com/products/heschen-dc-miniature-circuit-breaker-hsb6c-dc-2-poles-dc500v-d80a-d100a-d125a-photovoltaic-circuit-breaker-for-solar-pv-system-solar-panels-grid-system-35mm-din-rail-mounting">Heschen</a></td>
+<td>Heschen HSB6C-DC D100, the 10 kA one</td>
+<td>Isolates the inverter from the battery. The current flows both ways, so it must not be a polarised one. Heschen's own site lists a polarised 4.5 kA breaker under the same model number, so check the listing says non-polarised</td>
+<td><a href="https://www.amazon.co.uk/dp/B0BFKWVRBF">Amazon UK</a></td>
 </tr>
 <tr>
 <td>Terminal blocks, 16 mm², 3-conductor, 2 off</td>
 <td>WAGO 2216-1301 (grey) and 2216-1304 (blue)</td>
 <td>Join the battery cable to the breaker, and tap off the supply for the board</td>
-<td>Amazon UK, <a href="https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758">RS</a>, <a href="https://www.wago.com/gb/d/2216-1301">WAGO</a></td>
+<td>Amazon UK, <a href="https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758">RS</a> (pack of 20), <a href="https://www.wago.com/gb/rail-mount-terminal-blocks/3-conductor-through-terminal-block/p/2216-1301">WAGO</a></td>
 </tr>
 <tr>
 <td>End plates for the terminal blocks, 2 off</td>
@@ -5826,13 +5827,13 @@
 <td>Fuse holder and 2 A fuse</td>
 <td>TE DL25/18.SF.CC.1, with a Multicomp Pro MP015690 Class CC fuse</td>
 <td>Protects the thin feed to the DC-DC converter</td>
-<td>Farnell, order codes 4576376 and 4692165</td>
+<td>Farnell: <a href="https://uk.farnell.com/te-connectivity/1snf100031r0000/cc-modular-fuse-holder-30a/dp/4576376">holder, 4576376</a> and <a href="https://uk.farnell.com/multicomp-pro/mp015690/fuse-fast-acting-2a-300vdc/dp/4692165">fuse, 4692165</a></td>
 </tr>
 <tr>
 <td>DC-DC converter, 48 V to 12 V</td>
 <td>Mean Well DDR-15L-12</td>
 <td>Powers the board from the battery</td>
-<td>Farnell, order code 3002988, <a href="https://www.rapidonline.com/mean-well-ddr-15l-12-converter-rail-mount-12v-dc-1-25a-15w-1-output-05-0283">Rapid</a></td>
+<td><a href="https://uk.farnell.com/mean-well/ddr-15l-12/dc-dc-converter-12v-1-25a/dp/3002988">Farnell, 3002988</a>, <a href="https://www.rapidonline.com/mean-well-ddr-15l-12-converter-rail-mount-12v-dc-1-25a-15w-1-output-05-0283">Rapid</a></td>
 </tr>
 <tr>
 <td>Enclosure</td>
@@ -5866,8 +5867,49 @@
 </tr>
 </tbody>
 </table>
-<p>In autumn 2026 the parts for the box cost me about £125 from the UK suppliers above, and the GivEnergy cable was another £66. Generic versions of most of the parts are half that or less on AliExpress. A DIN-rail isolated DC-DC converter with an 18 to 75 V input and a 12 V output, for example, is about £8 there, against about £19 for the Mean Well.</p>
-<p>The fuse holder is a Class CC one, so it takes only Class CC fuses.</p>
+<p>In autumn 2026 the parts for the box cost me about £125 from the UK suppliers above, and the GivEnergy cable was another £66. With generic DIN-rail parts from AliExpress the box comes to about £80. In December 2026 the prices there were:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>AliExpress</th>
+<th>What I paid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2-pole 100 A DC breaker</td>
+<td>about £11</td>
+<td>£20</td>
+</tr>
+<tr>
+<td>DIN-rail isolated DC-DC converter, 18 to 75 V in, 12 V out</td>
+<td>about £8</td>
+<td>£19</td>
+</tr>
+<tr>
+<td>DIN-rail fuse holder for 10 × 38 mm fuses</td>
+<td>about £3</td>
+<td>£7</td>
+</tr>
+<tr>
+<td>16 mm² DIN-rail terminal blocks</td>
+<td>about £4 for five</td>
+<td>£5 each</td>
+</tr>
+<tr>
+<td>8-module IP65 box</td>
+<td>about £10</td>
+<td>£12</td>
+</tr>
+<tr>
+<td>The Waveshare board</td>
+<td>about £19</td>
+<td>£25</td>
+</tr>
+</tbody>
+</table>
+<p>The TE fuse holder is a Class CC one, so it takes only Class CC fuses.</p>
 <p>The 144 mm of rail in an 8-module box takes all of it, with 138 mm used:</p>
 <table>
 <thead>
@@ -5900,6 +5942,7 @@
 <li>The supply for the board is tapped on the battery side of the breaker, so the board stays up with the breaker open.</li>
 <li>The fuse holder sits next to the terminal blocks, so the unfused thin wire is a few centimetres long.</li>
 </ul>
+<p>A UKK80A or UKK125A distribution block in place of each WAGO would be cheaper: a UKK80A is about £2.50 on AliExpress, and it needs no end plate. I didn't have the room. A UKK80A is about 30 mm wide, against 13 mm for a WAGO and its plate, so the pair would take the rail to about 172 mm. A 12-module box would take them. On a UKK80A the input and two of the outputs take 16 mm², and the other four outputs take 2.5 to 6 mm², so the supply for the board would be in 2.5 mm².</p>
 <h3 id="the-givenergy-cable">The GivEnergy cable<a class="headerlink" href="#the-givenergy-cable" title="Permanent link">~</a></h3>
 <p>The build needs GivEnergy's plug-to-lug battery cable (GIV-PL). It is one run of two 16 mm² cores and a signal cable inside corrugated conduit. At the inverter it has a single plug that carries the power and the RS485 together. At the battery it has two M8 lugs and an RJ45 plug. So the inverter's RS485 only comes out through this cable.</p>
 <p>Not every GivEnergy battery is on one. Some are on a plug-to-plug cable, which has the same kind of plug at both ends and no RJ45. If yours is, buy a plug-to-lug cable. The <a href="../../../inverter/givenergy_lv/#inverter-side-rs485">GivEnergy LV</a> page has more on the two kinds.</p>
