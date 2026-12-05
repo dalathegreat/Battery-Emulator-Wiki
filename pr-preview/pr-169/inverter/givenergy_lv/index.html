@@ -5827,6 +5827,10 @@
 
 <p>GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485. The battery's BMS answers the inverter's Modbus polls. With this protocol, Battery-Emulator takes the BMS's place, so a third-party LV battery can stand in for a GivEnergy one.</p>
 <p><img alt="A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left" height="607" src="../../images/givenergy-lv-03.jpg" width="500" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Don't start a battery calibration</p>
+<p>Don't start a GivEnergy battery calibration from the app, the portal or Home Assistant. During a calibration the inverter ignores the current limits that Battery-Emulator sends. It isn't needed, because the battery's own BMS works out the state of charge. See <a href="#battery-calibration">Battery calibration</a>.</p>
+</div>
 <h2 id="compatible-inverters">Compatible inverters<a class="headerlink" href="#compatible-inverters" title="Permanent link">~</a></h2>
 <table>
 <thead>
@@ -6000,7 +6004,7 @@
 <li><strong>Home Assistant with GivTCP:</strong> restart GivTCP after the capacity that Battery-Emulator reports changes a lot, for example on first fit or after changing the SoC window. GivTCP discards battery data that jumps too far and keeps showing the old values until it is restarted.</li>
 </ul>
 <h2 id="battery-calibration">Battery calibration<a class="headerlink" href="#battery-calibration" title="Permanent link">~</a></h2>
-<p>Don't start a battery calibration from the GivEnergy app or from Home Assistant. It isn't needed, because the state of charge comes from the battery's own BMS.</p>
+<p>Don't start a battery calibration from the GivEnergy app, the GivEnergy portal or Home Assistant. It isn't needed, because the state of charge comes from the battery's own BMS.</p>
 <p>During a calibration the inverter ignores the battery's current limits. It discharges until the battery reports "empty" and then charges until it reports "full", and nothing on the inverter times it out. Battery-Emulator raises "empty" when the battery stops discharge, which ends the first stage. It raises "full" only for an over-voltage, so the charge stage carries on after the battery has asked for zero, until the pack reaches your target charge voltage. To cancel a calibration, write 0 to the inverter's battery calibration register (holding register 29).</p>
 <h2 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">~</a></h2>
 <ul>
