@@ -10,12 +10,10 @@ GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485
 
 | Inverter | Firmware | State |
 |---|---|---|
-| GivEnergy Gen 3 hybrid | 316 | ✅ running since November 2026 with a Fogstar 32 kWh battery over Growatt LV CAN |
-| GivEnergy Gen 3 hybrid, 3.6 kW | 316 | ✅ running since November 2026 with a Fogstar ECO 16.1 kWh battery over Growatt LV CAN |
-| GivEnergy Gen 3 hybrid | DSP 319, ARM 319 | untested |
+| GivEnergy Gen 3 hybrid | D0.316-A0.316 | ✅ running since November 2026 with a Fogstar 32 kWh battery over Growatt LV CAN |
+| GivEnergy Gen 3 hybrid, 3.6 kW | D0.316-A0.316 | ✅ running since November 2026 with a Fogstar ECO 16.1 kWh battery over Growatt LV CAN |
+| GivEnergy Gen 3 hybrid | D0.319-A0.319 | untested |
 | Other GivEnergy LV inverters, Gen 1 and Gen 2 included | | untested |
-
-<!-- TODO(Jon): confirm the firmware on both inverters. -->
 
 Please add your inverter and firmware if you try it.
 
@@ -47,11 +45,13 @@ That cable comes in two kinds:
 - **Plug-to-lug (GIV-PL):** two lugs and an RJ45 plug at the battery end. The RJ45 carries the RS485. This is the cable you need.
 - **Plug-to-plug:** the same kind of plug at both ends, for GivEnergy batteries that have a socket. It has no RJ45, and its plug won't fit another maker's battery.
 
+![The two kinds of GivEnergy battery cable. The plug-to-lug cable ends in two lugs and an RJ45 plug, and the plug-to-plug cable has the same plug at both ends](../images/givenergy-lv-10.png)
+
 If yours is plug-to-plug, buy a plug-to-lug cable. Cutting the battery-end plug off would also free the cores, but buying one leaves the original whole, so the GivEnergy battery can go back as it was.
 
 ![A plug-to-lug cable laid out, here with a DC isolator fitted in line. The inverter's plug is on the left, and the two lugs and the thin signal lead are on the right](../images/givenergy-lv-07.jpg){ width="600" height="452" }
 
-![The battery end of that cable: two lugs and the signal lead. On this cable the signal lead ends in two bare cores](../images/givenergy-lv-09.jpg){ width="400" height="261" }
+![The battery end of that cable: two lugs and the signal lead. This cable's RJ45 plug has been cut off, which leaves the signal lead's two cores bare](../images/givenergy-lv-09.jpg){ width="400" height="261" }
 
 Only two of the RJ45's cores are used:
 
