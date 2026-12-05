@@ -4,10 +4,10 @@ title: "GivEnergy LV"
 
 GivEnergy's low-voltage (48 V) hybrid inverters talk to their battery over RS485. The battery's BMS answers the inverter's Modbus polls. With this protocol, Battery-Emulator takes the BMS's place, so a third-party LV battery can stand in for a GivEnergy one.
 
-![A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left](../images/givenergy-lv-03.jpg){ width="500" height="607" }
-
 !!! warning "Don't start a battery calibration"
     Don't start a GivEnergy battery calibration from the app, the portal or Home Assistant. During a calibration the inverter ignores the current limits that Battery-Emulator sends. It isn't needed, because the battery's own BMS works out the state of charge. See [Battery calibration](#battery-calibration).
+
+![A GivEnergy Gen 3 hybrid inverter with a Fogstar ECO battery below it. Battery-Emulator is in the grey box on the left](../images/givenergy-lv-03.jpg){ width="500" height="607" }
 
 ## Compatible inverters
 
@@ -27,7 +27,7 @@ Please add your inverter and firmware if you try it.
 - GivEnergy's plug-to-lug battery cable, the kind with two lugs and an RJ45 plug at the battery end. If your GivEnergy battery's cable has a plug at both ends, you need to buy a plug-to-lug one. See [Inverter side: RS485](#inverter-side-rs485).
 - A USB-C supply for the board, and four signal wires.
 
-That is the whole of it. The cable's lugs go onto the new battery, so the power runs straight from the battery to the inverter as it did before. The [example build](../setup/hardware/givenergy_lv_example_build.md) shows this minimum, and then a DIN-rail box that also carries the battery current through a breaker.
+That is the whole of the communications hardware. Appropriate DC overcurrent protection, isolation, protective earthing and battery cabling are still required. The cable's lugs go onto the new battery, so the power runs straight from the battery to the inverter as it did before. The [example build](../setup/hardware/givenergy_lv_example_build.md) shows this minimum, and then a DIN-rail box that also carries the battery current through a breaker.
 
 ## Which protocol to use
 
