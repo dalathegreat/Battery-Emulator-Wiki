@@ -41,6 +41,8 @@ I wanted three things the minimum doesn't give: a DC breaker between the battery
 
 ![Inside the box, part-wired. From the left: the DC breaker, the two power terminals, the fuse holder, the DC-DC converter and the Waveshare](../../images/givenergy-lv-06.jpg){ width="700" height="513" }
 
+![Inside the finished box on the wall, with the system running. Both halves of the GivEnergy cable come in at the bottom](../../images/givenergy-lv-11.jpg){ width="700" height="525" }
+
 ### Parts
 
 Every part is given by its maker's number, so the list still works if a shop link goes dead.
