@@ -250,7 +250,7 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
 
 ### `contactor_control`
 
-[Contactor control](contactor_control_via_gpio_pins.md) outputs for the first battery.
+[Contactor control](contactor_control_via_gpio_pins.md) outputs for the (primary) battery.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -317,7 +317,7 @@ Contactor output for the [third battery](battery_3x.md).
 
 ### `bms_power`
 
-Switches the 12 V supply of the battery's BMS, for the [periodic BMS reset](../hardware/periodic_bms_reset.md).
+Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](../hardware/periodic_bms_reset.md).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
