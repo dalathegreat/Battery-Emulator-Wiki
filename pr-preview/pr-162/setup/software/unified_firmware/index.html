@@ -4920,23 +4920,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="mcp2518fd">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#the-interface-key" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The interface key
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
         
           <li class="md-nav__item">
@@ -6275,23 +6258,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="mcp2518fd">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#the-interface-key" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The interface key
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
         
           <li class="md-nav__item">
@@ -7535,14 +7501,10 @@
 </span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><code>freq_hz</code> is left out, so the frequency is detected. To set it, add for example <code>"freq_hz": 40000000</code>.</p>
-<h4 id="the-interface-key">The interface key<a class="headerlink" href="#the-interface-key" title="Permanent link">~</a></h4>
-<p>The firmware has two CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. <code>interface</code> says which of the two a controller is:</p>
-<ul>
-<li><code>bus</code> cannot tell them apart: it says which SPI lines a chip is wired to, and both controllers may sit on one bus - the BECom's do, told apart by their chip selects.</li>
-<li>The settings stay with the same controller when the ports of the file are reordered, or one of them is disabled, which counting the ports in file order would not do. Swapping the numbers of two controllers moves whatever used them to the other chip, so check the interface settings after doing that.</li>
-<li>A board with a single controller can leave it out, as interface 1.</li>
-</ul>
-<p>There are two because the firmware has two drivers for these controllers, added for the BECom's two CAN FD channels. Each interface can be taken by one enabled port at a time. The MCP2515 has a single driver, and so a single interface, which is why <code>mcp2515</code> has no such key.</p>
+<div class="admonition note">
+<p class="admonition-title">The interface key</p>
+<p>The firmware has two CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. <code>interface</code> says which of the two a controller is: which SPI lines a chip is wired to, and both controllers may sit on one bus - the BECom's do, told apart by their chip selects. A board with a single controller can leave it out, as interface 1. The MCP2515 has a single driver, and so a single interface, which is why <code>mcp2515</code> has no such key.</p>
+</div>
 <h3 id="rs485"><code>rs485</code><a class="headerlink" href="#rs485" title="Permanent link">~</a></h3>
 <p>RS485 transceiver, for Modbus and RS485 batteries and inverters.</p>
 <table>
