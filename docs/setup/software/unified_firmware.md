@@ -472,7 +472,7 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `interface` | 1, 2 | required | Which of the two CAN FD interfaces it is. |
+| `interface` | 1, 2 | 1 | Which of the firmware's two CAN FD interfaces it is. See [below](#the-interface-key). |
 | `bus` | bus id | required | The `spi` port it sits on, which both interfaces and an MCP2515 may share. |
 | `gpio.cs` | IO | required | Chip select. |
 | `gpio.int` | IO | required | Interrupt. |
@@ -495,6 +495,16 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 ```
 
 `freq_hz` is left out, so the frequency is detected. To set it, add for example `"freq_hz": 40000000`.
+
+#### The interface key
+
+The firmware has two CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. `interface` says which of the two a controller is:
+
+- `bus` cannot tell them apart: it says which SPI lines a chip is wired to, and both controllers may sit on one bus - the BECom's do, told apart by their chip selects.
+- The settings stay with the same controller when the ports of the file are reordered, or one of them is disabled, which counting the ports in file order would not do. Swapping the numbers of two controllers moves whatever used them to the other chip, so check the interface settings after doing that.
+- A board with a single controller can leave it out, as interface 1.
+
+There are two because the firmware has two drivers for these controllers, added for the BECom's two CAN FD channels. Each interface can be taken by one enabled port at a time. The MCP2515 has a single driver, and so a single interface, which is why `mcp2515` has no such key.
 
 ### `rs485`
 
