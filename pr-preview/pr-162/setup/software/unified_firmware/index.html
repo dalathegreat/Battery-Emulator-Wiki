@@ -8066,13 +8066,13 @@
 <ul>
 <li><strong>The board's name</strong>, followed by its pin layout when the file gives one - for example <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em> - with the revision and notes from the file below it.</li>
 <li>
-<p><strong>Every port the file describes</strong>, in file order, with the pins each one claims and its status:</p>
+<p><strong>Every port type the firmware supports</strong>, under <strong>Ports</strong>. First the ports the file describes, in file order, with the pins each one claims and its status:</p>
 <ul>
 <li><strong>active</strong> - enabled and applied;</li>
 <li><strong>not enabled</strong> - described in the file but switched off, so its pins stay free for other ports;</li>
 <li><strong>invalid</strong> - enabled but rejected, so nothing of it was applied. The reason is listed under the table.</li>
 </ul>
-<p>For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them.
+<p>For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them. Then come the port types the file does not mention, by type alone, as <strong>not configured</strong> - in minimal mode, all of them. The help button next to <strong>Ports</strong> links to the <a href="#port-reference">Port reference</a>.
 - <strong>Validation</strong>: every problem found in the file, each marked <em>Error</em> or <em>Warning</em>, naming the port and the pin. See <a href="#validation">Validation</a>.
 - <strong>Upload a configuration</strong>: choose a file, up to 16 KB, and press <strong>Upload and reboot</strong>. The file is checked before anything is written. A file that cannot be used at all - not valid JSON, or written for another format version or chip - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as <code>/board.json.bak</code>, and the board reboots with it. A port with an error is not used; the Validation card lists why.
 - <strong>Backup</strong>: a download link for every configuration file on the board. <code>/board.json</code> on the board's address also serves the active file directly.</p>
