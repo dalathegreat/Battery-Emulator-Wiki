@@ -4924,6 +4924,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Which batteries are compatible?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batteries-that-can-close-their-own-contactors-over-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batteries that can close their own contactors over CAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batteries-that-need-gpio-contactor-control-on-a-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batteries that need GPIO contactor control on a node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5845,6 +5873,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Which batteries are compatible?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batteries-that-can-close-their-own-contactors-over-can" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batteries that can close their own contactors over CAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#batteries-that-need-gpio-contactor-control-on-a-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batteries that need GPIO contactor control on a node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6203,46 +6259,134 @@
 <hr />
 <h2 id="which-batteries-are-compatible">Which batteries are compatible?<a class="headerlink" href="#which-batteries-are-compatible" title="Permanent link">~</a></h2>
 <p>A node runs the normal integration for its battery. All nodes must use the <strong>same battery type</strong>, and the controller blocks a node that reports a different one.</p>
-<p>The controller decides when each pack closes onto the shared DC link, so every pack on a node must actually follow that decision <strong>and</strong> report back when its contactors are closed. That is the case when either:</p>
+<p>The controller decides when each pack closes onto the shared DC link, so every pack on a node must actually follow that decision <strong>and</strong> report back when its contactors are closed. There are two ways to do that:</p>
 <ul>
-<li>the pack uses <a href="../contactor_control_via_gpio_pins/">GPIO contactor control</a>, which works with any battery type, or</li>
-<li>the battery integration closes its contactors over CAN only on command and reports the contactor state. Today these integrations do:</li>
+<li><strong>GPIO:</strong> the pack uses <a href="../contactor_control_via_gpio_pins/">GPIO contactor control</a>. The emulator switches external contactors and knows their state itself. This works with <strong>every</strong> battery type.</li>
+<li><strong>CAN:</strong> the battery integration closes the pack's own contactors over CAN only while the controller allows it, opens them when it no longer does, and reports their state back. Only the integrations in the first table below do this.</li>
 </ul>
+<p>If a pack on a node qualifies for neither, the node raises <code>EVENT_NODE_CONTACTOR_UNSUPPORTED</code> and the controller never allows it to close. Use GPIO contactor control for that pack instead.</p>
+<h3 id="batteries-that-can-close-their-own-contactors-over-can">Batteries that can close their own contactors over CAN<a class="headerlink" href="#batteries-that-can-close-their-own-contactors-over-can" title="Permanent link">~</a></h3>
+<p>The contactor state is taken either from the <strong>BMS</strong> (the pack reports whether its contactors are closed) or from the <strong>command</strong> (the pack gives no trusted feedback, so the node reports what it last told the pack to do). A BMS state is the safer of the two: with a command state, the controller believes a pack is connected as soon as the close command has been sent.</p>
 <table>
 <thead>
 <tr>
 <th>Battery</th>
-<th>Contactor state reported from</th>
-<th>Status</th>
+<th>Contactor state from</th>
+<th>Double/Triple on a node</th>
+<th>Tested as a node</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="../../../battery/bmw_i3/">BMW i3</a></td>
-<td>The BMS (DC switch status)</td>
+<td>BMS</td>
+<td>Double</td>
 <td>✅ Confirmed working, including offline balancing (see below)</td>
 </tr>
 <tr>
-<td><a href="../../../battery/tesla_model_3_y/">Tesla Model 3/Y</a> and <a href="../../../battery/tesla_model_s_x_2021/">Tesla Model S/X</a></td>
-<td>The BMS (<code>BMS_contactorState</code>)</td>
-<td>Supported, not yet tested as a node</td>
+<td><a href="../../../battery/relion_lv/">Relion LV</a></td>
+<td>Command</td>
+<td>Double, Triple</td>
+<td>✅ Confirmed working (7 nodes)</td>
+</tr>
+<tr>
+<td><a href="../../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/">BYD Atto 3/Seal/Dolphin</a></td>
+<td>BMS</td>
+<td>Double</td>
+<td>Not yet tested</td>
+</tr>
+<tr>
+<td><a href="../../../battery/hyundai_e_gmp_platform_58_2_77_4_kwh/">Kia/Hyundai E-GMP</a></td>
+<td>BMS</td>
+<td>–</td>
+<td>Not yet tested</td>
+</tr>
+<tr>
+<td><a href="../../../battery/mg_hs_phev/">MG Gen1 (HS/ZS/MG5/Marvel R)</a></td>
+<td>BMS</td>
+<td>Double</td>
+<td>Not yet tested</td>
+</tr>
+<tr>
+<td><a href="../../../battery/rivian_r1t/">Rivian R1T</a></td>
+<td>BMS</td>
+<td>–</td>
+<td>Not yet tested</td>
 </tr>
 <tr>
 <td><a href="../../../battery/stellantis_pro_one/">Stellantis Pro One</a></td>
-<td>The BMS (contactor status)</td>
-<td>Supported, not yet tested as a node</td>
+<td>BMS</td>
+<td>–</td>
+<td>Not yet tested</td>
 </tr>
 <tr>
-<td><a href="../../../battery/relion_lv/">Relion LV</a></td>
-<td>The last command sent (the pack has no contactor feedback)</td>
-<td>Supported, being tested</td>
+<td><a href="../../../battery/tesla_model_3_y/">Tesla Model 3/Y</a> and <a href="../../../battery/tesla_model_s_x_2021/">Tesla Model S/X 2021+</a></td>
+<td>BMS</td>
+<td>Double</td>
+<td>Not yet tested</td>
+</tr>
+<tr>
+<td><a href="../../../battery/vw_meb/">VW MEB</a> and <a href="../../../battery/vw_mqb/">VW MQB Evo 2024+</a></td>
+<td>BMS</td>
+<td>–</td>
+<td>Not yet tested</td>
+</tr>
+<tr>
+<td><a href="../../../battery/wip/fisker_ocean/">Fisker Ocean</a></td>
+<td>Command</td>
+<td>–</td>
+<td>Not yet tested</td>
+</tr>
+<tr>
+<td><a href="../../../battery/kia_niro_hyundai_kona/">Kia/Hyundai 64/40 kWh</a></td>
+<td>Command</td>
+<td>Double</td>
+<td>Not yet tested</td>
+</tr>
+<tr>
+<td><a href="../../../battery/tesla_model_s_x_2012_2020/">Tesla Model S/X 2012-2020</a></td>
+<td>Command</td>
+<td>–</td>
+<td>Not yet tested</td>
 </tr>
 </tbody>
 </table>
-<p>The separate <a href="../../../battery/tesla_model_s_x_2012_2020/">Tesla Model S/X 2012-2020</a> integration is not on the list. More integrations can be added once they report their contactor state.</p>
-<p>If a pack on a node does not qualify, the node raises <code>EVENT_NODE_CONTACTOR_UNSUPPORTED</code> and the controller never allows it to close. Use GPIO contactor control for that pack instead.</p>
-<p>A node can also run Double or Triple Battery, if its battery type supports it (see <a href="#double-and-triple-battery-on-a-node">Double and Triple Battery on a node</a>). The rule above then applies to each of its packs.</p>
-<p>If you run a battery type successfully, please update this table.</p>
+<p><strong>Double/Triple on a node</strong> only shows what the battery type already supports as <a href="../battery_2x/">Double</a> or <a href="../battery_3x/">Triple</a> Battery on a single emulator. On a node, pack 2 and 3 close only after pack 1 has closed and their voltage is within 1.5 V of pack 1. Once closed, they stay closed while the controller allows it, even if the voltages drift apart.</p>
+<p>A pack whose battery CAN goes silent is reported as open.</p>
+<div class="admonition warning">
+<p class="admonition-title">Not yet tested as a node</p>
+<p>These integrations follow the controller's close/open decision in the code, but nobody has reported running them as a node yet. Start with one node at low power, watch the first time a second node joins an already live DC link, and fuse every pack separately. Please report success or failure on <a href="https://github.com/dalathegreat/Battery-Emulator/pull/2464">the Inter-Unit pull request</a>, and update this table.</p>
+</div>
+<h3 id="batteries-that-need-gpio-contactor-control-on-a-node">Batteries that need GPIO contactor control on a node<a class="headerlink" href="#batteries-that-need-gpio-contactor-control-on-a-node" title="Permanent link">~</a></h3>
+<p>All other integrations need <a href="../contactor_control_via_gpio_pins/">GPIO contactor control</a> on a node. Many of them do close the pack's contactors over CAN, but on their own as soon as the pack is awake, not on the emulator's command, so the controller cannot decide when the pack joins. These integrations follow the command partly, but not well enough:</p>
+<ul>
+<li><strong>Pylon / Dyness compatible battery:</strong> withdrawing permission only stops charge and discharge, it does not open the contactor.</li>
+<li><strong>MG 5 battery:</strong> does not report whether its contactors are closed. Use "MG Gen1 (HS/ZS/MG5/MarvelR)" instead, which is in the table above.</li>
+<li><strong>BMW iX/i4-7 and BMW PHEV:</strong> they do not report whether their contactors are closed, and the Close Contactors button on their web page closes the pack even when the controller has not allowed it. The BMW PHEV close sequence is also not yet fully worked out.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Battery</th>
+<th>Double/Triple on a node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nissan LEAF, CMFA platform (Dacia Spring), Stellantis ECMP</td>
+<td>Double, Triple</td>
+</tr>
+<tr>
+<td>BMW iX/i4-7, Chevrolet Bolt/Opel Ampera-e, Kia 64 kWh FD, Pylon / Dyness, Renault Zoe Gen1, Renault Zoe Gen2, Santa Fe PHEV, Stellantis CMP Smart Car, Stellantis ECMPv2/STLA</td>
+<td>Double</td>
+</tr>
+<tr>
+<td>All other battery types and BMSes</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>A node can run Double or Triple Battery only if its battery type supports it (see <a href="#double-and-triple-battery-on-a-node">Double and Triple Battery on a node</a>). The rules above then apply to each of its packs.</p>
 <hr />
 <h2 id="taking-it-into-use">Taking it into use<a class="headerlink" href="#taking-it-into-use" title="Permanent link">~</a></h2>
 <div class="admonition warning">
