@@ -6502,7 +6502,7 @@
 
 
 <h1 id="unified-firmware">Unified firmware<a class="headerlink" href="#unified-firmware" title="Permanent link">~</a></h1>
-<p>The Unified firmware is one firmware binary for every ESP32-S3 board. Instead of a separate build per board, with the board's wiring compiled in, it reads the wiring from a small <strong>board configuration file</strong> stored on the board itself. The file describes the board's hardware abstraction layer (HAL): which GPIO drives which contactor, where the CAN and RS485 transceivers are, whether there is a status LED, a display, an SD card, and so on.</p>
+<p>The Unified firmware is one firmware binary for every ESP32-S3 board. Instead of a separate build per board, with the board's wiring compiled in, it reads the wiring from a small <strong>board configuration file</strong> stored on the board itself. The file describes the board's hardware abstraction layer (HAL): which IO drives which contactor, where the CAN and RS485 transceivers are, whether there is a status LED, a display, an SD card, and so on.</p>
 <p>Because the description lives in a file rather than in the firmware:</p>
 <ul>
 <li>the same binary runs on every <a href="#compatible-boards">compatible board</a>, and on any other ESP32-S3 board once someone writes a file for it;</li>
@@ -6578,7 +6578,7 @@
 </tr>
 </tbody>
 </table>
-<p>A board can have more than one file, one for each way it is wired - its pin layout. The installer and the <a href="#the-hardware-configuration-page">Hardware configuration page</a> show each file by the board's name followed by the pin layout, such as <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em>. The <em>Default</em> layouts match the board's board-specific firmware, one for each choice of its GPIO option setting where it has one, named after that choice; see <a href="#updating-over-the-air">Updating over the air</a>.</p>
+<p>A board can have more than one file, one for each way it is wired - its pin layout. The installer and the <a href="#the-hardware-configuration-page">Hardware configuration page</a> show each file by the board's name followed by the pin layout, such as <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em>. The <em>Default</em> layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see <a href="#updating-over-the-air">Updating over the air</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">T-2CAN and T-2CAN FD</p>
 <p>The T-2CAN and T-2CAN FD files describe different hardware, not a choice: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the <a href="../webserver_guide/#events">Events page</a> reports a CAN-MCP add-on or CAN-FD initialization failure.</p>
@@ -6604,7 +6604,7 @@
 <p>Flash the <code>UnifiedESP32-S3.factory.bin</code> image as described under <a href="../software_installation/#manual-installation-via-terminal">Manual installation</a>. This writes the firmware only, and the <code>-e</code> option used there erases the board first, so it starts in <a href="#minimal-mode">minimal mode</a>. Upload your board's configuration file on the <a href="#the-hardware-configuration-page">Hardware configuration page</a>, and the board reboots with all its hardware in use.</p>
 <h3 id="updating-over-the-air">Updating over the air<a class="headerlink" href="#updating-over-the-air" title="Permanent link">~</a></h3>
 <p>On an ESP32-S3 board already running Battery-Emulator, install <code>UnifiedESP32-S3.ota.bin</code> through an <a href="../ota_update/">OTA update</a>. All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.</p>
-<p>For such a board, upload the file of its <a href="#compatible-boards">compatible board</a> whose pin layout starts with <em>Default</em>. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has a GPIO option setting, take the file for the choice it was set to:</p>
+<p>For such a board, upload the file of its <a href="#compatible-boards">compatible board</a> whose pin layout starts with <em>Default</em>. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has an IO option setting, take the file for the choice it was set to:</p>
 <table>
 <thead>
 <tr>
@@ -6659,7 +6659,7 @@
 <tbody>
 <tr>
 <td>LilyGo T-2CAN, T-2CAN FD</td>
-<td>Whatever the layout puts on GPIO1: battery wake-up, the display or the equipment stop</td>
+<td>Whatever the layout puts on IO1: battery wake-up, the display or the equipment stop</td>
 <td>Current sensor input</td>
 </tr>
 <tr>
@@ -6770,7 +6770,7 @@
 <tr>
 <td><code>pin_layout</code></td>
 <td>no</td>
-<td>Which wiring of the board the file describes, for example <code>Triple battery</code>. Files matching a board-specific firmware read <code>Default</code>, followed by the name of its GPIO option in brackets where it has one, as in <code>Default (WUP1 / WUP2)</code>. Shown after the name, as in <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em>, so that files for the same board can be told apart. Up to 64 characters.</td>
+<td>Which wiring of the board the file describes, for example <code>Triple battery</code>. Files matching a board-specific firmware read <code>Default</code>, followed by the name of its IO option in brackets where it has one, as in <code>Default (WUP1 / WUP2)</code>. Shown after the name, as in <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em>, so that files for the same board can be told apart. Up to 64 characters.</td>
 </tr>
 <tr>
 <td><code>mcu</code></td>
@@ -6823,7 +6823,7 @@
 <tr>
 <td><code>gpio</code></td>
 <td>depends on type</td>
-<td>The pins, as <code>"role": GPIO number</code>. GPIO0-21 and GPIO26-48 exist on the ESP32-S3.</td>
+<td>The pins, as <code>"role": IO number</code>. IO0-21 and IO26-48 exist on the ESP32-S3.</td>
 </tr>
 </tbody>
 </table>
@@ -6849,7 +6849,7 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>LED data pin.</td>
 </tr>
@@ -6905,13 +6905,13 @@
 </tr>
 <tr>
 <td><code>gpio.sda</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Data line.</td>
 </tr>
 <tr>
 <td><code>gpio.scl</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Clock line.</td>
 </tr>
@@ -6926,7 +6926,7 @@
 <div class="language-json highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"i2c"</span><span class="p">,</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"i2c_1"</span><span class="p">,</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I2C (GPIO1/2)"</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I2C (IO1/2)"</span><span class="p">,</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">"freq_hz"</span><span class="p">:</span><span class="w"> </span><span class="mi">400000</span><span class="p">,</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">"gpio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -7024,19 +7024,19 @@
 <tbody>
 <tr>
 <td><code>gpio.positive</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Positive contactor.</td>
 </tr>
 <tr>
 <td><code>gpio.negative</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Negative contactor.</td>
 </tr>
 <tr>
 <td><code>gpio.precharge</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Precharge contactor.</td>
 </tr>
@@ -7074,7 +7074,7 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Contactor output.</td>
 </tr>
@@ -7110,7 +7110,7 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Contactor output.</td>
 </tr>
@@ -7146,7 +7146,7 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>BMS power output.</td>
 </tr>
@@ -7166,7 +7166,7 @@
 <td><code>reset_hold</code></td>
 <td><code>true</code>, <code>false</code></td>
 <td><code>false</code></td>
-<td>Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of GPIO0-21.</td>
+<td>Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21.</td>
 </tr>
 </tbody>
 </table>
@@ -7196,13 +7196,13 @@
 <tbody>
 <tr>
 <td><code>gpio.hia4v1</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>HIA4V1 precharge module control.</td>
 </tr>
 <tr>
 <td><code>gpio.inverter_disconnect</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Inverter disconnect contactor.</td>
 </tr>
@@ -7232,13 +7232,13 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Enable input from the inverter.</td>
 </tr>
 <tr>
 <td><code>gpio.led</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Optional LED showing the enable state.</td>
 </tr>
@@ -7282,19 +7282,19 @@
 <tbody>
 <tr>
 <td><code>gpio.tx</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>To the transceiver's TX input.</td>
 </tr>
 <tr>
 <td><code>gpio.rx</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>From the transceiver's RX output.</td>
 </tr>
 <tr>
 <td><code>gpio.se</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Transceiver silent/standby control, driven low for normal operation.</td>
 </tr>
@@ -7338,19 +7338,19 @@
 </tr>
 <tr>
 <td><code>gpio.sck</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Clock.</td>
 </tr>
 <tr>
 <td><code>gpio.mosi</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Data from the ESP32-S3 to the devices (SDI on the MCP2518FD).</td>
 </tr>
 <tr>
 <td><code>gpio.miso</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Data from the devices to the ESP32-S3 (SDO on the MCP2518FD).</td>
 </tr>
@@ -7395,19 +7395,19 @@
 </tr>
 <tr>
 <td><code>gpio.cs</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Chip select.</td>
 </tr>
 <tr>
 <td><code>gpio.int</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Interrupt.</td>
 </tr>
 <tr>
 <td><code>gpio.rst</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Reset.</td>
 </tr>
@@ -7458,13 +7458,13 @@
 </tr>
 <tr>
 <td><code>gpio.cs</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Chip select.</td>
 </tr>
 <tr>
 <td><code>gpio.int</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Interrupt.</td>
 </tr>
@@ -7510,37 +7510,37 @@
 <tbody>
 <tr>
 <td><code>gpio.tx</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>To the transceiver's driver input.</td>
 </tr>
 <tr>
 <td><code>gpio.rx</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>From the transceiver's receiver output.</td>
 </tr>
 <tr>
 <td><code>gpio.de_re</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Direction pin of half-duplex transceivers with DE and /RE tied together.</td>
 </tr>
 <tr>
 <td><code>gpio.en</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Transceiver enable, where separate from the direction pin. Driven high.</td>
 </tr>
 <tr>
 <td><code>gpio.se</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Transceiver slope/standby control. Driven high.</td>
 </tr>
 <tr>
 <td><code>gpio.pin_5v_en</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Enables a 5 V supply the transceiver depends on. Driven high.</td>
 </tr>
@@ -7588,7 +7588,7 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Button input.</td>
 </tr>
@@ -7611,7 +7611,7 @@
 </span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="longpress_reset"><code>longpress_reset</code><a class="headerlink" href="#longpress_reset" title="Permanent link">~</a></h3>
-<p>The button for the <a href="../boot_button_functions/">long-press functions</a>, usually the BOOT button on GPIO0. Without this port, the firmware uses GPIO0 - unless another enabled port uses GPIO0.</p>
+<p>The button for the <a href="../boot_button_functions/">long-press functions</a>, usually the BOOT button on IO0. Without this port, the firmware uses IO0 - unless another enabled port uses IO0.</p>
 <table>
 <thead>
 <tr>
@@ -7624,7 +7624,7 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Button input; the button pulls it low.</td>
 </tr>
@@ -7660,13 +7660,13 @@
 <tbody>
 <tr>
 <td><code>gpio.wup1</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>First wake-up output.</td>
 </tr>
 <tr>
 <td><code>gpio.wup2</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>none</td>
 <td>Second wake-up output.</td>
 </tr>
@@ -7696,37 +7696,37 @@
 <tbody>
 <tr>
 <td><code>gpio.pin2</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>CHAdeMO pin 2.</td>
 </tr>
 <tr>
 <td><code>gpio.pin4</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>CHAdeMO pin 4.</td>
 </tr>
 <tr>
 <td><code>gpio.pin7</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>CHAdeMO pin 7.</td>
 </tr>
 <tr>
 <td><code>gpio.pin10</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>CHAdeMO pin 10.</td>
 </tr>
 <tr>
 <td><code>gpio.lock</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Connector lock.</td>
 </tr>
 <tr>
 <td><code>gpio.ct</code></td>
-<td>GPIO1-10</td>
+<td>IO1-10</td>
 <td>none</td>
 <td>Current transformer, an analog input.</td>
 </tr>
@@ -7760,7 +7760,7 @@
 <tbody>
 <tr>
 <td><code>gpio.pin</code></td>
-<td>GPIO1-10</td>
+<td>IO1-10</td>
 <td>required</td>
 <td>Sensor output.</td>
 </tr>
@@ -7795,7 +7795,7 @@
 </tr>
 <tr>
 <td><code>gpio.cs</code></td>
-<td>GPIO</td>
+<td>IO</td>
 <td>required</td>
 <td>Chip select.</td>
 </tr>
@@ -7825,7 +7825,7 @@
 <p>The first entry is the card's own bus, <code>spi_2</code>: the card cannot share <code>spi_1</code> with the CAN controllers.</p>
 <h2 id="working-with-ports">Working with ports<a class="headerlink" href="#working-with-ports" title="Permanent link">~</a></h2>
 <h3 id="enabled-and-disabled-ports">Enabled and disabled ports<a class="headerlink" href="#enabled-and-disabled-ports" title="Permanent link">~</a></h3>
-<p>A disabled port is still checked, but its pins are not claimed, so it may use the same pins as an enabled port. This is how one file describes several wirings: the T-2CAN files, for example, carry both an I2C port for a display and a battery wake-up port on GPIO1 and GPIO2, and you enable the one you have wired. At most one port of each type may be enabled - except <code>mcp2518fd</code>, which may be enabled once per <code>interface</code>, and the bus ports, which need a different <code>id</code> each. No enabled port of a type simply means the board does not have that feature.</p>
+<p>A disabled port is still checked, but its pins are not claimed, so it may use the same pins as an enabled port. This is how one file describes several wirings: the T-2CAN files, for example, carry both an I2C port for a display and a battery wake-up port on IO1 and IO2, and you enable the one you have wired. At most one port of each type may be enabled - except <code>mcp2518fd</code>, which may be enabled once per <code>interface</code>, and the bus ports, which need a different <code>id</code> each. No enabled port of a type simply means the board does not have that feature.</p>
 <p><code>enabled</code> describes what the board has, not what your installation uses. Whether a second battery is connected, which kind of switch is wired to the equipment stop, and which inverter protocol runs all stay settings in the web interface.</p>
 <h3 id="port-names">Port names<a class="headerlink" href="#port-names" title="Permanent link">~</a></h3>
 <p>For the ports that carry a communication interface - <code>nativecan</code>, <code>mcp2515</code>, <code>mcp2518fd</code> and <code>rs485</code> - the <code>name</code> is also what the battery, inverter, shunt and charger interface selectors on the Settings page show. A file naming its ports <code>CAN</code>, <code>CAN FD 1</code>, <code>CAN FD 2</code> and <code>RS485</code> offers exactly those four interfaces, and an interface with no port behind it never appears.</p>
@@ -7928,12 +7928,12 @@
 <td>none</td>
 </tr>
 <tr>
-<td><code>reset_hold</code> on a pin above GPIO21</td>
+<td><code>reset_hold</code> on a pin above IO21</td>
 <td>Cannot hold its level, so the hold is dropped and the port used</td>
 <td>warning</td>
 </tr>
 <tr>
-<td><code>chademo.ct</code>, <code>current_sensor_adc.pin</code> outside GPIO1-10</td>
+<td><code>chademo.ct</code>, <code>current_sensor_adc.pin</code> outside IO1-10</td>
 <td>Only the first ADC works while Wi-Fi is on</td>
 <td>error</td>
 </tr>
@@ -7964,7 +7964,7 @@
 </tr>
 </tbody>
 </table>
-<p>Strapping pin misuse warns rather than refuses, because shipping hardware does it: the BECom drives its precharge contactor from GPIO45, which works because of how its module is set up, but the firmware cannot check that. GPIO0 is the exception, because a board that cannot leave the bootloader cannot be recovered through the web interface.</p>
+<p>Strapping pin misuse warns rather than refuses, because shipping hardware does it: the BECom drives its precharge contactor from IO45, which works because of how its module is set up, but the firmware cannot check that. IO0 is the exception, because a board that cannot leave the bootloader cannot be recovered through the web interface.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">~</a></h2>
 <p>A configuration for an ESP32-S3 DevKitC with a CAN transceiver on the native CAN controller for the inverter, an MCP2518FD breakout for the battery, and three relays for the contactors. The equipment stop is described but not wired yet.</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="p">{</span>
@@ -7975,7 +7975,7 @@
 </span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span><span class="nt">"pin_layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Default"</span><span class="p">,</span>
 </span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">    </span><span class="nt">"mcu"</span><span class="p">:</span><span class="w"> </span><span class="s2">"esp32s3"</span><span class="p">,</span>
 </span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">    </span><span class="nt">"revision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">    </span><span class="nt">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SN65HVD230 on GPIO4/5 for the inverter, MCP2518FD breakout for the battery."</span>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">    </span><span class="nt">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SN65HVD230 on IO4/5 for the inverter, MCP2518FD breakout for the battery."</span>
 </span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">  </span><span class="p">},</span>
 </span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">  </span><span class="nt">"ports"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 </span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">    </span><span class="p">{</span>
@@ -8059,14 +8059,14 @@
 </span></code></pre></div>
 <p>The <a href="https://github.com/dalathegreat/Battery-Emulator/tree/main/web_data/board-config">files in the main repository</a> are complete examples for real boards, including alternative wirings, and the README there has more background on the format.</p>
 <h2 id="minimal-mode">Minimal mode<a class="headerlink" href="#minimal-mode" title="Permanent link">~</a></h2>
-<p>Without a configuration file, the board starts in <strong>minimal mode</strong>: Wi-Fi, the web interface and the BOOT button on GPIO0 work, nothing else is touched. The main page offers only the <strong>Hardware configuration</strong>, <strong>Change Settings</strong>, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.</p>
+<p>Without a configuration file, the board starts in <strong>minimal mode</strong>: Wi-Fi, the web interface and the BOOT button on IO0 work, nothing else is touched. The main page offers only the <strong>Hardware configuration</strong>, <strong>Change Settings</strong>, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.</p>
 <p>The board also falls back to minimal mode when a stored file no longer loads at boot - for example after a firmware update that checks the file more strictly. The file is then kept as <code>/board.invalid.json</code>, so it can be downloaded and fixed rather than guessed at.</p>
 <h2 id="the-hardware-configuration-page">The Hardware configuration page<a class="headerlink" href="#the-hardware-configuration-page" title="Permanent link">~</a></h2>
 <p>Open it with the <strong>Hardware configuration</strong> button on the <a href="../webserver_guide/#settings">Settings page</a> - or on the main page in minimal mode - or at <code>/hardware</code> on the board's address. It shows:</p>
 <ul>
 <li><strong>The board's name</strong>, followed by its pin layout when the file gives one - for example <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em> - with the revision and notes from the file below it.</li>
 <li>
-<p><strong>Every port type the firmware supports</strong>, under <strong>Ports</strong>. First the ports the file describes, in file order, with the pins each one claims and its status. A <a href="#buses">bus</a> port shows its id before its pins, as <code>id: spi_1</code>, and a port on a bus the id of that bus, as <code>bus id: spi_1</code>, whether it is enabled or not. The statuses are:</p>
+<p><strong>Every port type the firmware supports</strong>, under <strong>Ports</strong>. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as <code>sck: IO12</code>, or as just <code>IO5</code> for a port with a single pin. A <a href="#buses">bus</a> port shows its id after its pins, as <code>id: spi_1</code>, and a port on a bus the id of that bus, as <code>bus id: spi_1</code>, whether it is enabled or not. The statuses are:</p>
 <ul>
 <li><strong>active</strong> - enabled and applied;</li>
 <li><strong>not enabled</strong> - described in the file but switched off, so its pins stay free for other ports;</li>
@@ -8085,7 +8085,7 @@
 <li><strong>Interface selectors</strong> on the Settings page only list the interfaces the configuration file describes, named by the file: a port named <code>CAN_2</code> shows up as, for example, <code>CAN_2 (Add-on CAN via GPIO MCP2515)</code>.</li>
 <li><strong>Status LED colours</strong>: the order of red and green is set in the file (see <a href="#statusled"><code>statusled</code></a>), and the LED modes are the same on every board.</li>
 <li><strong>Factory reset</strong> also erases the board configuration, since it is not stored with the other settings. The board then restarts in minimal mode.</li>
-<li><strong>No GPIO option selectors.</strong> The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.</li>
+<li><strong>No IO option selectors.</strong> The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.</li>
 <li>
 <p><strong>Only the settings the board can use.</strong> The Settings page leaves out a setting for hardware the file does not describe, with the fields beneath it. A value saved for it earlier is kept, but ignored until the port is back:</p>
 <table>
