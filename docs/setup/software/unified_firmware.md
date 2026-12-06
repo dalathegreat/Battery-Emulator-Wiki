@@ -368,7 +368,7 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `gpio.pin` | IO | required | Enable input from the inverter. |
-| `gpio.led` | IO | none | Optional LED showing the enable state. |
+| `gpio.led` | IO | optional | LED showing the enable state. |
 | `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). |
 | `active_low` | `true`, `false` | `false` | `true` when the inverter allows the contactors to close by pulling the input low, for example through an inverting optocoupler. |
 
@@ -394,7 +394,7 @@ The ESP32-S3's own CAN controller, with an external transceiver.
 |---|---|---|---|
 | `gpio.tx` | IO | required | To the transceiver's TX input. |
 | `gpio.rx` | IO | required | From the transceiver's RX output. |
-| `gpio.se` | IO | none | Transceiver silent/standby control, driven low for normal operation. |
+| `gpio.se` | IO | optional | Transceiver silent/standby control, driven low for normal operation. |
 | `active_low` | `true`, `false`, or `["se"]` | `false` | Drives `se` high instead, see [Inputs and outputs](#inputs-and-outputs). |
 
 ```json
@@ -448,7 +448,7 @@ MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
 | `bus` | bus id | required | The `spi` port it sits on. |
 | `gpio.cs` | IO | required | Chip select. |
 | `gpio.int` | IO | required | Interrupt. |
-| `gpio.rst` | IO | none | Reset. |
+| `gpio.rst` | IO | optional | Reset. |
 | `freq_hz` | 8000000, 16000000, 20000000 | detected | The controller's crystal frequency, in Hz. |
 
 ```json
@@ -509,10 +509,10 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 |---|---|---|---|
 | `gpio.tx` | IO | required | To the transceiver's driver input. |
 | `gpio.rx` | IO | required | From the transceiver's receiver output. |
-| `gpio.de_re` | IO | none | Direction pin of half-duplex transceivers with DE and /RE tied together. |
-| `gpio.en` | IO | none | Transceiver enable, where separate from the direction pin. Driven high. |
-| `gpio.se` | IO | none | Transceiver slope/standby control. Driven high. |
-| `gpio.pin_5v_en` | IO | none | Enables a 5 V supply the transceiver depends on. Driven high. |
+| `gpio.de_re` | IO | optional | Direction pin of half-duplex transceivers with DE and /RE tied together. |
+| `gpio.en` | IO | optional | Transceiver enable, where separate from the direction pin. Driven high. |
+| `gpio.se` | IO | optional | Transceiver slope/standby control. Driven high. |
+| `gpio.pin_5v_en` | IO | optional | Enables a 5 V supply the transceiver depends on. Driven high. |
 | `de_active_high` | `true`, `false` | `true` | Whether driving `de_re` high transmits. |
 | `active_low` | `true`, `false`, or a list of `en`, `se`, `pin_5v_en` | `false` | Drives those pins low instead, see [Inputs and outputs](#inputs-and-outputs). `de_re` keeps `de_active_high`. |
 
@@ -583,7 +583,7 @@ Wake-up outputs for the batteries whose BMS has to be woken by a signal.
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `gpio.wup1` | IO | required | First wake-up output. |
-| `gpio.wup2` | IO | none | Second wake-up output. |
+| `gpio.wup2` | IO | optional | Second wake-up output. |
 
 ```json
 {
@@ -608,7 +608,7 @@ Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) batter
 | `gpio.pin7` | IO | required | CHAdeMO pin 7. |
 | `gpio.pin10` | IO | required | CHAdeMO pin 10. |
 | `gpio.lock` | IO | required | Connector lock. |
-| `gpio.ct` | IO1-10 | none | Current transformer, an analog input. |
+| `gpio.ct` | IO1-10 | optional | Current transformer, an analog input. |
 
 ```json
 {
@@ -752,6 +752,8 @@ The firmware checks the file when it is uploaded and at every boot. Its findings
 - an **error** rejects that port: it reads as invalid and nothing of it is applied. The rest of the file still loads, so one wrong port does not put the board into minimal mode;
 - a **warning** is shown, and the port is used anyway. `"strict": true` turns warnings into errors.
 
+A port that leaves out a pin its type requires - one marked required in the [port reference](#port-reference) - is rejected with an error such as `wup1 is required`.
+
 Problems with the file as a whole - broken JSON, a wrong `config_version` or `mcu` - make an upload fail and leave the active file in place.
 
 ### ESP32-S3 pin rules
@@ -885,7 +887,7 @@ The board also falls back to minimal mode when a stored file no longer loads at 
 Open it with the **Hardware configuration** button on the [Settings page](webserver_guide.md#settings) - or on the main page in minimal mode - or at `/hardware` on the board's address. It shows:
 
 - **The board's name**, followed by its pin layout when the file gives one - for example *Waveshare ESP32-S3-RS485-CAN - Triple battery* - with the revision and notes from the file below it.
-- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as `sck: IO12`, or as just `IO5` for a port with a single pin. A [bus](#buses) port shows its id after its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. The statuses are:
+- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as `sck: IO12`, or as just `IO5` for a port whose only pin is `pin`. A [bus](#buses) port shows its id after its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. The statuses are:
     - **active** - enabled and applied;
     - **not enabled** - described in the file but switched off, so its pins stay free for other ports;
     - **invalid** - enabled but rejected, so nothing of it was applied. The reason is listed under the table.
