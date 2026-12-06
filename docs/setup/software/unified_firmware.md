@@ -99,8 +99,9 @@ A configuration file is a JSON document. Each shipped file names the JSON schema
   "config_version": 1,
   "board": {
     "name": "My ESP32-S3 board",
-    "pin_layout": "Default",
-    "mcu": "esp32s3"
+    "pin_layout": "Breadboard test",
+    "mcu": "esp32s3",
+    "flash_mb": 16
   },
   "ports": [
     {
