@@ -87,25 +87,54 @@ The advice on [CAN-controlled contactors](battery_2x.md#can-controlled-contactor
 
 A node runs the normal integration for its battery. All nodes must use the **same battery type**, and the controller blocks a node that reports a different one.
 
-The controller decides when each pack closes onto the shared DC link, so every pack on a node must actually follow that decision **and** report back when its contactors are closed. That is the case when either:
+The controller decides when each pack closes onto the shared DC link, so every pack on a node must actually follow that decision **and** report back when its contactors are closed. There are two ways to do that:
 
-* the pack uses [GPIO contactor control](contactor_control_via_gpio_pins.md), which works with any battery type, or
-* the battery integration closes its contactors over CAN only on command and reports the contactor state. Today these integrations do:
+* **GPIO:** the pack uses [GPIO contactor control](contactor_control_via_gpio_pins.md). The emulator switches external contactors and knows their state itself. This works with **every** battery type.
+* **CAN:** the battery integration closes the pack's own contactors over CAN only while the controller allows it, opens them when it no longer does, and reports their state back. Only the integrations in the first table below do this.
 
-| Battery | Contactor state reported from | Status |
-|---|---|---|
-| [BMW i3](../../battery/bmw_i3.md) | The BMS (DC switch status) | ✅ Confirmed working, including offline balancing (see below) |
-| [Tesla Model 3/Y](../../battery/tesla_model_3_y.md) and [Tesla Model S/X](../../battery/tesla_model_s_x_2021.md) | The BMS (`BMS_contactorState`) | Supported, not yet tested as a node |
-| [Stellantis Pro One](../../battery/stellantis_pro_one.md) | The BMS (contactor status) | Supported, not yet tested as a node |
-| [Relion LV](../../battery/relion_lv.md) | The last command sent (the pack has no contactor feedback) | Supported, being tested |
+If a pack on a node qualifies for neither, the node raises `EVENT_NODE_CONTACTOR_UNSUPPORTED` and the controller never allows it to close. Use GPIO contactor control for that pack instead.
 
-The separate [Tesla Model S/X 2012-2020](../../battery/tesla_model_s_x_2012_2020.md) integration is not on the list. More integrations can be added once they report their contactor state.
+### Batteries that can close their own contactors over CAN
 
-If a pack on a node does not qualify, the node raises `EVENT_NODE_CONTACTOR_UNSUPPORTED` and the controller never allows it to close. Use GPIO contactor control for that pack instead.
+The contactor state is taken either from the **BMS** (the pack reports whether its contactors are closed) or from the **command** (the pack gives no trusted feedback, so the node reports what it last told the pack to do). A BMS state is the safer of the two: with a command state, the controller believes a pack is connected as soon as the close command has been sent.
 
-A node can also run Double or Triple Battery, if its battery type supports it (see [Double and Triple Battery on a node](#double-and-triple-battery-on-a-node)). The rule above then applies to each of its packs.
+| Battery | Contactor state from | Double/Triple on a node | Tested as a node |
+|---|---|---|---|
+| [BMW i3](../../battery/bmw_i3.md) | BMS | Double | ✅ Confirmed working, including offline balancing (see below) |
+| [Relion LV](../../battery/relion_lv.md) | Command | Double, Triple | ✅ Confirmed working (7 nodes) |
+| [BYD Atto 3/Seal/Dolphin](../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more.md) | BMS | Double | Not yet tested |
+| [Kia/Hyundai E-GMP](../../battery/hyundai_e_gmp_platform_58_2_77_4_kwh.md) | BMS | – | Not yet tested |
+| [MG Gen1 (HS/ZS/MG5/Marvel R)](../../battery/mg_hs_phev.md) | BMS | Double | Not yet tested |
+| [Rivian R1T](../../battery/rivian_r1t.md) | BMS | – | Not yet tested |
+| [Stellantis Pro One](../../battery/stellantis_pro_one.md) | BMS | – | Not yet tested |
+| [Tesla Model 3/Y](../../battery/tesla_model_3_y.md) and [Tesla Model S/X 2021+](../../battery/tesla_model_s_x_2021.md) | BMS | Double | Not yet tested |
+| [VW MEB](../../battery/vw_meb.md) and [VW MQB Evo 2024+](../../battery/vw_mqb.md) | BMS | – | Not yet tested |
+| [Fisker Ocean](../../battery/wip/fisker_ocean.md) | Command | – | Not yet tested |
+| [Kia/Hyundai 64/40 kWh](../../battery/kia_niro_hyundai_kona.md) | Command | Double | Not yet tested |
+| [Tesla Model S/X 2012-2020](../../battery/tesla_model_s_x_2012_2020.md) | Command | – | Not yet tested |
 
-If you run a battery type successfully, please update this table.
+**Double/Triple on a node** only shows what the battery type already supports as [Double](battery_2x.md) or [Triple](battery_3x.md) Battery on a single emulator. On a node, pack 2 and 3 close only after pack 1 has closed and their voltage is within 1.5 V of pack 1. Once closed, they stay closed while the controller allows it, even if the voltages drift apart.
+
+A pack whose battery CAN goes silent is reported as open.
+
+!!! warning "Not yet tested as a node"
+    These integrations follow the controller's close/open decision in the code, but nobody has reported running them as a node yet. Start with one node at low power, watch the first time a second node joins an already live DC link, and fuse every pack separately. Please report success or failure on [the Inter-Unit pull request](https://github.com/dalathegreat/Battery-Emulator/pull/2464), and update this table.
+
+### Batteries that need GPIO contactor control on a node
+
+All other integrations need [GPIO contactor control](contactor_control_via_gpio_pins.md) on a node. Many of them do close the pack's contactors over CAN, but on their own as soon as the pack is awake, not on the emulator's command, so the controller cannot decide when the pack joins. These integrations follow the command partly, but not well enough:
+
+* **Pylon / Dyness compatible battery:** withdrawing permission only stops charge and discharge, it does not open the contactor.
+* **MG 5 battery:** does not report whether its contactors are closed. Use "MG Gen1 (HS/ZS/MG5/MarvelR)" instead, which is in the table above.
+* **BMW iX/i4-7 and BMW PHEV:** they do not report whether their contactors are closed, and the Close Contactors button on their web page closes the pack even when the controller has not allowed it. The BMW PHEV close sequence is also not yet fully worked out.
+
+| Battery | Double/Triple on a node |
+|---|---|
+| Nissan LEAF, CMFA platform (Dacia Spring), Stellantis ECMP | Double, Triple |
+| BMW iX/i4-7, Chevrolet Bolt/Opel Ampera-e, Kia 64 kWh FD, Pylon / Dyness, Renault Zoe Gen1, Renault Zoe Gen2, Santa Fe PHEV, Stellantis CMP Smart Car, Stellantis ECMPv2/STLA | Double |
+| All other battery types and BMSes | – |
+
+A node can run Double or Triple Battery only if its battery type supports it (see [Double and Triple Battery on a node](#double-and-triple-battery-on-a-node)). The rules above then apply to each of its packs.
 
 ---
 
