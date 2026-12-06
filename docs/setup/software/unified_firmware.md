@@ -183,69 +183,24 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 }
 ```
 
-### `i2c`
+### `e_stop`
 
-An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_dac`](#precharge_dac) ports that name it. See [Buses](#buses).
+[Equipment stop](equipment_stop.md) button input. Whether the switch is latching or momentary stays a setting in the web interface.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `id` | text | required | The name devices give in `bus`. |
-| `gpio.sda` | IO | required | Data line. |
-| `gpio.scl` | IO | required | Clock line. |
-| `freq_hz` | 1000-800000 | 400000 | Bus clock in Hz, for every device on the bus. Lower it for long wires, or for a bus that relies on the chip's internal pull-up resistors, which are weak (about 45 kΩ). Above 400 kHz a warning is shown: the display and the DAC are not specified for more. |
+| `gpio.pin` | IO | required | Button input. |
+| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. |
 
 ```json
 {
-  "type": "i2c",
-  "id": "i2c_1",
-  "name": "I2C (IO1/2)",
+  "type": "e_stop",
+  "name": "Equipment stop",
   "enabled": true,
-  "freq_hz": 400000,
+  "pull": "none",
   "gpio": {
-    "sda": 1,
-    "scl": 2
+    "pin": 40
   }
-}
-```
-
-### `display_ssd1306`
-
-SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus.
-
-| Key | Values | Default | Description |
-|---|---|---|---|
-| `bus` | bus id | required | The `i2c` port it sits on. |
-| `address` | 0x08-0x77 | looks at 0x3C, then 0x3D | I2C address, as a number or as a string such as `"0x3C"`, since JSON has no hexadecimal numbers. |
-| `rotate_180` | `true`, `false` | `false` | Turns the picture upside down, for a display mounted that way. |
-
-```json
-{
-  "type": "display_ssd1306",
-  "name": "SSD1306-compatible I2C display",
-  "enabled": true,
-  "bus": "i2c_1",
-  "rotate_180": false
-}
-```
-
-`address` is left out, so the display is looked for at 0x3C, then at 0x3D. To set it, add for example `"address": "0x3D"`.
-
-### `precharge_dac`
-
-The MCP4725 digital-to-analog converter that sets the vehicle-side precharge voltage for the [Chargebyte CCS](../../battery/wip/ccs_bidirectional_charging.md) battery. Without this port, that battery runs with the precharge voltage uncontrolled.
-
-| Key | Values | Default | Description |
-|---|---|---|---|
-| `bus` | bus id | required | The `i2c` port it sits on, which it may share with the display. |
-| `address` | 0x08-0x77 | 0x61 | I2C address, as a number or a string such as `"0x60"`, set by the DAC's A0 pin. |
-
-```json
-{
-  "type": "precharge_dac",
-  "name": "Precharge DAC (Chargebyte CCS)",
-  "enabled": true,
-  "bus": "i2c_1",
-  "address": "0x61"
 }
 ```
 
@@ -337,52 +292,6 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
   "reset_hold": false,
   "gpio": {
     "pin": 14
-  }
-}
-```
-
-### `precharge_control`
-
-Automatic precharge with a HIA4V1 module, plus an inverter disconnect contactor. It usually uses the same pins as [`contactor_control`](#contactor_control), so only one of the two can be enabled.
-
-| Key | Values | Default | Description |
-|---|---|---|---|
-| `gpio.hia4v1` | IO | required | HIA4V1 precharge module control. |
-| `gpio.inverter_disconnect` | IO | required | Inverter disconnect contactor. |
-
-```json
-{
-  "type": "precharge_control",
-  "name": "HIA4V1 precharge control",
-  "enabled": true,
-  "gpio": {
-    "hia4v1": 17,
-    "inverter_disconnect": 15
-  }
-}
-```
-
-### `sma_enable`
-
-The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
-
-| Key | Values | Default | Description |
-|---|---|---|---|
-| `gpio.pin` | IO | required | Enable input from the inverter. |
-| `gpio.led` | IO | optional | LED showing the enable state. |
-| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). |
-| `active_low` | `true`, `false` | `false` | `true` when the inverter allows the contactors to close by pulling the input low, for example through an inverting optocoupler. |
-
-```json
-{
-  "type": "sma_enable",
-  "name": "SMA inverter contactor enable",
-  "enabled": true,
-  "pull": "none",
-  "active_low": false,
-  "gpio": {
-    "pin": 40,
-    "led": 39
   }
 }
 ```
@@ -535,27 +444,6 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 }
 ```
 
-### `e_stop`
-
-[Equipment stop](equipment_stop.md) button input. Whether the switch is latching or momentary stays a setting in the web interface.
-
-| Key | Values | Default | Description |
-|---|---|---|---|
-| `gpio.pin` | IO | required | Button input. |
-| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. |
-
-```json
-{
-  "type": "e_stop",
-  "name": "Equipment stop",
-  "enabled": true,
-  "pull": "none",
-  "gpio": {
-    "pin": 40
-  }
-}
-```
-
 ### `longpress_reset`
 
 The button for the [long-press functions](boot_button_functions.md), usually the BOOT button on IO0. Without this port, the firmware uses IO0 - unless another enabled port uses IO0.
@@ -598,6 +486,137 @@ Wake-up outputs for the batteries whose BMS has to be woken by a signal.
 }
 ```
 
+### `current_sensor_adc`
+
+Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnhck2_16.md) clamp. The QNHCK2-16 is only offered in the web interface when this port is enabled.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `gpio.pin` | IO1-10 | required | Sensor output. |
+
+```json
+{
+  "type": "current_sensor_adc",
+  "name": "Current sensor input",
+  "enabled": true,
+  "gpio": {
+    "pin": 7
+  }
+}
+```
+
+### `precharge_control`
+
+Automatic precharge with a HIA4V1 module, plus an inverter disconnect contactor. It usually uses the same pins as [`contactor_control`](#contactor_control), so only one of the two can be enabled.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `gpio.hia4v1` | IO | required | HIA4V1 precharge module control. |
+| `gpio.inverter_disconnect` | IO | required | Inverter disconnect contactor. |
+
+```json
+{
+  "type": "precharge_control",
+  "name": "HIA4V1 precharge control",
+  "enabled": true,
+  "gpio": {
+    "hia4v1": 17,
+    "inverter_disconnect": 15
+  }
+}
+```
+
+### `sma_enable`
+
+The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `gpio.pin` | IO | required | Enable input from the inverter. |
+| `gpio.led` | IO | optional | LED showing the enable state. |
+| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). |
+| `active_low` | `true`, `false` | `false` | `true` when the inverter allows the contactors to close by pulling the input low, for example through an inverting optocoupler. |
+
+```json
+{
+  "type": "sma_enable",
+  "name": "SMA inverter contactor enable",
+  "enabled": true,
+  "pull": "none",
+  "active_low": false,
+  "gpio": {
+    "pin": 40,
+    "led": 39
+  }
+}
+```
+
+### `i2c`
+
+An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_dac`](#precharge_dac) ports that name it. See [Buses](#buses).
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `id` | text | required | The name devices give in `bus`. |
+| `gpio.sda` | IO | required | Data line. |
+| `gpio.scl` | IO | required | Clock line. |
+| `freq_hz` | 1000-800000 | 400000 | Bus clock in Hz, for every device on the bus. Lower it for long wires, or for a bus that relies on the chip's internal pull-up resistors, which are weak (about 45 kΩ). Above 400 kHz a warning is shown: the display and the DAC are not specified for more. |
+
+```json
+{
+  "type": "i2c",
+  "id": "i2c_1",
+  "name": "I2C (IO1/2)",
+  "enabled": true,
+  "freq_hz": 400000,
+  "gpio": {
+    "sda": 1,
+    "scl": 2
+  }
+}
+```
+
+### `display_ssd1306`
+
+SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `bus` | bus id | required | The `i2c` port it sits on. |
+| `address` | 0x08-0x77 | looks at 0x3C, then 0x3D | I2C address, as a number or as a string such as `"0x3C"`, since JSON has no hexadecimal numbers. |
+| `rotate_180` | `true`, `false` | `false` | Turns the picture upside down, for a display mounted that way. |
+
+```json
+{
+  "type": "display_ssd1306",
+  "name": "SSD1306-compatible I2C display",
+  "enabled": true,
+  "bus": "i2c_1",
+  "rotate_180": false
+}
+```
+
+`address` is left out, so the display is looked for at 0x3C, then at 0x3D. To set it, add for example `"address": "0x3D"`.
+
+### `precharge_dac`
+
+The MCP4725 digital-to-analog converter that sets the vehicle-side precharge voltage for the [Chargebyte CCS](../../battery/wip/ccs_bidirectional_charging.md) battery. Without this port, that battery runs with the precharge voltage uncontrolled.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `bus` | bus id | required | The `i2c` port it sits on, which it may share with the display. |
+| `address` | 0x08-0x77 | 0x61 | I2C address, as a number or a string such as `"0x60"`, set by the DAC's A0 pin. |
+
+```json
+{
+  "type": "precharge_dac",
+  "name": "Precharge DAC (Chargebyte CCS)",
+  "enabled": true,
+  "bus": "i2c_1",
+  "address": "0x61"
+}
+```
+
 ### `chademo`
 
 Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) battery.
@@ -623,25 +642,6 @@ Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) batter
     "pin10": 15,
     "lock": 40,
     "ct": 5
-  }
-}
-```
-
-### `current_sensor_adc`
-
-Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnhck2_16.md) clamp. The QNHCK2-16 is only offered in the web interface when this port is enabled.
-
-| Key | Values | Default | Description |
-|---|---|---|---|
-| `gpio.pin` | IO1-10 | required | Sensor output. |
-
-```json
-{
-  "type": "current_sensor_adc",
-  "name": "Current sensor input",
-  "enabled": true,
-  "gpio": {
-    "pin": 7
   }
 }
 ```
