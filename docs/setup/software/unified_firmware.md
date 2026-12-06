@@ -473,7 +473,7 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `interface` | 1, 2 | 1 | Which of the firmware's two CAN FD interfaces it is. See [below](#the-interface-key). |
+| `interface` | 1, 2 | 1 | Which of the firmware's two CAN FD interfaces it is. See the note below. |
 | `bus` | bus id | required | The `spi` port it sits on, which both interfaces and an MCP2515 may share. |
 | `gpio.cs` | IO | required | Chip select. |
 | `gpio.int` | IO | required | Interrupt. |
