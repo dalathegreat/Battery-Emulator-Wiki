@@ -40,7 +40,7 @@ For any other ESP32-S3 board, start from the file closest to it and change the p
 
 ## Installing
 
-The firmware comes as `BE_<version>_UnifiedESP32-S3.factory.bin`, the complete image for flashing over USB, and `BE_<version>_UnifiedESP32-S3.ota.bin`, for updating a board that already runs Battery-Emulator.
+The firmware comes as `BE_<version>_UnifiedESP32-S3_16M.factory.bin`, the complete image for flashing over USB, and `BE_<version>_UnifiedESP32-S3_16M.ota.bin`, for updating a board that already runs Battery-Emulator. `_16M` is the flash size the image is built for: 16 MB, as on every [compatible board](#compatible-boards).
 
 ### Flashing over USB with the web installer
 
@@ -48,20 +48,20 @@ The [BE-Web-Installer](https://dalathegreat.github.io/BE-Web-Installer/) writes 
 
 1. Connect the board to the computer with a USB cable. Some boards only take a new firmware with their BOOT button held down: hold it while plugging in, and release it once flashing has started.
 2. Open the BE-Web-Installer and choose a release.
-3. Choose the image ending in `UnifiedESP32-S3.factory.bin`. A **Choose a board configuration** selector appears below it.
-4. Choose your board. The list shows the [compatible boards](#compatible-boards) by name and pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*; for the T-2CAN, take the one with the CAN controller fitted to yours. The other choices are:
+3. Choose the image ending in `UnifiedESP32-S3_16M.factory.bin`. A **Choose a board configuration** selector appears below it.
+4. Choose your board. The list shows the [compatible boards](#compatible-boards) as they were at that release, those with the flash size the image is built for, by name and pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*; for the T-2CAN, take the one with the CAN controller fitted to yours. The other choices are:
     - **None, configure later in the web UI** flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its [Hardware configuration page](#the-hardware-configuration-page).
-    - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a compatible board. The installer only checks that it is a configuration file for the ESP32-S3 - JSON of up to 16 KB, with `"config_version": 1`, a `board` with `"mcu": "esp32s3"`, and `ports`. The board checks the rest when it starts, and lists what it finds on the Hardware configuration page.
+    - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a compatible board. The installer only checks that it is a configuration file for the ESP32-S3 - JSON of up to 16 KB, with `"config_version": 1`, a `board` with `"mcu": "esp32s3"` and, if it gives `flash_mb`, the flash size of the image, and `ports`. The board checks the rest when it starts, and lists what it finds on the Hardware configuration page.
 5. Press **Connect**, select the board's serial port, and install. Select **Erase device** when asked, for a clean start: it clears every setting stored on the board, the Wi-Fi credentials included. Without erasing, the settings are kept, and so is a configuration stored by an earlier installation - unless you chose a new one in step 4, which always replaces it.
 6. When flashing is done, the board starts with the configuration you chose. Connect it to your network as the installer describes; the Hardware configuration page then shows the configuration in use.
 
 ### Flashing over USB from a terminal
 
-Flash the `UnifiedESP32-S3.factory.bin` image as described under [Manual installation](software_installation.md#manual-installation-via-terminal). This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](#the-hardware-configuration-page), and the board reboots with all its hardware in use.
+Flash the `UnifiedESP32-S3_16M.factory.bin` image as described under [Manual installation](software_installation.md#manual-installation-via-terminal). This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](#the-hardware-configuration-page), and the board reboots with all its hardware in use.
 
 ### Updating over the air
 
-On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
+On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3_16M.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
 
 For such a board, upload the file of its [compatible board](#compatible-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has an IO option setting, take the file for the choice it was set to:
 
@@ -130,6 +130,7 @@ The `board` object:
 | `name` | yes | Shown in the web interface and in the boot log. Up to 48 characters. |
 | `pin_layout` | no | Which wiring of the board the file describes, for example `Triple battery`. Files matching a board-specific firmware read `Default`, followed by the name of its IO option in brackets where it has one, as in `Default (WUP1 / WUP2)`. Shown after the name, as in *Waveshare ESP32-S3-RS485-CAN - Triple battery*, so that files for the same board can be told apart. Up to 64 characters. |
 | `mcu` | yes | The chip the file is written for: `esp32s3`. A file for another chip is refused. |
+| `flash_mb` | no | The board's flash size in MB: 4, 8, 16 or 32. The web installer offers the file only with the Unified image built for that size, such as `UnifiedESP32-S3_16M` for 16, and a file without it with every size. The firmware does not read it. |
 | `revision` | no | Free text hardware revision or variant, for example `v2` or `MCP2518FD`. Up to 32 characters. |
 | `notes` | no | Free text, shown on the Hardware configuration page. Up to 240 characters. |
 
