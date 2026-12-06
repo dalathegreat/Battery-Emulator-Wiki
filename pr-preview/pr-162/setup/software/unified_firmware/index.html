@@ -7244,8 +7244,8 @@
 <tr>
 <td><code>gpio.led</code></td>
 <td>IO</td>
-<td>none</td>
-<td>Optional LED showing the enable state.</td>
+<td>optional</td>
+<td>LED showing the enable state.</td>
 </tr>
 <tr>
 <td><code>pull</code></td>
@@ -7300,7 +7300,7 @@
 <tr>
 <td><code>gpio.se</code></td>
 <td>IO</td>
-<td>none</td>
+<td>optional</td>
 <td>Transceiver silent/standby control, driven low for normal operation.</td>
 </tr>
 <tr>
@@ -7413,7 +7413,7 @@
 <tr>
 <td><code>gpio.rst</code></td>
 <td>IO</td>
-<td>none</td>
+<td>optional</td>
 <td>Reset.</td>
 </tr>
 <tr>
@@ -7453,7 +7453,7 @@
 <td><code>interface</code></td>
 <td>1, 2</td>
 <td>1</td>
-<td>Which of the firmware's two CAN FD interfaces it is. See <a href="#the-interface-key">below</a>.</td>
+<td>Which of the firmware's two CAN FD interfaces it is. See the note below.</td>
 </tr>
 <tr>
 <td><code>bus</code></td>
@@ -7532,25 +7532,25 @@
 <tr>
 <td><code>gpio.de_re</code></td>
 <td>IO</td>
-<td>none</td>
+<td>optional</td>
 <td>Direction pin of half-duplex transceivers with DE and /RE tied together.</td>
 </tr>
 <tr>
 <td><code>gpio.en</code></td>
 <td>IO</td>
-<td>none</td>
+<td>optional</td>
 <td>Transceiver enable, where separate from the direction pin. Driven high.</td>
 </tr>
 <tr>
 <td><code>gpio.se</code></td>
 <td>IO</td>
-<td>none</td>
+<td>optional</td>
 <td>Transceiver slope/standby control. Driven high.</td>
 </tr>
 <tr>
 <td><code>gpio.pin_5v_en</code></td>
 <td>IO</td>
-<td>none</td>
+<td>optional</td>
 <td>Enables a 5 V supply the transceiver depends on. Driven high.</td>
 </tr>
 <tr>
@@ -7676,7 +7676,7 @@
 <tr>
 <td><code>gpio.wup2</code></td>
 <td>IO</td>
-<td>none</td>
+<td>optional</td>
 <td>Second wake-up output.</td>
 </tr>
 </tbody>
@@ -7736,7 +7736,7 @@
 <tr>
 <td><code>gpio.ct</code></td>
 <td>IO1-10</td>
-<td>none</td>
+<td>optional</td>
 <td>Current transformer, an analog input.</td>
 </tr>
 </tbody>
@@ -7894,6 +7894,7 @@
 <li>an <strong>error</strong> rejects that port: it reads as invalid and nothing of it is applied. The rest of the file still loads, so one wrong port does not put the board into minimal mode;</li>
 <li>a <strong>warning</strong> is shown, and the port is used anyway. <code>"strict": true</code> turns warnings into errors.</li>
 </ul>
+<p>A port that leaves out a pin its type requires - one marked required in the <a href="#port-reference">port reference</a> - is rejected with an error such as <code>wup1 is required</code>.</p>
 <p>Problems with the file as a whole - broken JSON, a wrong <code>config_version</code> or <code>mcu</code> - make an upload fail and leave the active file in place.</p>
 <h3 id="esp32-s3-pin-rules">ESP32-S3 pin rules<a class="headerlink" href="#esp32-s3-pin-rules" title="Permanent link">~</a></h3>
 <p>Some rules depend on whether the firmware drives a pin or reads a pin that something else drives, because the chip samples its strapping pins at reset, before the firmware runs. Receive lines - <code>rx</code>, <code>miso</code> - count as driven by something else.</p>
@@ -8075,7 +8076,7 @@
 <ul>
 <li><strong>The board's name</strong>, followed by its pin layout when the file gives one - for example <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em> - with the revision and notes from the file below it.</li>
 <li>
-<p><strong>Every port type the firmware supports</strong>, under <strong>Ports</strong>. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as <code>sck: IO12</code>, or as just <code>IO5</code> for a port with a single pin. A <a href="#buses">bus</a> port shows its id after its pins, as <code>id: spi_1</code>, and a port on a bus the id of that bus, as <code>bus id: spi_1</code>, whether it is enabled or not. The statuses are:</p>
+<p><strong>Every port type the firmware supports</strong>, under <strong>Ports</strong>. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as <code>sck: IO12</code>, or as just <code>IO5</code> for a port whose only pin is <code>pin</code>. A <a href="#buses">bus</a> port shows its id after its pins, as <code>id: spi_1</code>, and a port on a bus the id of that bus, as <code>bus id: spi_1</code>, whether it is enabled or not. The statuses are:</p>
 <ul>
 <li><strong>active</strong> - enabled and applied;</li>
 <li><strong>not enabled</strong> - described in the file but switched off, so its pins stay free for other ports;</li>
