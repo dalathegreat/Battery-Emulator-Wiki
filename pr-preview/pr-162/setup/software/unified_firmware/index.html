@@ -8082,11 +8082,13 @@
 <li><strong>not enabled</strong> - described in the file but switched off, so its pins stay free for other ports;</li>
 <li><strong>invalid</strong> - enabled but rejected, so nothing of it was applied. The reason is listed under the table.</li>
 </ul>
-<p>For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them. Then come the port types the file does not mention, by type alone, as <strong>not configured</strong> - in minimal mode, all of them. The help button next to <strong>Ports</strong> links to the <a href="#port-reference">Port reference</a>.
-- <strong>Validation</strong>: every problem found in the file, each marked <em>Error</em> or <em>Warning</em>, naming the port and the pin. See <a href="#validation">Validation</a>.
-- <strong>Upload a configuration</strong>: choose a file, up to 16 KB, and press <strong>Upload and reboot</strong>. The file is checked before anything is written. A file that cannot be used at all - not valid JSON, or written for another format version or chip - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as <code>/board.json.bak</code>, and the board reboots with it. A port with an error is not used; the Validation card lists why. The help button next to the title links to <a href="#compatible-boards">Compatible boards</a>, where ready-made files can be downloaded.
-- <strong>Backup</strong>: a download link for every configuration file on the board. <code>/board.json</code> on the board's address also serves the active file directly.</p>
+<p>For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them. Then come the port types the file does not mention, by type alone, as <strong>not configured</strong> - in minimal mode, all of them. The help button next to <strong>Ports</strong> links to the <a href="#port-reference">Port reference</a>.</p>
 </li>
+<li>
+<p><strong>Validation</strong>: every problem found in the file, each marked <em>Error</em> or <em>Warning</em>, naming the port and the pin. See <a href="#validation">Validation</a>.</p>
+</li>
+<li><strong>Upload a configuration</strong>: choose a file, up to 16 KB, and press <strong>Upload and reboot</strong>. The file is checked before anything is written. A file that cannot be used at all - not valid JSON, or written for another format version or chip - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as <code>/board.json.bak</code>, and the board reboots with it. A port with an error is not used; the Validation card lists why. The help button next to the title links to <a href="#compatible-boards">Compatible boards</a>, where ready-made files can be downloaded.</li>
+<li><strong>Backup</strong>: a download link for every configuration file on the board. <code>/board.json</code> on the board's address also serves the active file directly.</li>
 </ul>
 <p>The quickest way to adapt the configuration is to download the active file from the Backup card, edit it, and upload it back.</p>
 <h2 id="what-changes-in-the-web-interface">What changes in the web interface<a class="headerlink" href="#what-changes-in-the-web-interface" title="Permanent link">~</a></h2>
