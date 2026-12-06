@@ -880,7 +880,7 @@ The board also falls back to minimal mode when a stored file no longer loads at 
 Open it with the **Hardware configuration** button on the [Settings page](webserver_guide.md#settings) - or on the main page in minimal mode - or at `/hardware` on the board's address. It shows:
 
 - **The board's name**, followed by its pin layout when the file gives one - for example *Waveshare ESP32-S3-RS485-CAN - Triple battery* - with the revision and notes from the file below it.
-- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. A [bus](#buses) port shows its id before its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. The statuses are:
+- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as `sck: IO12`, or as just `IO5` for a port with a single pin. A [bus](#buses) port shows its id after its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. The statuses are:
     - **active** - enabled and applied;
     - **not enabled** - described in the file but switched off, so its pins stay free for other ports;
     - **invalid** - enabled but rejected, so nothing of it was applied. The reason is listed under the table.
