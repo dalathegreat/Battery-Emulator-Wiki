@@ -4,7 +4,7 @@ title: "Unified firmware"
 
 # Unified firmware
 
-The Unified firmware is one firmware binary for every ESP32-S3 board. Instead of a separate build per board, with the board's wiring compiled in, it reads the wiring from a small **board configuration file** stored on the board itself. The file describes the board's hardware abstraction layer (HAL): which GPIO drives which contactor, where the CAN and RS485 transceivers are, whether there is a status LED, a display, an SD card, and so on.
+The Unified firmware is one firmware binary for every ESP32-S3 board. Instead of a separate build per board, with the board's wiring compiled in, it reads the wiring from a small **board configuration file** stored on the board itself. The file describes the board's hardware abstraction layer (HAL): which IO drives which contactor, where the CAN and RS485 transceivers are, whether there is a status LED, a display, an SD card, and so on.
 
 Because the description lives in a file rather than in the firmware:
 
@@ -31,7 +31,7 @@ These boards have ready-made configuration files in the main repository, under [
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Triple battery: wired for three batteries, with two MCP2518FD CAN FD add-ons | [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) |
 | [Waveshare ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md) | Default | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
 
-A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its GPIO option setting where it has one, named after that choice; see [Updating over the air](#updating-over-the-air).
+A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see [Updating over the air](#updating-over-the-air).
 
 !!! warning "T-2CAN and T-2CAN FD"
     The T-2CAN and T-2CAN FD files describe different hardware, not a choice: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure.
@@ -63,7 +63,7 @@ Flash the `UnifiedESP32-S3.factory.bin` image as described under [Manual install
 
 On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
 
-For such a board, upload the file of its [compatible board](#compatible-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has a GPIO option setting, take the file for the choice it was set to:
+For such a board, upload the file of its [compatible board](#compatible-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has an IO option setting, take the file for the choice it was set to:
 
 | Board | Setting in the board-specific firmware | Choice | Pin layout |
 |---|---|---|---|
@@ -77,7 +77,7 @@ Where the board-specific firmware let two functions share a pin, as long as only
 
 | Board | Enabled | Disabled, on the same pins |
 |---|---|---|
-| LilyGo T-2CAN, T-2CAN FD | Whatever the layout puts on GPIO1: battery wake-up, the display or the equipment stop | Current sensor input |
+| LilyGo T-2CAN, T-2CAN FD | Whatever the layout puts on IO1: battery wake-up, the display or the equipment stop | Current sensor input |
 | LilyGo T-2CAN, T-2CAN FD: *Default (I2C Display)* and *Default (E-Stop / BMS Power)* | Battery wake-up, moved to the bottom header | HIA4V1 precharge control |
 | LilyGo T-2CAN, T-2CAN FD | Second and third battery contactors | CHAdeMO |
 | BECom, Waveshare ESP32-S3-RS485-CAN | Primary battery contactors | HIA4V1 precharge control |
@@ -128,7 +128,7 @@ The `board` object:
 | Key | Required | Description |
 |---|---|---|
 | `name` | yes | Shown in the web interface and in the boot log. Up to 48 characters. |
-| `pin_layout` | no | Which wiring of the board the file describes, for example `Triple battery`. Files matching a board-specific firmware read `Default`, followed by the name of its GPIO option in brackets where it has one, as in `Default (WUP1 / WUP2)`. Shown after the name, as in *Waveshare ESP32-S3-RS485-CAN - Triple battery*, so that files for the same board can be told apart. Up to 64 characters. |
+| `pin_layout` | no | Which wiring of the board the file describes, for example `Triple battery`. Files matching a board-specific firmware read `Default`, followed by the name of its IO option in brackets where it has one, as in `Default (WUP1 / WUP2)`. Shown after the name, as in *Waveshare ESP32-S3-RS485-CAN - Triple battery*, so that files for the same board can be told apart. Up to 64 characters. |
 | `mcu` | yes | The chip the file is written for: `esp32s3`. A file for another chip is refused. |
 | `revision` | no | Free text hardware revision or variant, for example `v2` or `MCP2518FD`. Up to 32 characters. |
 | `notes` | no | Free text, shown on the Hardware configuration page. Up to 240 characters. |
@@ -143,7 +143,7 @@ The `board` object:
 | `name` | no | Free text shown in the web interface. Defaults to the type. |
 | `enabled` | yes | Whether the board uses this port. |
 | `notes` | no | Free text, up to 240 characters. JSON has no comments, so this is where remarks go. |
-| `gpio` | depends on type | The pins, as `"role": GPIO number`. GPIO0-21 and GPIO26-48 exist on the ESP32-S3. |
+| `gpio` | depends on type | The pins, as `"role": IO number`. IO0-21 and IO26-48 exist on the ESP32-S3. |
 
 Plus the options of each type, listed in the [port reference](#port-reference).
 
@@ -162,7 +162,7 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO | required | LED data pin. |
+| `gpio.pin` | IO | required | LED data pin. |
 | `led_count` | 1-8 | 1 | Number of LEDs chained on the pin. The first one is the status LED. |
 | `max_brightness` | 1-255 | 40 | Brightness ceiling. |
 | `color_order` | `rgb`, `grb` | `rgb` | `grb` swaps red and green, for LEDs such as the WS2812D-F5 fitted to some LilyGo T-2CAN boards, which otherwise show red when all is well. |
@@ -188,15 +188,15 @@ An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `id` | text | required | The name devices give in `bus`. |
-| `gpio.sda` | GPIO | required | Data line. |
-| `gpio.scl` | GPIO | required | Clock line. |
+| `gpio.sda` | IO | required | Data line. |
+| `gpio.scl` | IO | required | Clock line. |
 | `freq_hz` | 1000-800000 | 400000 | Bus clock in Hz, for every device on the bus. Lower it for long wires, or for a bus that relies on the chip's internal pull-up resistors, which are weak (about 45 kΩ). Above 400 kHz a warning is shown: the display and the DAC are not specified for more. |
 
 ```json
 {
   "type": "i2c",
   "id": "i2c_1",
-  "name": "I2C (GPIO1/2)",
+  "name": "I2C (IO1/2)",
   "enabled": true,
   "freq_hz": 400000,
   "gpio": {
@@ -253,9 +253,9 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.positive` | GPIO | required | Positive contactor. |
-| `gpio.negative` | GPIO | required | Negative contactor. |
-| `gpio.precharge` | GPIO | required | Precharge contactor. |
+| `gpio.positive` | IO | required | Positive contactor. |
+| `gpio.negative` | IO | required | Negative contactor. |
+| `gpio.precharge` | IO | required | Precharge contactor. |
 | `active_low` | `true`, `false`, or a list of `positive`, `negative`, `precharge` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
 
 ```json
@@ -278,7 +278,7 @@ Contactor output for the [second battery](battery_2x.md).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO | required | Contactor output. |
+| `gpio.pin` | IO | required | Contactor output. |
 | `active_low` | `true`, `false` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
 
 ```json
@@ -299,7 +299,7 @@ Contactor output for the [third battery](battery_3x.md).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO | required | Contactor output. |
+| `gpio.pin` | IO | required | Contactor output. |
 | `active_low` | `true`, `false` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
 
 ```json
@@ -320,10 +320,10 @@ Switches the 12 V supply of the battery's BMS, for the [periodic BMS reset](../h
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO | required | BMS power output. |
+| `gpio.pin` | IO | required | BMS power output. |
 | `active_low` | `true`, `false` | `false` | `true` when driving the pin high removes power from the BMS. |
 | `always_on` | `true`, `false` | `false` | Keeps BMS power switched on all the time, for boards where the BMS should never be cut. |
-| `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of GPIO0-21. |
+| `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21. |
 
 ```json
 {
@@ -345,8 +345,8 @@ Automatic precharge with a HIA4V1 module, plus an inverter disconnect contactor.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.hia4v1` | GPIO | required | HIA4V1 precharge module control. |
-| `gpio.inverter_disconnect` | GPIO | required | Inverter disconnect contactor. |
+| `gpio.hia4v1` | IO | required | HIA4V1 precharge module control. |
+| `gpio.inverter_disconnect` | IO | required | Inverter disconnect contactor. |
 
 ```json
 {
@@ -366,8 +366,8 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO | required | Enable input from the inverter. |
-| `gpio.led` | GPIO | none | Optional LED showing the enable state. |
+| `gpio.pin` | IO | required | Enable input from the inverter. |
+| `gpio.led` | IO | none | Optional LED showing the enable state. |
 | `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). |
 | `active_low` | `true`, `false` | `false` | `true` when the inverter allows the contactors to close by pulling the input low, for example through an inverting optocoupler. |
 
@@ -391,9 +391,9 @@ The ESP32-S3's own CAN controller, with an external transceiver.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.tx` | GPIO | required | To the transceiver's TX input. |
-| `gpio.rx` | GPIO | required | From the transceiver's RX output. |
-| `gpio.se` | GPIO | none | Transceiver silent/standby control, driven low for normal operation. |
+| `gpio.tx` | IO | required | To the transceiver's TX input. |
+| `gpio.rx` | IO | required | From the transceiver's RX output. |
+| `gpio.se` | IO | none | Transceiver silent/standby control, driven low for normal operation. |
 | `active_low` | `true`, `false`, or `["se"]` | `false` | Drives `se` high instead, see [Inputs and outputs](#inputs-and-outputs). |
 
 ```json
@@ -417,9 +417,9 @@ An SPI bus, shared by the [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) and [
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `id` | text | required | The name devices give in `bus`. |
-| `gpio.sck` | GPIO | required | Clock. |
-| `gpio.mosi` | GPIO | required | Data from the ESP32-S3 to the devices (SDI on the MCP2518FD). |
-| `gpio.miso` | GPIO | required | Data from the devices to the ESP32-S3 (SDO on the MCP2518FD). |
+| `gpio.sck` | IO | required | Clock. |
+| `gpio.mosi` | IO | required | Data from the ESP32-S3 to the devices (SDI on the MCP2518FD). |
+| `gpio.miso` | IO | required | Data from the devices to the ESP32-S3 (SDO on the MCP2518FD). |
 | `spi_bus` | `fspi`, `hspi` | whichever is free | Which of the two SPI controllers runs the bus. |
 
 ```json
@@ -445,9 +445,9 @@ MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `bus` | bus id | required | The `spi` port it sits on. |
-| `gpio.cs` | GPIO | required | Chip select. |
-| `gpio.int` | GPIO | required | Interrupt. |
-| `gpio.rst` | GPIO | none | Reset. |
+| `gpio.cs` | IO | required | Chip select. |
+| `gpio.int` | IO | required | Interrupt. |
+| `gpio.rst` | IO | none | Reset. |
 | `freq_hz` | 8000000, 16000000, 20000000 | detected | The controller's crystal frequency, in Hz. |
 
 ```json
@@ -474,8 +474,8 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 |---|---|---|---|
 | `interface` | 1, 2 | required | Which of the two CAN FD interfaces it is. |
 | `bus` | bus id | required | The `spi` port it sits on, which both interfaces and an MCP2515 may share. |
-| `gpio.cs` | GPIO | required | Chip select. |
-| `gpio.int` | GPIO | required | Interrupt. |
+| `gpio.cs` | IO | required | Chip select. |
+| `gpio.int` | IO | required | Interrupt. |
 | `freq_hz` | 4000000, 20000000, 40000000 | detected | The controller's crystal or oscillator frequency, in Hz. |
 | `clkodiv` | 0-3 | 3 | Divider of the controller's clock output pin: 0 = 1, 1 = 2, 2 = 4, 3 = 10. |
 
@@ -502,12 +502,12 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.tx` | GPIO | required | To the transceiver's driver input. |
-| `gpio.rx` | GPIO | required | From the transceiver's receiver output. |
-| `gpio.de_re` | GPIO | none | Direction pin of half-duplex transceivers with DE and /RE tied together. |
-| `gpio.en` | GPIO | none | Transceiver enable, where separate from the direction pin. Driven high. |
-| `gpio.se` | GPIO | none | Transceiver slope/standby control. Driven high. |
-| `gpio.pin_5v_en` | GPIO | none | Enables a 5 V supply the transceiver depends on. Driven high. |
+| `gpio.tx` | IO | required | To the transceiver's driver input. |
+| `gpio.rx` | IO | required | From the transceiver's receiver output. |
+| `gpio.de_re` | IO | none | Direction pin of half-duplex transceivers with DE and /RE tied together. |
+| `gpio.en` | IO | none | Transceiver enable, where separate from the direction pin. Driven high. |
+| `gpio.se` | IO | none | Transceiver slope/standby control. Driven high. |
+| `gpio.pin_5v_en` | IO | none | Enables a 5 V supply the transceiver depends on. Driven high. |
 | `de_active_high` | `true`, `false` | `true` | Whether driving `de_re` high transmits. |
 | `active_low` | `true`, `false`, or a list of `en`, `se`, `pin_5v_en` | `false` | Drives those pins low instead, see [Inputs and outputs](#inputs-and-outputs). `de_re` keeps `de_active_high`. |
 
@@ -535,7 +535,7 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO | required | Button input. |
+| `gpio.pin` | IO | required | Button input. |
 | `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. |
 
 ```json
@@ -552,11 +552,11 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 
 ### `longpress_reset`
 
-The button for the [long-press functions](boot_button_functions.md), usually the BOOT button on GPIO0. Without this port, the firmware uses GPIO0 - unless another enabled port uses GPIO0.
+The button for the [long-press functions](boot_button_functions.md), usually the BOOT button on IO0. Without this port, the firmware uses IO0 - unless another enabled port uses IO0.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO | required | Button input; the button pulls it low. |
+| `gpio.pin` | IO | required | Button input; the button pulls it low. |
 | `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). |
 
 ```json
@@ -577,8 +577,8 @@ Wake-up outputs for the batteries whose BMS has to be woken by a signal.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.wup1` | GPIO | required | First wake-up output. |
-| `gpio.wup2` | GPIO | none | Second wake-up output. |
+| `gpio.wup1` | IO | required | First wake-up output. |
+| `gpio.wup2` | IO | none | Second wake-up output. |
 
 ```json
 {
@@ -598,12 +598,12 @@ Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) batter
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin2` | GPIO | required | CHAdeMO pin 2. |
-| `gpio.pin4` | GPIO | required | CHAdeMO pin 4. |
-| `gpio.pin7` | GPIO | required | CHAdeMO pin 7. |
-| `gpio.pin10` | GPIO | required | CHAdeMO pin 10. |
-| `gpio.lock` | GPIO | required | Connector lock. |
-| `gpio.ct` | GPIO1-10 | none | Current transformer, an analog input. |
+| `gpio.pin2` | IO | required | CHAdeMO pin 2. |
+| `gpio.pin4` | IO | required | CHAdeMO pin 4. |
+| `gpio.pin7` | IO | required | CHAdeMO pin 7. |
+| `gpio.pin10` | IO | required | CHAdeMO pin 10. |
+| `gpio.lock` | IO | required | Connector lock. |
+| `gpio.ct` | IO1-10 | none | Current transformer, an analog input. |
 
 ```json
 {
@@ -627,7 +627,7 @@ Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnh
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | GPIO1-10 | required | Sensor output. |
+| `gpio.pin` | IO1-10 | required | Sensor output. |
 
 ```json
 {
@@ -647,7 +647,7 @@ SD card on an SPI bus, for the SD card logging options. The bus may carry no CAN
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `bus` | bus id | required | The `spi` port it sits on. |
-| `gpio.cs` | GPIO | required | Chip select. |
+| `gpio.cs` | IO | required | Chip select. |
 
 ```json
 {
@@ -678,7 +678,7 @@ The first entry is the card's own bus, `spi_2`: the card cannot share `spi_1` wi
 
 ### Enabled and disabled ports
 
-A disabled port is still checked, but its pins are not claimed, so it may use the same pins as an enabled port. This is how one file describes several wirings: the T-2CAN files, for example, carry both an I2C port for a display and a battery wake-up port on GPIO1 and GPIO2, and you enable the one you have wired. At most one port of each type may be enabled - except `mcp2518fd`, which may be enabled once per `interface`, and the bus ports, which need a different `id` each. No enabled port of a type simply means the board does not have that feature.
+A disabled port is still checked, but its pins are not claimed, so it may use the same pins as an enabled port. This is how one file describes several wirings: the T-2CAN files, for example, carry both an I2C port for a display and a battery wake-up port on IO1 and IO2, and you enable the one you have wired. At most one port of each type may be enabled - except `mcp2518fd`, which may be enabled once per `interface`, and the bus ports, which need a different `id` each. No enabled port of a type simply means the board does not have that feature.
 
 `enabled` describes what the board has, not what your installation uses. Whether a second battery is connected, which kind of switch is wired to the equipment stop, and which inverter protocol runs all stay settings in the web interface.
 
@@ -761,15 +761,15 @@ Some rules depend on whether the firmware drives a pin or reads a pin that somet
 | A pin used by two enabled ports | Conflict | error |
 | 0 as an input, other than `longpress_reset` | Held low at reset, it starts the bootloader, so the board would not boot | error |
 | 0 as an output | A status LED here is fine. A file without `longpress_reset` then has no long-press button | none |
-| `reset_hold` on a pin above GPIO21 | Cannot hold its level, so the hold is dropped and the port used | warning |
-| `chademo.ct`, `current_sensor_adc.pin` outside GPIO1-10 | Only the first ADC works while Wi-Fi is on | error |
+| `reset_hold` on a pin above IO21 | Cannot hold its level, so the hold is dropped and the port used | warning |
+| `chademo.ct`, `current_sensor_adc.pin` outside IO1-10 | Only the first ADC works while Wi-Fi is on | error |
 | 45, 46 as an output | Strapping pins: flash voltage and boot mode | warning |
 | 45, 46 as an input driven by external equipment | A level held at reset changes how the chip boots | warning |
 | 3 as an input driven by external equipment | Strapping pin for the JTAG source | warning |
 | 43, 44 | Serial port 0: the bootloader prints on it after a reset | warning |
 | 33-37 | Usable only because the Unified firmware leaves PSRAM unused | none |
 
-Strapping pin misuse warns rather than refuses, because shipping hardware does it: the BECom drives its precharge contactor from GPIO45, which works because of how its module is set up, but the firmware cannot check that. GPIO0 is the exception, because a board that cannot leave the bootloader cannot be recovered through the web interface.
+Strapping pin misuse warns rather than refuses, because shipping hardware does it: the BECom drives its precharge contactor from IO45, which works because of how its module is set up, but the firmware cannot check that. IO0 is the exception, because a board that cannot leave the bootloader cannot be recovered through the web interface.
 
 ## Example
 
@@ -784,7 +784,7 @@ A configuration for an ESP32-S3 DevKitC with a CAN transceiver on the native CAN
     "pin_layout": "Default",
     "mcu": "esp32s3",
     "revision": "v1",
-    "notes": "SN65HVD230 on GPIO4/5 for the inverter, MCP2518FD breakout for the battery."
+    "notes": "SN65HVD230 on IO4/5 for the inverter, MCP2518FD breakout for the battery."
   },
   "ports": [
     {
@@ -871,7 +871,7 @@ The [files in the main repository](https://github.com/dalathegreat/Battery-Emula
 
 ## Minimal mode
 
-Without a configuration file, the board starts in **minimal mode**: Wi-Fi, the web interface and the BOOT button on GPIO0 work, nothing else is touched. The main page offers only the **Hardware configuration**, **Change Settings**, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.
+Without a configuration file, the board starts in **minimal mode**: Wi-Fi, the web interface and the BOOT button on IO0 work, nothing else is touched. The main page offers only the **Hardware configuration**, **Change Settings**, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.
 
 The board also falls back to minimal mode when a stored file no longer loads at boot - for example after a firmware update that checks the file more strictly. The file is then kept as `/board.invalid.json`, so it can be downloaded and fixed rather than guessed at.
 
@@ -899,7 +899,7 @@ The Unified firmware works like the board-specific builds, with these difference
 - **Interface selectors** on the Settings page only list the interfaces the configuration file describes, named by the file: a port named `CAN_2` shows up as, for example, `CAN_2 (Add-on CAN via GPIO MCP2515)`.
 - **Status LED colours**: the order of red and green is set in the file (see [`statusled`](#statusled)), and the LED modes are the same on every board.
 - **Factory reset** also erases the board configuration, since it is not stored with the other settings. The board then restarts in minimal mode.
-- **No GPIO option selectors.** The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.
+- **No IO option selectors.** The board-specific builds offer settings that move functions between pins, such as a display instead of the status LED. In the Unified firmware each choice of such a setting is a configuration file of its own, named after it, and other alternatives are ports in the file that you enable to match your wiring.
 - **Only the settings the board can use.** The Settings page leaves out a setting for hardware the file does not describe, with the fields beneath it. A value saved for it earlier is kept, but ignored until the port is back:
 
     | Setting | Needs |
