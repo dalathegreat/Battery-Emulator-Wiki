@@ -8,12 +8,12 @@ The Unified firmware is one firmware binary for every ESP32-S3 board. Instead of
 
 Because the description lives in a file rather than in the firmware:
 
-- the same binary runs on every [supported board](#supported-boards), and on any other ESP32-S3 board once someone writes a file for it;
+- the same binary runs on every [compatible board](#compatible-boards), and on any other ESP32-S3 board once someone writes a file for it;
 - the wiring can be changed at runtime from the web interface, without recompiling or reflashing: upload a new file and the board reboots with it;
 - alternative wirings of the same board - a display instead of the status LED, a second CAN FD add-on - are described in the file and switched on and off there, instead of being separate firmware options;
 - firmware updates keep the configuration, since it is stored apart from the firmware.
 
-## Supported boards
+## Compatible boards
 
 These boards have ready-made configuration files in the main repository, under [`web_data/board-config`](https://github.com/dalathegreat/Battery-Emulator/tree/main/web_data/board-config):
 
@@ -49,9 +49,9 @@ The [BE-Web-Installer](https://dalathegreat.github.io/BE-Web-Installer/) writes 
 1. Connect the board to the computer with a USB cable. Some boards only take a new firmware with their BOOT button held down: hold it while plugging in, and release it once flashing has started.
 2. Open the BE-Web-Installer and choose a release.
 3. Choose the image ending in `UnifiedESP32-S3.factory.bin`. A **Choose a board configuration** selector appears below it.
-4. Choose your board. The list shows the [supported boards](#supported-boards) by name and pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*; for the T-2CAN, take the one with the CAN controller fitted to yours. The other choices are:
+4. Choose your board. The list shows the [compatible boards](#compatible-boards) by name and pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*; for the T-2CAN, take the one with the CAN controller fitted to yours. The other choices are:
     - **None, configure later in the web UI** flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its [Hardware configuration page](#the-hardware-configuration-page).
-    - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a supported board. The installer only checks that it is a configuration file for the ESP32-S3 - JSON of up to 16 KB, with `"config_version": 1`, a `board` with `"mcu": "esp32s3"`, and `ports`. The board checks the rest when it starts, and lists what it finds on the Hardware configuration page.
+    - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a compatible board. The installer only checks that it is a configuration file for the ESP32-S3 - JSON of up to 16 KB, with `"config_version": 1`, a `board` with `"mcu": "esp32s3"`, and `ports`. The board checks the rest when it starts, and lists what it finds on the Hardware configuration page.
 5. Press **Connect**, select the board's serial port, and install. Select **Erase device** when asked, for a clean start: it clears every setting stored on the board, the Wi-Fi credentials included. Without erasing, the settings are kept, and so is a configuration stored by an earlier installation - unless you chose a new one in step 4, which always replaces it.
 6. When flashing is done, the board starts with the configuration you chose. Connect it to your network as the installer describes; the Hardware configuration page then shows the configuration in use.
 
@@ -63,7 +63,7 @@ Flash the `UnifiedESP32-S3.factory.bin` image as described under [Manual install
 
 On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
 
-For such a board, upload the file of its [supported board](#supported-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has a GPIO option setting, take the file for the choice it was set to:
+For such a board, upload the file of its [compatible board](#compatible-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has a GPIO option setting, take the file for the choice it was set to:
 
 | Board | Setting in the board-specific firmware | Choice | Pin layout |
 |---|---|---|---|
@@ -154,7 +154,7 @@ Every port type, with its pins - written as `gpio.<role>` below - and its option
 Each type ends with an example to paste into the `ports` list, with every key and the options at their defaults. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The display and DAC examples sit on the bus of the [`i2c`](#i2c) example, `i2c_1`, and the CAN controller examples on that of the [`spi`](#spi) example, `spi_1`. The SD card cannot share a bus with CAN controllers, so its example brings an `spi` port of its own, `spi_2`.
 
 !!! note "Pin numbers"
-    The pin numbers in the examples are only examples, and examples of different types may use the same pins. Adjust them to the wiring of your board, and delete the optional pins it does not have. The configuration files of the [supported boards](#supported-boards) show the pins each of those boards uses.
+    The pin numbers in the examples are only examples, and examples of different types may use the same pins. Adjust them to the wiring of your board, and delete the optional pins it does not have. The configuration files of the [compatible boards](#compatible-boards) show the pins each of those boards uses.
 
 ### `statusled`
 
@@ -880,14 +880,14 @@ The board also falls back to minimal mode when a stored file no longer loads at 
 Open it with the **Hardware configuration** button on the [Settings page](webserver_guide.md#settings) - or on the main page in minimal mode - or at `/hardware` on the board's address. It shows:
 
 - **The board's name**, followed by its pin layout when the file gives one - for example *Waveshare ESP32-S3-RS485-CAN - Triple battery* - with the revision and notes from the file below it.
-- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status:
+- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. A [bus](#buses) port shows its id before its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. The statuses are:
     - **active** - enabled and applied;
     - **not enabled** - described in the file but switched off, so its pins stay free for other ports;
     - **invalid** - enabled but rejected, so nothing of it was applied. The reason is listed under the table.
 
     For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them. Then come the port types the file does not mention, by type alone, as **not configured** - in minimal mode, all of them. The help button next to **Ports** links to the [Port reference](#port-reference).
 - **Validation**: every problem found in the file, each marked *Error* or *Warning*, naming the port and the pin. See [Validation](#validation).
-- **Upload a configuration**: choose a file, up to 16 KB, and press **Upload and reboot**. The file is checked before anything is written. A file that cannot be used at all - not valid JSON, or written for another format version or chip - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as `/board.json.bak`, and the board reboots with it. A port with an error is not used; the Validation card lists why.
+- **Upload a configuration**: choose a file, up to 16 KB, and press **Upload and reboot**. The file is checked before anything is written. A file that cannot be used at all - not valid JSON, or written for another format version or chip - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as `/board.json.bak`, and the board reboots with it. A port with an error is not used; the Validation card lists why. The help button next to the title links to [Compatible boards](#compatible-boards), where ready-made files can be downloaded.
 - **Backup**: a download link for every configuration file on the board. `/board.json` on the board's address also serves the active file directly.
 
 The quickest way to adapt the configuration is to download the active file from the Backup card, edit it, and upload it back.
