@@ -16,7 +16,7 @@ Get the SCMR and other related hardware via the official [web shop](https://shop
 |---|---|
 | 0 | FLA push-button — [long-press options available](../setup/software/boot_button_functions.md) |
 | 2 | [Equipment stop](../setup/software/equipment_stop.md) input — or SMA inverter contactor enable input (also broken out on the extra header) |
-| 4 | LED chain data: pixel 0 = [status LED](index.md#status-led-), pixels 1–4 = precharge, negative contactor, positive contactor, [BMS Power](../setup/hardware/periodic_bms_reset.md) |
+| 4 | LED chain data: pixel 0 = [status LED](index.md#status-led), pixels 1–4 = precharge, negative contactor, positive contactor, [BMS Power](../setup/hardware/periodic_bms_reset.md) |
 | 5 | On-board [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDI |
 | 12 | Second [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) (GPIO header add-on): CS — JTAG TDI on the header |
 | 14 | Second [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) (GPIO header add-on): INT — JTAG TMS on the header |
@@ -24,7 +24,7 @@ Get the SCMR and other related hardware via the official [web shop](https://shop
 | 16 | On-board [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SCK on Stark CMR v1 (4 MB flash) |
 | 17 | On-board [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SCK on Stark CMR v2 (also available on the extra header when CAN channel 2 is inactive) |
 | 18 | On-board [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) CS |
-| 19 | [Second battery](../setup/software/battery_2x.md) contactors output — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) (also on the extra header) |
+| 19 | [Second battery](../setup/software/battery_2x.md) contactors output — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) (also on the extra header) |
 | 21 | RS485 RX |
 | 22 | RS485 TX |
 | 23 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output (default 23) — or precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) (when BMS Power moves to Pin 25) |

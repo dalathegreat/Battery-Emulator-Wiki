@@ -4,6 +4,9 @@ title: "Waveshare ESP32‐S3‐RS485‐CAN"
 
 **MCU / flash:** ESP32-S3 R8 (Xtensa LX7 dual-core, 240 MHz) with 8 MB octal/OPI PSRAM, 16 MB flash. 
 
+!!! tip "Unified firmware"
+    This board can run the [Unified firmware](../setup/software/unified_firmware.md), the single binary for all ESP32-S3 boards, which takes the board's wiring from a configuration file. Configuration files for this board: [`waveshare-esp32s3-rs485-can.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json) and [`waveshare-esp32s3-rs485-can_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_i2c-display.json), for the two choices of the board-specific firmware's *GPIO 1/2 function* setting, and [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) pin layout *Triple battery*, for the board wired for three batteries with two MCP2518FD CAN FD add-ons.
+
 The **Waveshare ESP32-S3-RS485-CAN** is an affordable and easy-to-source board. 
  - It supports 1x CAN channel and 1x RS485 port.
  - It comes with a DIN-mountable case and accepts an input voltage between 7-36V.
@@ -20,10 +23,10 @@ This board is a more **future-proof** alternative compared to the [LilyGo T-CAN4
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
 | 1 | [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor — or I2C display SDA (I2C Display SSD1306) |
-| 2 | [Status LED](index.md#status-led-) (default) — or I2C display SCL (I2C Display SSD1306) |
+| 2 | [Status LED](index.md#status-led) (default) — or I2C display SCL (I2C Display SSD1306) |
 | 3 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
 | 4 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
-| 5 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) |
+| 5 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) |
 | 6 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output; held at its driven level across a firmware-initiated reset/OTA reboot |
 | 7 | [Equipment stop](../setup/software/equipment_stop.md) input |
 | 8 | [Second battery](../setup/software/battery_2x.md) contactors output — or battery wake-up 1 (WUP1) |

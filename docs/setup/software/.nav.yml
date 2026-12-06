@@ -1,5 +1,6 @@
 nav:
   - webserver_guide.md
   - software_installation.md
+  - unified_firmware.md
   - ota_update.md
   - "*.md"

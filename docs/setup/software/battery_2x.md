@@ -101,7 +101,7 @@ State of charge waits for the pack to be on the bus. A pack can be perfectly hea
 
 #### SOC window
 
-If you use [SOC scaling](webserver_guide.md/#rescale-soc) in the Settings page, the window is applied once, to the combined battery. It is not applied to each pack separately, because a scaled percentage only means something for the installation as a whole. The individual pack cards therefore always show real, unscaled figures.
+If you use [SOC scaling](webserver_guide.md#rescale-soc) in the Settings page, the window is applied once, to the combined battery. It is not applied to each pack separately, because a scaled percentage only means something for the installation as a whole. The individual pack cards therefore always show real, unscaled figures.
 
 #### Where the combined values appear
 
