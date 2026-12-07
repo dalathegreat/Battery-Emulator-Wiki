@@ -1,12 +1,12 @@
 ---
-title: "ESPNow"
+title: "ESPNow Display"
 ---
 
 ## **ESPNow in Battery Emulator**
 
-Any ESP32 device nearby can display Battery Emulator data without any physical connection to the hardware. The emulator broadcasts (or unicasts) its full telemetry set: emulator-wide state, per-battery values for all three batteries, cell voltages and balancing bits, and the recent event log.
+Any ESP32 device nearby can display Battery Emulator data without any physical connection to the hardware. The emulator broadcasts (or unicasts) its full telemetry set: emulator-wide state, per-battery values for all three batteries, cell voltages and balancing bits, and the recent event log. This data can be used for various purposes, however the most popular is to implement displays based on it.
 
-Battery Emulator implements ESPNow v2 in the **ESPNow** integration.
+Battery Emulator implements ESPNow v2 in the **ESPNow** integration. 
 
 ### Compatible ESPNow projects
 
