@@ -68,10 +68,10 @@ For such a board, upload the file of its [compatible board](#compatible-boards) 
 | Board | Setting in the board-specific firmware | Choice | Pin layout |
 |---|---|---|---|
 | LilyGo T-2CAN, T-2CAN FD | *Configurable port* | WUP1 / WUP2 | *Default (WUP1 / WUP2)* |
-| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | I2C Display (SSD1306) | *Default (I2C Display)* |
+| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | [I2C Display (SSD1306)](i2c_display.md) | *Default (I2C Display)* |
 | LilyGo T-2CAN, T-2CAN FD | *Configurable port* | E-Stop / BMS Power | *Default (E-Stop / BMS Power)* |
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | Status LED (GPIO2) | *Default (Status LED)* |
-| Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
+| Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | [I2C Display SSD1306](i2c_display.md) (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
 
 Where the board-specific firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:
 
@@ -578,7 +578,7 @@ An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_
 
 ### `display_ssd1306`
 
-SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus.
+SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus. See [SSD1306 Display](i2c_display.md) for the screens and how to connect one.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
