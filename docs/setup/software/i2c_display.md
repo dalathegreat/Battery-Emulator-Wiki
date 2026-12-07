@@ -4,7 +4,7 @@ title: "SSD1306 Display"
 
 ## Hardwired screem
 
-Battery Eulator supports a 128x64 SSD1306/SSD1309-compatible I2C OLED display attached to the [compatible boards](../../hardware/), that will display battery status, events and WiFi info:
+Battery Eulator supports a 128x64 SSD1306/SSD1309-compatible I2C OLED display attached to the [compatible boards](../../../hardware/), that will display battery status, events and WiFi info:
 
 ![Status](../../images/i2c-display-01.png)
 
@@ -19,9 +19,9 @@ The screens are available in several sizes. Some are monochrome, others are two-
 
 |  Product |  Purchase Link |
 | :--------: | :---------: |
-| Display |  [0.96 inch](https://a.aliexpress.com/_EInVnDS)   |
-| Display |  [1.54 inch](https://www.aliexpress.com/item/1005009313931934.html) |
-| Display |  [2.42 inch](https://a.aliexpress.com/_EIVtGmY)   |
+| 0.96 inch |  [AliExpress](https://a.aliexpress.com/_EInVnDS)   |
+| 1.54 inch |  [AliExpress](https://www.aliexpress.com/item/1005009313931934.html) |
+| 2.42 inch |  [AliExpress](https://a.aliexpress.com/_EIVtGmY)   |
 
 ### Example connection
 
@@ -31,7 +31,7 @@ On Lilygo T-2CAN, using the second QWIIC connector, you have SDA as GPIO1 and SC
 
 |  Product |  Purchase Link |
 | :--------: | :---------: |
-| QWIIC 4pin |  [Aliexpress](https://a.aliexpress.com/_EugpEKC)   |
+| QWIIC 4pin |  [AliExpress](https://a.aliexpress.com/_EugpEKC)   |
 
 The same 4-pin SH-1.0mm 'QWIIC' cable from LilyGo can be used, also available from AliExpress. Pay close attention to the pin connections, since the color code is not consistent between cables.
 
