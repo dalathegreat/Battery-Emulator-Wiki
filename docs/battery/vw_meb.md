@@ -133,7 +133,7 @@ You can check if your battery fulfills the required preconditions by opening the
 
 - Battery Emulator hardware board
 - CAN-FD add-on board — see the [CAN-FD add-on wiki page](../setup/can_related/can_fd_add_on_mcp2518fd.md)
-- A high voltage boost converter, e.g. the HIA4V1 (see above)
+- A high voltage boost converter, e.g. the HIA4V1 (see above) OR ALTERNATIVELY an inverter capable of providing HV to wake battery up (e.g. Solis S6)
 - Low voltage connector + pins (see above)
 - 12 V power supply, e.g. Mean Well DRC-40A with UPS option
 - High voltage connector + cable (see above for options)

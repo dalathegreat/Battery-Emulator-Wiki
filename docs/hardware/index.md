@@ -42,7 +42,7 @@ The [LilyGo T-CAN485](lilygo_t_can485.md) and the [ESP32 DevKit](esp32_devkit_v1
     | [Nissan LEAF PDM charger](../setup/chargers/nissan_leaf_pdm.md) | No Charger option in the settings |
     | `<hostname>.local` address (mDNS) | Reach the board by its IP address instead |
     | [NTP time sync](../setup/software/webserver_guide.md#clock) | Only the inverter can set the clock |
-    | I2C display (SSD1306) | Not offered for the configurable port |
+    | [I2C display (SSD1306)](../setup/software/i2c_display.md) | Not offered for the configurable port |
     | Built-in help texts of the [Settings page](../setup/software/webserver_guide.md#settings) | Shown only when the browser has Internet access |
     | Built-in DTC descriptions on the battery pages | Shown only when the browser has Internet access |
     | Web UI icon in the browser tab (favicon) | The browser shows its default icon |
