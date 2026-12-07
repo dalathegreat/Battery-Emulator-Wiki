@@ -6,7 +6,7 @@ title: "SSD1306 Display"
 
 Battery Eulator supports a 128x64 SSD1306/SSD1309-compatible I2C OLED display attached to the [compatible boards](../../hardware/), that will display battery status, events and WiFi info:
 
-![Status](https://raw.githubusercontent.com/matvey83/BYD-Battery-Emulator-For-Gen24/pr-assets/oled_display_modes_v2/status.png)
+![Status](../../images/i2c-display-01.png)
 
 You need two free GPIO pins that will expose an I2C bus for the screen, a GND and a 3.3V power source from the board.
 
@@ -27,7 +27,7 @@ The screens are available in several sizes. Some are monochrome, others are two-
 
 On Lilygo T-2CAN, using the second QWIIC connector, you have SDA as GPIO1 and SCL as GPIO2:
 
-<img alt="image" src="https://github.com/user-attachments/assets/49c7223d-9697-4668-aa17-b516a4b594ed" />
+![image](../../images/i2c-display-02.png)
 
 |  Product |  Purchase Link |
 | :--------: | :---------: |
@@ -35,4 +35,4 @@ On Lilygo T-2CAN, using the second QWIIC connector, you have SDA as GPIO1 and SC
 
 The same 4-pin SH-1.0mm 'QWIIC' cable from LilyGo can be used, also available from AliExpress. Pay close attention to the pin connections, since the color code is not consistent between cables.
 
-![image](https://github.com/user-attachments/assets/81e2a575-3e7e-4eb6-8b55-5f4b32c618cf)
+![image](../../images/i2c-display-03.jpg)
