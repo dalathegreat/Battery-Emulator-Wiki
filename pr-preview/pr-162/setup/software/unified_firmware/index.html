@@ -6571,7 +6571,7 @@
 <h2 id="installing">Installing<a class="headerlink" href="#installing" title="Permanent link">~</a></h2>
 <p>The firmware comes as <code>BE_&lt;version&gt;_UnifiedESP32-S3_16M.factory.bin</code>, the complete image for flashing over USB, and <code>BE_&lt;version&gt;_UnifiedESP32-S3_16M.ota.bin</code>, for updating a board that already runs Battery-Emulator. <code>_16M</code> is the flash size the image is built for: 16 MB, as on every <a href="#compatible-boards">compatible board</a>.</p>
 <h3 id="migrating-from-dedicated-firmware">Migrating from dedicated firmware<a class="headerlink" href="#migrating-from-dedicated-firmware" title="Permanent link">~</a></h3>
-<p>An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: install <code>BE_&lt;version&gt;_UnifiedESP32-S3_16M.ota.bin</code> right on top of it, through an <a href="../ota_update/">OTA update</a>. The board reboots into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in <a href="#minimal-mode">minimal mode</a>: the main page says it is running on <em>Unconfigured hardware</em>, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept for that moment, so plan for a short outage rather than a new setup.</p>
+<p>An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: you can install <code>BE_&lt;version&gt;_UnifiedESP32-S3_16M.ota.bin</code> right on top of it, through an <a href="../ota_update/">OTA update</a>. The board will reboot into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in <a href="#minimal-mode">minimal mode</a>: the main page says it is running on <em>Unconfigured hardware</em>, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept meanwhile so <strong>plan for a short outage</strong> as you need to do a second reboot.</p>
 <p>To resume normal operation, the board needs the file from the <a href="#compatible-boards">Compatible boards</a> table above whose pin layout starts with <em>Default</em>. It describes the board the way the dedicated firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where your board has more than one such file, look for:</p>
 <ul>
 <li><strong>On a LilyGo T-2CAN, its version</strong>: the <em>T-2CAN</em> files for the classic board with its MCP2515, the <em>T-2CAN FD</em> files for the one with the MCP2518FD.</li>
@@ -6619,13 +6619,15 @@
 </tr>
 </tbody>
 </table>
-<p>Then:</p>
+<p>Steps to do:</p>
 <ol>
-<li><strong>Download the file</strong> you chose.</li>
+<li><strong>Download the config file</strong> you chose.</li>
 <li><strong>Update over the air</strong> with the Unified image, and wait for the board to come back in minimal mode.</li>
 <li><strong>Upload the file</strong>: press <strong>Hardware configuration</strong> on the main page, choose the file under <strong>Upload a configuration</strong> and press <strong>Upload and reboot</strong>.</li>
 </ol>
 <p>The board reboots, the main page names it instead of <em>Unconfigured hardware</em>, and it resumes working with its settings. If the <a href="../webserver_guide/#events">Events page</a> then reports a CAN-MCP add-on or CAN-FD initialization failure on a T-2CAN, the file is for the other version: upload that one instead.</p>
+<p>!!! warning “Safety first”
+    It’s recommended to pause battery and open your safety DC switch between the battery and the inverter, while you do the steps above. While in minimal mode Battery Emulator can’t communicate with either battery or inverter, as it has no ports set up.</p>
 <p>Where the dedicated firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:</p>
 <table>
 <thead>
