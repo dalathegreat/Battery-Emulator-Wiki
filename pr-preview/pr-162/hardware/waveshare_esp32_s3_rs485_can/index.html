@@ -5880,10 +5880,6 @@ You can choose any version (with internal or external WIFi antenna)</p>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">~</a></h2>
 <p>As shown in the pin mapping table above, this board has a single CAN channel and a single RS485 port. The 4-pin SH1.0 connector exposes GPIO1 and GPIO2, which you can configure in the firmware as either a status LED or an I2C display (see below).</p>
 <p>The internal header exposes pins for GPIO-controlled contactors and an additional CAN interface.</p>
-<div class="admonition info">
-<p class="admonition-title">IMPORTANT</p>
-<p>You can build a maximum <a href="../../setup/software/battery_2x/">double battery</a> setup with this unit when used with an RS485 inverter, using its onboard CAN and a <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">second CAN interface</a>, as this will mostly max out the available GPIOs on the internal pin header. No way to add a third CAN interface to this board.</p>
-</div>
 <p>A Waveshare ESP32-S3-RS485-CAN with a <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">second CAN interface</a> and external contactors control for a <a href="../../setup/software/battery_2x/">double battery</a> setup:</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/waveshare-esp32-s3-rs485-can-07.png" /></p>
 <p>The plastic case has a bit of headroom above the USB-C socket, which allows for a small cutout to lead the cables from the header:</p>
@@ -5909,10 +5905,6 @@ You can choose any version (with internal or external WIFi antenna)</p>
 <p><img alt="Waveshare to NeoPixel wiring diagram" src="/Battery-Emulator-Wiki/images/waveshare-esp32-s3-rs485-can-02.png" /></p>
 <p>Once wired, open the <strong>Settings</strong> page in the web interface and set <strong>GPIO 1/2 function</strong> to <strong>Status LED</strong> (this is the default).</p>
 <p><img alt="Waveshare_settings" src="/Battery-Emulator-Wiki/images/waveshare-esp32-s3-rs485-can-03.png" /></p>
-<div class="admonition note">
-<p class="admonition-title">NOTE</p>
-<p>The status LED and I2C display are mutually exclusive — only one can be active at a time.</p>
-</div>
 <h3 id="note-on-temperature">Note on temperature<a class="headerlink" href="#note-on-temperature" title="Permanent link">~</a></h3>
 <p><img alt="Waveshare chipset temperature" src="/Battery-Emulator-Wiki/images/Waveshare_Temperature.jpg" /></p>
 <ul>
