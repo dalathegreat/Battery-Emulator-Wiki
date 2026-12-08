@@ -25,18 +25,18 @@ The [BE-Web-Installer](../installer.md) writes the firmware and your board's con
 
 If you are unable to use the Web Installer, you can download and flash a factory image yourself.
 
-1. Find and download the appropriate factory image for your device from [BE-Web-Installer](https://github.com/dalathegreat/BE-Web-Installer/tree/main/images)
+1. Find and download the appropriate image (filename containing `factory`) for your device from [BE-Web-Installer](https://github.com/dalathegreat/BE-Web-Installer/tree/main/images)
 2. Open up a terminal and `cd` to the folder you downloaded the factory image to.
 3. Plug in your device over USB and run `esptool` to flash the factory image. This will involve installing `esptool` first.
 
   - If you have Python3 and `pip` available:
     ```sh
     pip install esptool
-    esptool write-flash -e 0 BE_v9.1.4_LilygoT-CAN485.factory.bin
+    esptool write-flash -e 0 BE_v13.7.0_LilygoT-2CAN.factory.bin 
     ```
   - Or by installing `uv` (see [astral](https://docs.astral.sh/uv/getting-started/installation/)) and using that:
     ```sh
-    uv tool run --from=esptool esptool write-flash -e 0 BE_v9.1.4_LilygoT-CAN485.factory.bin
+    uv tool run --from=esptool esptool write-flash -e 0 BE_v13.7.0_LilygoT-2CAN.factory.bin factory
     ```
     (change the filename above to match the file you downloaded).
 4. Reset or unplug/replug the device so that it starts up.
@@ -50,7 +50,7 @@ If you are unable to use the Web Installer, you can download and flash a factory
 
 Here we assume you already have Battery emulator running on your device with access to the web interface. 
 
-1. Download the appropriate **update** image for your hardware from [release assets](https://github.com/dalathegreat/Battery-Emulator/releases)
+1. Download the appropriate **update** image (filename containing `ota`) for your hardware from [release assets](https://github.com/dalathegreat/Battery-Emulator/releases)
 2. Navigate to Battery emulator's OTA update page.
 3. Select the update image file you downloaded.
 4. OTA update page should update the firmware and reboot the device.
