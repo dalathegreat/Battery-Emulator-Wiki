@@ -5726,7 +5726,93 @@
 <h2 id="where-this-hardware-shines">Where this hardware shines<a class="headerlink" href="#where-this-hardware-shines" title="Permanent link">~</a></h2>
 <p>For setups that require separate CAN buses for the inverter and the battery, it's a plug-and-play solution. </p>
 <p><img alt="image" src="../../images/waveshare-esp32-s3-can-2ch-01.png" /></p>
-<p>There is no default GPIO assignment table for this board, as with <a href="../../setup/software/unified_firmware/">Unified firmware</a> almost any custom GPIO assignment can be deployed for a selection of features needed in any specific setup.</p>
+<p>Its configuration file sets up the default GPIO layout below, which can be changed at any time as described on the <a href="../../setup/software/unified_firmware/#the-hardware-configuration-page">Unified firmware</a> page.</p>
+<table>
+<thead>
+<tr>
+<th>GPIO</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>BOOT button — <a href="../../setup/software/boot_button_functions/">long-press options available</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../#status-led">Status LED</a>, disabled by default: the board has no LED of its own</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Positive <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a> — or inverter disconnect <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a>, disabled by default</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Negative <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Precharge <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a> — or <a href="../../setup/hardware/high_voltage_source/#option-c-hia4v1">HIA4V1 precharge control</a>, disabled by default</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="../../setup/hardware/periodic_bms_reset/">BMS Power</a> output; held at its driven level across a firmware-initiated reset/OTA reboot</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="../../setup/software/equipment_stop/">Equipment stop</a> input</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="../../setup/software/battery_2x/">Second battery</a> contactors output — or battery wake-up 1 (WUP1), disabled by default</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="../../setup/hardware/shunt_qnhck2_16/">QNHCK2-16</a> current sensor, SMA inverter contactor enable input or battery wake-up 2 (WUP2), one at a time; all disabled by default</td>
+</tr>
+<tr>
+<td>10</td>
+<td>RS485 TX, for an external transceiver; disabled by default</td>
+</tr>
+<tr>
+<td>11</td>
+<td>RS485 RX, for an external transceiver; disabled by default</td>
+</tr>
+<tr>
+<td>12</td>
+<td>RS485 direction control (DE and /RE of the external transceiver, HIGH = transmit); disabled by default</td>
+</tr>
+<tr>
+<td>15</td>
+<td>CAN_1 (native CAN) TX</td>
+</tr>
+<tr>
+<td>16</td>
+<td>CAN_1 (native CAN) RX</td>
+</tr>
+<tr>
+<td>17</td>
+<td>CAN_2 (XL2515): CS</td>
+</tr>
+<tr>
+<td>18</td>
+<td>CAN_2 (XL2515): INT</td>
+</tr>
+<tr>
+<td>21</td>
+<td>CAN_2 (XL2515): SCK</td>
+</tr>
+<tr>
+<td>41</td>
+<td>CAN_2 (XL2515): MOSI</td>
+</tr>
+<tr>
+<td>42</td>
+<td>CAN_2 (XL2515): MISO</td>
+</tr>
+</tbody>
+</table>
 <h2 id="optional-accessories">Optional accessories<a class="headerlink" href="#optional-accessories" title="Permanent link">~</a></h2>
 <h3 id="expansion-header">Expansion header<a class="headerlink" href="#expansion-header" title="Permanent link">~</a></h3>
 <p>The board has pads for a 20-pin <strong>2.0mm</strong> pitch pin header:</p>
