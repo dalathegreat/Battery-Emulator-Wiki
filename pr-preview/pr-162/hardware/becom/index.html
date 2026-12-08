@@ -5751,6 +5751,7 @@
 <h3 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">~</a></h3>
 <p>The board has IO for 2x CAN batteries, along with contactor control for each battery. It also features a CAN interface for the inverter, and a Modbus RS485 connector. The inverter comms (CAN and RS485) are electrically isolated.</p>
 <p>Both battery buses are <strong>CAN FD</strong>, each handled by its own MCP2518FD controller sharing one SPI bus. Battery 1 gets three contactor outputs (positive, negative and pre-charge), battery 2 gets one. Every battery connector also carries the switched 12 V BMS supply, ground and a BMS wake line.</p>
+<p>The pin assignments below are the defaults of this board's dedicated firmware. With the <a href="../../setup/software/unified_firmware/">Unified firmware</a> they can be changed, and more features added.</p>
 <table>
 <thead>
 <tr>
