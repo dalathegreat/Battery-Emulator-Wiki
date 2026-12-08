@@ -42,23 +42,6 @@ For any other ESP32-S3 board, start from the file closest to it and change the p
 
 The firmware comes as `BE_<version>_UnifiedESP32-S3_16M.factory.bin`, the complete image for flashing over USB, and `BE_<version>_UnifiedESP32-S3_16M.ota.bin`, for updating a board that already runs Battery-Emulator. `_16M` is the flash size the image is built for: 16 MB, as on every [compatible board](#compatible-boards).
 
-### Flashing over USB with the web installer
-
-The [BE-Web-Installer](https://dalathegreat.github.io/BE-Web-Installer/) writes the firmware and your board's configuration file in a single step, so the board starts with all its hardware in use right away, without passing through [minimal mode](#minimal-mode). It runs in Chrome or Edge.
-
-1. Connect the board to the computer with a USB cable. Some boards only take a new firmware with their BOOT button held down: hold it while plugging in, and release it once flashing has started.
-2. Open the BE-Web-Installer and choose a release.
-3. Choose the image **UnifiedESP32-S3_16M (for any ESP32-S3 board)**. A **Choose a board configuration** selector appears below it.
-4. Choose your board. The list shows the [compatible boards](#compatible-boards) as they were at that release, those with the flash size the image is built for, by name and pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*; for the T-2CAN, take the one with the CAN controller fitted to yours. If GitHub is limiting the requests from your network, the installer can't load the list and says so: wait a while and reload the page. The other choices, which work either way, are:
-    - **None, configure later in the web UI** flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its [Hardware configuration page](#the-hardware-configuration-page).
-    - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a compatible board. The installer only checks that it is a configuration file for the ESP32-S3 - JSON of up to 16 KB, with `"config_version": 1`, a `board` with `"mcu": "esp32s3"` and, if it gives `flash_mb`, the flash size of the image, and `ports`. The board checks the rest when it starts, and lists what it finds on the Hardware configuration page.
-5. Press **Connect**, select the board's serial port, and install. Select **Erase device** when asked, for a clean start: it clears every setting stored on the board, the Wi-Fi credentials included. Without erasing, the settings are kept, and so is a configuration stored by an earlier installation - unless you chose a new one in step 4, which always replaces it.
-6. When flashing is done, the board starts with the configuration you chose. Connect it to your network as the installer describes; the Hardware configuration page then shows the configuration in use.
-
-### Flashing over USB from a terminal
-
-Flash the `UnifiedESP32-S3_16M.factory.bin` image as described under [Manual installation](software_installation.md#manual-installation-via-terminal). This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](#the-hardware-configuration-page), and the board reboots with all its hardware in use.
-
 ### Migrating from dedicated firmware
 
 An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: install `BE_<version>_UnifiedESP32-S3_16M.ota.bin` right on top of it, through an [OTA update](ota_update.md). The board reboots into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in [minimal mode](#minimal-mode): the main page says it is running on *Unconfigured hardware*, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept for that moment, so plan for a short outage rather than a new setup.
