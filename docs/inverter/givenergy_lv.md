@@ -188,7 +188,7 @@ Every part is given by its maker's number, so the list still works if a shop lin
 | Part | Maker's number | What it does | Where |
 |---|---|---|---|
 | ESP32 board | Waveshare ESP32-S3-RS485-CAN | Runs Battery-Emulator | [Amazon UK](https://www.amazon.co.uk/dp/B0FMYL5SZX), [AliExpress](https://www.aliexpress.com/item/1005009787046655.html), [Waveshare](https://www.waveshare.com/esp32-s3-rs485-can.htm) |
-| DC breaker, 2-pole, 100 A, non-polarised | Heschen HSB6C-DC D100, the 10 kA one | Isolates the inverter from the battery. The current flows both ways, so it must not be a polarised one. Heschen's own site lists a polarised 4.5 kA breaker under the same model number, so check the listing says non-polarised | [Amazon UK](https://www.amazon.co.uk/dp/B0BFKWVRBF) |
+| DC breaker, 2-pole, 100 A, non-polarised | Heschen HSB6C-DC D100 | Isolates the inverter from the battery. The current flows both ways, so it must not be a polarised one. Buy one with "Non-Polarized" printed on its face (see [Things that caught me out](#things-that-caught-me-out)) | [Amazon UK](https://www.amazon.co.uk/dp/B0BFKWVRBF) |
 | Terminal blocks, 16 mm², 3-conductor, 2 off | WAGO 2216-1301 (grey) and 2216-1304 (blue) | Join the battery cable to the breaker, and tap off the supply for the board | Amazon UK, [RS](https://uk.rs-online.com/web/p/din-rail-terminal-blocks/2407758) (pack of 20), [WAGO](https://www.wago.com/gb/rail-mount-terminal-blocks/3-conductor-through-terminal-block/p/2216-1301) |
 | End plates for the terminal blocks, 2 off | WAGO, orange, 1 mm | Insulate the open side of each block | Amazon UK, with the blocks |
 | Fuse holder and 2 A fuse | TE DL25/18.SF.CC.1, with a Multicomp Pro MP015690 Class CC fuse | Protects the thin feed to the DC-DC converter | Farnell: [holder, 4576376](https://uk.farnell.com/te-connectivity/1snf100031r0000/cc-modular-fuse-holder-30a/dp/4576376) and [fuse, 4692165](https://uk.farnell.com/multicomp-pro/mp015690/fuse-fast-acting-2a-300vdc/dp/4692165) |
@@ -253,6 +253,7 @@ Keep the power and the signal wiring apart, and tie the signal pairs to somethin
 - **The conduit is 25 mm, not 20 mm.** It measures 20 mm inside.
 - **The inverter's RS485 is on pins 6 and 7,** and in the plug half it is a single screened pair, not a Cat5.
 - **The board has two power terminals, VCC and GND.** There is no ground terminal for the RS485 or CAN side.
+- **Heschen sells two breakers under this model number.** Their own site lists a DC 500 V one as polarised, and it has no polarity marks on it. The other is rated 600 V and has "Non-Polarized" printed on its face. Both say Icu 10 kA, so the breaking capacity doesn't tell them apart. Mine is a 500 V one that was sold to me as non-polarised. I found no magnet in it with a steel paperclip, which points to non-polarised but doesn't prove it. Buy the one that says so on its face.
 
 #### First power-up
 
