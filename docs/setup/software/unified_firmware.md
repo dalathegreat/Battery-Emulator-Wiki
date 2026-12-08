@@ -44,7 +44,7 @@ The firmware comes as `BE_<version>_UnifiedESP32-S3_16M.factory.bin`, the comple
 
 ### Migrating from dedicated firmware
 
-An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: install `BE_<version>_UnifiedESP32-S3_16M.ota.bin` right on top of it, through an [OTA update](ota_update.md). The board reboots into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in [minimal mode](#minimal-mode): the main page says it is running on *Unconfigured hardware*, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept for that moment, so plan for a short outage rather than a new setup.
+An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: you can install `BE_<version>_UnifiedESP32-S3_16M.ota.bin` right on top of it, through an [OTA update](ota_update.md). The board will reboot into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in [minimal mode](#minimal-mode): the main page says it is running on *Unconfigured hardware*, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept meanwhile so **plan for a short outage** as you need to do a second reboot.
 
 To resume normal operation, the board needs the file from the [Compatible boards](#compatible-boards) table above whose pin layout starts with *Default*. It describes the board the way the dedicated firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where your board has more than one such file, look for:
 
@@ -59,13 +59,16 @@ To resume normal operation, the board needs the file from the [Compatible boards
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | Status LED (GPIO2) | *Default (Status LED)* |
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
 
-Then:
+Steps to do:
 
-1. **Download the file** you chose.
+1. **Download the config file** you chose.
 2. **Update over the air** with the Unified image, and wait for the board to come back in minimal mode.
 3. **Upload the file**: press **Hardware configuration** on the main page, choose the file under **Upload a configuration** and press **Upload and reboot**.
 
 The board reboots, the main page names it instead of *Unconfigured hardware*, and it resumes working with its settings. If the [Events page](webserver_guide.md#events) then reports a CAN-MCP add-on or CAN-FD initialization failure on a T-2CAN, the file is for the other version: upload that one instead.
+
+!!! warning “Safety first”
+    It’s recommended to pause battery and open your safety DC switch between the battery and the inverter, while you do the steps above. While in minimal mode Battery Emulator can’t communicate with either battery or inverter, as it has no ports set up.
 
 Where the dedicated firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:
 
