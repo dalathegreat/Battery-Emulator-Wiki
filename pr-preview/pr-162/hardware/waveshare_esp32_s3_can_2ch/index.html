@@ -103,7 +103,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#purchase-link" class="md-skip">
+        <a href="#where-this-hardware-shines" class="md-skip">
           Skip to content
         </a>
       
@@ -4021,6 +4021,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#where-this-hardware-shines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where this hardware shines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-accessories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional accessories
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optional accessories">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expansion-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expansion header
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#purchase-link" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4028,6 +4067,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Purchase link">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5567,6 +5623,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#where-this-hardware-shines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where this hardware shines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-accessories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional accessories
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optional accessories">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expansion-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expansion header
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#purchase-link" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5574,6 +5669,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Purchase link">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5605,14 +5717,33 @@
 
   <h1>Waveshare ESP32‐S3‐CAN‐2CH</h1>
 
-<p><strong>MCU / flash:</strong> ESP32-S3R8 (Xtensa LX7 dual-core, 240 MHz) with 8 MB octal PSRAM, 16 MB flash.</p>
+<p><strong>MCU / flash:</strong> ESP32-S3 R8 (Xtensa LX7 dual-core, 240 MHz) with 8 MB octal PSRAM, 16 MB flash.</p>
 <div class="admonition warning">
 <p class="admonition-title">Unified firmware only</p>
 <p>This board is only supported through the <a href="../../setup/software/unified_firmware/">Unified firmware</a>: there is no separate firmware build for it. Install the Unified firmware together with the board's configuration file, <a href="https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json"><code>waveshare-esp32s3-can-2ch.json</code></a>.</p>
 </div>
 <p>The <strong>Waveshare ESP32-S3-CAN-2CH</strong> is the two-CAN sibling of the <a href="../waveshare_esp32_s3_rs485_can/">Waveshare ESP32-S3-RS485-CAN</a>, in the same DIN rail enclosure. Its two isolated CAN interfaces are <code>CAN_1</code>, on the ESP32-S3's own CAN controller, and <code>CAN_2</code>, on an XL2515 controller compatible with the MCP2515. It has no RS485 port and no CAN FD. It is powered with 7-36 V on its screw terminal, or 5 V over USB-C.</p>
+<h2 id="where-this-hardware-shines">Where this hardware shines<a class="headerlink" href="#where-this-hardware-shines" title="Permanent link">~</a></h2>
+<p>For setups that require separate CAN buses for the inverter and the battery, it's a plug-and-play solution. </p>
+<p><img alt="image" src="../../images/waveshare-esp32-s3-can-2ch-01.png" /></p>
+<p>There is no default GPIO assignment table for this board, as with <a href="../../setup/software/unified_firmware/">Unified firmware</a> almost any custom GPIO assignment can be deployed for a selection of features needed in any specific setup.</p>
+<h2 id="optional-accessories">Optional accessories<a class="headerlink" href="#optional-accessories" title="Permanent link">~</a></h2>
+<h3 id="expansion-header">Expansion header<a class="headerlink" href="#expansion-header" title="Permanent link">~</a></h3>
+<p>The board has pads for a 20-pin <strong>2.0mm</strong> pitch pin header:</p>
+<p><img alt="image" src="../../images/waveshare-esp32-s3-can-2ch-02.png" /></p>
+<p>Pigtail cable (2x10P): <a href="https://s.click.aliexpress.com/e/_c39RWljL">AliExpress</a> - recommended.</p>
+<p>Another version, cut in half: <a href="https://s.click.aliexpress.com/e/_c2xzReCD">AliExpress</a>.</p>
+<p>And yet another (2x10P): <a href="https://s.click.aliexpress.com/e/_c2xBwT9r">AliExpress</a>.</p>
+<p>2.0 to 2.54mm Dupont wires: <a href="https://s.click.aliexpress.com/e/_c3MjvIsZ">AliExpress</a></p>
+<p>Socket for own soldering: <a href="https://s.click.aliexpress.com/e/_c40ysIWz">AliExpress</a>.</p>
+<p>Choose the <strong>2x10p</strong> version!</p>
 <h2 id="purchase-link">Purchase link<a class="headerlink" href="#purchase-link" title="Permanent link">~</a></h2>
 <p>You can buy the hardware from the official <a href="https://www.waveshare.com/esp32-s3-can-2ch.htm">Waveshare</a> shop, in either version: with the internal or the external Wi-Fi antenna (-U).</p>
+<h3 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">~</a></h3>
+<ul>
+<li><a href="../../setup/software/boot_button_functions/">BOOT button</a> for special features to enable AP, wipe wifi settings, or factory reset the device</li>
+<li><a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">CAN add-on MCP2518FD</a> for an additional CAN interface</li>
+</ul>
 
 
 
