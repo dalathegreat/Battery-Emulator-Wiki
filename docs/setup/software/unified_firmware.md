@@ -36,7 +36,7 @@ A board can have more than one file, one for each way it is wired - its pin layo
 !!! warning "T-2CAN and T-2CAN FD"
     The T-2CAN and T-2CAN FD files describe different hardware, not a choice: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure.
 
-For any other ESP32-S3 board, start from the file closest to it and change the pins - the [configuration file](#the-configuration-file) section below describes every option - then [flash it with the firmware](#flashing-over-usb-with-the-web-installer) as a custom file, or upload it to a running board. Boards built around the original ESP32 (the Stark CMR, DFRobot Edge101, LilyGo T-CAN485 and ESP32 DevKit) keep their own firmware builds.
+For any other ESP32-S3 board, start from the file closest to it and change the pins - the [configuration file](#the-configuration-file) section below describes every option - then [flash it with the firmware](software_installation.md#flashing-over-usb-with-the-web-installer) as a custom file, or upload it to a running board. Boards built around the original ESP32 (the Stark CMR, DFRobot Edge101, LilyGo T-CAN485 and ESP32 DevKit) keep their own firmware builds.
 
 ## Installing
 
