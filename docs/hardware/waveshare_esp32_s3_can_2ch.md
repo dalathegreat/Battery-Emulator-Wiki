@@ -15,7 +15,29 @@ For setups that require separate CAN buses for the inverter and the battery, it'
 
 ![image](../images/waveshare-esp32-s3-can-2ch-01.png)
 
-There is no default GPIO assignment table for this board, as with [Unified firmware](../setup/software/unified_firmware.md) almost any custom GPIO assignment can be deployed for a selection of features needed in any specific setup.
+Its configuration file sets up the default GPIO layout below, which can be changed at any time as described on the [Unified firmware](../setup/software/unified_firmware.md#the-hardware-configuration-page) page.
+
+| GPIO | Function |
+|---|---|
+| 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
+| 2 | [Status LED](index.md#status-led), disabled by default: the board has no LED of its own |
+| 3 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md), disabled by default |
+| 4 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
+| 5 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1), disabled by default |
+| 6 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output; held at its driven level across a firmware-initiated reset/OTA reboot |
+| 7 | [Equipment stop](../setup/software/equipment_stop.md) input |
+| 8 | [Second battery](../setup/software/battery_2x.md) contactors output — or battery wake-up 1 (WUP1), disabled by default |
+| 9 | [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor, SMA inverter contactor enable input or battery wake-up 2 (WUP2), one at a time; all disabled by default |
+| 10 | RS485 TX, for an external transceiver; disabled by default |
+| 11 | RS485 RX, for an external transceiver; disabled by default |
+| 12 | RS485 direction control (DE and /RE of the external transceiver, HIGH = transmit); disabled by default |
+| 15 | CAN_1 (native CAN) TX |
+| 16 | CAN_1 (native CAN) RX |
+| 17 | CAN_2 (XL2515): CS |
+| 18 | CAN_2 (XL2515): INT |
+| 21 | CAN_2 (XL2515): SCK |
+| 41 | CAN_2 (XL2515): MOSI |
+| 42 | CAN_2 (XL2515): MISO |
 
 ## Optional accessories
 
