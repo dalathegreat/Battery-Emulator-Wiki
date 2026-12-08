@@ -5687,13 +5687,13 @@
 <p>Follow these instructions if you have a compatible device that doesn't yet have Battery emulator installed.</p>
 <h3 id="flashing-over-usb-with-the-web-installer">Flashing over USB with the web installer<a class="headerlink" href="#flashing-over-usb-with-the-web-installer" title="Permanent link">~</a></h3>
 <p>The easiest way to install Battery Emulator is via the Web Installer, using a compatible browser (Firefox/Chrome/Edge).</p>
-<p>The <a href="https://dalathegreat.github.io/Battery-Emulator-Wiki/setup/installer/">BE-Web-Installer</a> writes the firmware and your board's configuration file in a single step, so the board starts with all its hardware in use right away.</p>
+<p>The <a href="../../installer/">BE-Web-Installer</a> writes the firmware and your board's configuration file in a single step, so the board starts with all its hardware in use right away.</p>
 <ol>
 <li>Connect the board to the computer with a USB cable. Some boards only take a new firmware with their BOOT button held down: hold it while plugging in, and release it once flashing has started.</li>
 <li>Open the BE-Web-Installer and choose a release.</li>
 <li>Choose your board to flash a dedicated binary image, or choose the image <strong>UnifiedESP32-S3_16M (for any ESP32-S3 board)</strong> - in that case a <strong>Choose a board configuration</strong> selector appears below it.</li>
-<li>(optional) Choose your board configuration for the <a href="../setup/software/unified_firmware.md">Unified firmware</a>. The list shows the <a href="#compatible-boards">compatible boards</a> as they were at that release, those with the flash size the image is built for, by name and pin layout. The other choices, which work either way, are:<ul>
-<li><strong>None, configure later in the web UI</strong> flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its <a href="#the-hardware-configuration-page">Hardware configuration page</a>.</li>
+<li>(optional) Choose your board configuration for the <a href="../unified_firmware/">Unified firmware</a>. The list shows the <a href="../unified_firmware/#compatible-boards">compatible boards</a> as they were at that release, those with the flash size the image is built for, by name and pin layout. The other choices, which work either way, are:<ul>
+<li><strong>None, configure later in the web UI</strong> flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its <a href="../unified_firmware/#the-hardware-configuration-page">Hardware configuration page</a>.</li>
 <li><strong>Custom configuration file from disk...</strong> flashes a file of your own, such as one adapted from a compatible board. The installer briefly checks that it is a valid configuration file. The board checks it in full when it starts, and lists what it finds on the Hardware configuration page.</li>
 </ul>
 </li>
@@ -5724,7 +5724,7 @@
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Unified firmware</p>
-<p>Flash the <code>UnifiedESP32-S3_16M.factory.bin</code> image as described above. This writes the firmware only, and the <code>-e</code> option used there erases the board first, so it starts in <a href="#minimal-mode">minimal mode</a>. Upload your board's configuration file on the <a href="#the-hardware-configuration-page">Hardware configuration page</a>, and the board reboots with all its hardware in use.</p>
+<p>Flash the <code>UnifiedESP32-S3_16M.factory.bin</code> image as described above. This writes the firmware only, and the <code>-e</code> option used there erases the board first, so it starts in <a href="../unified_firmware/#minimal-mode">minimal mode</a>. Upload your board's configuration file on the <a href="../unified_firmware/#the-hardware-configuration-page">Hardware configuration page</a>, and the board reboots with all its hardware in use.</p>
 </div>
 <h1 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">~</a></h1>
 <p>Here we assume you already have Battery emulator running on your device with access to the web interface. </p>
