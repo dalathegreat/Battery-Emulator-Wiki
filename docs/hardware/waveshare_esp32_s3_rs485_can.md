@@ -55,9 +55,6 @@ As shown in the pin mapping table above, this board has a single CAN channel and
 
 The internal header exposes pins for GPIO-controlled contactors and an additional CAN interface.
 
-!!! info "IMPORTANT"
-    You can build a maximum [double battery](../setup/software/battery_2x.md) setup with this unit when used with an RS485 inverter, using its onboard CAN and a [second CAN interface](../setup/can_related/can_fd_add_on_mcp2518fd.md), as this will mostly max out the available GPIOs on the internal pin header. No way to add a third CAN interface to this board.
-
 A Waveshare ESP32-S3-RS485-CAN with a [second CAN interface](../setup/can_related/can_fd_add_on_mcp2518fd.md) and external contactors control for a [double battery](../setup/software/battery_2x.md) setup:
 
 ![image](../images/waveshare-esp32-s3-rs485-can-07.png)
@@ -74,11 +71,9 @@ Another option is to make an 8 mm diameter hole in the plastic case.
 
 ![image](../images/Waveshare_wires2.jpeg)
 
-
 For future easy access, you can use an [OTG USB-C 90-degree cable](https://s.click.aliexpress.com/e/_c3InqRAt):
 
 ![image](../images/Waveshare_otg_easy_access.jpeg)
-
 
 ## Optional accessories
 
@@ -109,9 +104,6 @@ The 4-pin SH1.0 connector (located directly behind the USB-C connector) can powe
 Once wired, open the **Settings** page in the web interface and set **GPIO 1/2 function** to **Status LED** (this is the default).
 
 ![Waveshare_settings](../images/waveshare-esp32-s3-rs485-can-03.png)
-
-!!! note "NOTE"
-    The status LED and I2C display are mutually exclusive — only one can be active at a time.
 
 ### Note on temperature
 
