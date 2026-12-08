@@ -31,7 +31,7 @@ These boards have ready-made configuration files in the main repository, under [
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Triple battery with two MCP2518FD CAN FD add-ons | [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) |
 | [Waveshare ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md) | Default (factory interfaces) | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
 
-A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see [Updating over the air](#updating-over-the-air).
+A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see [Migrating from dedicated firmware](#migrating-from-dedicated-firmware).
 
 !!! warning "T-2CAN and T-2CAN FD"
     The T-2CAN and T-2CAN FD files describe different hardware, not a choice: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure.
@@ -59,13 +59,16 @@ The [BE-Web-Installer](https://dalathegreat.github.io/BE-Web-Installer/) writes 
 
 Flash the `UnifiedESP32-S3_16M.factory.bin` image as described under [Manual installation](software_installation.md#manual-installation-via-terminal). This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](#the-hardware-configuration-page), and the board reboots with all its hardware in use.
 
-### Updating over the air
+### Migrating from dedicated firmware
 
-On an ESP32-S3 board already running Battery-Emulator, install `UnifiedESP32-S3_16M.ota.bin` through an [OTA update](ota_update.md). All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.
+An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: install `BE_<version>_UnifiedESP32-S3_16M.ota.bin` right on top of it, through an [OTA update](ota_update.md). The board reboots into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in [minimal mode](#minimal-mode): the main page says it is running on *Unconfigured hardware*, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept for that moment, so plan for a short outage rather than a new setup.
 
-For such a board, upload the file of its [compatible board](#compatible-boards) whose pin layout starts with *Default*. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has an IO option setting, take the file for the choice it was set to:
+To resume normal operation, the board needs the file from the [Compatible boards](#compatible-boards) table above whose pin layout starts with *Default*. It describes the board the way the dedicated firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where your board has more than one such file, look for:
 
-| Board | Setting in the board-specific firmware | Choice | Pin layout |
+- **On a LilyGo T-2CAN, its version**: the *T-2CAN* files for the classic board with its MCP2515, the *T-2CAN FD* files for the one with the MCP2518FD.
+- **Where the dedicated firmware has an IO option setting, the choice it is set to**, on its Settings page. Look it up before updating, as the Unified firmware no longer shows it:
+
+| Board | Setting in the dedicated firmware | Choice | Pin layout |
 |---|---|---|---|
 | LilyGo T-2CAN, T-2CAN FD | *Configurable port* | WUP1 / WUP2 | *Default (WUP1 / WUP2)* |
 | LilyGo T-2CAN, T-2CAN FD | *Configurable port* | [I2C Display (SSD1306)](i2c_display.md) | *Default (I2C Display)* |
@@ -73,7 +76,15 @@ For such a board, upload the file of its [compatible board](#compatible-boards) 
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | Status LED (GPIO2) | *Default (Status LED)* |
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | [I2C Display SSD1306](i2c_display.md) (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
 
-Where the board-specific firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:
+Then:
+
+1. **Download the file** you chose.
+2. **Update over the air** with the Unified image, and wait for the board to come back in minimal mode.
+3. **Upload the file**: press **Hardware configuration** on the main page, choose the file under **Upload a configuration** and press **Upload and reboot**.
+
+The board reboots, the main page names it instead of *Unconfigured hardware*, and it resumes working with its settings. If the [Events page](webserver_guide.md#events) then reports a CAN-MCP add-on or CAN-FD initialization failure on a T-2CAN, the file is for the other version: upload that one instead.
+
+Where the dedicated firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:
 
 | Board | Enabled | Disabled, on the same pins |
 |---|---|---|
@@ -86,8 +97,10 @@ Where the board-specific firmware let two functions share a pin, as long as only
 
 If you used the other one, enable and disable the matching ports before uploading the file: the notes in the file say which ports share pins. Two things differ on purpose:
 
-- The BECom's BMS power output is driven inverted, as its hardware needs; the board-specific firmware does not invert it.
+- The BECom's BMS power output is driven inverted, as its hardware needs; the dedicated firmware does not invert it.
 - The T-2CAN's GRB LED modes have no counterpart: set the status LED's `color_order` to `grb` instead, and choose the LED mode again.
+
+A board that already runs the Unified firmware is updated over the air the same way, and keeps its configuration file as well.
 
 ## The configuration file
 
