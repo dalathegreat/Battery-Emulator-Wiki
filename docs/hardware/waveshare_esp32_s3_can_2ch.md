@@ -13,7 +13,7 @@ The **Waveshare ESP32-S3-CAN-2CH** is the two-CAN sibling of the [Waveshare ESP3
 
 For setups that require separate CAN buses for the inverter and the battery, it's a plug-and-play solution. 
 
-<img width="1167" height="768" alt="image" src="https://github.com/user-attachments/assets/21a2a86c-bd7e-48a6-94d8-a0271f4a4e96" />
+![image](../images/waveshare-esp32-s3-can-2ch-01.png)
 
 There is no default GPIO assignment table for this board, as with [Unified firmware](../setup/software/unified_firmware.md) almost any custom GPIO assignment can be deployed for a selection of features needed in any specific setup.
 
@@ -23,7 +23,7 @@ There is no default GPIO assignment table for this board, as with [Unified firmw
 
 The board has pads for a 20-pin **2.0mm** pitch pin header:
 
-<img width="1200" height="698" alt="image" src="https://github.com/user-attachments/assets/36182724-494f-42fe-898c-44f86f7802b8" />
+![image](../images/waveshare-esp32-s3-can-2ch-02.png)
 
 Pigtail cable (2x10P): [AliExpress](https://s.click.aliexpress.com/e/_c39RWljL) - recommended.
 
