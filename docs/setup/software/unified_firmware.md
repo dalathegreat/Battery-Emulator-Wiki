@@ -49,15 +49,15 @@ An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it
 To resume normal operation, the board needs the file from the [Compatible boards](#compatible-boards) table above whose pin layout starts with *Default*. It describes the board the way the dedicated firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where your board has more than one such file, look for:
 
 - **On a LilyGo T-2CAN, its version**: the *T-2CAN* files for the classic board with its MCP2515, the *T-2CAN FD* files for the one with the MCP2518FD.
-- **Where the dedicated firmware has an IO option setting, the choice it is set to**, on its Settings page. Look it up before updating, as the Unified firmware no longer shows it:
+- **Where the dedicated firmware has an IO option setting, the choice it is set to**, on its Settings page. [Look it up before updating](#compatible-boards), as the Unified firmware no longer shows it:
 
 | Board | Setting in the dedicated firmware | Choice | Pin layout |
 |---|---|---|---|
 | LilyGo T-2CAN, T-2CAN FD | *Configurable port* | WUP1 / WUP2 | *Default (WUP1 / WUP2)* |
-| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | [I2C Display (SSD1306)](i2c_display.md) | *Default (I2C Display)* |
+| LilyGo T-2CAN, T-2CAN FD | *Configurable port* | I2C Display (SSD1306) | *Default (I2C Display)* |
 | LilyGo T-2CAN, T-2CAN FD | *Configurable port* | E-Stop / BMS Power | *Default (E-Stop / BMS Power)* |
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | Status LED (GPIO2) | *Default (Status LED)* |
-| Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | [I2C Display SSD1306](i2c_display.md) (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
+| Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
 
 Then:
 
