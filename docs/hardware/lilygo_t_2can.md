@@ -66,7 +66,8 @@ The pin assignments below are the defaults of this board's dedicated firmware. W
 | 48 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
 
 !!! note "NOTE"
-    The firmware auto-detects at boot whether the board carries an MCP2515 or an [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md), which decides how GPIO8–13 and GPIO37–42 are used.
+    The dedicated firmware binary auto-detects at boot whether the board carries an MCP2515 or an [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md), which decides how GPIO8–13 and GPIO37–42 are used.
+    The [Unified firmware](../setup/software/unified_firmware.md) needs a separate board-config file, depending on which board you have. If you use the wrong file, an error message will be shown, in such a case try the other one.
 
 The hardware has more details on LilyGo's Github page
 [github/Xinyuan-LilyGO](https://github.com/Xinyuan-LilyGO/T-2Can)
@@ -83,8 +84,6 @@ Follow the [quickstart guide](https://github.com/dalathegreat/Battery-Emulator?t
 ## Over the air (OTA) software updates
 
 When updating this board [OTA](../setup/software/ota_update.md), be sure to select the software marked for this board. The files will be marked like this, signaling that this is **T-2CAN** hardware.
-
-`BE_vX.Y.Z_LilygoT-2CAN.ota.bin`
 
 ## Interfaces
 
