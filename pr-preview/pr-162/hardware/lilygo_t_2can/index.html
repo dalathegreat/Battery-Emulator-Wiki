@@ -6102,7 +6102,8 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
-<p>The firmware auto-detects at boot whether the board carries an MCP2515 or an <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">MCP2518FD</a>, which decides how GPIO8–13 and GPIO37–42 are used.</p>
+<p>The dedicated firmware binary auto-detects at boot whether the board carries an MCP2515 or an <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">MCP2518FD</a>, which decides how GPIO8–13 and GPIO37–42 are used.
+The <a href="../../setup/software/unified_firmware/">Unified firmware</a> needs a separate board-config file, depending on which board you have. If you use the wrong file, an error message will be shown, in such a case try the other one.</p>
 </div>
 <p>The hardware has more details on LilyGo's Github page
 <a href="https://github.com/Xinyuan-LilyGO/T-2Can">github/Xinyuan-LilyGO</a></p>
@@ -6115,7 +6116,6 @@
 <p>Follow the <a href="https://github.com/dalathegreat/Battery-Emulator?tab=readme-ov-file#how-to-install-the-software-">quickstart guide</a> to install the Battery-Emulator software onto the board for the initial setup.</p>
 <h2 id="over-the-air-ota-software-updates">Over the air (OTA) software updates<a class="headerlink" href="#over-the-air-ota-software-updates" title="Permanent link">~</a></h2>
 <p>When updating this board <a href="../../setup/software/ota_update/">OTA</a>, be sure to select the software marked for this board. The files will be marked like this, signaling that this is <strong>T-2CAN</strong> hardware.</p>
-<p><code>BE_vX.Y.Z_LilygoT-2CAN.ota.bin</code></p>
 <h2 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">~</a></h2>
 <p>The board comes with 2 CAN channels. One is labelled CAN-A , and the other one is CAN-B.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/lilygo-t-2can-04.png" /></p>
