@@ -4713,10 +4713,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#updating-over-the-air" class="md-nav__link">
+  <a href="#migrating-from-dedicated-firmware" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Updating over the air
+        Migrating from dedicated firmware
       
     </span>
   </a>
@@ -6079,10 +6079,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#updating-over-the-air" class="md-nav__link">
+  <a href="#migrating-from-dedicated-firmware" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Updating over the air
+        Migrating from dedicated firmware
       
     </span>
   </a>
@@ -6606,7 +6606,7 @@
 </tr>
 </tbody>
 </table>
-<p>A board can have more than one file, one for each way it is wired - its pin layout. The installer and the <a href="#the-hardware-configuration-page">Hardware configuration page</a> show each file by the board's name followed by the pin layout, such as <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em>. The <em>Default</em> layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see <a href="#updating-over-the-air">Updating over the air</a>.</p>
+<p>A board can have more than one file, one for each way it is wired - its pin layout. The installer and the <a href="#the-hardware-configuration-page">Hardware configuration page</a> show each file by the board's name followed by the pin layout, such as <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em>. The <em>Default</em> layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see <a href="#migrating-from-dedicated-firmware">Migrating from dedicated firmware</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">T-2CAN and T-2CAN FD</p>
 <p>The T-2CAN and T-2CAN FD files describe different hardware, not a choice: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the <a href="../webserver_guide/#events">Events page</a> reports a CAN-MCP add-on or CAN-FD initialization failure.</p>
@@ -6630,14 +6630,18 @@
 </ol>
 <h3 id="flashing-over-usb-from-a-terminal">Flashing over USB from a terminal<a class="headerlink" href="#flashing-over-usb-from-a-terminal" title="Permanent link">~</a></h3>
 <p>Flash the <code>UnifiedESP32-S3_16M.factory.bin</code> image as described under <a href="../software_installation/#manual-installation-via-terminal">Manual installation</a>. This writes the firmware only, and the <code>-e</code> option used there erases the board first, so it starts in <a href="#minimal-mode">minimal mode</a>. Upload your board's configuration file on the <a href="#the-hardware-configuration-page">Hardware configuration page</a>, and the board reboots with all its hardware in use.</p>
-<h3 id="updating-over-the-air">Updating over the air<a class="headerlink" href="#updating-over-the-air" title="Permanent link">~</a></h3>
-<p>On an ESP32-S3 board already running Battery-Emulator, install <code>UnifiedESP32-S3_16M.ota.bin</code> through an <a href="../ota_update/">OTA update</a>. All settings are kept, and so is the board configuration when the board already runs the Unified firmware. A board coming from a board-specific build has no configuration yet, so it starts in minimal mode until you upload one.</p>
-<p>For such a board, upload the file of its <a href="#compatible-boards">compatible board</a> whose pin layout starts with <em>Default</em>. It describes the board the way the board-specific firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where that firmware has an IO option setting, take the file for the choice it was set to:</p>
+<h3 id="migrating-from-dedicated-firmware">Migrating from dedicated firmware<a class="headerlink" href="#migrating-from-dedicated-firmware" title="Permanent link">~</a></h3>
+<p>An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: install <code>BE_&lt;version&gt;_UnifiedESP32-S3_16M.ota.bin</code> right on top of it, through an <a href="../ota_update/">OTA update</a>. The board reboots into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in <a href="#minimal-mode">minimal mode</a>: the main page says it is running on <em>Unconfigured hardware</em>, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept for that moment, so plan for a short outage rather than a new setup.</p>
+<p>To resume normal operation, the board needs the file from the <a href="#compatible-boards">Compatible boards</a> table above whose pin layout starts with <em>Default</em>. It describes the board the way the dedicated firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where your board has more than one such file, look for:</p>
+<ul>
+<li><strong>On a LilyGo T-2CAN, its version</strong>: the <em>T-2CAN</em> files for the classic board with its MCP2515, the <em>T-2CAN FD</em> files for the one with the MCP2518FD.</li>
+<li><strong>Where the dedicated firmware has an IO option setting, the choice it is set to</strong>, on its Settings page. Look it up before updating, as the Unified firmware no longer shows it:</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th>Board</th>
-<th>Setting in the board-specific firmware</th>
+<th>Setting in the dedicated firmware</th>
 <th>Choice</th>
 <th>Pin layout</th>
 </tr>
@@ -6675,7 +6679,14 @@
 </tr>
 </tbody>
 </table>
-<p>Where the board-specific firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:</p>
+<p>Then:</p>
+<ol>
+<li><strong>Download the file</strong> you chose.</li>
+<li><strong>Update over the air</strong> with the Unified image, and wait for the board to come back in minimal mode.</li>
+<li><strong>Upload the file</strong>: press <strong>Hardware configuration</strong> on the main page, choose the file under <strong>Upload a configuration</strong> and press <strong>Upload and reboot</strong>.</li>
+</ol>
+<p>The board reboots, the main page names it instead of <em>Unconfigured hardware</em>, and it resumes working with its settings. If the <a href="../webserver_guide/#events">Events page</a> then reports a CAN-MCP add-on or CAN-FD initialization failure on a T-2CAN, the file is for the other version: upload that one instead.</p>
+<p>Where the dedicated firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:</p>
 <table>
 <thead>
 <tr>
@@ -6719,9 +6730,10 @@
 </table>
 <p>If you used the other one, enable and disable the matching ports before uploading the file: the notes in the file say which ports share pins. Two things differ on purpose:</p>
 <ul>
-<li>The BECom's BMS power output is driven inverted, as its hardware needs; the board-specific firmware does not invert it.</li>
+<li>The BECom's BMS power output is driven inverted, as its hardware needs; the dedicated firmware does not invert it.</li>
 <li>The T-2CAN's GRB LED modes have no counterpart: set the status LED's <code>color_order</code> to <code>grb</code> instead, and choose the LED mode again.</li>
 </ul>
+<p>A board that already runs the Unified firmware is updated over the air the same way, and keeps its configuration file as well.</p>
 <h2 id="the-configuration-file">The configuration file<a class="headerlink" href="#the-configuration-file" title="Permanent link">~</a></h2>
 <p>A configuration file is a JSON document. Each shipped file names the JSON schema it follows in its <code>$schema</code> key, so editors such as VS Code offer completion and point out typos while you edit.</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
