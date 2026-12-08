@@ -25,6 +25,8 @@ The board has IO for 2x CAN batteries, along with contactor control for each bat
 
 Both battery buses are **CAN FD**, each handled by its own MCP2518FD controller sharing one SPI bus. Battery 1 gets three contactor outputs (positive, negative and pre-charge), battery 2 gets one. Every battery connector also carries the switched 12 V BMS supply, ground and a BMS wake line.
 
+The pin assignments below are the defaults of this board's dedicated firmware. With the [Unified firmware](../setup/software/unified_firmware.md) they can be changed, and more features added.
+
 | GPIO | Function |
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |

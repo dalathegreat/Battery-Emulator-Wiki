@@ -19,6 +19,8 @@ For setups that require RS485 and have CAN-controlled contactors (E.g., a Tesla 
 
 This board is a more **future-proof** alternative compared to the [LilyGo T-CAN485](lilygo_t_can485.md).
 
+The pin assignments below are the defaults of this board's dedicated firmware. With the [Unified firmware](../setup/software/unified_firmware.md) they can be changed, and more features added.
+
 | GPIO | Function |
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |

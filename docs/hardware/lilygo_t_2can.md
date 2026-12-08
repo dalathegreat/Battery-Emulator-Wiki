@@ -27,6 +27,8 @@ The hardware can be bought via sites like AliExpress, or the official [LilyGo st
 
 ## Hardware info
 
+The pin assignments below are the defaults of this board's dedicated firmware. With the [Unified firmware](../setup/software/unified_firmware.md) they can be changed, and more features added.
+
 | GPIO | Function |
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
