@@ -6,16 +6,18 @@ title: "OTA Update"
 Over-the-Air (OTA) update is a mechanism that allows firmware updates to be deployed to ESP32 devices wirelessly, eliminating the need for physical connections. The Battery-Emulator uses the library Elegant OTA to achieve this.
 
 ## Prerequisites
-Before being able to use OTA update, ensure you have the following prerequisites:
+Before being able to use OTA update, ensure you have a proper Wi-Fi connection established to the board:
 
-* A Wi-Fi connection established to the board:
-   * A connection via a your local Wi-Fi network (see [quickstart video](https://youtu.be/sR3t7j0R9Z0) for how to connect Battery-Emulator hardware directly to your home network)
-   * OR a direct connection to the board [Through the access point](webserver_guide.md/#b-through-the-access-point)
+### Network connection
+
+- A connection via a your local Wi-Fi network (see [quickstart video](https://youtu.be/sR3t7j0R9Z0) for how to connect Battery-Emulator hardware directly to your home network)
+- OR a direct connection to the board [Through the access point](webserver_guide.md/#b-through-the-access-point)
 
 !!! tip "TIP"
     Most settings are stored to persistent memory. This means that all the things you configure in Webserver (Wifi settings, max charge/discharge rate, SOC scaling settings, Battery capacity) don't have to be configured again. The system will use the previously set settings automatically!
 
-### Getting the updated file
+### Get the update file
+
 You can download the latest release from [Github Releases](https://github.com/dalathegreat/Battery-Emulator/releases) section.
 
 After opening the release you want to update to, at the bottom of the page select the .bin file that matches your hardware.
