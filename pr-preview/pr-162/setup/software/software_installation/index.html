@@ -4675,10 +4675,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#upgrading" class="md-nav__link">
+  <a href="#upgrading-over-the-air" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Upgrading
+        Upgrading over the air
       
     </span>
   </a>
@@ -5647,10 +5647,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#upgrading" class="md-nav__link">
+  <a href="#upgrading-over-the-air" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Upgrading
+        Upgrading over the air
       
     </span>
   </a>
@@ -5682,6 +5682,8 @@
   
   
 
+
+  <h1>Software installation</h1>
 
 <h2 id="installing-for-the-first-time">Installing for the first time<a class="headerlink" href="#installing-for-the-first-time" title="Permanent link">~</a></h2>
 <p>Follow these instructions if you have a compatible device that doesn't yet have Battery emulator installed.</p>
@@ -5725,14 +5727,8 @@
 <p class="admonition-title">Unified firmware</p>
 <p>Flash the <code>UnifiedESP32-S3_16M.factory.bin</code> image as described above. This writes the firmware only, and the <code>-e</code> option used there erases the board first, so it starts in <a href="../unified_firmware/#minimal-mode">minimal mode</a>. Upload your board's configuration file on the <a href="../unified_firmware/#the-hardware-configuration-page">Hardware configuration page</a>, and the board reboots with all its hardware in use.</p>
 </div>
-<h1 id="upgrading">Upgrading<a class="headerlink" href="#upgrading" title="Permanent link">~</a></h1>
-<p>Here we assume you already have Battery emulator running on your device with access to the web interface. </p>
-<ol>
-<li>Download the appropriate <strong>update</strong> image (filename containing <code>ota</code>) for your hardware from <a href="https://github.com/dalathegreat/Battery-Emulator/releases">release assets</a></li>
-<li>Navigate to Battery emulator's OTA update page.</li>
-<li>Select the update image file you downloaded.</li>
-<li>OTA update page should update the firmware and reboot the device.</li>
-</ol>
+<h2 id="upgrading-over-the-air">Upgrading over the air<a class="headerlink" href="#upgrading-over-the-air" title="Permanent link">~</a></h2>
+<p>Assuming you already have Battery emulator running on your device with access to the web interface, follow the  OTA steps <a href="../ota_update/">described in detail here</a>.</p>
 <p>Any settings you have saved will be preserved.</p>
 
 
