@@ -5872,13 +5872,14 @@
   <h1>Deye</h1>
 
 <h2 id="compatible-deye-inverters">Compatible Deye inverters<a class="headerlink" href="#compatible-deye-inverters" title="Permanent link">~</a></h2>
+<p>The following inverters work with the "BYD HVS/HVM over CAN" protocol option</p>
 <ul>
-<li>Deye SUN 5-25K-SG01HP3-EU-AM2 ✅ </li>
+<li>Deye SUN 5-25K-SG01HP3-EU-AM2 ✅</li>
 <li>Deye SUN 29.9-50K SG01HP3-EU-BM3 ✅</li>
 <li>Deye SUN 29.9-50K SG02HP3-EU-AM3 ✅</li>
 <li>Deye SUN 8/10/12/15K-SG01HP2-US-AM2 ✅️ </li>
 <li>Deye SUN 80K-SG02HP3 ✅️</li>
-<li>Deye SUN-100/125K-SG02HP3-EU-GM10 100-125kW ✅️ (Uses Deye BOS protocol)</li>
+<li>Deye SUN-100/125K-SG02HP3-EU-GM10 100-125kW ✅️ (NOTE! Uses Deye BOS protocol)</li>
 </ul>
 <p>Most likely way more Deye inverters work, since they are all BYD / Pylon compatible! As of 2027, we now support the Deye BOS battery protocol, which is used by the largest Deye inverters</p>
 <h2 id="notes-on-byd-protocol-violation">Notes on BYD protocol violation <img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /><a class="headerlink" href="#notes-on-byd-protocol-violation" title="Permanent link">~</a></h2>
@@ -5911,7 +5912,7 @@
 <p>Grounding is extremely important. Make sure the battery case is connected to protective earth, and the shield part of the twisted pair CAN is connected to PE also! Failing to do this will result in CAN errors.</p>
 </div>
 <h2 id="which-protocol-to-use">Which protocol to use<a class="headerlink" href="#which-protocol-to-use" title="Permanent link">~</a></h2>
-<p>For this inverter type, the recommended option is the "BYD HVS/HVM over CAN" m which is found under the "Inverter Protocol" setting. Also be sure to enable the "Deye avoid over/undercharge fix:" checkbox, otherwise the Deye inverter can over/undercharge the battery.</p>
+<p>For this inverter type, the recommended option is the "BYD HVS/HVM over CAN" which is found under the "Inverter Protocol" setting. Also be sure to enable the "Deye avoid over/undercharge fix:" checkbox, otherwise the Deye inverter can over/undercharge the battery.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/deye-07.png" /></p>
 <div class="admonition warning">
 <p class="admonition-title">WARNING</p>
