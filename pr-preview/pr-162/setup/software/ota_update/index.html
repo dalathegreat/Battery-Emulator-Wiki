@@ -4715,10 +4715,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#getting-the-updated-file" class="md-nav__link">
+  <a href="#network-connection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Getting the updated file
+        Network connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-the-update-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the update file
       
     </span>
   </a>
@@ -5653,10 +5664,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#getting-the-updated-file" class="md-nav__link">
+  <a href="#network-connection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Getting the updated file
+        Network connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-the-update-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the update file
       
     </span>
   </a>
@@ -5732,9 +5754,9 @@
 <h2 id="what-is-ota">What is OTA?<a class="headerlink" href="#what-is-ota" title="Permanent link">~</a></h2>
 <p>Over-the-Air (OTA) update is a mechanism that allows firmware updates to be deployed to ESP32 devices wirelessly, eliminating the need for physical connections. The Battery-Emulator uses the library Elegant OTA to achieve this.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">~</a></h2>
-<p>Before being able to use OTA update, ensure you have the following prerequisites:</p>
+<p>Before being able to use OTA update, ensure you have a proper Wi-Fi connection established to the board:</p>
+<h3 id="network-connection">Network connection<a class="headerlink" href="#network-connection" title="Permanent link">~</a></h3>
 <ul>
-<li>A Wi-Fi connection established to the board:</li>
 <li>A connection via a your local Wi-Fi network (see <a href="https://youtu.be/sR3t7j0R9Z0">quickstart video</a> for how to connect Battery-Emulator hardware directly to your home network)</li>
 <li>OR a direct connection to the board <a href="../webserver_guide/#b-through-the-access-point">Through the access point</a></li>
 </ul>
@@ -5742,7 +5764,7 @@
 <p class="admonition-title">TIP</p>
 <p>Most settings are stored to persistent memory. This means that all the things you configure in Webserver (Wifi settings, max charge/discharge rate, SOC scaling settings, Battery capacity) don't have to be configured again. The system will use the previously set settings automatically!</p>
 </div>
-<h3 id="getting-the-updated-file">Getting the updated file<a class="headerlink" href="#getting-the-updated-file" title="Permanent link">~</a></h3>
+<h3 id="get-the-update-file">Get the update file<a class="headerlink" href="#get-the-update-file" title="Permanent link">~</a></h3>
 <p>You can download the latest release from <a href="https://github.com/dalathegreat/Battery-Emulator/releases">Github Releases</a> section.</p>
 <p>After opening the release you want to update to, at the bottom of the page select the .bin file that matches your hardware.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/ota-update-03.png" /></p>
