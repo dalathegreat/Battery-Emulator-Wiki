@@ -4711,9 +4711,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="Prerequisites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#getting-the-updated-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4723,8 +4724,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#performing-the-ota-update" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4732,6 +4733,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5643,9 +5649,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="Prerequisites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#getting-the-updated-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5655,8 +5662,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#performing-the-ota-update" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5664,6 +5671,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5717,14 +5729,14 @@
 
   <h1>OTA Update</h1>
 
-<h3 id="what-is-ota">What is OTA?<a class="headerlink" href="#what-is-ota" title="Permanent link">~</a></h3>
+<h2 id="what-is-ota">What is OTA?<a class="headerlink" href="#what-is-ota" title="Permanent link">~</a></h2>
 <p>Over-the-Air (OTA) update is a mechanism that allows firmware updates to be deployed to ESP32 devices wirelessly, eliminating the need for physical connections. The Battery-Emulator uses the library Elegant OTA to achieve this.</p>
-<h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">~</a></h3>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">~</a></h2>
 <p>Before being able to use OTA update, ensure you have the following prerequisites:</p>
 <ul>
-<li>A Wifi connection established to the board</li>
-<li>Either a direct connection to the board (192.168.4.1 IP after connecting to the BatteryEmulator network (default password 123456789)</li>
-<li>OR a connection via a router (see <a href="https://youtu.be/sR3t7j0R9Z0">quickstart video</a> for how to connect Battery-Emulator hardware directly to your home network)</li>
+<li>A Wi-Fi connection established to the board:</li>
+<li>A connection via a your local Wi-Fi network (see <a href="https://youtu.be/sR3t7j0R9Z0">quickstart video</a> for how to connect Battery-Emulator hardware directly to your home network)</li>
+<li>OR a direct connection to the board <a href="../webserver_guide/#b-through-the-access-point">Through the access point</a></li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">TIP</p>
@@ -5760,7 +5772,7 @@
 <p class="admonition-title">Updating while the system is running</p>
 <p>It is safe to update while the battery system is running normally. As soon as the upload starts, the emulator pauses the battery (charge and discharge power set to 0 W) but keeps talking to the battery and the inverter. After a successful upload it waits for the current to drop, at most 10 seconds, then restarts and reconnects. If the upload fails or stalls for 15 seconds, the pause is lifted and the old firmware keeps running. In an off-grid installation the battery supplies no power from the start of the upload until the restart is complete, so expect a short outage unless PV or another source covers the loads.</p>
 </div>
-<h3 id="if-the-new-firmware-does-not-work">If the new firmware does not work<a class="headerlink" href="#if-the-new-firmware-does-not-work" title="Permanent link">~</a></h3>
+<h2 id="if-the-new-firmware-does-not-work">If the new firmware does not work<a class="headerlink" href="#if-the-new-firmware-does-not-work" title="Permanent link">~</a></h2>
 <p>An update has to prove itself before it is kept. The board keeps the previous firmware in the second flash slot, and the new firmware is confirmed only once it has been running for 42 seconds.</p>
 <ul>
 <li>If the new firmware crashes, trips the watchdog, or the board loses power within those first 42 seconds, the bootloader brings back the previous firmware by itself. No USB cable and no erase are needed, your settings are kept, and the event log records which version failed.</li>
