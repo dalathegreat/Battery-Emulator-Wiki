@@ -2,15 +2,15 @@
 title: "OTA Update"
 ---
 
-### What is OTA?
+## What is OTA?
 Over-the-Air (OTA) update is a mechanism that allows firmware updates to be deployed to ESP32 devices wirelessly, eliminating the need for physical connections. The Battery-Emulator uses the library Elegant OTA to achieve this.
 
-### Prerequisites
+## Prerequisites
 Before being able to use OTA update, ensure you have the following prerequisites:
 
-* A Wifi connection established to the board
-   * Either a direct connection to the board (192.168.4.1 IP after connecting to the BatteryEmulator network (default password 123456789)
-   * OR a connection via a router (see [quickstart video](https://youtu.be/sR3t7j0R9Z0) for how to connect Battery-Emulator hardware directly to your home network)
+* A Wi-Fi connection established to the board:
+   * A connection via a your local Wi-Fi network (see [quickstart video](https://youtu.be/sR3t7j0R9Z0) for how to connect Battery-Emulator hardware directly to your home network)
+   * OR a direct connection to the board [Through the access point](webserver_guide.md/#b-through-the-access-point)
 
 !!! tip "TIP"
     Most settings are stored to persistent memory. This means that all the things you configure in Webserver (Wifi settings, max charge/discharge rate, SOC scaling settings, Battery capacity) don't have to be configured again. The system will use the previously set settings automatically!
@@ -43,7 +43,7 @@ After opening the release you want to update to, at the bottom of the page selec
 !!! note "Updating while the system is running"
     It is safe to update while the battery system is running normally. As soon as the upload starts, the emulator pauses the battery (charge and discharge power set to 0 W) but keeps talking to the battery and the inverter. After a successful upload it waits for the current to drop, at most 10 seconds, then restarts and reconnects. If the upload fails or stalls for 15 seconds, the pause is lifted and the old firmware keeps running. In an off-grid installation the battery supplies no power from the start of the upload until the restart is complete, so expect a short outage unless PV or another source covers the loads.
 
-### If the new firmware does not work
+## If the new firmware does not work
 
 An update has to prove itself before it is kept. The board keeps the previous firmware in the second flash slot, and the new firmware is confirmed only once it has been running for 42 seconds.
 
