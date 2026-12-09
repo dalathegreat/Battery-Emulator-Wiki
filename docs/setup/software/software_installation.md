@@ -45,13 +45,8 @@ If you are unable to use the Web Installer, you can download and flash a factory
 !!! note "Unified firmware"
     Flash the `UnifiedESP32-S3_16M.factory.bin` image as described above. This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](unified_firmware.md#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](unified_firmware.md#the-hardware-configuration-page), and the board reboots with all its hardware in use.
 
-# Upgrading
+## Upgrading over the air
 
-Here we assume you already have Battery emulator running on your device with access to the web interface. 
-
-1. Download the appropriate **update** image (filename containing `ota`) for your hardware from [release assets](https://github.com/dalathegreat/Battery-Emulator/releases)
-2. Navigate to Battery emulator's OTA update page.
-3. Select the update image file you downloaded.
-4. OTA update page should update the firmware and reboot the device.
+Assuming you already have Battery emulator running on your device with access to the web interface, follow the  OTA steps [described in detail here](ota_update.md).
 
 Any settings you have saved will be preserved.
