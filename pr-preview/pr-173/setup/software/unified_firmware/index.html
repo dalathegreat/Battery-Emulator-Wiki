@@ -7631,7 +7631,7 @@
 </span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="inverter_off_grid"><code>inverter_off_grid</code><a class="headerlink" href="#inverter_off_grid" title="Permanent link">~</a></h3>
-<p>The off grid signal of an inverter with a full backup function, such as the 12 V the Fronius GEN24 puts on <code>IO 0</code> to lock out its grid contactors, through an optocoupler. Raises the <code>INVERTER_OFF_GRID</code> event, and lets <strong>Skip reset when inverter goes off grid</strong> on the Settings page skip the periodic and MQTT BMS resets and apply the <strong>Inverter run entirely offgrid</strong> behaviour while the inverter is off grid. The setting is only shown with this port. See <a href="../inverter_offgrid/">Inverter off grid</a>.</p>
+<p>The off grid signal of an inverter with a full backup function, such as the 12 V the Fronius GEN24 puts on <code>IO 0</code> to lock out its grid contactors, through an optocoupler. Raises the <code>INVERTER_OFF_GRID</code> event, and lets <strong>Skip reset when inverter goes off grid</strong> on the Settings page skip the periodic and MQTT BMS resets while the inverter is off grid, and raise a missing inverter as a warning instead of an error. The setting is only shown with this port. See <a href="../inverter_offgrid/">Inverter off grid</a>.</p>
 <table>
 <thead>
 <tr>
