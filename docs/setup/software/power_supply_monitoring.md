@@ -158,9 +158,9 @@ Any power supply with a backup battery works, if its two alarm outputs are **ope
 
 | Power supply | Alarm outputs | `psu_ac_ok` | `psu_bat_low` |
 |---|---|---|---|
-| Mean Well DRC-40A | Open collector, relay contact on the optional model | AC OK, on while AC is OK: defaults | Bat. Low, on below 11 V (A) or 22 V (B): defaults |
-| Mean Well DRC-60A, DRC-100A, DRC-180A | Relay contacts, 30 V / 1 A | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V (A) or 22 V (B): defaults |
-| Mean Well PSC-60A, PSC-100A, PSC-160A (PCB or enclosed `-C`) | Relay contacts | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V (A) or 22 V (B): defaults |
+| Mean Well DRC-40A | Open collector, relay contact on the optional model | AC OK, on while AC is OK: defaults | Bat. Low, on below 11 V: defaults |
+| Mean Well DRC-60A, DRC-100A, DRC-180A | Relay contacts, 30 V / 1 A | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V: defaults |
+| Mean Well PSC-60A, PSC-100A, PSC-160A (PCB or enclosed `-C`) | Relay contacts | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V: defaults |
 | Mean Well DRS-240-12, DRS-480-12 | Form C relays, 30 V / 1 A | AC Fail relay, on while AC is OK: its normally open contact with the defaults | Battery low relay, on while the battery is OK: its normally closed contact with the defaults, or the normally open one with `"active_low": false` |
 | AutomationDirect PSFA12 (open frame with DC UPS) | Open collector | AC OK, low while running from AC: defaults | Battery Low, low below 11.5 V (13 V model) or with no battery connected: defaults |
 | Pulsar PSBOC, or PSB with the MPSB12 module | Open collector (relay as well on some models) | EPS, low while AC is present: defaults. The MPSB12 reports an outage after about 10 s. | LoB, low while the battery is above 11.5 V: `"active_low": false` |
