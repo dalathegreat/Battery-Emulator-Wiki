@@ -241,6 +241,11 @@ Additionally, Full-Backup mode needs to be configured on the GEN24 as follows:
 
 The Fronius GEN24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. 
 
+!!! tip "Telling Battery-Emulator when the GEN24 runs off grid"
+    With automatic switchover, `Pin0` (**Activate backup interlock**) is on from the moment the GEN24 separates from a failed grid until it reconnects. With the [Unified firmware](../setup/software/unified_firmware.md), an optocoupler can bring this signal to an input of the Battery-Emulator board. With **Skip reset when inverter goes off grid** on, the default, the periodic and MQTT triggered BMS resets are then skipped during an outage, so they don't pause the battery while it carries the house, and a missing inverter raises a warning instead of the error that stops the battery from starting. See [Inverter off grid](../setup/software/inverter_offgrid.md#fronius-gen24-full-backup) for the wiring and the settings.
+
+    A GEN24 hard wired off grid, as above, does not use `Pin0`. For it, tick [Inverter run entirely offgrid](../setup/software/webserver_guide.md#inverter-config) instead, so that a missing inverter does not stop the battery from starting either.
+
 !!! note "NOTE"
     When running as Full-Backup, the inverter will run by default at 53Hz. As such, no other inverter can be active on the AC circuit. Only the GEN24 can be providing power! If you need additional power, then a true Micro-Grid should be used (AC coupling with Victron etc).
 
