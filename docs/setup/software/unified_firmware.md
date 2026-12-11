@@ -679,6 +679,52 @@ SD card on an SPI bus, for the SD card logging options. The bus may carry no CAN
 
 The first entry is the card's own bus, `spi_2`: the card cannot share `spi_1` with the CAN controllers.
 
+### `psu_ac_ok`
+
+The "AC OK" alarm output of a power supply with a backup battery, such as the Mean Well DRC-40A. Raises a warning when mains fails, and shows on the main page. See [Power supply monitoring](power_supply_monitoring.md).
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `gpio.pin` | IO | required | From the supply's AC OK output. |
+| `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). The supply's open collector or relay contact pulls the input low. |
+| `active_low` | `true`, `false` | `true` | `true` when the supply signals AC OK by pulling the input low, as the Mean Well DRC series does. `false` for a supply that pulls it low on a mains failure instead. |
+
+```json
+{
+  "type": "psu_ac_ok",
+  "name": "Power supply AC OK",
+  "enabled": true,
+  "pull": "up",
+  "active_low": true,
+  "gpio": {
+    "pin": 39
+  }
+}
+```
+
+### `psu_bat_low`
+
+The "Bat. Low" alarm output of a power supply with a backup battery, such as the Mean Well DRC-40A. Raises a warning when the backup battery runs low, shows on the main page, and lets charging and discharging pause before the backup battery gives out: the Settings page offers **Pause operation when power supply battery is low** only with this port. See [Power supply monitoring](power_supply_monitoring.md).
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `gpio.pin` | IO | required | From the supply's Bat. Low output. |
+| `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). The supply's open collector or relay contact pulls the input low. |
+| `active_low` | `true`, `false` | `true` | `true` when the supply signals a low battery by pulling the input low, as the Mean Well DRC series does. `false` for a supply that holds it low while the battery is OK instead. |
+
+```json
+{
+  "type": "psu_bat_low",
+  "name": "Power supply Bat. Low",
+  "enabled": true,
+  "pull": "up",
+  "active_low": true,
+  "gpio": {
+    "pin": 40
+  }
+}
+```
+
 ## Working with ports
 
 ### Enabled and disabled ports
@@ -696,7 +742,7 @@ For the ports that carry a communication interface - `nativecan`, `mcp2515`, `mc
 Two options appear on several ports:
 
 - **`pull`** on an input: which of the chip's own pull resistors to switch on, `up`, `down` or `none` - for a board that fits its own resistor. The default is what Battery-Emulator always did on that input.
-- **`active_low`** on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. `true` flips all the outputs of the port, a list such as `["en"]` only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors.
+- **`active_low`** on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. `true` flips all the outputs of the port, a list such as `["en"]` only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors. On the inputs that have it - [`sma_enable`](#sma_enable), [`psu_ac_ok`](#psu_ac_ok) and [`psu_bat_low`](#psu_bat_low) - it says that the equipment signals by pulling the input low, see each of them.
 
 ### Buses
 
@@ -924,6 +970,7 @@ The Unified firmware works like the board-specific builds, with these difference
     | QNHCK2-16 current measurement | [`current_sensor_adc`](#current_sensor_adc) |
     | Custom Clamp current measurement | The `ct` pin of [`chademo`](#chademo) |
     | Double battery, with the *BMW i3* | The `wup2` pin of [`battery_wakeup`](#battery_wakeup) |
+    | Pause operation when power supply battery is low | [`psu_bat_low`](#psu_bat_low) |
 
 - **A note for a battery or inverter that needs a port.** The battery and inverter lists offer every integration, but some cannot run without a port. While one of them is selected, a note under the list names the ports the file does not enable, with a link to the Hardware configuration page. The choice can still be saved, but the integration cannot run until the file enables those ports:
 
