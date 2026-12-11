@@ -72,6 +72,8 @@ Right under **Periodic BMS Power reset OFF time** setting you can find a **Perfo
 
 You will get a notification that "BMS Power reset started." If you try to trigger it again before it has finished, it will warn you that's already in progress.
 
+With the [Unified firmware](../software/unified_firmware.md), this button runs the reset even while the inverter runs off grid, when **Skip reset when inverter goes off grid** holds back the [timed](#timed-trigger) and [MQTT](#remote-trigger-through-mqtt) ones.
+
 ### Timed trigger
 
 ![image](../../images/periodic-bms-reset-02.png){ width="721" height="170" }
@@ -86,6 +88,8 @@ Deferring in case of low SOC is useful for cases when reset causes the calculate
 
 Skipping one period if balancing (of either 24h or 48h) can be useful for battery packs which report balancing state correctly. Resetting the BMS while balancing is in progress could be counter-productive on packs which spent a lot of time measuring the cells before balancing. This option gives a chance to the balancing process to actually finish, and only perform the reset a cycle later. We don't wait forever to finish balancing, as it's very unlikely that this process would take multiple days. If it still reports as balancing after a second period has passed, it will be reset nevertheless.
 
+With the [Unified firmware](../software/unified_firmware.md) and an inverter that reports running off grid on an [`inverter_off_grid`](../software/unified_firmware.md#inverter_off_grid) input, **Skip reset when inverter goes off grid** shows below these options. On by default, it skips every reset that falls due while the inverter is off grid, as resetting the BMS would pause the battery that is carrying the house. See [Inverter off grid](../software/inverter_offgrid.md#skip-reset-when-inverter-goes-off-grid).
+
 With **Periodic BMS Power reset** option enabled, the GPIO pin will be toggled ON upon boot, and when the time comes to reset the BMS, the pin will be turned OFF for the number of seconds configured (default 30).
 
 The day starts when Battery Emulator is powered on and booted successfully. After 24 hours of uptime, the reset will be triggered.
@@ -95,6 +99,8 @@ The day starts when Battery Emulator is powered on and booted successfully. Afte
 Battery Emulator's [MQTT](../software/mqtt.md#button-command-discovery) implementation subscribes to the `BMSRESET` command topic to trigger a hardware power-cycle of the BMS from a remote system like [Home Assistant](../software/home_assistant.md). 
 
 The `BMSRESET` command (and the auto-discovered "BMS Power reset" Home Assistant button) is only acted upon when **Allow remote BMS Power reset** (`REMBMSRESET`) is enabled. If it is disabled, the command is silently ignored. Note that the HA button is published regardless of this setting, so it can appear in Home Assistant but do nothing until the option is enabled.
+
+With the [Unified firmware](../software/unified_firmware.md), the command is also ignored while the inverter reports running off grid with **Skip reset when inverter goes off grid** on, and the log says so. See [Inverter off grid](../software/inverter_offgrid.md#skip-reset-when-inverter-goes-off-grid).
 
 ![image](../../images/periodic-bms-reset-03.png){ width="579" height="32" }
 
