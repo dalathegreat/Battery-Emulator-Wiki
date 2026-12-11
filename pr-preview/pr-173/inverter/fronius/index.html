@@ -6303,6 +6303,11 @@
 <p><img alt="image" height="671" src="/Battery-Emulator-Wiki/images/fronius-16.png" width="610" /></p>
 <p><code>Pin0</code> is not used when hard wiring for full backup. Pin0 is used for automatic switchover to full-backup int the event of a grid failure. Follow the Fronius documentation for this type of configuration. </p>
 <p>The Fronius GEN24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. </p>
+<div class="admonition tip">
+<p class="admonition-title">Telling Battery-Emulator when the GEN24 runs off grid</p>
+<p>With automatic switchover, <code>Pin0</code> (<strong>Activate backup interlock</strong>) is on from the moment the GEN24 separates from a failed grid until it reconnects. With the <a href="../../setup/software/unified_firmware/">Unified firmware</a>, an optocoupler can bring this signal to an input of the Battery-Emulator board. With <strong>Skip reset when inverter goes off grid</strong> on, the default, the periodic and MQTT triggered BMS resets are then skipped during an outage, so they don't pause the battery while it carries the house, and a missing inverter raises a warning instead of the error that stops the battery from starting. See <a href="../../setup/software/inverter_offgrid/#fronius-gen24-full-backup">Inverter off grid</a> for the wiring and the settings.</p>
+<p>A GEN24 hard wired off grid, as above, does not use <code>Pin0</code>. For it, tick <a href="../../setup/software/webserver_guide/#inverter-config">Inverter run entirely offgrid</a> instead, so that a missing inverter does not stop the battery from starting either.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
 <p>When running as Full-Backup, the inverter will run by default at 53Hz. As such, no other inverter can be active on the AC circuit. Only the GEN24 can be providing power! If you need additional power, then a true Micro-Grid should be used (AC coupling with Victron etc).</p>
