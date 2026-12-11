@@ -87,34 +87,7 @@ The DRC-40A ([datasheet](https://www.meanwell.com/upload/pdf/DRC-40/DRC-40-SPEC.
 
 The datasheet suggests connecting TB2-6 and TB2-8 to the output -V, and applying an external voltage through a resistor to TB2-5 and TB2-7. On a Battery-Emulator board the GPIO input's own pull-up resistor to 3.3 V does that, so no external voltage source or resistor is needed:
 
-<!-- Image placeholder: wiring of the Mean Well DRC-40A to the Battery-Emulator board -->
-
-```
-   Mains                    MEAN WELL DRC-40A                    Battery-Emulator board
-   L  N  PE            +-------------------------+              (ESP32-S3, Unified firmware)
-   |  |  |             |                         |
-   +--|--|-------------| TB1-1  AC/L             |
-      +--|-------------| TB1-2  AC/N             |
-         +-------------| TB1-3  FG               |
-                       |                         |
-                       | TB2-2  +V   13.8 V      |--+-------------------> 12 V supply input
-                       | TB2-1  -V               |--|--+----------------> GND
-                       |                         |  |  |
-                       | TB2-5  AC OK            |--|--|----------------> IO39  (psu_ac_ok)
-                       | TB2-6  AC OK, to -V     |--|--+
-                       | TB2-7  Bat. Low         |--|--|----------------> IO40  (psu_bat_low)
-                       | TB2-8  Bat. Low, to -V  |--|--+
-                       |                         |  |  |
-               +-------| TB2-3  Bat.+            |  |  +----------------> GND    BMS, contactors
-               |  +----| TB2-4  Bat.-            |  +-------------------> 12 V   and the other
-               |  |    +-------------------------+                         12 V loads
-               |  |
-              [F] |     F: fuse, close to the battery
-               |  |
-             +-+--+-+
-             | +  - |   12 V lead-acid battery
-             +------+
-```
+![Wiring the Mean Well DRC-40A to a Battery-Emulator board](../../images/power-supply-monitoring-01.svg)
 
 1. **Mains** to TB1-1 (L), TB1-2 (N) and TB1-3 (FG, protective earth).
 2. **Backup battery** to TB2-3 (Bat.+) and TB2-4 (Bat.-), with a fuse close to the battery's positive terminal.

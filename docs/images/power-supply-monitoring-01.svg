@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" role="img" aria-labelledby="title desc">
+  <title id="title">Wiring a Mean Well DRC-40A to a Battery-Emulator board</title>
+  <desc id="desc">Mains to TB1 of the DRC-40A, a fused 12 V lead-acid battery to TB2-3 and TB2-4, +V and -V to the board's 12 V input and GND and to the BMS and contactors, AC OK from TB2-5 to IO39 and Bat. Low from TB2-7 to IO40, with TB2-6 and TB2-8 to GND. The board's internal pull-ups to 3.3 V read the open collector outputs.</desc>
+  <style>
+    text { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; fill: #24292f; }
+    .t { font-size: 15px; font-weight: 700; }
+    .s { font-size: 11.5px; fill: #57606a; }
+    .p { font-size: 11.5px; }
+    .pin { font-size: 10.5px; fill: #57606a; }
+    .lbl { font-size: 12px; font-weight: 600; }
+    .box { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.8; }
+    .w { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .c { fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .term { fill: #ffffff; stroke: #24292f; stroke-width: 1.6; }
+    .dot { fill: #24292f; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="638" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- Mains -->
+  <text class="t" x="30" y="296" style="font-size:13px">Mains</text>
+  <text class="s" x="30" y="312">230 V AC</text>
+  <path class="w" stroke="#8a4b08" d="M70,330 H190"/>
+  <path class="w" stroke="#0969da" d="M70,365 H190"/>
+  <path class="w" stroke="#1a7f37" d="M70,400 H190"/>
+  <path class="w" stroke="#d4a72c" stroke-dasharray="7 7" stroke-linecap="butt" d="M70,400 H190"/>
+  <text class="p" x="60" y="334" text-anchor="end">L</text>
+  <text class="p" x="60" y="369" text-anchor="end">N</text>
+  <text class="p" x="60" y="404" text-anchor="end">PE</text>
+  <circle class="term" cx="70" cy="330" r="4"/>
+  <circle class="term" cx="70" cy="365" r="4"/>
+  <circle class="term" cx="70" cy="400" r="4"/>
+
+  <!-- Mean Well DRC-40A -->
+  <rect class="box" x="190" y="60" width="250" height="410" rx="6"/>
+  <text class="t" x="315" y="86" text-anchor="middle">MEAN WELL DRC-40A</text>
+  <text class="s" x="315" y="103" text-anchor="middle">13.8 V supply with battery backup</text>
+
+  <rect x="250" y="165" width="85" height="140" rx="4" fill="#ffffff" stroke="#8c959f" stroke-dasharray="5 4"/>
+  <text class="s" x="292.5" y="231" text-anchor="middle">Alarm</text>
+  <text class="s" x="292.5" y="246" text-anchor="middle">circuit</text>
+
+  <!-- AC OK open collector, TB2-5 (collector) and TB2-6 -->
+  <path class="c" d="M335,190 H395"/>
+  <path class="c" stroke-width="2.6" d="M395,177 V203"/>
+  <path class="c" d="M395,184 L409,174 V170 H440"/>
+  <path class="c" d="M395,196 L409,206 V210 H440"/>
+  <polygon class="dot" points="409,206 401.4,204.5 405.2,199.3"/>
+  <text class="pin" x="364" y="184" text-anchor="middle">on: AC OK</text>
+
+  <!-- Bat. Low open collector, TB2-7 (collector) and TB2-8 -->
+  <path class="c" d="M335,280 H395"/>
+  <path class="c" stroke-width="2.6" d="M395,267 V293"/>
+  <path class="c" d="M395,274 L409,264 V260 H440"/>
+  <path class="c" d="M395,286 L409,296 V300 H440"/>
+  <polygon class="dot" points="409,296 401.4,294.5 405.2,289.3"/>
+  <text class="pin" x="364" y="274" text-anchor="middle">on: &lt; 11 V</text>
+
+  <text class="p" x="200" y="334">TB1-1 AC/L</text>
+  <text class="p" x="200" y="369">TB1-2 AC/N</text>
+  <text class="p" x="200" y="404">TB1-3 FG</text>
+  <text class="p" x="430" y="364" text-anchor="end">+V</text>
+  <text class="p" x="430" y="404" text-anchor="end">−V</text>
+  <text class="pin" x="300" y="458" text-anchor="middle">TB2-3 Bat.+</text>
+  <text class="pin" x="380" y="458" text-anchor="middle">TB2-4 Bat.−</text>
+
+  <!-- Wires between the supply and the board -->
+  <path class="w" stroke="#bc4c00" d="M440,170 H680"/>
+  <path class="w" stroke="#24292f" d="M440,210 H680"/>
+  <path class="w" stroke="#8250df" d="M440,260 H680"/>
+  <path class="w" stroke="#24292f" d="M440,300 H680"/>
+  <path class="w" stroke="#cf222e" d="M440,360 H680"/>
+  <path class="w" stroke="#24292f" d="M440,400 H680"/>
+  <text class="pin" x="448" y="164">TB2-5</text>
+  <text class="pin" x="448" y="204">TB2-6</text>
+  <text class="pin" x="448" y="254">TB2-7</text>
+  <text class="pin" x="448" y="294">TB2-8</text>
+  <text class="pin" x="448" y="354">TB2-2</text>
+  <text class="pin" x="448" y="394">TB2-1</text>
+  <text class="lbl" x="560" y="163" text-anchor="middle" style="fill:#bc4c00">AC OK</text>
+  <text class="lbl" x="560" y="253" text-anchor="middle" style="fill:#8250df">Bat. Low</text>
+  <text class="lbl" x="530" y="353" text-anchor="middle" style="fill:#cf222e">+13.8 V</text>
+  <text class="lbl" x="530" y="393" text-anchor="middle">−V / GND</text>
+
+  <!-- BMS, contactors and the other 12 V loads -->
+  <path class="w" stroke="#cf222e" d="M600,360 V394 A6,6 0 0 1 600,406 V482"/>
+  <path class="w" stroke="#24292f" d="M640,400 V482"/>
+  <circle class="dot" cx="600" cy="360" r="4"/>
+  <circle class="dot" cx="640" cy="400" r="4"/>
+  <rect class="box" x="505" y="482" width="230" height="52" rx="6"/>
+  <circle class="term" cx="600" cy="482" r="4.5"/>
+  <circle class="term" cx="640" cy="482" r="4.5"/>
+  <text x="600" y="501" text-anchor="middle" style="font-size:13px;font-weight:700">+</text>
+  <text x="640" y="501" text-anchor="middle" style="font-size:13px;font-weight:700">−</text>
+  <text class="p" x="620" y="524" text-anchor="middle">BMS, contactors, other 12 V loads</text>
+
+  <!-- Backup battery -->
+  <path class="w" stroke="#cf222e" d="M300,470 V500"/>
+  <rect x="293" y="500" width="14" height="30" rx="2" fill="#ffffff" stroke="#24292f" stroke-width="1.6"/>
+  <path class="c" d="M300,500 V530"/>
+  <path class="w" stroke="#cf222e" d="M300,530 V560"/>
+  <path class="w" stroke="#24292f" d="M380,470 V560"/>
+  <text class="pin" x="286" y="519" text-anchor="end">Fuse</text>
+  <rect x="292" y="560" width="16" height="8" fill="#57606a"/>
+  <rect x="372" y="560" width="16" height="8" fill="#57606a"/>
+  <rect class="box" x="255" y="568" width="170" height="54" rx="5"/>
+  <text x="300" y="589" text-anchor="middle" style="font-size:14px;font-weight:700">+</text>
+  <text x="380" y="589" text-anchor="middle" style="font-size:14px;font-weight:700">−</text>
+  <text class="p" x="340" y="611" text-anchor="middle">12 V lead-acid battery</text>
+
+  <!-- Battery-Emulator board -->
+  <rect class="box" x="680" y="60" width="275" height="410" rx="6"/>
+  <text class="t" x="817" y="86" text-anchor="middle">Battery-Emulator board</text>
+  <text class="s" x="817" y="103" text-anchor="middle">ESP32-S3, Unified firmware</text>
+
+  <path class="c" d="M680,170 H885"/>
+  <path class="c" d="M680,260 H885"/>
+  <rect x="885" y="150" width="60" height="130" rx="3" fill="#ffffff" stroke="#24292f" stroke-width="1.6"/>
+  <text x="915" y="219" text-anchor="middle" style="font-size:11px;font-weight:600">ESP32-S3</text>
+
+  <path class="c" d="M830,170 V158"/>
+  <rect x="824" y="134" width="12" height="24" fill="#ffffff" stroke="#24292f" stroke-width="1.6"/>
+  <path class="c" d="M830,134 V128 M822,128 H838"/>
+  <text class="pin" x="830" y="123" text-anchor="middle">3V3</text>
+  <text class="pin" x="842" y="150">pull-up</text>
+  <circle class="dot" cx="830" cy="170" r="3"/>
+
+  <path class="c" d="M830,260 V248"/>
+  <rect x="824" y="224" width="12" height="24" fill="#ffffff" stroke="#24292f" stroke-width="1.6"/>
+  <path class="c" d="M830,224 V218 M822,218 H838"/>
+  <text class="pin" x="830" y="213" text-anchor="middle">3V3</text>
+  <text class="pin" x="842" y="240">pull-up</text>
+  <circle class="dot" cx="830" cy="260" r="3"/>
+
+  <path class="c" d="M680,210 H712 V218 M702,218 H722 M705.5,222 H718.5 M709,226 H715"/>
+  <path class="c" d="M680,300 H712 V308 M702,308 H722 M705.5,312 H718.5 M709,316 H715"/>
+  <path class="c" d="M680,400 H712 V408 M702,408 H722 M705.5,412 H718.5 M709,416 H715"/>
+  <path class="c" d="M680,360 H733"/>
+  <polygon class="dot" points="741,360 732,355.5 732,364.5"/>
+  <text class="s" x="748" y="364">board supply</text>
+
+  <text class="p" x="690" y="164">IO39 (psu_ac_ok)</text>
+  <text class="p" x="690" y="204">GND</text>
+  <text class="p" x="690" y="254">IO40 (psu_bat_low)</text>
+  <text class="p" x="690" y="294">GND</text>
+  <text class="p" x="690" y="354">12 V IN</text>
+  <text class="p" x="690" y="394">GND</text>
+
+  <!-- Terminals on top of the wires -->
+  <circle class="term" cx="190" cy="330" r="4.5"/>
+  <circle class="term" cx="190" cy="365" r="4.5"/>
+  <circle class="term" cx="190" cy="400" r="4.5"/>
+  <circle class="term" cx="440" cy="170" r="4.5"/>
+  <circle class="term" cx="440" cy="210" r="4.5"/>
+  <circle class="term" cx="440" cy="260" r="4.5"/>
+  <circle class="term" cx="440" cy="300" r="4.5"/>
+  <circle class="term" cx="440" cy="360" r="4.5"/>
+  <circle class="term" cx="440" cy="400" r="4.5"/>
+  <circle class="term" cx="300" cy="470" r="4.5"/>
+  <circle class="term" cx="380" cy="470" r="4.5"/>
+  <circle class="term" cx="680" cy="170" r="4.5"/>
+  <circle class="term" cx="680" cy="210" r="4.5"/>
+  <circle class="term" cx="680" cy="260" r="4.5"/>
+  <circle class="term" cx="680" cy="300" r="4.5"/>
+  <circle class="term" cx="680" cy="360" r="4.5"/>
+  <circle class="term" cx="680" cy="400" r="4.5"/>
+
+  <!-- Notes -->
+  <text class="s" x="752" y="500" style="font-size:11px">IO39 and IO40 are examples: use</text>
+  <text class="s" x="752" y="516" style="font-size:11px">the pins of your board config file.</text>
+  <text class="s" x="752" y="532" style="font-size:11px">The inputs take 3.3 V at most:</text>
+  <text class="s" x="752" y="548" style="font-size:11px">no external pull-up to 13.8 V.</text>
+</svg>
