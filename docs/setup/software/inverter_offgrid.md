@@ -8,7 +8,7 @@ An inverter with a full backup function, such as the **Fronius GEN24 Plus** set 
 
 - raise an event while the inverter runs off grid
 - skip the periodic and the MQTT triggered BMS resets until the grid is back
-- behave as with **Inverter run entirely offgrid** ticked for as long as the outage lasts
+- raise only a warning, not the error that stops the battery from starting, when the inverter goes missing during the outage
 
 !!! note "Unified firmware only"
     The input is a port of the board configuration file, [`inverter_off_grid`](unified_firmware.md#inverter_off_grid), so this works with the [Unified firmware](unified_firmware.md) only.
@@ -29,7 +29,7 @@ A new level counts once it has held for a second, so contact bounce and the rela
 
 It shows on the [Events page](webserver_guide.md#events), and goes out over [MQTT](mqtt.md#event-discovery) like every other event. An info event does not change the system status, so the [status LED](../../hardware/index.md#status-led) does not change either. In the log, and on the [remote syslog](webserver_guide.md#remote-syslog) at Notice severity, the event's message marks the start of the outage, and the line `Inverter back on grid` its end.
 
-The message also says what the emulator does about it: with **Skip reset when inverter goes off grid** on, *Inverter is running off grid. Until it is back on grid, BMS resets from the schedule or MQTT are skipped, and the emulator behaves as with 'Inverter run entirely offgrid' ticked.*, and with it off, *Inverter is running off grid.*
+With **Skip reset when inverter goes off grid** on, the message also says that until the inverter is back on grid, the BMS resets from the schedule or MQTT are skipped and a missing inverter is not treated as an error, as [described below](#skip-reset-when-inverter-goes-off-grid).
 
 ### Skip reset when inverter goes off grid
 
@@ -40,11 +40,11 @@ While `INVERTER_OFF_GRID` is active and the setting is on:
 - **The periodic BMS reset is skipped** whenever it falls due, and its period starts again from that moment: with **Every 24h**, the next try comes 24 hours later. Unlike **Skip reset for one period if balancing**, there is no limit - an outage of several days skips every reset that falls due during it - and it does not use up the one period the balancing option may skip. It also ends a reset held back by **Defer reset if SOC less than 15%**: the next try is a new one. The log shows `BMS reset: Periodic reset skipped for one period, inverter is off grid.`
 - **The `BMSRESET` MQTT command is ignored**, and with it the *BMS Power reset* button in Home Assistant. The log shows `MQTT: BMS reset skipped, inverter is off grid`.
 - **Perform a BMS Power reset now** on the Settings page still runs the reset: whoever presses it does so on purpose. So does the reset the Settings page offers after a change of the Nissan LEAF's balancing strategy.
-- **Inverter run entirely offgrid** applies, ticked or not: when the inverter goes missing, over CAN or Modbus, a warning is raised instead of an error, so it does not stop the battery from starting. An error already active turns into a warning at once.
+- **A missing inverter raises a warning instead of an error.** When the emulator hears nothing from the inverter, `CAN_INVERTER_MISSING` or `MODBUS_INVERTER_MISSING` is normally raised as an error, which stops the battery from starting. During the outage it is raised as a warning instead, and the battery carries on. An error raised before the inverter went off grid counts as a warning from that moment on. This is what [Inverter run entirely offgrid](webserver_guide.md#inverter-config) does all the time; here it applies for the outage, whether that option is ticked or not.
 
 When the inverter is back on grid, the event clears and all of this ends: the periodic reset runs again a full period after the last one skipped, the MQTT command works again, and a missing inverter is an error again - unless **Inverter run entirely offgrid** is ticked, in which case it stays a warning, as that setting asks.
 
-With the setting off, the inverter going off grid only raises the event: the BMS resets run as before, and **Inverter run entirely offgrid** acts on its own.
+With the setting off, the inverter going off grid only raises the event: the BMS resets run as before, and a missing inverter is an error, unless **Inverter run entirely offgrid** is ticked.
 
 The setting takes effect on saving, without a reboot, so it can be switched on or off in the middle of an outage.
 

@@ -552,7 +552,7 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
 
 ### `inverter_off_grid`
 
-The off grid signal of an inverter with a full backup function, such as the 12 V the Fronius GEN24 puts on `IO 0` to lock out its grid contactors, through an optocoupler. Raises the `INVERTER_OFF_GRID` event, and lets **Skip reset when inverter goes off grid** on the Settings page skip the periodic and MQTT BMS resets and apply the **Inverter run entirely offgrid** behaviour while the inverter is off grid. The setting is only shown with this port. See [Inverter off grid](inverter_offgrid.md).
+The off grid signal of an inverter with a full backup function, such as the 12 V the Fronius GEN24 puts on `IO 0` to lock out its grid contactors, through an optocoupler. Raises the `INVERTER_OFF_GRID` event, and lets **Skip reset when inverter goes off grid** on the Settings page skip the periodic and MQTT BMS resets while the inverter is off grid, and raise a missing inverter as a warning instead of an error. The setting is only shown with this port. See [Inverter off grid](inverter_offgrid.md).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
