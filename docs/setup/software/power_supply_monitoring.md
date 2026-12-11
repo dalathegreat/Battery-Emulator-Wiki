@@ -6,12 +6,17 @@ title: "Power supply monitoring"
 
 The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with a backup battery - a DC UPS such as the **Mean Well DRC-40A** - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs: **AC OK** and **Bat. Low**. Wired to two inputs of the board, they let Battery-Emulator:
 
-- raise a warning when mains fails, and another when the backup battery runs low;
-- show the state of the supply on the main page;
-- pause charging and discharging before the backup battery gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back.
+- raise a warning when mains fails, and another when the backup battery runs low
+- pause charging and discharging before the backup battery gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back
+- show the state of the supply on the main page
+
+This is recommended to **prevent running into welded contactors**.
 
 !!! note "Unified firmware only"
     The two inputs are ports of the board configuration file, [`psu_ac_ok`](unified_firmware.md#psu_ac_ok) and [`psu_bat_low`](unified_firmware.md#psu_bat_low), so this works with the [Unified firmware](unified_firmware.md) only.
+
+!!! note "Compatible power supplies"
+    We use the **Mean Well DRC-40A** as an example on this page. Scroll down to the end of the page for suggestions of other usable power supplies that can be used with this functionality.
 
 ## How it works
 
@@ -146,21 +151,19 @@ Pulling the mains plug also works, as long as the backup battery is charged.
 Any power supply with a backup battery works, if its two alarm outputs are **open collector** (or open drain) outputs, or **potential-free relay contacts**, as long as:
 
 - one output reports mains, and the other one a low backup battery. Where a supply has only one of them, use the matching port alone;
-- the outputs are not voltage outputs, such as the 24 V signal outputs of some industrial DC UPS modules. Those need an optocoupler, or a voltage divider down to 3.3 V, between them and the GPIO;
+- the outputs are not voltage outputs, such as the 12/24 V signal outputs of some industrial DC UPS modules. Those need an optocoupler, or a voltage divider down to 3.3 V, between them and the GPIO;
 - the output voltage suits the board, the BMS and the contactors: the 13.8 V models for a 12 V system.
 
 `active_low` tells which level means what. It is `true` by default, for an output that pulls the input low while it signals - AC present for `psu_ac_ok`, battery low for `psu_bat_low`. For an output that works the other way round, set it to `false`, or, with a changeover (form C) relay, use its other contact.
 
 | Power supply | Alarm outputs | `psu_ac_ok` | `psu_bat_low` |
 |---|---|---|---|
-| Mean Well DRC-40A, DRC-40B | Open collector, relay contact on the optional model | AC OK, on while AC is OK: defaults | Bat. Low, on below 11 V (A) or 22 V (B): defaults |
-| Mean Well DRC-60A/B, DRC-100A/B, DRC-180A/B | Relay contacts, 30 V / 1 A | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V (A) or 22 V (B): defaults |
-| Mean Well PSC-60, PSC-100, PSC-160 (A and B, PCB or enclosed `-C`) | Relay contacts | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V (A) or 22 V (B): defaults |
-| Mean Well DRS-240, DRS-480 | Form C relays, 30 V / 1 A | AC Fail relay, on while AC is OK: its normally open contact with the defaults | Battery low relay, on while the battery is OK: its normally closed contact with the defaults, or the normally open one with `"active_low": false` |
-| AutomationDirect PSFA (open frame with DC UPS) | Open collector | AC OK, low while running from AC: defaults | Battery Low, low below 11.5 V (13 V model) or with no battery connected: defaults |
+| Mean Well DRC-40A | Open collector, relay contact on the optional model | AC OK, on while AC is OK: defaults | Bat. Low, on below 11 V (A) or 22 V (B): defaults |
+| Mean Well DRC-60A, DRC-100A, DRC-180A | Relay contacts, 30 V / 1 A | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V (A) or 22 V (B): defaults |
+| Mean Well PSC-60A, PSC-100A, PSC-160A (PCB or enclosed `-C`) | Relay contacts | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V (A) or 22 V (B): defaults |
+| Mean Well DRS-240-12, DRS-480-12 | Form C relays, 30 V / 1 A | AC Fail relay, on while AC is OK: its normally open contact with the defaults | Battery low relay, on while the battery is OK: its normally closed contact with the defaults, or the normally open one with `"active_low": false` |
+| AutomationDirect PSFA12 (open frame with DC UPS) | Open collector | AC OK, low while running from AC: defaults | Battery Low, low below 11.5 V (13 V model) or with no battery connected: defaults |
 | Pulsar PSBOC, or PSB with the MPSB12 module | Open collector (relay as well on some models) | EPS, low while AC is present: defaults. The MPSB12 reports an outage after about 10 s. | LoB, low while the battery is above 11.5 V: `"active_low": false` |
-
-The **B** models of the Mean Well supplies have a 27.6 V output, for 24 V systems. Check the datasheet of the exact model for its terminal numbers.
 
 !!! tip "Relay contacts"
     Relay contacts rated for 1 A may not close reliably on the tiny current of the GPIO's internal pull-up, about 0.1 mA. If an input flickers between states, add an external pull-up resistor of 1-2.2 kΩ from the GPIO to 3.3 V, to let a few milliamps through the contact.
