@@ -37,7 +37,7 @@
   <title
      id="title">Wiring a Mean Well DRC-40A to a Battery-Emulator board</title>
   <desc
-     id="desc">Mains to TB1 of the DRC-40A, a fused 12 V lead-acid battery to TB2-3 and TB2-4, +V and -V to the board's 12 V input and GND and to the BMS and contactors, AC OK from TB2-5 to IO39 and Bat. Low from TB2-7 to IO40, with TB2-6 and TB2-8 to GND. The board's internal pull-ups to 3.3 V read the open collector outputs.</desc>
+     id="desc">Mains to TB1 of the DRC-40A, a fused 12 V lead-acid battery to TB2-3 and TB2-4, +V and -V to the board's 12 V input and GND and to the BMS and contactors, AC OK from TB2-5 to the powersupply_ac_ok input and Bat. Low from TB2-7 to the powersupply_bat_low input, with TB2-6 and TB2-8 to GND. The board's internal pull-ups to 3.3 V read the open collector outputs.</desc>
   <style
      id="style1">
     text { font-family: Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; fill: #24292f; }
@@ -551,10 +551,10 @@
      id="text56">MCU</text>
   <path
      class="c"
-     d="M830,170 V158"
+     d="M860,170 V158"
      id="path57" />
   <rect
-     x="824"
+     x="854"
      y="134"
      width="12"
      height="24"
@@ -564,31 +564,32 @@
      id="rect57" />
   <path
      class="c"
-     d="M830,134 V128 M822,128 H838"
+     d="M860,134 V128 M852,128 H868"
      id="path58" />
   <text
      class="pin"
-     x="830"
+     x="860"
      y="123"
      text-anchor="middle"
      id="text58">3V3</text>
   <text
      class="pin"
-     x="842"
-     y="150"
+     x="848"
+     y="144"
+     text-anchor="end"
      id="text59">pull-up</text>
   <circle
      class="dot"
-     cx="830"
+     cx="860"
      cy="170"
      r="3"
      id="circle59" />
   <path
      class="c"
-     d="M830,260 V248"
+     d="M860,260 V248"
      id="path59" />
   <rect
-     x="824"
+     x="854"
      y="224"
      width="12"
      height="24"
@@ -598,22 +599,23 @@
      id="rect59" />
   <path
      class="c"
-     d="M830,224 V218 M822,218 H838"
+     d="M860,224 V218 M852,218 H868"
      id="path60" />
   <text
      class="pin"
-     x="830"
+     x="860"
      y="213"
      text-anchor="middle"
      id="text60">3V3</text>
   <text
      class="pin"
-     x="842"
-     y="240"
+     x="848"
+     y="234"
+     text-anchor="end"
      id="text61">pull-up</text>
   <circle
      class="dot"
-     cx="830"
+     cx="860"
      cy="260"
      r="3"
      id="circle61" />
@@ -646,7 +648,7 @@
      class="p"
      x="690"
      y="164"
-     id="text65">IOxx (psu_ac_ok)</text>
+     id="text65">IOxx (powersupply_ac_ok)</text>
   <text
      class="p"
      x="690"
@@ -656,7 +658,7 @@
      class="p"
      x="690"
      y="254"
-     id="text67">IOyy (psu_bat_low)</text>
+     id="text67">IOyy (powersupply_bat_low)</text>
   <text
      class="p"
      x="690"

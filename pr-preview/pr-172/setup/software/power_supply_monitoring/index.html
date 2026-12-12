@@ -5849,7 +5849,7 @@
 <p>This is recommended to <strong>prevent running into welded contactors</strong>.</p>
 <div class="admonition note">
 <p class="admonition-title">Unified firmware only</p>
-<p>The two inputs are ports of the board configuration file, <a href="../unified_firmware/#psu_ac_ok"><code>psu_ac_ok</code></a> and <a href="../unified_firmware/#psu_bat_low"><code>psu_bat_low</code></a>, so this works with the <a href="../unified_firmware/">Unified firmware</a> only.</p>
+<p>The two inputs are ports of the board configuration file, <a href="../unified_firmware/#powersupply_ac_ok"><code>powersupply_ac_ok</code></a> and <a href="../unified_firmware/#powersupply_bat_low"><code>powersupply_bat_low</code></a>, so this works with the <a href="../unified_firmware/">Unified firmware</a> only.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Compatible power supplies</p>
@@ -5868,12 +5868,12 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../unified_firmware/#psu_ac_ok"><code>psu_ac_ok</code></a></td>
+<td><a href="../unified_firmware/#powersupply_ac_ok"><code>powersupply_ac_ok</code></a></td>
 <td>Whether AC mains is present</td>
 <td>No mains failure warning. The pause relies on the battery alone, see below.</td>
 </tr>
 <tr>
-<td><a href="../unified_firmware/#psu_bat_low"><code>psu_bat_low</code></a></td>
+<td><a href="../unified_firmware/#powersupply_bat_low"><code>powersupply_bat_low</code></a></td>
 <td>Whether the backup battery is low</td>
 <td>No low battery warning, and no pause.</td>
 </tr>
@@ -5922,18 +5922,18 @@
 <td><strong>Power supply: Battery OK, on AC</strong></td>
 </tr>
 <tr>
-<td><code>psu_bat_low</code> only</td>
+<td><code>powersupply_bat_low</code> only</td>
 <td><strong>Power supply: Battery OK</strong></td>
 </tr>
 <tr>
-<td><code>psu_ac_ok</code> only</td>
+<td><code>powersupply_ac_ok</code> only</td>
 <td><strong>Power supply: on AC</strong></td>
 </tr>
 </tbody>
 </table>
 <p><strong>Battery Low</strong> and <strong>on Battery</strong> are shown in red.</p>
 <h3 id="pausing-before-the-backup-battery-runs-out">Pausing before the backup battery runs out<a class="headerlink" href="#pausing-before-the-backup-battery-runs-out" title="Permanent link">~</a></h3>
-<p><strong>Pause operation when power supply battery is low</strong>, under <a href="../webserver_guide/#hardware-config">Hardware config</a> on the Settings page, is on by default. It is only shown when the board configuration enables a <code>psu_bat_low</code> port.</p>
+<p><strong>Pause operation when power supply battery is low</strong>, under <a href="../webserver_guide/#hardware-config">Hardware config</a> on the Settings page, is on by default. It is only shown when the board configuration enables a <code>powersupply_bat_low</code> port.</p>
 <p>With it on, charging and discharging are paused once <strong>both</strong> events are active: the backup battery is low and mains is missing. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. The pause works the way the <a href="../../hardware/periodic_bms_reset/#reset-sequence">BMS reset</a> does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the <strong>Power status</strong> on the main page reads <strong>PAUSING</strong>, then <strong>PAUSED</strong> once the current has stopped.</p>
 <p>The pause ends when mains comes back, even if the backup battery still reads low - the supply is recharging it by then - and the battery is used again as before.</p>
 <p>With a DRC-40A in a 12 V system, an outage goes like this:</p>
@@ -5950,8 +5950,8 @@
 </div>
 <p>A few details:</p>
 <ul>
-<li><strong>Without a <code>psu_ac_ok</code> port</strong> there is no telling whether mains is there, so the battery decides alone: the pause starts when the backup battery reads low, and ends when it no longer does - even when mains never failed, as with a worn-out backup battery that reads low on mains too. Enable <code>psu_ac_ok</code> as well wherever the supply has the output.</li>
-<li><strong>Without a <code>psu_bat_low</code> port</strong> there is no pause at all, only the <code>SUPPLY_AC_FAULT</code> warning.</li>
+<li><strong>Without a <code>powersupply_ac_ok</code> port</strong> there is no telling whether mains is there, so the battery decides alone: the pause starts when the backup battery reads low, and ends when it no longer does - even when mains never failed, as with a worn-out backup battery that reads low on mains too. Enable <code>powersupply_ac_ok</code> as well wherever the supply has the output.</li>
+<li><strong>Without a <code>powersupply_bat_low</code> port</strong> there is no pause at all, only the <code>SUPPLY_AC_FAULT</code> warning.</li>
 <li><strong>Other pauses are left alone.</strong> If charging and discharging are already paused when the backup battery runs low - by the <strong>Pause</strong> button, MQTT, an <a href="../equipment_stop/">equipment stop</a> or a BMS reset in progress - nothing more happens. If one of those pauses the battery while this pause is on, mains coming back does not lift it: whoever paused resumes.</li>
 <li><strong>A resume during the outage does not last.</strong> If the battery is resumed while the backup battery is still low and mains still missing - with the <strong>Resume</strong> button, or by a BMS reset finishing - it is paused again within moments. To keep the battery running regardless, untick the setting and save: this setting takes effect straight away, without a reboot, and lifts a pause it started.</li>
 </ul>
@@ -5991,8 +5991,8 @@
 <li><strong>Mains</strong> to TB1-1 (L), TB1-2 (N) and TB1-3 (FG, protective earth).</li>
 <li><strong>Backup battery</strong> to TB2-3 (Bat.+) and TB2-4 (Bat.-), with a fuse close to the battery's positive terminal.</li>
 <li><strong>Loads</strong> on TB2-2 (+V) and TB2-1 (-V): the board's 12 V supply input, the BMS supply and the contactors. The DRC-40A's load output is rated 1.9 A, so add up what they draw; for more, see the <a href="#other-compatible-power-supplies">larger supplies</a> below.</li>
-<li><strong>AC OK</strong>: TB2-5 to the GPIO of the <code>psu_ac_ok</code> port, TB2-6 to GND.</li>
-<li><strong>Bat. Low</strong>: TB2-7 to the GPIO of the <code>psu_bat_low</code> port, TB2-8 to GND.</li>
+<li><strong>AC OK</strong>: TB2-5 to the GPIO of the <code>powersupply_ac_ok</code> port, TB2-6 to GND.</li>
+<li><strong>Bat. Low</strong>: TB2-7 to the GPIO of the <code>powersupply_bat_low</code> port, TB2-8 to GND.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">3.3 V inputs</p>
@@ -6002,7 +6002,7 @@
 <h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">~</a></h3>
 <p>Add the two ports to the board configuration file, with the IO numbers you wired - IO39 and IO40 here are only examples:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"psu_ac_ok"</span><span class="p">,</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"powersupply_ac_ok"</span><span class="p">,</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DRC-40A AC OK"</span><span class="p">,</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"pull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"up"</span><span class="p">,</span>
@@ -6012,7 +6012,7 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="p">}</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">},</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">{</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"psu_bat_low"</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"powersupply_bat_low"</span><span class="p">,</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DRC-40A Bat. Low"</span><span class="p">,</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="nt">"pull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"up"</span><span class="p">,</span>
@@ -6041,14 +6041,14 @@
 <li>the outputs are not voltage outputs, such as the 12/24 V signal outputs of some industrial DC UPS modules. Those need an optocoupler, or a voltage divider down to 3.3 V, between them and the GPIO;</li>
 <li>the output voltage suits the board, the BMS and the contactors: the 13.8 V models for a 12 V system.</li>
 </ul>
-<p><code>active_low</code> tells which level means what. It is <code>true</code> by default, for an output that pulls the input low while it signals - AC present for <code>psu_ac_ok</code>, battery low for <code>psu_bat_low</code>. For an output that works the other way round, set it to <code>false</code>, or, with a changeover (form C) relay, use its other contact.</p>
+<p><code>active_low</code> tells which level means what. It is <code>true</code> by default, for an output that pulls the input low while it signals - AC present for <code>powersupply_ac_ok</code>, battery low for <code>powersupply_bat_low</code>. For an output that works the other way round, set it to <code>false</code>, or, with a changeover (form C) relay, use its other contact.</p>
 <table>
 <thead>
 <tr>
 <th>Power supply</th>
 <th>Alarm outputs</th>
-<th><code>psu_ac_ok</code></th>
-<th><code>psu_bat_low</code></th>
+<th><code>powersupply_ac_ok</code></th>
+<th><code>powersupply_bat_low</code></th>
 </tr>
 </thead>
 <tbody>

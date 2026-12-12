@@ -4978,10 +4978,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#psu_ac_ok" class="md-nav__link">
+  <a href="#powersupply_ac_ok" class="md-nav__link">
     <span class="md-ellipsis">
       
-        psu_ac_ok
+        powersupply_ac_ok
       
     </span>
   </a>
@@ -4989,10 +4989,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#psu_bat_low" class="md-nav__link">
+  <a href="#powersupply_bat_low" class="md-nav__link">
     <span class="md-ellipsis">
       
-        psu_bat_low
+        powersupply_bat_low
       
     </span>
   </a>
@@ -6372,10 +6372,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#psu_ac_ok" class="md-nav__link">
+  <a href="#powersupply_ac_ok" class="md-nav__link">
     <span class="md-ellipsis">
       
-        psu_ac_ok
+        powersupply_ac_ok
       
     </span>
   </a>
@@ -6383,10 +6383,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#psu_bat_low" class="md-nav__link">
+  <a href="#powersupply_bat_low" class="md-nav__link">
     <span class="md-ellipsis">
       
-        psu_bat_low
+        powersupply_bat_low
       
     </span>
   </a>
@@ -7889,7 +7889,7 @@
 </span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>The first entry is the card's own bus, <code>spi_2</code>: the card cannot share <code>spi_1</code> with the CAN controllers.</p>
-<h3 id="psu_ac_ok"><code>psu_ac_ok</code><a class="headerlink" href="#psu_ac_ok" title="Permanent link">~</a></h3>
+<h3 id="powersupply_ac_ok"><code>powersupply_ac_ok</code><a class="headerlink" href="#powersupply_ac_ok" title="Permanent link">~</a></h3>
 <p>The "AC OK" alarm output of a power supply with a backup battery, such as the Mean Well DRC-40A. Raises a warning when mains fails, and shows on the main page. See <a href="../power_supply_monitoring/">Power supply monitoring</a>.</p>
 <table>
 <thead>
@@ -7922,7 +7922,7 @@
 </tbody>
 </table>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="p">{</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"psu_ac_ok"</span><span class="p">,</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"powersupply_ac_ok"</span><span class="p">,</span>
 </span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Power supply AC OK"</span><span class="p">,</span>
 </span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span><span class="nt">"pull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"up"</span><span class="p">,</span>
@@ -7932,7 +7932,7 @@
 </span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="w">  </span><span class="p">}</span>
 </span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="p">}</span>
 </span></code></pre></div>
-<h3 id="psu_bat_low"><code>psu_bat_low</code><a class="headerlink" href="#psu_bat_low" title="Permanent link">~</a></h3>
+<h3 id="powersupply_bat_low"><code>powersupply_bat_low</code><a class="headerlink" href="#powersupply_bat_low" title="Permanent link">~</a></h3>
 <p>The "Bat. Low" alarm output of a power supply with a backup battery, such as the Mean Well DRC-40A. Raises a warning when the backup battery runs low, shows on the main page, and lets charging and discharging pause before the backup battery gives out: the Settings page offers <strong>Pause operation when power supply battery is low</strong> only with this port. See <a href="../power_supply_monitoring/">Power supply monitoring</a>.</p>
 <table>
 <thead>
@@ -7965,7 +7965,7 @@
 </tbody>
 </table>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="p">{</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"psu_bat_low"</span><span class="p">,</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"powersupply_bat_low"</span><span class="p">,</span>
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Power supply Bat. Low"</span><span class="p">,</span>
 </span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">  </span><span class="nt">"pull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"up"</span><span class="p">,</span>
@@ -7985,7 +7985,7 @@
 <p>Two options appear on several ports:</p>
 <ul>
 <li><strong><code>pull</code></strong> on an input: which of the chip's own pull resistors to switch on, <code>up</code>, <code>down</code> or <code>none</code> - for a board that fits its own resistor. The default is what Battery-Emulator always did on that input.</li>
-<li><strong><code>active_low</code></strong> on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. <code>true</code> flips all the outputs of the port, a list such as <code>["en"]</code> only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors. On the inputs that have it - <a href="#sma_enable"><code>sma_enable</code></a>, <a href="#psu_ac_ok"><code>psu_ac_ok</code></a> and <a href="#psu_bat_low"><code>psu_bat_low</code></a> - it says that the equipment signals by pulling the input low, see each of them.</li>
+<li><strong><code>active_low</code></strong> on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. <code>true</code> flips all the outputs of the port, a list such as <code>["en"]</code> only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors. On the inputs that have it - <a href="#sma_enable"><code>sma_enable</code></a>, <a href="#powersupply_ac_ok"><code>powersupply_ac_ok</code></a> and <a href="#powersupply_bat_low"><code>powersupply_bat_low</code></a> - it says that the equipment signals by pulling the input low, see each of them.</li>
 </ul>
 <h3 id="buses">Buses<a class="headerlink" href="#buses" title="Permanent link">~</a></h3>
 <p>SPI and I2C devices sit on a <strong>bus port</strong>. An <a href="#spi"><code>spi</code></a> port gives a bus its clock and data pins, an <a href="#i2c"><code>i2c</code></a> port its SDA and SCL pins, and each has an <code>id</code>. A device port names the bus it sits on by that id in <code>bus</code>, and lists only its own pins:</p>
@@ -8301,7 +8301,7 @@
 </tr>
 <tr>
 <td>Pause operation when power supply battery is low</td>
-<td><a href="#psu_bat_low"><code>psu_bat_low</code></a></td>
+<td><a href="#powersupply_bat_low"><code>powersupply_bat_low</code></a></td>
 </tr>
 </tbody>
 </table>
