@@ -586,34 +586,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../inverter/wip/givenergy_lv/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GivEnergy LV
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../inverter/wip/huawei_sun2000/" class="md-nav__link">
         
   
@@ -854,6 +826,34 @@
     
   
     Fronius
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inverter/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -1996,34 +1996,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../wip/fisker_ocean/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fisker Ocean
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../wip/ford_f_150_lightning/" class="md-nav__link">
         
   
@@ -2648,6 +2620,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fisker_ocean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fisker Ocean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ford_mach_e/" class="md-nav__link">
         
   
@@ -2792,6 +2792,17 @@
     <span class="md-ellipsis">
       
         Compatible Growatt LV batteries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-batteries-that-speak-this-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other batteries that speak this protocol
       
     </span>
   </a>
@@ -5639,6 +5650,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#other-batteries-that-speak-this-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other batteries that speak this protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#software-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5704,6 +5726,10 @@
 <li><a href="https://solsol.eu/file/view/1805/growatt_instman_gbli-6532-quick-guide_en.pdf">Growatt GBLI6532</a> ✅ — confirmed live for weeks against a Solis S6-EH1P8K-L-PLUS inverter</li>
 <li>If you try another GBLI-series pack, please add it to this list!</li>
 </ul>
+<h2 id="other-batteries-that-speak-this-protocol">Other batteries that speak this protocol<a class="headerlink" href="#other-batteries-that-speak-this-protocol" title="Permanent link">~</a></h2>
+<ul>
+<li>Fogstar batteries with a Seplos BMS, its CAN protocol set to Growatt ✅ — confirmed live in a Fogstar 32 kWh unit since early November 2026 and an ECO 16.1 kWh (Seplos BMS 3.0, firmware 1.6) since late November. CAN is on pins 4 (CAN_H) and 5 (CAN_L) of the pack's inverter port, the same as above.</li>
+</ul>
 <h2 id="software-configuration">Software configuration<a class="headerlink" href="#software-configuration" title="Permanent link">~</a></h2>
 <p>For this battery type, use the option called "Growatt LV (GBLI-series) battery via CAN, 500kbit/s" under the "Battery Protocol" setting.</p>
 <p><img alt="Screenshot_20260905_232649" src="/Battery-Emulator-Wiki/images/growatt-lv-02.png" /></p>
@@ -5740,6 +5766,7 @@
 <h2 id="references-used">References used<a class="headerlink" href="#references-used" title="Permanent link">~</a></h2>
 <ul>
 <li><a href="https://www.amosplanet.org/wp-content/uploads/2022/04/Growatt-BMS-CAN-Bus-protocol-low-voltage-V1.04-1.pdf">Growatt BMS CAN-Bus protocol, low voltage V1.04</a></li>
+<li><a href="https://github.com/user-attachments/files/35698634/Growatt.BMS.CAN-Bus-protocol-low-voltage-V1.08.pdf">Growatt BMS CAN-Bus protocol, low voltage V1.08</a> — the later revision. V1.06 added frames 0x322 to 0x325. In V1.08 the temperature in 0x313 is the pack average, where V1.04 has the highest cell.</li>
 <li><a href="https://github.com/schmellic/growatt2solis">schmellic/growatt2solis</a> — the standalone ESP32 gateway this driver was ported from, including its full CAN capture and reverse-engineering notes</li>
 </ul>
 
