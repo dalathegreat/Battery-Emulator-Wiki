@@ -586,34 +586,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../inverter/wip/givenergy_lv/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GivEnergy LV
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../inverter/wip/huawei_sun2000/" class="md-nav__link">
         
   
@@ -854,6 +826,34 @@
     
   
     Fronius
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inverter/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -1996,34 +1996,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../wip/fisker_ocean/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fisker Ocean
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../wip/ford_f_150_lightning/" class="md-nav__link">
         
   
@@ -2628,6 +2600,34 @@
     
   
     Fake battery (for testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisker_ocean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fisker Ocean
   
 
     
@@ -3718,6 +3718,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Software configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inspection-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspection mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4141,6 +4158,34 @@
     
   
     Stark CMR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/waveshare_esp32_s3_can_2ch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Waveshare ESP32‐S3‐CAN‐2CH
   
 
     
@@ -4754,6 +4799,34 @@
     
   
     Software installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/unified_firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified firmware
   
 
     
@@ -5685,6 +5758,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Software configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inspection-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspection mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5852,6 +5942,19 @@
 <h2 id="software-configuration">Software configuration<a class="headerlink" href="#software-configuration" title="Permanent link">~</a></h2>
 <p>For this battery type, use the option called "Volvo / Polestar 69/78kWh SPA battery" under the "Battery Protocol" setting.</p>
 <p><img alt="image" height="72" src="/Battery-Emulator-Wiki/images/volvo-xc40-polestar-2-11.png" width="592" /></p>
+<h3 id="inspection-mode">Inspection mode<a class="headerlink" href="#inspection-mode" title="Permanent link">~</a></h3>
+<p>Use Inspection mode to read a standalone battery, for example to check the cells and fault codes before buying, without a DC/DC converter connected.</p>
+<p>Go to <strong>Settings</strong>, select "Volvo / Polestar 69/78kWh SPA battery" under <strong>Battery config</strong>, tick <strong>Inspection mode (never close contactors, keep DTCs)</strong> and press <strong>Save</strong>.</p>
+<p><img alt="image" height="90" src="/Battery-Emulator-Wiki/images/volvo-xc40-polestar-2-20.png" width="598" /></p>
+<p>While Inspection mode is on:</p>
+<ul>
+<li>The emulator never asks the battery to close its contactors, so they stay open.</li>
+<li>The fault codes (DTCs) stored in the battery are not erased at startup, so you can read them on the More Battery Info page with <strong>Read DTC</strong>. Erasing them from that page still works.</li>
+<li>The battery reports 0 W charge and discharge power, so a connected inverter will not try to use it.</li>
+<li>The battery status page shows "Inspection mode: contactors kept open, DTCs not erased".</li>
+</ul>
+<p>To use the battery normally, untick the setting and press <strong>Save</strong>. Only do this once the DC/DC converter is connected, see <a href="#wiring-diagram-high-voltage">Wiring diagram, High voltage</a>.</p>
+<p>Inspection mode is available in firmware newer than v13.7.0. On older firmware, comment out any sending of 0x140 messages in the VOLVO-SPA-BATTERY.cpp file and build a custom .bin file instead.</p>
 <h2 id="buying-tips">Buying tips<a class="headerlink" href="#buying-tips" title="Permanent link">~</a></h2>
 <p>Make sure the contactor assembly (Left picture, silver box) is included with the battery. Some places remove it and sell it separately. Without this you wont get contactors,current sensor, precharge, fuses etc., rendering the battery unusable.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/volvo-xc40-polestar-2-02.png" /></p>
@@ -5861,7 +5964,7 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">CAUTION</p>
-<p>If you want to use Battery-Emulator to read info, check cells, on a standalone battery before buying, comment out any sending of 0x140 messages in the VOLVO-SPA-BATTERY.cpp file. Otherwise it will try to close contactors, and without the DC/DC converter it will permanently lock the contactors as welded. See further down for more info on DC/DC requirement.</p>
+<p>If you want to use Battery-Emulator to read info, check cells, on a standalone battery before buying, turn on <a href="#inspection-mode">Inspection mode</a> first. Otherwise it will try to close contactors, and without the DC/DC converter it will permanently lock the contactors as welded. See further down for more info on DC/DC requirement.</p>
 </div>
 <h2 id="wiring-diagram-low-voltage">Wiring diagram, low voltage<a class="headerlink" href="#wiring-diagram-low-voltage" title="Permanent link">~</a></h2>
 <p>Connect HVIL2_EXT_IN and HVIL2_EXT_OUT together with a cable. (this will close the HVIL loop in BECM.)
@@ -5939,6 +6042,7 @@ You can connect a 120ohm resistor between pin 44 and 45 to terminate the bus in 
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/volvo-xc40-polestar-2-10.png" /></p>
 <h2 id="reading-dtcs">Reading DTCs<a class="headerlink" href="#reading-dtcs" title="Permanent link">~</a></h2>
 <p>To read Diagnostic Trouble Codes, go to the More Battery Info page and press Read DTC.</p>
+<p>In normal operation the emulator erases the battery's DTCs at startup, so the contactors are allowed to close. To see the fault codes the battery had stored, turn on <a href="#inspection-mode">Inspection mode</a> before connecting the battery.</p>
 <p><img alt="image" height="432" src="/Battery-Emulator-Wiki/images/volvo-xc40-polestar-2-12.png" width="543" /></p>
 <h2 id="unlocking-a-permanently-locked-bms">Unlocking a permanently locked BMS<a class="headerlink" href="#unlocking-a-permanently-locked-bms" title="Permanent link">~</a></h2>
 <p>If the BMS is permanently locked, replacing the BMS is the easiest solution.</p>
