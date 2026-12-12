@@ -16,7 +16,7 @@ This is recommended to **prevent running into welded contactors**.
     The two inputs are ports of the board configuration file, [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) and [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low), so this works with the [Unified firmware](unified_firmware.md) only.
 
 !!! note "Compatible power supplies"
-    We use the **Mean Well DRC-40A** as an example on this page. Scroll down to the end of the page for suggestions of other usable power supplies that can be used with this functionality.
+    We use the **Mean Well DRC-40A** as an example on this page. [Scroll down](#other-compatible-power-supplies) for suggestions of other power supplies that can be used with this functionality.
 
 ## How it works
 
