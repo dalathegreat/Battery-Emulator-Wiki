@@ -3205,6 +3205,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contactor-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contactor control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#references-used" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5569,6 +5580,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contactor-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contactor control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#references-used" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5632,12 +5654,19 @@
 </ul>
 <p>Configuration:</p>
 <p><img alt="image" height="86" src="../../images/pylon-hv-01.png" width="545" /></p>
-<p>Currently the cell voltages might be off and the contactor did not work.</p>
+<p>Currently the cell voltages might be off on some revisions. Contactor control is now supported, see <a href="#contactor-control">Contactor control</a> below.</p>
 <p>PylonTech Force H3</p>
 <h2 id="software-configuration">Software configuration<a class="headerlink" href="#software-configuration" title="Permanent link">~</a></h2>
 <p>For this battery type, use the option called "Pylon compatible battery" under the "Battery Protocol" setting.</p>
 <p><img alt="image" height="271" src="../../images/pylon-hv-02.png" width="670" /></p>
 <p>Finally, remember to configure the voltage limits to match the Pylon battery you are using (e.g. 180-228V)</p>
+<h2 id="contactor-control">Contactor control<a class="headerlink" href="#contactor-control" title="Permanent link">~</a></h2>
+<p>The Pylon/Dyness driver controls the battery's own main contactor through the standard PCS commands, so no extra GPIO contactor wiring is required on the Battery-Emulator side:</p>
+<ul>
+<li><strong>Open Contactors</strong> (or an active equipment stop) puts the battery to sleep (<code>0x8200</code> byte 0 = <code>0x55</code>), which makes the BMS open its main contactor.</li>
+<li><strong>Close Contactors</strong> wakes the battery (<code>0x8200</code> byte 0 = <code>0xAA</code>) and requests both charge and discharge (<code>0x8210</code> byte 0 and byte 1 = <code>0xAA</code>). The battery then runs its own precharge sequence and closes the contactor once the inverter allows closing and the emulator is not in a fault state.</li>
+</ul>
+<p>As a result the pack stays disconnected until the inverter side is ready, and it reconnects on its own after an under- or over-voltage protection event. Not every Pylon-compatible BMS reacts to these commands the same way, so verify the behaviour on your own battery before relying on it.</p>
 <h2 id="references-used">References used<a class="headerlink" href="#references-used" title="Permanent link">~</a></h2>
 <ul>
 <li><a href="https://www.eevblog.com/forum/programming/pylontech-sc0500-protocol-hacking/">eevblog</a></li>
