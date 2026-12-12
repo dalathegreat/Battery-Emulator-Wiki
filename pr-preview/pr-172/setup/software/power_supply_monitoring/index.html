@@ -5906,6 +5906,7 @@
 </tbody>
 </table>
 <p>Both show on the <a href="../webserver_guide/#events">Events page</a>, and go out over <a href="../mqtt/#published-data">MQTT</a> and the <a href="../webserver_guide/#remote-syslog">remote syslog</a> like every other event. While one is active, the system status is a warning: the <a href="../../../hardware/#status-led">status LED</a> pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.</p>
+<p>A Fronius inverter, on the <strong>BYD HVS/HVM over Modbus</strong> protocol, is told about <code>SUPPLY_BATTERY_LOW</code> as well: its event log lists it as <code>BYD2-47</code>, see <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Faults in the inverter's event log</a>.</p>
 <h3 id="main-page">Main page<a class="headerlink" href="#main-page" title="Permanent link">~</a></h3>
 <p>On the <a href="../webserver_guide/#inverter-and-battery-setup">main page</a>, the card listing the protocols gets a <strong>Power supply</strong> row under <strong>Measurement</strong>, with a part for each input the board has:</p>
 <table>
