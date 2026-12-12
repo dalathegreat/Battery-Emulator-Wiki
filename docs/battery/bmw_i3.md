@@ -188,7 +188,7 @@ Below an example wiring diagram:
 * 33Ω resistor, ¼ watt or similar is fine.
 * 12V power supply (When Grid-backup is not available)
        * with UPS to avoid [welded contacts](#CAUTIONCONTACTORSWELDED))
-           * E.G: Mean Well DRC-40A with a 12v 1.2ah battery
+           * E.G: [Mean Well DRC-40A](../setup/software/power_supply_monitoring.md) with a 12v 1.2ah battery
 * BMW HVIL bridge (can be use a piece of copper wire)
        * 12527630408
 * 8x BMW Bushing contact MQS with cable for CAN connector (optional)

@@ -85,7 +85,7 @@ The title **Battery Emulator** at the top links to this wiki. On release builds 
 
 ### Inverter and battery setup
 
-The configured **Inverter protocol**, **Battery protocol** (marked ② or ③ for a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, and (LFP) for LFP chemistry), the optional current **Measurement** device (for the [QNHCK2-16](../hardware/shunt_qnhck2_16.md#configuration), a ✓ means its current is the one in use) and the optional **Charger protocol**.
+The configured **Inverter protocol**, **Battery protocol** (marked ② or ③ for a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, and (LFP) for LFP chemistry), the optional current **Measurement** device (for the [QNHCK2-16](../hardware/shunt_qnhck2_16.md#configuration), a ✓ means its current is the one in use), the state of a monitored **Power supply** with a backup battery (with the [Unified firmware](unified_firmware.md), see [Power supply monitoring](power_supply_monitoring.md#main-page)) and the optional **Charger protocol**.
 
 ### Battery cards
 
@@ -319,6 +319,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 | Setting | Description |
 |---|---|
 | **Equipment stop button** | The type of the optional equipment stop button. See [Equipment stop](equipment_stop.md#software-setup). |
+| **Pause operation when power supply battery is low** | Pauses charging and discharging while the backup battery of the power supply is low and mains is missing, and resumes when mains is back. On by default. Only with the [Unified firmware](unified_firmware.md), and a [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low) port. See [Power supply monitoring](power_supply_monitoring.md#pausing-before-the-backup-battery-runs-out). |
 | **Contactor control via GPIO**, **Precharge time ms**, **Use Normally Closed logic** | See [Contactor control via GPIO](contactor_control_via_gpio_pins.md#software-setup) |
 | **2ⁿᵈ / 3ʳᵈ battery contactor control via GPIO** | See [Double battery](battery_2x.md#gpio-controlled-contactors) |
 | **PWM contactor control**, **PWM Frequency Hz**, **PWM Hold** | See [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw) |
