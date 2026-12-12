@@ -3,13 +3,14 @@ title: "Deye"
 ---
 
 ## Compatible Deye inverters
+The following inverters work with the "BYD HVS/HVM over CAN" protocol option
 
-* Deye SUN 5-25K-SG01HP3-EU-AM2 ✅ 
+* Deye SUN 5-25K-SG01HP3-EU-AM2 ✅
 * Deye SUN 29.9-50K SG01HP3-EU-BM3 ✅
 * Deye SUN 29.9-50K SG02HP3-EU-AM3 ✅
 * Deye SUN 8/10/12/15K-SG01HP2-US-AM2 ✅️ 
 * Deye SUN 80K-SG02HP3 ✅️
-* Deye SUN-100/125K-SG02HP3-EU-GM10 100-125kW ✅️ (Uses Deye BOS protocol)
+* Deye SUN-100/125K-SG02HP3-EU-GM10 100-125kW ✅️ (NOTE! Uses Deye BOS protocol)
 
 Most likely way more Deye inverters work, since they are all BYD / Pylon compatible! As of 2027, we now support the Deye BOS battery protocol, which is used by the largest Deye inverters
 
@@ -54,7 +55,7 @@ The Deye inverter works via CAN. A board with a single CAN channel, such as the 
     Grounding is extremely important. Make sure the battery case is connected to protective earth, and the shield part of the twisted pair CAN is connected to PE also! Failing to do this will result in CAN errors.
 
 ## Which protocol to use
-For this inverter type, the recommended option is the "BYD HVS/HVM over CAN" m which is found under the "Inverter Protocol" setting. Also be sure to enable the "Deye avoid over/undercharge fix:" checkbox, otherwise the Deye inverter can over/undercharge the battery.
+For this inverter type, the recommended option is the "BYD HVS/HVM over CAN" which is found under the "Inverter Protocol" setting. Also be sure to enable the "Deye avoid over/undercharge fix:" checkbox, otherwise the Deye inverter can over/undercharge the battery.
 
 ![image](../images/deye-07.png)
 

@@ -27,7 +27,7 @@ The ESP32 DevKit V1 hardware can be used with Battery-Emulator, and has the foll
 | 1 | RS485 TX (UART0, shared with the USB serial console) |
 | 2 | SMA inverter "contactor allowed" indicator LED output |
 | 3 | RS485 RX (UART0, shared with the USB serial console) |
-| 4 | [Status LED](index.md#status-led-) (addressable) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) output when automatic precharging is used |
+| 4 | [Status LED](index.md#status-led) (addressable) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) output when automatic precharging is used |
 | 5 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md) when automatic precharging is used |
 | 12 | [Equipment stop](../setup/software/equipment_stop.md) input |
 | 14 | SMA inverter contactor enable input |
