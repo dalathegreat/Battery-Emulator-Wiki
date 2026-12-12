@@ -433,7 +433,7 @@ See the dedicated page for [Recovering undercharged battery](../hardware/recover
 
 ### Manual LFP balancing
 
-Only shown for the Tesla Model 3/Y and Model S/X integrations: when enabled, forces a top charge for at most **Balancing max time**, at **Balancing float power**, with temporarily raised limits for the pack voltage, cell voltage and cell deviation, to help keep LFP batteries balanced. It is meant to be done about once a month, with the battery fully charged first. See [Periodic forced charge-balancing](../../battery/tesla_model_3_y.md#periodic-forced-charge-balancing-can-potentially-aid-to-balance-lfp).
+Only shown for the Tesla Model 3/Y and Model S/X integrations: when enabled, forces a top charge for at most **Balancing max time**, at **Balancing float power**, with temporarily raised limits for the pack voltage, cell voltage and cell deviation, to help keep LFP batteries balanced. It is meant to be done about once a month, with the battery fully charged first. See [Periodic forced charge-balancing](../../battery/tesla_model_3_y.md#periodic-forced-charge-balancing-use-regularly-and-if-soc-100-level-is-not-met).
 
 ### Charger settings
 

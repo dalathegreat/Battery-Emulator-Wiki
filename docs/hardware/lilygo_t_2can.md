@@ -4,6 +4,9 @@ title: "LilyGo T‐2CAN"
 
 **MCU / flash:** ESP32-S3 (Xtensa LX7 dual-core, 240 MHz), 16 MB flash, 8 MB PSRAM. 
 
+!!! tip "Unified firmware"
+    This board can run the [Unified firmware](../setup/software/unified_firmware.md), the single binary for all ESP32-S3 boards, which takes the board's wiring from a configuration file. Configuration files for this board, one for each choice of the board-specific firmware's *Configurable port* setting: [`lilygo-t2can-mcp2515.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515.json), [`lilygo-t2can-mcp2515_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515_i2c-display.json) and [`lilygo-t2can-mcp2515_estop-bms-power.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2515_estop-bms-power.json) for the T-2CAN; [`lilygo-t2can-mcp2518fd.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd.json), [`lilygo-t2can-mcp2518fd_i2c-display.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd_i2c-display.json) and [`lilygo-t2can-mcp2518fd_estop-bms-power.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/lilygo-t2can-mcp2518fd_estop-bms-power.json) for the T-2CAN FD.
+
 The LilyGo T-2CAN is a dual CAN board, excellent for integrations that require separate CAN controllers. It is very easy to use this board on multi-CAN systems compared to the LilyGo T‐CAN485. The CAN interfaces are both galvanically isolated, making it safe to use with inverters such as Solax.
 
 **There are two versions of the T-2CAN:**
@@ -24,11 +27,13 @@ The hardware can be bought via sites like AliExpress, or the official [LilyGo st
 
 ## Hardware info
 
+The pin assignments below are the defaults of this board's dedicated firmware. With the [Unified firmware](../setup/software/unified_firmware.md) they can be changed, and more features added.
+
 | GPIO | Function |
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
-| 1 | Battery wake-up 1 (Configurable port = WUP1 / WUP2, default) — or I2C display SDA (I2C Display SSD1306) — or [Equipment stop](../setup/software/equipment_stop.md) input ([E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)) — or [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor |
-| 2 | Battery wake-up 2 (WUP1 / WUP2, default) — or I2C display SCL (I2C Display SSD1306) — or [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)); held across a reset/OTA reboot |
+| 1 | Battery wake-up 1 (Configurable port = WUP1 / WUP2, default) — or [I2C display](../setup/software/i2c_display.md) SDA (I2C Display SSD1306) — or [Equipment stop](../setup/software/equipment_stop.md) input ([E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)) — or [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor |
+| 2 | Battery wake-up 2 (WUP1 / WUP2, default) — or [I2C display](../setup/software/i2c_display.md) SCL (I2C Display SSD1306) — or [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)); held across a reset/OTA reboot |
 | 3 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output (Configurable port = WUP1 / WUP2 or I2C Display); held across a reset/OTA reboot |
 | 4 | [Third battery](../setup/software/battery_3x.md) contactors output — or CHAdeMO pin 4 |
 | 5 | [Second battery](../setup/software/battery_2x.md) contactors output — or CHAdeMO current transducer input (ADC1_CH4) |
@@ -44,9 +49,9 @@ The hardware can be bought via sites like AliExpress, or the official [LilyGo st
 | 15 | CHAdeMO pin 10 |
 | 16 | CHAdeMO pin 2 |
 | 17 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
-| 18 | [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) — or battery wake-up 1 (Configurable port = I2C Display or [E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)) |
+| 18 | [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) — or battery wake-up 1 (Configurable port = I2C Display or [E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)) |
 | 21 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
-| 35 | [Status LED](index.md#status-led-) (addressable) |
+| 35 | [Status LED](index.md#status-led) (addressable) |
 | 36 | [Equipment stop](../setup/software/equipment_stop.md) input (Configurable port = WUP1 / WUP2 or I2C Display) |
 | 37 | [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDO — header add-on on an FD board, first FD interface on a non-FD board |
 | 38 | [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SCK — header add-on on an FD board, first FD interface on a non-FD board |
@@ -61,7 +66,8 @@ The hardware can be bought via sites like AliExpress, or the official [LilyGo st
 | 48 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
 
 !!! note "NOTE"
-    The firmware auto-detects at boot whether the board carries an MCP2515 or an [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md), which decides how GPIO8–13 and GPIO37–42 are used.
+    The dedicated firmware binary auto-detects at boot whether the board carries an MCP2515 or an [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md), which decides how GPIO8–13 and GPIO37–42 are used.
+    The [Unified firmware](../setup/software/unified_firmware.md) needs a separate board-config file, depending on which board you have. If you use the wrong file, an error message will be shown, in such a case try the other one.
 
 The hardware has more details on LilyGo's Github page
 [github/Xinyuan-LilyGO](https://github.com/Xinyuan-LilyGO/T-2Can)
@@ -78,8 +84,6 @@ Follow the [quickstart guide](https://github.com/dalathegreat/Battery-Emulator?t
 ## Over the air (OTA) software updates
 
 When updating this board [OTA](../setup/software/ota_update.md), be sure to select the software marked for this board. The files will be marked like this, signaling that this is **T-2CAN** hardware.
-
-`BE_vX.Y.Z_LilygoT-2CAN.ota.bin`
 
 ## Interfaces
 
