@@ -586,34 +586,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../inverter/wip/givenergy_lv/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GivEnergy LV
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../inverter/wip/huawei_sun2000/" class="md-nav__link">
         
   
@@ -854,6 +826,34 @@
     
   
     Fronius
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inverter/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -1996,34 +1996,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../wip/fisker_ocean/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fisker Ocean
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../wip/ford_f_150_lightning/" class="md-nav__link">
         
   
@@ -2628,6 +2600,34 @@
     
   
     Fake battery (for testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fisker_ocean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fisker Ocean
   
 
     
@@ -3638,6 +3638,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#step-4-insulate-rs485-bus-from-inverter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 Insulate RS485 bus from inverter
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4249,6 +4260,34 @@
     
   
     Stark CMR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/waveshare_esp32_s3_can_2ch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Waveshare ESP32‐S3‐CAN‐2CH
   
 
     
@@ -4882,6 +4921,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/unified_firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/ota_update/" class="md-nav__link">
         
   
@@ -5057,7 +5124,7 @@
   <span class="md-ellipsis">
     
   
-    ESPNow
+    ESPNow Display
   
 
     
@@ -5086,6 +5153,34 @@
     
   
     Home Assistant quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/i2c_display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSD1306 Display
   
 
     
@@ -5939,6 +6034,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#step-4-insulate-rs485-bus-from-inverter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 Insulate RS485 bus from inverter
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6270,6 +6376,8 @@ Alternatively, the same capacitors can be installed on the OUTSIDE of the batter
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/stellantis-ecmp-citroen-ds-opel-peugeot-12.png" /></p>
 <h4 id="step-3-insulate-can-bus-from-inverter">Step 3, Insulate CAN bus from inverter<a class="headerlink" href="#step-3-insulate-can-bus-from-inverter" title="Permanent link">~</a></h4>
 <p>CAN needs to be on separate GND plane compared to inverter. Use a CAN opto isolator, or a board that has isolation between CAN chips like for instance the LilyGo T-2CAN. You can also add a CAN Bus isolator, links in the <a href="../../setup/hardware/lightning_strike/">Lightning strike wiki page</a></p>
+<h4 id="step-4-insulate-rs485-bus-from-inverter">Step 4 Insulate RS485 bus from inverter<a class="headerlink" href="#step-4-insulate-rs485-bus-from-inverter" title="Permanent link">~</a></h4>
+<p>If you have a RS485 inverter, it is equally important to isolate the RS485 channel. For instance, The Waveshare ESP32‐S3‐RS485‐CAN has no separation between RS485 and CAN which will cause isolation fault and contactor opening. Use a proper galvanic isolated RS485 module to achieve proper isolator. For instance the "XY-S485 Industrial Isolated TTL to RS485 Converter Module 3.0-5.5V Auto Flow Control For MCU Long-distance Serial Communication" often found on sites like Aliexpress.</p>
 <h3 id="unlocking-the-battery">Unlocking the battery<a class="headerlink" href="#unlocking-the-battery" title="Permanent link">~</a></h3>
 <p>Under the "More Battery Info" page you can run collision unlock, contactor stuck unlock, and isolation error unlocking procedures. Remember to press the "Open contactors" button via the main page before running these requests, otherwise they wont work.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/stellantis-ecmp-citroen-ds-opel-peugeot-13.png" /></p>

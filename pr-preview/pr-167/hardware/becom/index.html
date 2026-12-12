@@ -586,34 +586,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../inverter/wip/givenergy_lv/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GivEnergy LV
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../inverter/wip/huawei_sun2000/" class="md-nav__link">
         
   
@@ -854,6 +826,34 @@
     
   
     Fronius
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../inverter/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -1991,34 +1991,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../battery/wip/fisker_ocean/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fisker Ocean
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../battery/wip/ford_f_150_lightning/" class="md-nav__link">
         
   
@@ -2623,6 +2595,34 @@
     
   
     Fake battery (for testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battery/fisker_ocean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fisker Ocean
   
 
     
@@ -4085,6 +4085,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../waveshare_esp32_s3_can_2ch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Waveshare ESP32‐S3‐CAN‐2CH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../waveshare_esp32_s3_rs485_can/" class="md-nav__link">
         
   
@@ -4698,6 +4726,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/unified_firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/ota_update/" class="md-nav__link">
         
   
@@ -4873,7 +4929,7 @@
   <span class="md-ellipsis">
     
   
-    ESPNow
+    ESPNow Display
   
 
     
@@ -4902,6 +4958,34 @@
     
   
     Home Assistant quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/i2c_display/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSD1306 Display
   
 
     
@@ -5654,6 +5738,10 @@
   <h1>BECom</h1>
 
 <p><strong>MCU / flash:</strong> ESP32-S3 (Xtensa LX7 dual-core, 240 MHz), 16 MB flash.</p>
+<div class="admonition tip">
+<p class="admonition-title">Unified firmware</p>
+<p>This board can run the <a href="../../setup/software/unified_firmware/">Unified firmware</a>, the single binary for all ESP32-S3 boards, which takes the board's wiring from a configuration file. Configuration file for this board: <a href="https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/becom.json"><code>becom.json</code></a>.</p>
+</div>
 <p>The BECom (<strong>B</strong>attery <strong>E</strong>mulator <strong>Com</strong>panion) hardware is an open source hardware design created specifically for the Battery-Emulator project. It aims to replace the devkit-plus-adapters approach with a single purpose-built board: everything a typical stationary storage install needs — two battery CAN FD buses, contactor drivers, isolated inverter comms, a 12 V native power supply and an optional battery backup — is already on the board and wired to pluggable screw terminals.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/becom-03.png" /></p>
 <p>The board is built around an <strong>ESP32-S3-WROOM-1U</strong> module (16 MB flash, external antenna) on a 4-layer, roughly 64 × 86 mm PCB that is designed to fit a Kradex Z-108 enclosure. It is powered directly from the 12 V system rail rather than from USB: the input accepts a wide range with a 20 V TVS, reverse-polarity and backflow protection, and an undervoltage lockout that starts the board at about 9.0 V and shuts it down at about 7.75 V.</p>
@@ -5663,6 +5751,7 @@
 <h3 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">~</a></h3>
 <p>The board has IO for 2x CAN batteries, along with contactor control for each battery. It also features a CAN interface for the inverter, and a Modbus RS485 connector. The inverter comms (CAN and RS485) are electrically isolated.</p>
 <p>Both battery buses are <strong>CAN FD</strong>, each handled by its own MCP2518FD controller sharing one SPI bus. Battery 1 gets three contactor outputs (positive, negative and pre-charge), battery 2 gets one. Every battery connector also carries the switched 12 V BMS supply, ground and a BMS wake line.</p>
+<p>The pin assignments below are the defaults of this board's dedicated firmware. With the <a href="../../setup/software/unified_firmware/">Unified firmware</a> they can be changed, and more features added.</p>
 <table>
 <thead>
 <tr>
@@ -5693,7 +5782,7 @@
 </tr>
 <tr>
 <td>5</td>
-<td><a href="../#status-led-">Status LED</a></td>
+<td><a href="../#status-led">Status LED</a></td>
 </tr>
 <tr>
 <td>8</td>
@@ -5753,7 +5842,7 @@
 </tr>
 <tr>
 <td>45</td>
-<td>Precharge <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a> (battery 1 precharge) — or <a href="../../setup/hardware/high_voltage_source/#option-b-hia4v1">HIA4V1 precharge control</a></td>
+<td>Precharge <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a> (battery 1 precharge) — or <a href="../../setup/hardware/high_voltage_source/#option-c-hia4v1">HIA4V1 precharge control</a></td>
 </tr>
 <tr>
 <td>46</td>
