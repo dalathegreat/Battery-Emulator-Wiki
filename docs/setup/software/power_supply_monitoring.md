@@ -2,8 +2,6 @@
 title: "Power supply monitoring"
 ---
 
-# Power supply monitoring
-
 The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with a backup battery - a DC UPS such as the **Mean Well DRC-40A** - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs: **AC OK** and **Bat. Low**. Wired to two inputs of the board, they let Battery-Emulator:
 
 - raise a warning when mains fails, and another when the backup battery runs low
@@ -15,7 +13,7 @@ This is recommended to **prevent running into welded contactors**.
 !!! note "Unified firmware only"
     The two inputs are ports of the board configuration file, [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) and [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low), so this works with the [Unified firmware](unified_firmware.md) only.
 
-!!! note "Compatible power supplies"
+!!! tip "Much more compatible power supplies"
     We use the **Mean Well DRC-40A** as an example on this page. [Scroll down](#other-compatible-power-supplies) for suggestions of other power supplies that can be used with this functionality.
 
 ## How it works
@@ -58,6 +56,8 @@ On the [main page](webserver_guide.md#inverter-and-battery-setup), the card list
 
 **Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `powersupply_bat_low` port.
 
+<img width="599" height="57" alt="image" src="https://github.com/user-attachments/assets/fe53b2e2-c263-4ec7-a3f4-c42f91400a58" />
+
 With it on, charging and discharging are paused once **both** events are active: the backup battery is low and mains is missing. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. The pause works the way the [BMS reset](../hardware/periodic_bms_reset.md#reset-sequence) does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the **Power status** on the main page reads **PAUSING**, then **PAUSED** once the current has stopped.
 
 The pause ends when mains comes back, even if the backup battery still reads low - the supply is recharging it by then - and the battery is used again as before.
@@ -83,7 +83,7 @@ A few details:
 !!! tip "Feeding the supply"
     If the inverter backs up part of the house during a grid outage, consider feeding the supply from that backed-up circuit. The emulator then stays on mains for as long as the inverter runs, and the backup battery only has to bridge the inverter's switchover, or a shutdown.
 
-## Wiring the Mean Well DRC-40A
+## Example wiring: Mean Well DRC-40A
 
 The DRC-40A ([datasheet](https://www.meanwell.com/upload/pdf/DRC-40/DRC-40-SPEC.PDF)) is a 40 W DIN rail supply with a 13.8 V output for 12 V systems, and charges a 12 V lead-acid backup battery that takes over the load when mains fails. Its alarm outputs are open collector transistors (a relay contact version is available as an option):
 
@@ -160,6 +160,7 @@ Any power supply with a backup battery works, if its two alarm outputs are **ope
 
 | Power supply | Alarm outputs | `powersupply_ac_ok` | `powersupply_bat_low` |
 |---|---|---|---|
+| Satel [APS-412](https://www.satel.pl/api/product/leaflet/APS-412/en), [APS-612](https://www.satel.pl/api/product/leaflet/APS-612/en), [APS-1412](https://www.satel.pl/api/product/leaflet/APS-1412/en) | Open collector, 50 mA | WS, low while AC is present: defaults. On the APS-412 and APS-612, set the AC failure delay to 3 s (DIP switches 4 and 5 off), as a longer one holds back the pause too. | WB, low while the battery is OK, released below 11.5 V or for a missing or worn battery: `"active_low": false`. Leave battery testing on. |
 | Mean Well [DRC-40A](https://www.meanwell.com/upload/pdf/DRC-40/DRC-40-SPEC.PDF) | Open collector, relay contact on the optional model | AC OK, on while AC is OK: defaults | Bat. Low, on below 11 V: defaults |
 | Mean Well [PSC-35A](https://www.meanwell.com/Upload/PDF/PSC-35/PSC-35-SPEC.PDF) (PCB or enclosed `-C`) | Open collector, 50 V / 30 mA | AC OK, on while AC is OK: defaults | Battery Low, on below 11 V: defaults |
 | Mean Well [DRC-60A](https://www.meanwell.com/Upload/PDF/DRC-60/DRC-60-spec.pdf), [DRC-100A](https://www.meanwell.com/Upload/PDF/DRC-100/DRC-100-SPEC.PDF), [DRC-180A](https://www.meanwell.com/Upload/PDF/DRC-180/DRC-180-SPEC.PDF) | Relay contacts, 30 V / 1 A | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V: defaults |
@@ -170,7 +171,7 @@ Any power supply with a backup battery works, if its two alarm outputs are **ope
 | AutomationDirect [PSFA12](https://cdn.automationdirect.com/static/support/techqa/PSFA%20Data%20Sheet.pdf) (open frame with DC UPS) | Open collector | AC OK, low while running from AC: defaults | Battery Low, low below 11.5 V (13 V model) or with no battery connected: defaults |
 | Elmdene [G13801BM](https://norbain.com/mwdownloads/download/link/id/618), [G13802BM](https://norbain.com/mwdownloads/download/link/id/618) (G Range) | Solid state relay contacts, 60 V / 0.1 A | EPS Fault, open after 8 s without mains: defaults | GEN Fault, open below 11.5 V on battery, with no battery or with a blown fuse: `"active_low": false` |
 | Pulsar [PSBOC](https://lib.pulsar.pl/karta/en/PSBOC751250.pdf), [HPSBOC](https://lib.pulsar.pl/karta/en/HPSBOC3512C.pdf) or [PSBS](https://lib.pulsar.pl/karta/en/PSBS5012C.pdf) (13.8 V models), or [PSB](https://lib.pulsar.pl/karta/en/PSB-751250.pdf) with the [MPSB12](https://lib.pulsar.pl/karta/en/MPSB12.pdf) module | Open collector (relay as well on some models) | EPS, low while AC is present: defaults. The MPSB12 and the HPSBOC report an outage after about 10 s. | LoB, low while the battery is above 11.5 V: `"active_low": false` |
-| Satel [APS-412](https://www.satel.pl/api/product/leaflet/APS-412/en), [APS-612](https://www.satel.pl/api/product/leaflet/APS-612/en), [APS-1412](https://www.satel.pl/api/product/leaflet/APS-1412/en) | Open collector, 50 mA | WS, low while AC is present: defaults. On the APS-412 and APS-612, set the AC failure delay to 3 s (DIP switches 4 and 5 off), as a longer one holds back the pause too. | WB, low while the battery is OK, released below 11.5 V or for a missing or worn battery: `"active_low": false`. Leave battery testing on. |
+
 
 Each model links to its datasheet. For the Pulsar series, that is the datasheet of one 13.8 V model of the series.
 
