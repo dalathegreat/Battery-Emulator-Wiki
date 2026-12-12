@@ -37,7 +37,7 @@ Be sure to checkout the [installation guidelines](../setup/installation_guidelin
 | Citroen<br>[Spacetourer (Stellantis eCMP)](stellantis_ecmp_citroen_ds_opel_peugeot.md) | 50/75<br>358 / 455 | ⭐⭐ | 🅱️ | 2️⃣3️⃣ | CAN |  |
 | Dacia<br>[Spring](dacia_spring_renault_k_ze.md) | 27<br>216 / 302 | ⭐⭐ |  | 2️⃣3️⃣ | GPIO |  |
 | Fiat<br>[Grande Panda (Stellantis CMP Smart Car)](stellantis_cmp_smart_car_platform.md) | 44<br>290 / 370 | ⭐⭐ | 🅱️ | 2️⃣ | CAN |  |
-| Fisker<br>[Ocean](wip/fisker_ocean.md) | 73 / 106 / 113 | ⚠️ Work in progress |  |  |  |  |
+| Fisker<br>[Ocean](fisker_ocean.md) | 106 / 113 | ⭐⭐ |  |  | CAN | <sup>13</sup> |
 | Ford<br>[Mustang Mach-E](ford_mach_e.md) | 66/88<br>249 / 414 | ⭐⭐ |  |  | CAN |  |
 | Ford<br>[E-Transit](ford_mach_e.md) | 66<br>300 / 410 | ⭐⭐ |  |  | CAN |  |
 | Ford<br>[F‐150 Lightning](wip/ford_f_150_lightning.md) | 107 / 143 gross | ⚠️ Work in progress |  |  | CAN |  |
@@ -115,6 +115,7 @@ Be sure to checkout the [installation guidelines](../setup/installation_guidelin
 10. Requires a precharge circuit.
 11. Requires a DC/DC load, otherwise the battery can lock itself permanently.
 12. Balancing starts after a native full charge followed by at least 5 minutes with the contactors open, which Battery-Emulator can do automatically. The balancing itself then runs with the contactors closed, whether the battery is charging, discharging or idle.
+13. Only the 113 kWh NMC pack is confirmed. The 106 kWh NMC pack shares the protocol but is unconfirmed; the 73 kWh LFP pack is not supported. Charge/discharge limits are set manually and cell balancing is not yet confirmed.
 
 ### Other batteries
 
