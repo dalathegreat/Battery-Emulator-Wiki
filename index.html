@@ -4043,6 +4043,34 @@
   
   
     <li class="md-nav__item">
+      <a href="hardware/waveshare_esp32_s3_can_2ch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Waveshare ESP32‐S3‐CAN‐2CH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="hardware/waveshare_esp32_s3_rs485_can/" class="md-nav__link">
         
   
@@ -4636,6 +4664,34 @@
     
   
     Software installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="setup/software/unified_firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified firmware
   
 
     
@@ -5632,7 +5688,7 @@
 <li>Order a Battery-Emulator board or module <a href="hardware/">compatible hardware</a> <img alt="🤖" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f916.svg" title=":robot:" /> </li>
 <li>Follow the <a href="setup/installation_guidelines/">installation guidelines</a> section for how to install and commission your battery properly <img alt="📓" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f4d3.svg" title=":notebook:" /> </li>
 </ul>
-<p><a href="https://www.youtube.com/watch?v=sR3t7j0R9Z0"><img alt="video" src="https://img.youtube.com/vi/sR3t7j0R9Z0/0.jpg" /></a></p>
+<p><a href="https://www.youtube.com/watch?v=sR3t7j0R9Z0"><img alt="video" src="images/index-01.jpg" /></a></p>
 <h2 id="what-about-safety-i">What about safety? ⚠️ ℹ️<a class="headerlink" href="#what-about-safety-i" title="Permanent link">~</a></h2>
 <p>Reusing old often crashed EV packs always comes with risks. The system performs certain safety functions for safer charging and discharging. Apart from this, the data sent to the Inverter is also processed on the inverter side, and depending on which inverter is used some additional safety checks are performed there. Here is a list of some of the safety functionalities that are in the system. Note that almost all safety features rely on communication data, so a physical error (damaged cell casings, ruptured/leaking cells, corrosion etc.) wont be detectable via software. For this you need fuses, and periodic visual inspections. </p>
 <div class="admonition info">
@@ -5658,7 +5714,7 @@
 <li>Maximum and minimum cell voltage is sampled, and if one cell goes too high or too low <code>FAULT</code> state is triggered.</li>
 <li>State of health % is sampled, if it is below 25% the code stops and informs the user that it is time to recycle the battery.</li>
 <li>BMS fault codes are sampled, if any serious code is set, the code enters <code>FAULT</code> state (For instance the factory <code>LB_Failsafe_Status</code> on <a href="battery/nissan_leaf_e_nv200/">Nissan LEAF packs</a>).</li>
-<li>In case of a high voltage leak to battery casing (<a href="setup/installation_guidelines/#protective-earth">Protective earth</a>), the code enters FAULT state.</li>
+<li>In case of a high voltage leak to battery casing (<a href="setup/hardware/wiring_tips_hv/#protective-earth">Protective earth</a>), the code enters FAULT state.</li>
 <li>High voltage wiring is unhooked during operation. This will trigger interlock messages, and the code enters <code>FAULT</code> state.</li>
 </ul>
 <div class="admonition info">

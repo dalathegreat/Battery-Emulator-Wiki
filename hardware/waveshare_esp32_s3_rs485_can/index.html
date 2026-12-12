@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://dalathegreat.github.io/Battery-Emulator-Wiki/hardware/waveshare_esp32_s3_rs485_can/">
       
       
-        <link rel="prev" href="../stark_cmr/">
+        <link rel="prev" href="../waveshare_esp32_s3_can_2ch/">
       
       
         <link rel="next" href="../../setup/firststeps/">
@@ -3954,6 +3954,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../waveshare_esp32_s3_can_2ch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Waveshare ESP32‐S3‐CAN‐2CH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -4687,6 +4715,34 @@
     
   
     Software installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/unified_firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unified firmware
   
 
     
@@ -5708,6 +5764,10 @@
   <h1>Waveshare ESP32‐S3‐RS485‐CAN</h1>
 
 <p><strong>MCU / flash:</strong> ESP32-S3 R8 (Xtensa LX7 dual-core, 240 MHz) with 8 MB octal/OPI PSRAM, 16 MB flash. </p>
+<div class="admonition tip">
+<p class="admonition-title">Unified firmware</p>
+<p>This board can run the <a href="../../setup/software/unified_firmware/">Unified firmware</a>, the single binary for all ESP32-S3 boards, which takes the board's wiring from a configuration file. Configuration files for this board: <a href="https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can.json"><code>waveshare-esp32s3-rs485-can.json</code></a> and <a href="https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_i2c-display.json"><code>waveshare-esp32s3-rs485-can_i2c-display.json</code></a>, for the two choices of the board-specific firmware's <em>GPIO 1/2 function</em> setting, and <a href="https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json"><code>waveshare-esp32s3-rs485-can_triple.json</code></a> pin layout <em>Triple battery</em>, for the board wired for three batteries with two MCP2518FD CAN FD add-ons.</p>
+</div>
 <p>The <strong>Waveshare ESP32-S3-RS485-CAN</strong> is an affordable and easy-to-source board. 
  - It supports 1x CAN channel and 1x RS485 port.
  - It comes with a DIN-mountable case and accepts an input voltage between 7-36V.</p>
@@ -5715,6 +5775,7 @@
 <h3 id="where-this-hardware-shines">Where this hardware shines<a class="headerlink" href="#where-this-hardware-shines" title="Permanent link">~</a></h3>
 <p>For setups that require RS485 and have CAN-controlled contactors (E.g., a Tesla Battery with a Fronius inverter), it's a plug-and-play solution. </p>
 <p>This board is a more <strong>future-proof</strong> alternative compared to the <a href="../lilygo_t_can485/">LilyGo T-CAN485</a>.</p>
+<p>The pin assignments below are the defaults of this board's dedicated firmware. With the <a href="../../setup/software/unified_firmware/">Unified firmware</a> they can be changed, and more features added.</p>
 <table>
 <thead>
 <tr>
@@ -5733,7 +5794,7 @@
 </tr>
 <tr>
 <td>2</td>
-<td><a href="../#status-led-">Status LED</a> (default) — or <a href="../../setup/software/i2c_display/">I2C display</a> SCL (I2C Display SSD1306)</td>
+<td><a href="../#status-led">Status LED</a> (default) — or <a href="../../setup/software/i2c_display/">I2C display</a> SCL (I2C Display SSD1306)</td>
 </tr>
 <tr>
 <td>3</td>
@@ -5745,7 +5806,7 @@
 </tr>
 <tr>
 <td>5</td>
-<td>Precharge <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a> — or <a href="../../setup/hardware/high_voltage_source/#option-b-hia4v1">HIA4V1 precharge control</a></td>
+<td>Precharge <a href="../../setup/software/contactor_control_via_gpio_pins/">contactor output</a> — or <a href="../../setup/hardware/high_voltage_source/#option-c-hia4v1">HIA4V1 precharge control</a></td>
 </tr>
 <tr>
 <td>6</td>
@@ -5811,10 +5872,6 @@ You can choose any version (with internal or external WIFi antenna)</p>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">~</a></h2>
 <p>As shown in the pin mapping table above, this board has a single CAN channel and a single RS485 port. The 4-pin SH1.0 connector exposes GPIO1 and GPIO2, which you can configure in the firmware as either a status LED or an I2C display (see below).</p>
 <p>The internal header exposes pins for GPIO-controlled contactors and an additional CAN interface.</p>
-<div class="admonition info">
-<p class="admonition-title">IMPORTANT</p>
-<p>You can build a maximum <a href="../../setup/software/battery_2x/">double battery</a> setup with this unit when used with an RS485 inverter, using its onboard CAN and a <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">second CAN interface</a>, as this will mostly max out the available GPIOs on the internal pin header. No way to add a third CAN interface to this board.</p>
-</div>
 <p>A Waveshare ESP32-S3-RS485-CAN with a <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">second CAN interface</a> and external contactors control for a <a href="../../setup/software/battery_2x/">double battery</a> setup:</p>
 <p><img alt="image" src="../../images/waveshare-esp32-s3-rs485-can-07.png" /></p>
 <p>The plastic case has a bit of headroom above the USB-C socket, which allows for a small cutout to lead the cables from the header:</p>
@@ -5840,10 +5897,6 @@ You can choose any version (with internal or external WIFi antenna)</p>
 <p><img alt="Waveshare to NeoPixel wiring diagram" src="../../images/waveshare-esp32-s3-rs485-can-02.png" /></p>
 <p>Once wired, open the <strong>Settings</strong> page in the web interface and set <strong>GPIO 1/2 function</strong> to <strong>Status LED</strong> (this is the default).</p>
 <p><img alt="Waveshare_settings" src="../../images/waveshare-esp32-s3-rs485-can-03.png" /></p>
-<div class="admonition note">
-<p class="admonition-title">NOTE</p>
-<p>The status LED and I2C display are mutually exclusive — only one can be active at a time.</p>
-</div>
 <h3 id="note-on-temperature">Note on temperature<a class="headerlink" href="#note-on-temperature" title="Permanent link">~</a></h3>
 <p><img alt="Waveshare chipset temperature" src="../../images/Waveshare_Temperature.jpg" /></p>
 <ul>
