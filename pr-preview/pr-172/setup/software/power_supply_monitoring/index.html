@@ -103,7 +103,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#power-supply-monitoring" class="md-skip">
+        <a href="#how-it-works" class="md-skip">
           Skip to content
         </a>
       
@@ -4922,8 +4922,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -4965,8 +4963,6 @@
 <nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
-  
-    
   
   
     <label class="md-nav__title" for="__toc">
@@ -5037,15 +5033,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wiring-the-mean-well-drc-40a" class="md-nav__link">
+  <a href="#example-wiring-mean-well-drc-40a" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wiring the Mean Well DRC-40A
+        Example wiring: Mean Well DRC-40A
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Wiring the Mean Well DRC-40A">
+    <nav class="md-nav" aria-label="Example wiring: Mean Well DRC-40A">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5693,8 +5689,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -5764,15 +5758,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wiring-the-mean-well-drc-40a" class="md-nav__link">
+  <a href="#example-wiring-mean-well-drc-40a" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wiring the Mean Well DRC-40A
+        Example wiring: Mean Well DRC-40A
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Wiring the Mean Well DRC-40A">
+    <nav class="md-nav" aria-label="Example wiring: Mean Well DRC-40A">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5839,7 +5833,8 @@
   
 
 
-<h1 id="power-supply-monitoring">Power supply monitoring<a class="headerlink" href="#power-supply-monitoring" title="Permanent link">~</a></h1>
+  <h1>Power supply monitoring</h1>
+
 <p>The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with a backup battery - a DC UPS such as the <strong>Mean Well DRC-40A</strong> - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs: <strong>AC OK</strong> and <strong>Bat. Low</strong>. Wired to two inputs of the board, they let Battery-Emulator:</p>
 <ul>
 <li>raise a warning when mains fails, and another when the backup battery runs low</li>
@@ -5851,8 +5846,8 @@
 <p class="admonition-title">Unified firmware only</p>
 <p>The two inputs are ports of the board configuration file, <a href="../unified_firmware/#powersupply_ac_ok"><code>powersupply_ac_ok</code></a> and <a href="../unified_firmware/#powersupply_bat_low"><code>powersupply_bat_low</code></a>, so this works with the <a href="../unified_firmware/">Unified firmware</a> only.</p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Compatible power supplies</p>
+<div class="admonition tip">
+<p class="admonition-title">Much more compatible power supplies</p>
 <p>We use the <strong>Mean Well DRC-40A</strong> as an example on this page. <a href="#other-compatible-power-supplies">Scroll down</a> for suggestions of other power supplies that can be used with this functionality.</p>
 </div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">~</a></h2>
@@ -5934,6 +5929,7 @@
 <p><strong>Battery Low</strong> and <strong>on Battery</strong> are shown in red.</p>
 <h3 id="pausing-before-the-backup-battery-runs-out">Pausing before the backup battery runs out<a class="headerlink" href="#pausing-before-the-backup-battery-runs-out" title="Permanent link">~</a></h3>
 <p><strong>Pause operation when power supply battery is low</strong>, under <a href="../webserver_guide/#hardware-config">Hardware config</a> on the Settings page, is on by default. It is only shown when the board configuration enables a <code>powersupply_bat_low</code> port.</p>
+<p><img alt="image" src="../../../images/power-supply-monitoring-02.png" /></p>
 <p>With it on, charging and discharging are paused once <strong>both</strong> events are active: the backup battery is low and mains is missing. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. The pause works the way the <a href="../../hardware/periodic_bms_reset/#reset-sequence">BMS reset</a> does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the <strong>Power status</strong> on the main page reads <strong>PAUSING</strong>, then <strong>PAUSED</strong> once the current has stopped.</p>
 <p>The pause ends when mains comes back, even if the backup battery still reads low - the supply is recharging it by then - and the battery is used again as before.</p>
 <p>With a DRC-40A in a 12 V system, an outage goes like this:</p>
@@ -5959,7 +5955,7 @@
 <p class="admonition-title">Feeding the supply</p>
 <p>If the inverter backs up part of the house during a grid outage, consider feeding the supply from that backed-up circuit. The emulator then stays on mains for as long as the inverter runs, and the backup battery only has to bridge the inverter's switchover, or a shutdown.</p>
 </div>
-<h2 id="wiring-the-mean-well-drc-40a">Wiring the Mean Well DRC-40A<a class="headerlink" href="#wiring-the-mean-well-drc-40a" title="Permanent link">~</a></h2>
+<h2 id="example-wiring-mean-well-drc-40a">Example wiring: Mean Well DRC-40A<a class="headerlink" href="#example-wiring-mean-well-drc-40a" title="Permanent link">~</a></h2>
 <p>The DRC-40A (<a href="https://www.meanwell.com/upload/pdf/DRC-40/DRC-40-SPEC.PDF">datasheet</a>) is a 40 W DIN rail supply with a 13.8 V output for 12 V systems, and charges a 12 V lead-acid backup battery that takes over the load when mains fails. Its alarm outputs are open collector transistors (a relay contact version is available as an option):</p>
 <table>
 <thead>
@@ -6053,6 +6049,12 @@
 </thead>
 <tbody>
 <tr>
+<td>Satel <a href="https://www.satel.pl/api/product/leaflet/APS-412/en">APS-412</a>, <a href="https://www.satel.pl/api/product/leaflet/APS-612/en">APS-612</a>, <a href="https://www.satel.pl/api/product/leaflet/APS-1412/en">APS-1412</a></td>
+<td>Open collector, 50 mA</td>
+<td>WS, low while AC is present: defaults. On the APS-412 and APS-612, set the AC failure delay to 3 s (DIP switches 4 and 5 off), as a longer one holds back the pause too.</td>
+<td>WB, low while the battery is OK, released below 11.5 V or for a missing or worn battery: <code>"active_low": false</code>. Leave battery testing on.</td>
+</tr>
+<tr>
 <td>Mean Well <a href="https://www.meanwell.com/upload/pdf/DRC-40/DRC-40-SPEC.PDF">DRC-40A</a></td>
 <td>Open collector, relay contact on the optional model</td>
 <td>AC OK, on while AC is OK: defaults</td>
@@ -6111,12 +6113,6 @@
 <td>Open collector (relay as well on some models)</td>
 <td>EPS, low while AC is present: defaults. The MPSB12 and the HPSBOC report an outage after about 10 s.</td>
 <td>LoB, low while the battery is above 11.5 V: <code>"active_low": false</code></td>
-</tr>
-<tr>
-<td>Satel <a href="https://www.satel.pl/api/product/leaflet/APS-412/en">APS-412</a>, <a href="https://www.satel.pl/api/product/leaflet/APS-612/en">APS-612</a>, <a href="https://www.satel.pl/api/product/leaflet/APS-1412/en">APS-1412</a></td>
-<td>Open collector, 50 mA</td>
-<td>WS, low while AC is present: defaults. On the APS-412 and APS-612, set the AC failure delay to 3 s (DIP switches 4 and 5 off), as a longer one holds back the pause too.</td>
-<td>WB, low while the battery is OK, released below 11.5 V or for a missing or worn battery: <code>"active_low": false</code>. Leave battery testing on.</td>
 </tr>
 </tbody>
 </table>
