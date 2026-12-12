@@ -13,7 +13,7 @@ The Battery-Emulator board, the battery's BMS and the contactors all run from a 
 This is recommended to **prevent running into welded contactors**.
 
 !!! note "Unified firmware only"
-    The two inputs are ports of the board configuration file, [`psu_ac_ok`](unified_firmware.md#psu_ac_ok) and [`psu_bat_low`](unified_firmware.md#psu_bat_low), so this works with the [Unified firmware](unified_firmware.md) only.
+    The two inputs are ports of the board configuration file, [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) and [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low), so this works with the [Unified firmware](unified_firmware.md) only.
 
 !!! note "Compatible power supplies"
     We use the **Mean Well DRC-40A** as an example on this page. Scroll down to the end of the page for suggestions of other usable power supplies that can be used with this functionality.
@@ -26,8 +26,8 @@ Each alarm output goes to a GPIO input of the board, described in the configurat
 
 | Port | Reads | Without it |
 |---|---|---|
-| [`psu_ac_ok`](unified_firmware.md#psu_ac_ok) | Whether AC mains is present | No mains failure warning. The pause relies on the battery alone, see below. |
-| [`psu_bat_low`](unified_firmware.md#psu_bat_low) | Whether the backup battery is low | No low battery warning, and no pause. |
+| [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) | Whether AC mains is present | No mains failure warning. The pause relies on the battery alone, see below. |
+| [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low) | Whether the backup battery is low | No low battery warning, and no pause. |
 
 A new level counts once it has held for a second, so contact bounce and the short mains dips the supply rides through itself are ignored. At boot the inputs are taken as they read, so a board starting during an outage reports it at once.
 
@@ -49,14 +49,14 @@ On the [main page](webserver_guide.md#inverter-and-battery-setup), the card list
 | Inputs | Shows |
 |---|---|
 | Both | **Power supply: Battery OK, on AC** |
-| `psu_bat_low` only | **Power supply: Battery OK** |
-| `psu_ac_ok` only | **Power supply: on AC** |
+| `powersupply_bat_low` only | **Power supply: Battery OK** |
+| `powersupply_ac_ok` only | **Power supply: on AC** |
 
 **Battery Low** and **on Battery** are shown in red.
 
 ### Pausing before the backup battery runs out
 
-**Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `psu_bat_low` port.
+**Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `powersupply_bat_low` port.
 
 With it on, charging and discharging are paused once **both** events are active: the backup battery is low and mains is missing. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. The pause works the way the [BMS reset](../hardware/periodic_bms_reset.md#reset-sequence) does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the **Power status** on the main page reads **PAUSING**, then **PAUSED** once the current has stopped.
 
@@ -75,8 +75,8 @@ With a DRC-40A in a 12 V system, an outage goes like this:
 
 A few details:
 
-- **Without a `psu_ac_ok` port** there is no telling whether mains is there, so the battery decides alone: the pause starts when the backup battery reads low, and ends when it no longer does - even when mains never failed, as with a worn-out backup battery that reads low on mains too. Enable `psu_ac_ok` as well wherever the supply has the output.
-- **Without a `psu_bat_low` port** there is no pause at all, only the `SUPPLY_AC_FAULT` warning.
+- **Without a `powersupply_ac_ok` port** there is no telling whether mains is there, so the battery decides alone: the pause starts when the backup battery reads low, and ends when it no longer does - even when mains never failed, as with a worn-out backup battery that reads low on mains too. Enable `powersupply_ac_ok` as well wherever the supply has the output.
+- **Without a `powersupply_bat_low` port** there is no pause at all, only the `SUPPLY_AC_FAULT` warning.
 - **Other pauses are left alone.** If charging and discharging are already paused when the backup battery runs low - by the **Pause** button, MQTT, an [equipment stop](equipment_stop.md) or a BMS reset in progress - nothing more happens. If one of those pauses the battery while this pause is on, mains coming back does not lift it: whoever paused resumes.
 - **A resume during the outage does not last.** If the battery is resumed while the backup battery is still low and mains still missing - with the **Resume** button, or by a BMS reset finishing - it is paused again within moments. To keep the battery running regardless, untick the setting and save: this setting takes effect straight away, without a reboot, and lifts a pause it started.
 
@@ -99,8 +99,8 @@ The datasheet suggests connecting TB2-6 and TB2-8 to the output -V, and applying
 1. **Mains** to TB1-1 (L), TB1-2 (N) and TB1-3 (FG, protective earth).
 2. **Backup battery** to TB2-3 (Bat.+) and TB2-4 (Bat.-), with a fuse close to the battery's positive terminal.
 3. **Loads** on TB2-2 (+V) and TB2-1 (-V): the board's 12 V supply input, the BMS supply and the contactors. The DRC-40A's load output is rated 1.9 A, so add up what they draw; for more, see the [larger supplies](#other-compatible-power-supplies) below.
-4. **AC OK**: TB2-5 to the GPIO of the `psu_ac_ok` port, TB2-6 to GND.
-5. **Bat. Low**: TB2-7 to the GPIO of the `psu_bat_low` port, TB2-8 to GND.
+4. **AC OK**: TB2-5 to the GPIO of the `powersupply_ac_ok` port, TB2-6 to GND.
+5. **Bat. Low**: TB2-7 to the GPIO of the `powersupply_bat_low` port, TB2-8 to GND.
 
 !!! warning "3.3 V inputs"
     The GPIO inputs take 3.3 V at most. Never pull the alarm outputs up to the 13.8 V output, or to any other voltage source of the datasheet's suggested connection: the internal pull-up is all they need.
@@ -113,7 +113,7 @@ Add the two ports to the board configuration file, with the IO numbers you wired
 
 ```json
 {
-  "type": "psu_ac_ok",
+  "type": "powersupply_ac_ok",
   "name": "DRC-40A AC OK",
   "enabled": true,
   "pull": "up",
@@ -123,7 +123,7 @@ Add the two ports to the board configuration file, with the IO numbers you wired
   }
 },
 {
-  "type": "psu_bat_low",
+  "type": "powersupply_bat_low",
   "name": "DRC-40A Bat. Low",
   "enabled": true,
   "pull": "up",
@@ -156,9 +156,9 @@ Any power supply with a backup battery works, if its two alarm outputs are **ope
 - the outputs are not voltage outputs, such as the 12/24 V signal outputs of some industrial DC UPS modules. Those need an optocoupler, or a voltage divider down to 3.3 V, between them and the GPIO;
 - the output voltage suits the board, the BMS and the contactors: the 13.8 V models for a 12 V system.
 
-`active_low` tells which level means what. It is `true` by default, for an output that pulls the input low while it signals - AC present for `psu_ac_ok`, battery low for `psu_bat_low`. For an output that works the other way round, set it to `false`, or, with a changeover (form C) relay, use its other contact.
+`active_low` tells which level means what. It is `true` by default, for an output that pulls the input low while it signals - AC present for `powersupply_ac_ok`, battery low for `powersupply_bat_low`. For an output that works the other way round, set it to `false`, or, with a changeover (form C) relay, use its other contact.
 
-| Power supply | Alarm outputs | `psu_ac_ok` | `psu_bat_low` |
+| Power supply | Alarm outputs | `powersupply_ac_ok` | `powersupply_bat_low` |
 |---|---|---|---|
 | Mean Well DRC-40A | Open collector, relay contact on the optional model | AC OK, on while AC is OK: defaults | Bat. Low, on below 11 V: defaults |
 | Mean Well DRC-60A, DRC-100A, DRC-180A | Relay contacts, 30 V / 1 A | AC OK, closed while AC is OK: defaults | Battery Low, closed below 11 V: defaults |
