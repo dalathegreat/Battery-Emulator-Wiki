@@ -51,16 +51,6 @@ The setting takes effect on saving, without a reboot, so it can be switched on o
 !!! note "A reset already running"
     The setting keeps resets from starting. A reset that is already running when the grid fails runs to its end, so the battery stays paused for the rest of the **Periodic BMS Power reset OFF time**, and a few seconds more.
 
-### An outage with a Fronius GEN24
-
-With the wiring [below](#fronius-gen24-full-backup):
-
-1. The grid fails. The GEN24 stops feeding in, its grid contactors drop out, and it switches on **Activate backup interlock**, which locks them out. A second later `INVERTER_OFF_GRID` is raised.
-2. The GEN24 starts backup power mode, and supplies the house from PV and the battery.
-3. A periodic BMS reset falling due now is skipped, and so is a `BMSRESET` command.
-4. The grid returns. Once the GEN24 finds it stable, it ends backup power mode, switches **Activate backup interlock** off, and reconnects the house to the grid. A second later the event clears, and the log says `Inverter back on grid`.
-5. The next periodic BMS reset comes a full period after the last one skipped.
-
 ## Wiring
 
 ### Optocoupler
@@ -83,7 +73,15 @@ The phototransistor sits between 3.3 V and the GPIO, so the input reads high whi
 
 Ready made optocoupler modules work too, as long as their input is rated for the voltage of the inverter's output. Many of them pull their output low while the input is lit, through an open collector: wire it between the GPIO and GND, and set `"pull": "up"` and `"active_low": true` on the port. A module with a pull-up resistor of its own may also take `"pull": "none"` - but its pull-up then has to go to the board's 3.3 V, never to a higher voltage.
 
-### Fronius GEN24 Full Backup
+## Fronius GEN24 Full Backup example
+
+### An outage with a GEN24
+
+1. The grid fails. The GEN24 stops feeding in, its grid contactors drop out, and it switches on **Activate backup interlock**, which locks them out. A second later `INVERTER_OFF_GRID` is raised.
+2. The GEN24 starts backup power mode, and supplies the house from PV and the battery.
+3. A periodic BMS reset falling due now is skipped, and so is a `BMSRESET` command.
+4. The grid returns. Once the GEN24 finds it stable, it ends backup power mode, switches **Activate backup interlock** off, and reconnects the house to the grid. A second later the event clears, and the log says `Inverter back on grid`.
+5. The next periodic BMS reset comes a full period after the last one skipped.
 
 In a Full Backup installation with automatic switchover, the GEN24 drives the backup interlock relay **K3** from its I/O terminal. **Activate backup interlock** sets the pin, `IO 0` by default, in the inverter's Backup Power settings, as shown on the [Fronius page](../../inverter/fronius.md#off-gridbackup-configuration). The inverter switches it on when it separates from the failed grid - K3 then keeps the grid contactors from closing again - holds it through backup power mode, and switches it off once the grid is back and stable, before it reconnects. That is the off grid spell, so the optocoupler's input goes beside K3's coil:
 
