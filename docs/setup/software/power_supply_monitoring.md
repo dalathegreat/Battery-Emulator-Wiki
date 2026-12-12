@@ -40,6 +40,8 @@ A new level counts once it has held for a second, so contact bounce and the shor
 
 Both show on the [Events page](webserver_guide.md#events), and go out over [MQTT](mqtt.md#published-data) and the [remote syslog](webserver_guide.md#remote-syslog) like every other event. While one is active, the system status is a warning: the [status LED](../../hardware/index.md#status-led) pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.
 
+A Fronius inverter, on the **BYD HVS/HVM over Modbus** protocol, is told about `SUPPLY_BATTERY_LOW` as well: its event log lists it as `BYD2-47`, see [Faults in the inverter's event log](../../inverter/fronius.md#faults-in-the-inverter-event-log).
+
 ### Main page
 
 On the [main page](webserver_guide.md#inverter-and-battery-setup), the card listing the protocols gets a **Power supply** row under **Measurement**, with a part for each input the board has:
