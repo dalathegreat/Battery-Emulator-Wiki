@@ -56,7 +56,7 @@ On the [main page](webserver_guide.md#inverter-and-battery-setup), the card list
 
 **Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `powersupply_bat_low` port.
 
-<img width="599" height="57" alt="image" src="https://github.com/user-attachments/assets/fe53b2e2-c263-4ec7-a3f4-c42f91400a58" />
+![image](../../images/power-supply-monitoring-02.png)
 
 With it on, charging and discharging are paused once **both** events are active: the backup battery is low and mains is missing. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. The pause works the way the [BMS reset](../hardware/periodic_bms_reset.md#reset-sequence) does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the **Power status** on the main page reads **PAUSING**, then **PAUSED** once the current has stopped.
 
