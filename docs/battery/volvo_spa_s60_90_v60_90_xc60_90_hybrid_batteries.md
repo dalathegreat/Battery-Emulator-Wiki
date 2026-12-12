@@ -13,13 +13,31 @@ So everything before MY2022 is assumed to be 96 cells batteries with capacity 10
 Testing is ongoing with the 18.83kWh (51 Ah) battery with serial number 32336936 and it's assumed that the other batteries of the same capacity should behave the same way. Some of the CAN communication is shared with full electric Volvo SPA platform but not all.
 
 !!! warning "CAUTION"
-    If you want to use Battery-Emulator to read info, check cells, on a standalone battery before buying, comment out any sending of 0x140 messages in the VOLVO-SPA-BATTERY.cpp file and build a custom .bin file with this mod. Otherwise it will try to close contactors, and without the DC/DC converter it will permanently lock the contactors as welded. See further down for more info on DC/DC requirement.
+    If you want to use Battery-Emulator to read info, check cells, on a standalone battery before buying, turn on [Inspection mode](#inspection-mode) first. Otherwise it will try to close contactors, and without the DC/DC converter it will permanently lock the contactors as welded. See further down for more info on DC/DC requirement.
 
 ## Software configuration
 
 For this battery type, use the option called "Volvo PHEV battery" under the "Battery Protocol" setting.
 
 ![image](../images/volvo-spa-s60-90-v60-90-xc60-90-hybrid-batteries-06.png){ width="592" height="73" }
+
+### Inspection mode
+Use Inspection mode to read a standalone battery, for example to check the cells and fault codes before buying, without a DC/DC converter connected.
+
+Go to **Settings**, select "Volvo PHEV battery" under **Battery config**, tick **Inspection mode (never close contactors, keep DTCs)** and press **Save**.
+
+![image](../images/volvo-spa-s60-90-v60-90-xc60-90-hybrid-batteries-07.png){ width="598" height="90" }
+
+While Inspection mode is on:
+
+* The emulator never asks the battery to close its contactors, so they stay open.
+* The fault codes (DTCs) stored in the battery are not erased at startup, so you can read them on the More Battery Info page with **Read DTC**. Erasing them from that page still works.
+* The battery reports 0 W charge and discharge power, so a connected inverter will not try to use it.
+* The battery status page shows "Inspection mode: contactors kept open, DTCs not erased".
+
+To use the battery normally, untick the setting and press **Save**. Only do this once the DC/DC converter is connected, see [Wiring diagram, High voltage](#wiring-diagram-high-voltage).
+
+Inspection mode is available in firmware newer than v13.7.0. On older firmware, comment out any sending of 0x140 messages in the VOLVO-SPA-HYBRID-BATTERY.cpp file and build a custom .bin file instead.
 
 ## Battery specifications
 The following SPA platform batteries are compatible, checkbox on those confirmed by users to work.
