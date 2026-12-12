@@ -586,34 +586,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../inverter/wip/givenergy_lv/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GivEnergy LV
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../inverter/wip/huawei_sun2000/" class="md-nav__link">
         
   
@@ -854,6 +826,34 @@
     
   
     Fronius
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inverter/givenergy_lv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GivEnergy LV
   
 
     
@@ -1991,34 +1991,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../battery/wip/fisker_ocean/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fisker Ocean
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../battery/wip/ford_f_150_lightning/" class="md-nav__link">
         
   
@@ -2623,6 +2595,34 @@
     
   
     Fake battery (for testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../battery/fisker_ocean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fisker Ocean
   
 
     
@@ -4992,17 +4992,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#an-outage-with-a-fronius-gen24" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        An outage with a Fronius GEN24
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -5031,11 +5020,28 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#fronius-gen24-full-backup" class="md-nav__link">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fronius-gen24-full-backup-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fronius GEN24 Full Backup
+        Fronius GEN24 Full Backup example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fronius GEN24 Full Backup example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-outage-with-a-gen24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An outage with a GEN24
       
     </span>
   </a>
@@ -5769,17 +5775,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#an-outage-with-a-fronius-gen24" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        An outage with a Fronius GEN24
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -5808,11 +5803,28 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#fronius-gen24-full-backup" class="md-nav__link">
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fronius-gen24-full-backup-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fronius GEN24 Full Backup
+        Fronius GEN24 Full Backup example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fronius GEN24 Full Backup example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-outage-with-a-gen24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An outage with a GEN24
       
     </span>
   </a>
@@ -5935,15 +5947,6 @@
 <p class="admonition-title">A reset already running</p>
 <p>The setting keeps resets from starting. A reset that is already running when the grid fails runs to its end, so the battery stays paused for the rest of the <strong>Periodic BMS Power reset OFF time</strong>, and a few seconds more.</p>
 </div>
-<h3 id="an-outage-with-a-fronius-gen24">An outage with a Fronius GEN24<a class="headerlink" href="#an-outage-with-a-fronius-gen24" title="Permanent link">~</a></h3>
-<p>With the wiring <a href="#fronius-gen24-full-backup">below</a>:</p>
-<ol>
-<li>The grid fails. The GEN24 stops feeding in, its grid contactors drop out, and it switches on <strong>Activate backup interlock</strong>, which locks them out. A second later <code>INVERTER_OFF_GRID</code> is raised.</li>
-<li>The GEN24 starts backup power mode, and supplies the house from PV and the battery.</li>
-<li>A periodic BMS reset falling due now is skipped, and so is a <code>BMSRESET</code> command.</li>
-<li>The grid returns. Once the GEN24 finds it stable, it ends backup power mode, switches <strong>Activate backup interlock</strong> off, and reconnects the house to the grid. A second later the event clears, and the log says <code>Inverter back on grid</code>.</li>
-<li>The next periodic BMS reset comes a full period after the last one skipped.</li>
-</ol>
 <h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">~</a></h2>
 <h3 id="optocoupler">Optocoupler<a class="headerlink" href="#optocoupler" title="Permanent link">~</a></h3>
 <p>The inverter's output is 12 or 24 V, and a GPIO input takes 3.3 V at most. An optocoupler shifts the level, and keeps the inverter's I/O wiring apart from the board: the inverter's ground and the board's ground stay unconnected.</p>
@@ -5985,7 +5988,15 @@
 <p>The GPIO inputs take 3.3 V at most. Never wire the inverter's output to the GPIO directly, or through a resistor alone.</p>
 </div>
 <p>Ready made optocoupler modules work too, as long as their input is rated for the voltage of the inverter's output. Many of them pull their output low while the input is lit, through an open collector: wire it between the GPIO and GND, and set <code>"pull": "up"</code> and <code>"active_low": true</code> on the port. A module with a pull-up resistor of its own may also take <code>"pull": "none"</code> - but its pull-up then has to go to the board's 3.3 V, never to a higher voltage.</p>
-<h3 id="fronius-gen24-full-backup">Fronius GEN24 Full Backup<a class="headerlink" href="#fronius-gen24-full-backup" title="Permanent link">~</a></h3>
+<h2 id="fronius-gen24-full-backup-example">Fronius GEN24 Full Backup example<a class="headerlink" href="#fronius-gen24-full-backup-example" title="Permanent link">~</a></h2>
+<h3 id="an-outage-with-a-gen24">An outage with a GEN24<a class="headerlink" href="#an-outage-with-a-gen24" title="Permanent link">~</a></h3>
+<ol>
+<li>The grid fails. The GEN24 stops feeding in, its grid contactors drop out, and it switches on <strong>Activate backup interlock</strong>, which locks them out. A second later <code>INVERTER_OFF_GRID</code> is raised.</li>
+<li>The GEN24 starts backup power mode, and supplies the house from PV and the battery.</li>
+<li>A periodic BMS reset falling due now is skipped, and so is a <code>BMSRESET</code> command.</li>
+<li>The grid returns. Once the GEN24 finds it stable, it ends backup power mode, switches <strong>Activate backup interlock</strong> off, and reconnects the house to the grid. A second later the event clears, and the log says <code>Inverter back on grid</code>.</li>
+<li>The next periodic BMS reset comes a full period after the last one skipped.</li>
+</ol>
 <p>In a Full Backup installation with automatic switchover, the GEN24 drives the backup interlock relay <strong>K3</strong> from its I/O terminal. <strong>Activate backup interlock</strong> sets the pin, <code>IO 0</code> by default, in the inverter's Backup Power settings, as shown on the <a href="../../../inverter/fronius/#off-gridbackup-configuration">Fronius page</a>. The inverter switches it on when it separates from the failed grid - K3 then keeps the grid contactors from closing again - holds it through backup power mode, and switches it off once the grid is back and stable, before it reconnects. That is the off grid spell, so the optocoupler's input goes beside K3's coil:</p>
 <p><img alt="Wiring the off grid signal of a Fronius GEN24 to a Battery-Emulator board" src="../../../images/inverter-offgrid-01.svg" /></p>
 <ol>
