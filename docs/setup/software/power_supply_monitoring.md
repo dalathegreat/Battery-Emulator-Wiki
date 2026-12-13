@@ -29,17 +29,6 @@ Each alarm output goes to a GPIO input of the board, described in the configurat
 
 A new level counts once it has held for a second, so contact bounce and the short mains dips the supply rides through itself are ignored. At boot the inputs are taken as they read, so a board starting during an outage reports it at once.
 
-### Events
-
-| Event | Level | Raised | Cleared |
-|---|---|---|---|
-| `SUPPLY_AC_FAULT` | Warning | when the supply reports AC mains failure | by itself, when mains is back |
-| `SUPPLY_BATTERY_LOW` | Warning | when the supply reports its backup battery low | by itself, when the battery voltage is back above the supply's threshold |
-
-Both show on the [Events page](webserver_guide.md#events), and go out over [MQTT](mqtt.md#published-data) and the [remote syslog](webserver_guide.md#remote-syslog) like every other event. While one is active, the system status is a warning: the [status LED](../../hardware/index.md#status-led) pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.
-
-A Fronius inverter, on the **BYD HVS/HVM over Modbus** protocol, is told about `SUPPLY_BATTERY_LOW` as well: its event log lists it as `BYD2-47`, see [Faults in the inverter's event log](../../inverter/fronius.md#faults-in-the-inverter-event-log).
-
 ### Main page
 
 On the [main page](webserver_guide.md#system-status), the status card gets a **Power supply** row, between the contactor state and the time, with a part for each input the board has:
@@ -51,18 +40,6 @@ On the [main page](webserver_guide.md#system-status), the status card gets a **P
 | `powersupply_bat_low` only | **Power supply: Battery OK** |
 
 As with the contactor state, the state is colored: **AC** and **OK** in green, **Battery** and **Low** (as in **on Battery** and **Battery Low**) in red.
-
-### MQTT, Home Assistant and ESP-NOW
-
-Each input the board has is published as well:
-
-| | `powersupply_ac_ok` | `powersupply_bat_low` |
-|---|---|---|
-| [MQTT](mqtt.md#published-data), key of the same name on `.../info` | `ON` with AC mains, `OFF` without | `ON` when the backup battery is low, `OFF` when not |
-| [Home Assistant](mqtt.md#binary-sensor-discovery) binary sensor | **Power Supply AC**: **On** with AC mains, **Off** without | **Power Supply Battery**: **Low** or **Normal** |
-| [ESP-NOW](espnow.md#emulator-wide-system), `SYSTEM` frame | `POWERSUPPLY_AC_OK` (0x13): true with AC mains | `POWERSUPPLY_BAT_LOW` (0x14): true when the backup battery is low |
-
-An input whose port is not configured is left out everywhere rather than given a default value, so Home Assistant gets no entity for it. The two binary sensors are diagnostic entities, so Home Assistant lists them under the device's Diagnostic section.
 
 ### Pausing before the backup battery runs out
 
@@ -120,6 +97,29 @@ A few details:
 !!! tip "Feeding the supply"
     If the inverter backs up part of the house during a grid outage, consider feeding the supply from that backed-up circuit. The emulator then stays on mains for as long as the inverter runs, and the backup battery only has to bridge the inverter's switchover, or a shutdown.
 
+### Events
+
+| Event | Level | Raised | Cleared |
+|---|---|---|---|
+| `SUPPLY_AC_FAULT` | Warning | when the supply reports AC mains failure | by itself, when mains is back |
+| `SUPPLY_BATTERY_LOW` | Warning | when the supply reports its backup battery low | by itself, when the battery voltage is back above the supply's threshold |
+
+Both show on the [Events page](webserver_guide.md#events), and go out over [MQTT](mqtt.md#published-data) and the [remote syslog](webserver_guide.md#remote-syslog) like every other event. While one is active, the system status is a warning: the [status LED](../../hardware/index.md#status-led) pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.
+
+A Fronius inverter, on the **BYD HVS/HVM over Modbus** protocol, is told about `SUPPLY_BATTERY_LOW` as well: its event log lists it as `BYD2-47`, see [Faults in the inverter's event log](../../inverter/fronius.md#faults-in-the-inverter-event-log).
+
+### MQTT, Home Assistant and ESP-NOW
+
+Each input the board has is published as well:
+
+| | `powersupply_ac_ok` | `powersupply_bat_low` |
+|---|---|---|
+| [MQTT](mqtt.md#published-data), key of the same name on `.../info` | `ON` with AC mains, `OFF` without | `ON` when the backup battery is low, `OFF` when not |
+| [Home Assistant](mqtt.md#binary-sensor-discovery) binary sensor | **Power Supply AC**: **On** with AC mains, **Off** without | **Power Supply Battery**: **Low** or **Normal** |
+| [ESP-NOW](espnow.md#emulator-wide-system), `SYSTEM` frame | `POWERSUPPLY_AC_OK` (0x13): true with AC mains | `POWERSUPPLY_BAT_LOW` (0x14): true when the backup battery is low |
+
+An input whose port is not configured is left out everywhere rather than given a default value, so Home Assistant gets no entity for it. The two binary sensors are diagnostic entities, so Home Assistant lists them under the device's Diagnostic section.
+
 ## Example wiring: Mean Well DRC-40A
 
 The DRC-40A ([datasheet](https://www.meanwell.com/upload/pdf/DRC-40/DRC-40-SPEC.PDF)) is a 40 W DIN rail supply with a 13.8 V output for 12 V systems, and charges a 12 V lead-acid backup battery that takes over the load when mains fails. Its alarm outputs are open collector transistors (a relay contact version is available as an option):
@@ -133,14 +133,14 @@ The datasheet suggests connecting TB2-6 and TB2-8 to the output -V, and applying
 
 ![Wiring the Mean Well DRC-40A to a Battery-Emulator board](../../images/power-supply-monitoring-01.svg)
 
-1. **Mains** to TB1-1 (L), TB1-2 (N) and TB1-3 (FG, protective earth).
+1. **Mains** to TB1-1 (L), TB1-2 (N) and TB1-3 (⏚, protective earth).
 2. **Backup battery** to TB2-3 (Bat.+) and TB2-4 (Bat.-), with a fuse close to the battery's positive terminal.
 3. **Loads** on TB2-2 (+V) and TB2-1 (-V): the board's 12 V supply input, the BMS supply and the contactors. The DRC-40A's load output is rated 1.9 A, so add up what they draw; for more, see the [larger supplies](#other-compatible-power-supplies) below.
-4. **AC OK**: TB2-5 to the GPIO of the `powersupply_ac_ok` port, TB2-6 to GND.
-5. **Bat. Low**: TB2-7 to the GPIO of the `powersupply_bat_low` port, TB2-8 to GND.
+4. **AC OK**: TB2-5 (-) to the GPIO of the `powersupply_ac_ok` port, TB2-6 (+) to GND.
+5. **Bat. Low**: TB2-7 (-) to the GPIO of the `powersupply_bat_low` port, TB2-8 (+) to GND.
 
 !!! warning "3.3 V inputs"
-    The GPIO inputs take 3.3 V at most. Never pull the alarm outputs up to the 13.8 V output, or to any other voltage source of the datasheet's suggested connection: the internal pull-up is all they need.
+    The GPIO inputs take 3.3 V at most. Never pull the alarm outputs up to the 13.8 V output!
 
 The board's GND and the supply's -V are the same once the board runs from the supply, which is what lets TB2-6 and TB2-8 go to either.
 
