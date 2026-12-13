@@ -681,7 +681,7 @@ The first entry is the card's own bus, `spi_2`: the card cannot share `spi_1` wi
 
 ### `powersupply_ac_ok`
 
-The "AC OK" alarm output of a power supply with UPS function. Raises a warning when mains fails, and shows on the main page. See [Power supply monitoring](power_supply_monitoring.md).
+The "AC OK" alarm output of a power supply with UPS function. Raises a warning when mains fails, and shows on the main page. With [`powersupply_bat_low`](#powersupply_bat_low) as well, charging and discharging only pause on a low backup battery while mains is missing. See [Power supply monitoring](power_supply_monitoring.md#when-it-pauses).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -704,7 +704,7 @@ The "AC OK" alarm output of a power supply with UPS function. Raises a warning w
 
 ### `powersupply_bat_low`
 
-The "Bat. Low" alarm output of a power supply with UPS function. Raises a warning when the backup battery runs low, shows on the main page, and lets charging and discharging pause before the backup battery gives out: the Settings page offers **Pause operation when power supply battery is low** only with this port. See [Power supply monitoring](power_supply_monitoring.md).
+The "Bat. Low" alarm output of a power supply with UPS function. Raises a warning when the backup battery runs low, shows on the main page, and lets charging and discharging pause before the backup battery gives out: the Settings page offers **Pause operation when power supply battery is low** only with this port. Without [`powersupply_ac_ok`](#powersupply_ac_ok), the pause follows the backup battery alone, with or without mains. See [Power supply monitoring](power_supply_monitoring.md#when-it-pauses).
 
 | Key | Values | Default | Description |
 |---|---|---|---|

@@ -5,7 +5,7 @@ title: "Power supply monitoring"
 The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with UPS function - one that keeps a backup battery charged, and switches over to it when mains fails - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs, one for mains and one for a low backup battery, called **AC OK** and **Bat. Low** on this page. Wired to two inputs of the board, they let Battery-Emulator:
 
 - raise a warning when mains fails, and another when the backup battery runs low
-- pause charging and discharging before the backup battery gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back
+- pause charging and discharging when the backup battery runs low during a mains outage, before it gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back
 - show the state of the supply on the main page
 
 This is recommended to **prevent running into welded contactors**.
@@ -24,7 +24,7 @@ Each alarm output goes to a GPIO input of the board, described in the configurat
 
 | Port | Reads | Without it |
 |---|---|---|
-| [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) | Whether AC mains is present | No mains failure warning. The pause relies on the battery alone, see below. |
+| [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) | Whether AC mains is present | No mains failure warning. The pause relies on the backup battery alone, see [When it pauses](#when-it-pauses). |
 | [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low) | Whether the backup battery is low | No low battery warning, and no pause. |
 
 A new level counts once it has held for a second, so contact bounce and the short mains dips the supply rides through itself are ignored. At boot the inputs are taken as they read, so a board starting during an outage reports it at once.
@@ -54,15 +54,42 @@ As with the contactor state, the state is colored: **AC** and **OK** in green, *
 
 ### Pausing before the backup battery runs out
 
-**Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `powersupply_bat_low` port.
+**Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `powersupply_bat_low` port. With it off, nothing pauses: only the warnings are raised.
 
 ![image](../../images/power-supply-monitoring-02.png)
 
-With it on, charging and discharging are paused once **both** events are active: the backup battery is low and mains is missing. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. The pause works the way the [BMS reset](../hardware/periodic_bms_reset.md#reset-sequence) does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the **Power status** on the main page reads **PAUSING**, then **PAUSED** once the current has stopped.
+#### When it pauses
 
-The pause ends when mains comes back, even if the backup battery still reads low - the supply is recharging it by then - and the battery is used again as before.
+With the setting on, what happens depends on which ports the board configuration has, and on what they read:
 
-In a 12 V system, an outage goes like this:
+| Ports | Mains | Backup battery | What happens |
+|---|---|---|---|
+| Both | present | OK | Normal operation. |
+| Both | missing | OK | `SUPPLY_AC_FAULT` warning. **No pause**: the supply runs everything from its battery. |
+| Both | present | low | `SUPPLY_BATTERY_LOW` warning. **No pause**: the board still runs from mains. Normal for a while after an outage, as the supply recharges the battery. If it lasts, the backup battery is worn out or missing. |
+| Both | missing | low | Both warnings, and charging and discharging **pause**. |
+| `powersupply_bat_low` only | not known | OK | Normal operation. |
+| `powersupply_bat_low` only | not known | low | `SUPPLY_BATTERY_LOW` warning, and charging and discharging **pause**, with or without mains. |
+| `powersupply_ac_ok` only | present | not known | Normal operation. |
+| `powersupply_ac_ok` only | missing | not known | `SUPPLY_AC_FAULT` warning. **Never pauses.** |
+
+With both ports the order does not matter. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. If the battery already reads low on mains, the pause comes the moment mains fails.
+
+#### When the pause ends
+
+- **With both ports**, as soon as mains comes back, even if the backup battery still reads low - the supply is recharging it by then.
+- **With `powersupply_bat_low` only**, once the backup battery no longer reads low. After an outage that is not when mains comes back, but when the recharging battery climbs back above the supply's threshold, which can take a while. A worn-out backup battery that reads low even on mains keeps the system paused until it is recharged or replaced.
+
+Either way, the battery is then used again as before.
+
+!!! tip "Use both ports"
+    Wherever the supply has both outputs, configure both ports. Only `powersupply_ac_ok` lets the emulator tell a mains outage from a worn-out backup battery, and end the pause as soon as mains is back.
+
+#### What the pause does
+
+The pause works the way the [BMS reset](../hardware/periodic_bms_reset.md#reset-sequence) does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the **Power status** on the main page reads **PAUSING**, then **PAUSED** once the current has stopped.
+
+In a 12 V system with both ports, an outage goes like this:
 
 1. Mains fails. `SUPPLY_AC_FAULT` is raised, the supply switches to its battery, and everything carries on.
 2. The backup battery falls below the supply's low battery threshold, usually around 11 V. `SUPPLY_BATTERY_LOW` is raised, and charging and discharging pause. The inverter ramps down to zero.
@@ -75,10 +102,8 @@ In a 12 V system, an outage goes like this:
 
 A few details:
 
-- **Without a `powersupply_ac_ok` port** there is no telling whether mains is there, so the battery decides alone: the pause starts when the backup battery reads low, and ends when it no longer does - even when mains never failed, as with a worn-out backup battery that reads low on mains too. Enable `powersupply_ac_ok` as well wherever the supply has the output.
-- **Without a `powersupply_bat_low` port** there is no pause at all, only the `SUPPLY_AC_FAULT` warning.
 - **Other pauses are left alone.** If charging and discharging are already paused when the backup battery runs low - by the **Pause** button, MQTT, an [equipment stop](equipment_stop.md) or a BMS reset in progress - nothing more happens. If one of those pauses the battery while this pause is on, mains coming back does not lift it: whoever paused resumes.
-- **A resume during the outage does not last.** If the battery is resumed while the backup battery is still low and mains still missing - with the **Resume** button, or by a BMS reset finishing - it is paused again within moments. To keep the battery running regardless, untick the setting and save: this setting takes effect straight away, without a reboot, and lifts a pause it started.
+- **A resume during the outage does not last.** If the battery is resumed while the reason for the pause still holds - with the **Resume** button, or by a BMS reset finishing - it is paused again within moments. To keep the battery running regardless, untick the setting and save: this setting takes effect straight away, without a reboot, and lifts a pause it started.
 
 !!! tip "Feeding the supply"
     If the inverter backs up part of the house during a grid outage, consider feeding the supply from that backed-up circuit. The emulator then stays on mains for as long as the inverter runs, and the backup battery only has to bridge the inverter's switchover, or a shutdown.
