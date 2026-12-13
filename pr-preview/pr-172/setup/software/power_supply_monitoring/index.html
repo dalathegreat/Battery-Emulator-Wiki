@@ -5017,6 +5017,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mqtt-home-assistant-and-esp-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MQTT, Home Assistant and ESP-NOW
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pausing-before-the-backup-battery-runs-out" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5781,6 +5792,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#mqtt-home-assistant-and-esp-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MQTT, Home Assistant and ESP-NOW
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#pausing-before-the-backup-battery-runs-out" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5917,7 +5939,7 @@
 <ul>
 <li>raise a warning when mains fails, and another when the backup battery runs low</li>
 <li>pause charging and discharging when the backup battery runs low during a mains outage, before it gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back</li>
-<li>show the state of the supply on the main page</li>
+<li>show the state of the supply on the main page, and publish it over MQTT, to Home Assistant and to ESP-NOW receivers</li>
 </ul>
 <p>This is recommended to <strong>prevent running into welded contactors</strong>.</p>
 <div class="admonition note">
@@ -6005,6 +6027,35 @@
 </tbody>
 </table>
 <p>As with the contactor state, the state is colored: <strong>AC</strong> and <strong>OK</strong> in green, <strong>Battery</strong> and <strong>Low</strong> (as in <strong>on Battery</strong> and <strong>Battery Low</strong>) in red.</p>
+<h3 id="mqtt-home-assistant-and-esp-now">MQTT, Home Assistant and ESP-NOW<a class="headerlink" href="#mqtt-home-assistant-and-esp-now" title="Permanent link">~</a></h3>
+<p>Each input the board has is published as well:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>powersupply_ac_ok</code></th>
+<th><code>powersupply_bat_low</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../mqtt/#published-data">MQTT</a>, key of the same name on <code>.../info</code></td>
+<td><code>ON</code> with AC mains, <code>OFF</code> without</td>
+<td><code>ON</code> when the backup battery is low, <code>OFF</code> when not</td>
+</tr>
+<tr>
+<td><a href="../mqtt/#binary-sensor-discovery">Home Assistant</a> binary sensor</td>
+<td><strong>Power Supply AC</strong>: <strong>On</strong> with AC mains, <strong>Off</strong> without</td>
+<td><strong>Power Supply Battery</strong>: <strong>Low</strong> or <strong>Normal</strong></td>
+</tr>
+<tr>
+<td><a href="../espnow/#emulator-wide-system">ESP-NOW</a>, <code>SYSTEM</code> frame</td>
+<td><code>POWERSUPPLY_AC_OK</code> (0x13): true with AC mains</td>
+<td><code>POWERSUPPLY_BAT_LOW</code> (0x14): true when the backup battery is low</td>
+</tr>
+</tbody>
+</table>
+<p>An input whose port is not configured is left out everywhere rather than given a default value, so Home Assistant gets no entity for it. The two binary sensors are diagnostic entities, so Home Assistant lists them under the device's Diagnostic section.</p>
 <h3 id="pausing-before-the-backup-battery-runs-out">Pausing before the backup battery runs out<a class="headerlink" href="#pausing-before-the-backup-battery-runs-out" title="Permanent link">~</a></h3>
 <p><strong>Pause operation when power supply battery is low</strong>, under <a href="../webserver_guide/#hardware-config">Hardware config</a> on the Settings page, is on by default. It is only shown when the board configuration enables a <code>powersupply_bat_low</code> port. With it off, nothing pauses: only the warnings are raised.</p>
 <p><img alt="image" src="../../../images/power-supply-monitoring-02.png" /></p>
@@ -6171,6 +6222,7 @@
 <ol>
 <li>Upload the file on the <a href="../unified_firmware/#the-hardware-configuration-page">Hardware configuration page</a>. The board reboots, and the page lists both ports as <strong>active</strong>.</li>
 <li>On the Settings page, under Hardware config, check that <strong>Pause operation when power supply battery is low</strong> is ticked - it is by default - and save.</li>
+<li>If the <a href="../mqtt/#home-assistant-discovery">Home Assistant autodiscovery</a> was published before the ports were added, tick <strong>Publish at next boot</strong> in the <a href="../mqtt/#enabling-mqtt">MQTT settings</a> and save, so that the next boot creates the two binary sensors.</li>
 </ol>
 <h3 id="checking-the-wiring">Checking the wiring<a class="headerlink" href="#checking-the-wiring" title="Permanent link">~</a></h3>
 <p>With mains on and the backup battery charged, the main page shows <strong>Power supply: on AC, Battery OK</strong>. Each signal can be tried without waiting for an outage:</p>
