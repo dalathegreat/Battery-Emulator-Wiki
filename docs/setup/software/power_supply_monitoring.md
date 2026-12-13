@@ -2,7 +2,7 @@
 title: "Power supply monitoring"
 ---
 
-The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with a backup battery - a DC UPS such as the **Mean Well DRC-40A** - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs: **AC OK** and **Bat. Low**. Wired to two inputs of the board, they let Battery-Emulator:
+The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with UPS function - one that keeps a backup battery charged, and switches over to it when mains fails - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs, one for mains and one for a low backup battery, called **AC OK** and **Bat. Low** on this page. Wired to two inputs of the board, they let Battery-Emulator:
 
 - raise a warning when mains fails, and another when the backup battery runs low
 - pause charging and discharging before the backup battery gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back
@@ -14,7 +14,7 @@ This is recommended to **prevent running into welded contactors**.
     The two inputs are ports of the board configuration file, [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) and [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low), so this works with the [Unified firmware](unified_firmware.md) only.
 
 !!! tip "Much more compatible power supplies"
-    We use the **Mean Well DRC-40A** as an example on this page. [Scroll down](#other-compatible-power-supplies) for suggestions of other power supplies that can be used with this functionality.
+    The [example wiring](#example-wiring-mean-well-drc-40a) on this page shows one particular model. [Scroll down](#other-compatible-power-supplies) for suggestions of other power supplies that can be used with this functionality.
 
 ## How it works
 
@@ -42,7 +42,7 @@ A Fronius inverter, on the **BYD HVS/HVM over Modbus** protocol, is told about `
 
 ### Main page
 
-On the [main page](webserver_guide.md#inverter-and-battery-setup), the card listing the protocols gets a **Power supply** row under **Measurement**, with a part for each input the board has:
+On the [main page](webserver_guide.md#system-status), the status card gets a **Power supply** row, between the contactor state and the time, with a part for each input the board has:
 
 | Inputs | Shows |
 |---|---|
@@ -50,7 +50,7 @@ On the [main page](webserver_guide.md#inverter-and-battery-setup), the card list
 | `powersupply_bat_low` only | **Power supply: Battery OK** |
 | `powersupply_ac_ok` only | **Power supply: on AC** |
 
-**Battery Low** and **on Battery** are shown in red.
+As with the contactor state, the state is colored: **OK** and **AC** in green, **Low** and **Battery** (as in **Battery Low** and **on Battery**) in red.
 
 ### Pausing before the backup battery runs out
 
@@ -62,12 +62,12 @@ With it on, charging and discharging are paused once **both** events are active:
 
 The pause ends when mains comes back, even if the backup battery still reads low - the supply is recharging it by then - and the battery is used again as before.
 
-With a DRC-40A in a 12 V system, an outage goes like this:
+In a 12 V system, an outage goes like this:
 
 1. Mains fails. `SUPPLY_AC_FAULT` is raised, the supply switches to its battery, and everything carries on.
-2. The backup battery falls below 11 V. `SUPPLY_BATTERY_LOW` is raised, and charging and discharging pause. The inverter ramps down to zero.
+2. The backup battery falls below the supply's low battery threshold, usually around 11 V. `SUPPLY_BATTERY_LOW` is raised, and charging and discharging pause. The inverter ramps down to zero.
 3. If mains comes back now, the pause ends and operation resumes.
-4. Otherwise the supply disconnects its battery at 10 V (±0.5 V) to protect it, and the emulator, the BMS and the contactors lose power with no current flowing.
+4. Otherwise the supply's deep discharge protection disconnects the battery, usually at around 10 V, and the emulator, the BMS and the contactors lose power with no current flowing.
 5. When mains is back, the supply starts up, and the board boots and resumes normal operation.
 
 !!! tip "Backup battery capacity"
@@ -114,7 +114,7 @@ Add the two ports to the board configuration file, with the IO numbers you wired
 ```json
 {
   "type": "powersupply_ac_ok",
-  "name": "DRC-40A AC OK",
+  "name": "Power supply AC OK",
   "enabled": true,
   "pull": "up",
   "active_low": true,
@@ -124,7 +124,7 @@ Add the two ports to the board configuration file, with the IO numbers you wired
 },
 {
   "type": "powersupply_bat_low",
-  "name": "DRC-40A Bat. Low",
+  "name": "Power supply Bat. Low",
   "enabled": true,
   "pull": "up",
   "active_low": true,
@@ -134,7 +134,7 @@ Add the two ports to the board configuration file, with the IO numbers you wired
 }
 ```
 
-`pull` and `active_low` are at their defaults, which suit the DRC-40A as wired above. Then:
+`pull` and `active_low` are at their defaults, which suit the wiring above. Other supplies may need `"active_low": false`, see the [table below](#other-compatible-power-supplies). Then:
 
 1. Upload the file on the [Hardware configuration page](unified_firmware.md#the-hardware-configuration-page). The board reboots, and the page lists both ports as **active**.
 2. On the Settings page, under Hardware config, check that **Pause operation when power supply battery is low** is ticked - it is by default - and save.
@@ -143,8 +143,8 @@ Add the two ports to the board configuration file, with the IO numbers you wired
 
 With mains on and the backup battery charged, the main page shows **Power supply: Battery OK, on AC**. Each signal can be tried without waiting for an outage:
 
-- **AC OK**: disconnect the wire from TB2-5. After a second the main page shows **on Battery** in red, and `SUPPLY_AC_FAULT` is raised. Reconnect it, and the warning clears.
-- **Bat. Low**: disconnect the wire from TB2-7, and touch it to GND. **Battery Low** shows in red, and `SUPPLY_BATTERY_LOW` is raised. With the AC OK wire disconnected at the same time, charging and discharging pause, and resume once it is reconnected.
+- **AC OK**: disconnect the wire from TB2-5. After a second the main page shows **on Battery**, and `SUPPLY_AC_FAULT` is raised. Reconnect it, and the warning clears.
+- **Bat. Low**: disconnect the wire from TB2-7, and touch it to GND. **Battery Low** shows, and `SUPPLY_BATTERY_LOW` is raised. With the AC OK wire disconnected at the same time, charging and discharging pause, and resume once it is reconnected.
 
 Pulling the mains plug also works, as long as the backup battery is charged.
 

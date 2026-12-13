@@ -85,7 +85,7 @@ The title **Battery Emulator** at the top links to this wiki. On release builds 
 
 ### Inverter and battery setup
 
-The configured **Inverter protocol**, **Battery protocol** (marked ② or ③ for a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, and (LFP) for LFP chemistry), the optional current **Measurement** device (for the [QNHCK2-16](../hardware/shunt_qnhck2_16.md#configuration), a ✓ means its current is the one in use), the state of a monitored **Power supply** with a backup battery (with the [Unified firmware](unified_firmware.md), see [Power supply monitoring](power_supply_monitoring.md#main-page)) and the optional **Charger protocol**.
+The configured **Inverter protocol**, **Battery protocol** (marked ② or ③ for a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, and (LFP) for LFP chemistry), the optional current **Measurement** device (for the [QNHCK2-16](../hardware/shunt_qnhck2_16.md#configuration), a ✓ means its current is the one in use) and the optional **Charger protocol**.
 
 ### Battery cards
 
@@ -138,6 +138,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
 - **2ⁿᵈ / 3ʳᵈ battery allowed to join**: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel
 - **Contactors control**: when Battery Emulator drives the contactors itself ([contactor control via GPIO](contactor_control_via_gpio_pins.md)), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or **Economized** with [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw)), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows **non-exclusive**: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.
+- **Power supply**: with the [Unified firmware](unified_firmware.md), the state of a monitored power supply with UPS function: **Battery OK** or **Battery Low**, and **on AC** or **on Battery**, the state colored green or red like the contactor state. See [Power supply monitoring](power_supply_monitoring.md#main-page).
 - The date and time, such as **2026-11-18 08:08:21 UTC**: Battery Emulator's clock, ticking. Shown only once the inverter has set it, which only [Fronius](../../inverter/fronius.md#battery-emulators-clock) does, over **BYD HVS/HVM over Modbus**.
 
 If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows its state and output values.
