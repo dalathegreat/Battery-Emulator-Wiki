@@ -46,11 +46,11 @@ On the [main page](webserver_guide.md#system-status), the status card gets a **P
 
 | Inputs | Shows |
 |---|---|
-| Both | **Power supply: Battery OK, on AC** |
-| `powersupply_bat_low` only | **Power supply: Battery OK** |
+| Both | **Power supply: on AC, Battery OK** |
 | `powersupply_ac_ok` only | **Power supply: on AC** |
+| `powersupply_bat_low` only | **Power supply: Battery OK** |
 
-As with the contactor state, the state is colored: **OK** and **AC** in green, **Low** and **Battery** (as in **Battery Low** and **on Battery**) in red.
+As with the contactor state, the state is colored: **AC** and **OK** in green, **Battery** and **Low** (as in **on Battery** and **Battery Low**) in red.
 
 ### Pausing before the backup battery runs out
 
@@ -141,7 +141,7 @@ Add the two ports to the board configuration file, with the IO numbers you wired
 
 ### Checking the wiring
 
-With mains on and the backup battery charged, the main page shows **Power supply: Battery OK, on AC**. Each signal can be tried without waiting for an outage:
+With mains on and the backup battery charged, the main page shows **Power supply: on AC, Battery OK**. Each signal can be tried without waiting for an outage:
 
 - **AC OK**: disconnect the wire from TB2-5. After a second the main page shows **on Battery**, and `SUPPLY_AC_FAULT` is raised. Reconnect it, and the warning clears.
 - **Bat. Low**: disconnect the wire from TB2-7, and touch it to GND. **Battery Low** shows, and `SUPPLY_BATTERY_LOW` is raised. With the AC OK wire disconnected at the same time, charging and discharging pause, and resume once it is reconnected.
