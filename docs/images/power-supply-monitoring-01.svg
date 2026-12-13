@@ -25,14 +25,14 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="false"
-     inkscape:zoom="2.8609375"
-     inkscape:cx="490.04915"
-     inkscape:cy="320"
-     inkscape:window-width="3840"
-     inkscape:window-height="2040"
+     inkscape:zoom="1.4304688"
+     inkscape:cx="433.42436"
+     inkscape:cy="377.84817"
+     inkscape:window-width="2572"
+     inkscape:window-height="1610"
      inkscape:window-x="0"
      inkscape:window-y="0"
-     inkscape:window-maximized="1"
+     inkscape:window-maximized="0"
      inkscape:current-layer="svg89" />
   <title
      id="title">Wiring a Mean Well DRC-40A to a Battery-Emulator board</title>
@@ -244,31 +244,59 @@
      class="p"
      x="200"
      y="404"
-     id="text22">TB1-3 FG</text>
+     id="text22">TB1-3 ⏚</text>
   <text
      class="p"
      x="430"
      y="364"
      text-anchor="end"
-     id="text23">+V</text>
+     id="text23"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan16">+V</tspan></text>
   <text
      class="p"
      x="430"
      y="404"
      text-anchor="end"
-     id="text24">−V</text>
+     id="text24"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan17">−V</tspan></text>
   <text
      class="pin"
      x="300"
-     y="458"
+     y="446"
      text-anchor="middle"
-     id="text25">TB2-3 Bat.+</text>
+     id="text25"><tspan
+       sodipodi:role="line"
+       id="tspan3"
+       x="300"
+       y="446">TB2-3<tspan
+   style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+   id="tspan1"></tspan></tspan><tspan
+       sodipodi:role="line"
+       id="tspan4"
+       x="300"
+       y="459.125"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+         id="tspan5">Bat.+</tspan></tspan></text>
   <text
      class="pin"
      x="380"
-     y="458"
+     y="446"
      text-anchor="middle"
-     id="text26">TB2-4 Bat.−</text>
+     id="text26"><tspan
+       sodipodi:role="line"
+       id="tspan6"
+       x="380"
+       y="446">TB2-4<tspan
+   style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+   id="tspan2"></tspan></tspan><tspan
+       sodipodi:role="line"
+       id="tspan7"
+       x="380"
+       y="459.125"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+         id="tspan8">Bat.−</tspan></tspan></text>
   <!-- Wires between the supply and the board -->
   <path
      class="w"
@@ -332,15 +360,15 @@
      id="text36">TB2-1</text>
   <text
      class="lbl"
-     x="560"
-     y="163"
+     x="531.94208"
+     y="194.10869"
      text-anchor="middle"
      style="fill:#bc4c00"
      id="text37">AC OK</text>
   <text
      class="lbl"
-     x="560"
-     y="253"
+     x="531.94208"
+     y="284.10867"
      text-anchor="middle"
      style="fill:#8250df"
      id="text38">Bat. Low</text>
@@ -802,4 +830,36 @@
      y="548"
      style="font-size:11px"
      id="text89">no external pull-up to 13.8 V !!!</text>
+  <text
+     class="p"
+     x="434.54395"
+     y="257.13931"
+     text-anchor="end"
+     id="text8"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan20">−</tspan></text>
+  <text
+     class="p"
+     x="434.54395"
+     y="297.13934"
+     text-anchor="end"
+     id="text13"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan18">+</tspan></text>
+  <text
+     class="p"
+     x="435.24304"
+     y="166.86182"
+     text-anchor="end"
+     id="text14"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan21">−</tspan></text>
+  <text
+     class="p"
+     x="435.24304"
+     y="206.86182"
+     text-anchor="end"
+     id="text16"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan19">+</tspan></text>
 </svg>
