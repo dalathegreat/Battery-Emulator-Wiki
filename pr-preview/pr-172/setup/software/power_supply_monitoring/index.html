@@ -5835,7 +5835,7 @@
 
   <h1>Power supply monitoring</h1>
 
-<p>The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with a backup battery - a DC UPS such as the <strong>Mean Well DRC-40A</strong> - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs: <strong>AC OK</strong> and <strong>Bat. Low</strong>. Wired to two inputs of the board, they let Battery-Emulator:</p>
+<p>The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with UPS function - one that keeps a backup battery charged, and switches over to it when mains fails - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs, one for mains and one for a low backup battery, called <strong>AC OK</strong> and <strong>Bat. Low</strong> on this page. Wired to two inputs of the board, they let Battery-Emulator:</p>
 <ul>
 <li>raise a warning when mains fails, and another when the backup battery runs low</li>
 <li>pause charging and discharging before the backup battery gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back</li>
@@ -5848,7 +5848,7 @@
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Much more compatible power supplies</p>
-<p>We use the <strong>Mean Well DRC-40A</strong> as an example on this page. <a href="#other-compatible-power-supplies">Scroll down</a> for suggestions of other power supplies that can be used with this functionality.</p>
+<p>The <a href="#example-wiring-mean-well-drc-40a">example wiring</a> on this page shows one particular model. <a href="#other-compatible-power-supplies">Scroll down</a> for suggestions of other power supplies that can be used with this functionality.</p>
 </div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">~</a></h2>
 <h3 id="the-inputs">The inputs<a class="headerlink" href="#the-inputs" title="Permanent link">~</a></h3>
@@ -5903,7 +5903,7 @@
 <p>Both show on the <a href="../webserver_guide/#events">Events page</a>, and go out over <a href="../mqtt/#published-data">MQTT</a> and the <a href="../webserver_guide/#remote-syslog">remote syslog</a> like every other event. While one is active, the system status is a warning: the <a href="../../../hardware/#status-led">status LED</a> pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.</p>
 <p>A Fronius inverter, on the <strong>BYD HVS/HVM over Modbus</strong> protocol, is told about <code>SUPPLY_BATTERY_LOW</code> as well: its event log lists it as <code>BYD2-47</code>, see <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Faults in the inverter's event log</a>.</p>
 <h3 id="main-page">Main page<a class="headerlink" href="#main-page" title="Permanent link">~</a></h3>
-<p>On the <a href="../webserver_guide/#inverter-and-battery-setup">main page</a>, the card listing the protocols gets a <strong>Power supply</strong> row under <strong>Measurement</strong>, with a part for each input the board has:</p>
+<p>On the <a href="../webserver_guide/#system-status">main page</a>, the status card gets a <strong>Power supply</strong> row, between the contactor state and the time, with a part for each input the board has:</p>
 <table>
 <thead>
 <tr>
@@ -5914,30 +5914,30 @@
 <tbody>
 <tr>
 <td>Both</td>
-<td><strong>Power supply: Battery OK, on AC</strong></td>
-</tr>
-<tr>
-<td><code>powersupply_bat_low</code> only</td>
-<td><strong>Power supply: Battery OK</strong></td>
+<td><strong>Power supply: on AC, Battery OK</strong></td>
 </tr>
 <tr>
 <td><code>powersupply_ac_ok</code> only</td>
 <td><strong>Power supply: on AC</strong></td>
 </tr>
+<tr>
+<td><code>powersupply_bat_low</code> only</td>
+<td><strong>Power supply: Battery OK</strong></td>
+</tr>
 </tbody>
 </table>
-<p><strong>Battery Low</strong> and <strong>on Battery</strong> are shown in red.</p>
+<p>As with the contactor state, the state is colored: <strong>AC</strong> and <strong>OK</strong> in green, <strong>Battery</strong> and <strong>Low</strong> (as in <strong>on Battery</strong> and <strong>Battery Low</strong>) in red.</p>
 <h3 id="pausing-before-the-backup-battery-runs-out">Pausing before the backup battery runs out<a class="headerlink" href="#pausing-before-the-backup-battery-runs-out" title="Permanent link">~</a></h3>
 <p><strong>Pause operation when power supply battery is low</strong>, under <a href="../webserver_guide/#hardware-config">Hardware config</a> on the Settings page, is on by default. It is only shown when the board configuration enables a <code>powersupply_bat_low</code> port.</p>
 <p><img alt="image" src="../../../images/power-supply-monitoring-02.png" /></p>
 <p>With it on, charging and discharging are paused once <strong>both</strong> events are active: the backup battery is low and mains is missing. Usually mains fails first, the supply runs on its battery, and the battery reports low some time later. The pause works the way the <a href="../../hardware/periodic_bms_reset/#reset-sequence">BMS reset</a> does it before cutting the BMS power: the maximum charge and discharge current and power sent to the inverter go to 0, while the communication with the battery and the inverter carries on. The contactors stay as they are, and the <strong>Power status</strong> on the main page reads <strong>PAUSING</strong>, then <strong>PAUSED</strong> once the current has stopped.</p>
 <p>The pause ends when mains comes back, even if the backup battery still reads low - the supply is recharging it by then - and the battery is used again as before.</p>
-<p>With a DRC-40A in a 12 V system, an outage goes like this:</p>
+<p>In a 12 V system, an outage goes like this:</p>
 <ol>
 <li>Mains fails. <code>SUPPLY_AC_FAULT</code> is raised, the supply switches to its battery, and everything carries on.</li>
-<li>The backup battery falls below 11 V. <code>SUPPLY_BATTERY_LOW</code> is raised, and charging and discharging pause. The inverter ramps down to zero.</li>
+<li>The backup battery falls below the supply's low battery threshold, usually around 11 V. <code>SUPPLY_BATTERY_LOW</code> is raised, and charging and discharging pause. The inverter ramps down to zero.</li>
 <li>If mains comes back now, the pause ends and operation resumes.</li>
-<li>Otherwise the supply disconnects its battery at 10 V (±0.5 V) to protect it, and the emulator, the BMS and the contactors lose power with no current flowing.</li>
+<li>Otherwise the supply's deep discharge protection disconnects the battery, usually at around 10 V, and the emulator, the BMS and the contactors lose power with no current flowing.</li>
 <li>When mains is back, the supply starts up, and the board boots and resumes normal operation.</li>
 </ol>
 <div class="admonition tip">
@@ -5999,7 +5999,7 @@
 <p>Add the two ports to the board configuration file, with the IO numbers you wired - IO39 and IO40 here are only examples:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"powersupply_ac_ok"</span><span class="p">,</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DRC-40A AC OK"</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Power supply AC OK"</span><span class="p">,</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">"pull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"up"</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">"active_low"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
@@ -6009,7 +6009,7 @@
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">},</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">{</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"powersupply_bat_low"</span><span class="p">,</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DRC-40A Bat. Low"</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Power supply Bat. Low"</span><span class="p">,</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="nt">"pull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"up"</span><span class="p">,</span>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="nt">"active_low"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
@@ -6018,16 +6018,16 @@
 </span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="p">}</span>
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><code>pull</code> and <code>active_low</code> are at their defaults, which suit the DRC-40A as wired above. Then:</p>
+<p><code>pull</code> and <code>active_low</code> are at their defaults, which suit the wiring above. Other supplies may need <code>"active_low": false</code>, see the <a href="#other-compatible-power-supplies">table below</a>. Then:</p>
 <ol>
 <li>Upload the file on the <a href="../unified_firmware/#the-hardware-configuration-page">Hardware configuration page</a>. The board reboots, and the page lists both ports as <strong>active</strong>.</li>
 <li>On the Settings page, under Hardware config, check that <strong>Pause operation when power supply battery is low</strong> is ticked - it is by default - and save.</li>
 </ol>
 <h3 id="checking-the-wiring">Checking the wiring<a class="headerlink" href="#checking-the-wiring" title="Permanent link">~</a></h3>
-<p>With mains on and the backup battery charged, the main page shows <strong>Power supply: Battery OK, on AC</strong>. Each signal can be tried without waiting for an outage:</p>
+<p>With mains on and the backup battery charged, the main page shows <strong>Power supply: on AC, Battery OK</strong>. Each signal can be tried without waiting for an outage:</p>
 <ul>
-<li><strong>AC OK</strong>: disconnect the wire from TB2-5. After a second the main page shows <strong>on Battery</strong> in red, and <code>SUPPLY_AC_FAULT</code> is raised. Reconnect it, and the warning clears.</li>
-<li><strong>Bat. Low</strong>: disconnect the wire from TB2-7, and touch it to GND. <strong>Battery Low</strong> shows in red, and <code>SUPPLY_BATTERY_LOW</code> is raised. With the AC OK wire disconnected at the same time, charging and discharging pause, and resume once it is reconnected.</li>
+<li><strong>AC OK</strong>: disconnect the wire from TB2-5. After a second the main page shows <strong>on Battery</strong>, and <code>SUPPLY_AC_FAULT</code> is raised. Reconnect it, and the warning clears.</li>
+<li><strong>Bat. Low</strong>: disconnect the wire from TB2-7, and touch it to GND. <strong>Battery Low</strong> shows, and <code>SUPPLY_BATTERY_LOW</code> is raised. With the AC OK wire disconnected at the same time, charging and discharging pause, and resume once it is reconnected.</li>
 </ul>
 <p>Pulling the mains plug also works, as long as the backup battery is charged.</p>
 <h2 id="other-compatible-power-supplies">Other compatible power supplies<a class="headerlink" href="#other-compatible-power-supplies" title="Permanent link">~</a></h2>
