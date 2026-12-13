@@ -55,7 +55,7 @@ Out of the box, the implementation publishes the following topics. All topics ar
 | `battery-emulator-a1b2/spec_data_3` | Battery #3 cell voltages and per-cell balancing status (when enabled) | No |
 | `battery-emulator-a1b2/events` | Battery-Emulator events | No |
 
-When a **second battery** is configured, its values are published to its **own topic** `.../info_2`, using the **same key names** as battery #1 (`SOC`, `battery_voltage`, …, without any suffix), and its cell data goes to `.../spec_data_2`. A **third battery**, on compatible integrations, follows the same pattern with `.../info_3` and `.../spec_data_3`. The global emulator values (`bms_status`, `pause_status`, `event_level`, `emulator_status`, `hardware`, `software_version`, `cpu_temp`, `emulator_uptime`, `heap_*`) are only present on `.../info`.
+When a **second battery** is configured, its values are published to its **own topic** `.../info_2`, using the **same key names** as battery #1 (`SOC`, `battery_voltage`, …, without any suffix), and its cell data goes to `.../spec_data_2`. A **third battery**, on compatible integrations, follows the same pattern with `.../info_3` and `.../spec_data_3`. The global emulator values (`bms_status`, `pause_status`, `event_level`, `emulator_status`, `hardware`, `software_version`, `cpu_temp`, `emulator_uptime`, `heap_*`, `powersupply_*`) are only present on `.../info`.
 
 With more than one battery configured, a further topic `.../info_multi` carries the **combined battery** - what the inverter is actually given. See [The combined battery](#the-combined-battery) below. It uses the same key names again, so a template written against `.../info` reads the combined topic unchanged.
 
@@ -80,6 +80,7 @@ Values are only published once **valid data** exists. Battery values appear only
 - Temperatures are in °C. `cpu_temp` is published as a float (display precision is suggested to HA as 1 decimal).
 - Heap values are in **bytes**, `heap_fragmentation` in percent.
 - ESPNow running status in `espnow_running`, `1` = running, `0` = not running.
+- The [power supply's alarm inputs](power_supply_monitoring.md#mqtt-home-assistant-and-esp-now) in `powersupply_ac_ok`, `ON` = AC mains present, `OFF` = no mains, and `powersupply_bat_low`, `ON` = backup battery low, `OFF` = not low.
 
 Example payload (single battery), published to `battery-emulator-a1b2/info`:
 
@@ -126,6 +127,7 @@ Keys appear conditionally:
 - `insulation_resistance` - only on batteries that report insulation resistance, and only once a valid sample has been decoded.
 - `cpu_temp` - only when **Measure CPU temperature** is enabled in the settings.
 - `heap_free`, `heap_max_block`, `heap_min_free`, `heap_fragmentation` - only when **Publish heap metric diagnostics** is enabled.
+- `powersupply_ac_ok` / `powersupply_bat_low` - only with the [Unified firmware](unified_firmware.md), and each only when the board configuration enables its port, see [Power supply monitoring](power_supply_monitoring.md).
 - `dc_dc_current` / `dc_dc_voltage` - only for Tesla Model 3/Y and Model S/X.
 - `autocal_taper`, `autocal_dwell_s`, `autocal_cooldown_ready`, `autocal_soc_drift`, `min_cell_number`, `max_cell_number` - only for the BYD Atto 3.
 - `leaf_hx` - only for the Nissan Leaf, and only once a battery-group reply with a known layout has been decoded.
@@ -527,7 +529,7 @@ The full set of auto-discovered sensors is generated from the battery, combined-
 
 **Combined battery (double/triple setups only):** `SoC (scaled)`, `SoC (real)`, `State of Health`, `Battery Voltage`, `Battery Current`, `Battery Power`, `Total Capacity (real)` and `(scaled)`, `Remaining Capacity (real)` and `(scaled)`, `Max Charge/Discharge Power`, `Max Charge/Discharge Current`, `Cell Max/Min Voltage`, `Temperature Min/Max`, `Charging State`, `Limiting Factor`, and `Battery Charged/Discharged Energy` where at least one pack tracks them.
 
-**Emulator-level (diagnostic):** `BMS Status`, `Pause Status`, `Event Level`, `Emulator Status`, `Emulator Uptime`, `Emulator Version`, `CPU Temperature`, `Event`, and - when enabled - `Heap Free`, `Heap Max Block`, `Heap Min Free`, `Heap Fragmentation`. These are published with `"entity_category": "diagnostic"`, so Home Assistant files them under the device's Diagnostic section instead of the main sensor list. The **Reboot Emulator** button is a diagnostic entity too.
+**Emulator-level (diagnostic):** `BMS Status`, `Pause Status`, `Event Level`, `Emulator Status`, `Emulator Uptime`, `Emulator Version`, `CPU Temperature`, `Event`, - when enabled - `Heap Free`, `Heap Max Block`, `Heap Min Free`, `Heap Fragmentation`, and - when their ports are configured - the `Power Supply AC` and `Power Supply Battery` [binary sensors](#binary-sensor-discovery). These are published with `"entity_category": "diagnostic"`, so Home Assistant files them under the device's Diagnostic section instead of the main sensor list. The **Reboot Emulator** button is a diagnostic entity too.
 
 With a second (or third) battery, each battery sensor is duplicated with a ` 2` (or ` 3`) name suffix and a `_2` (`_3`) suffix on its `unique_id` and object ID; its `state_topic` points at `.../info_2` (`.../info_3`), and its `value_template` uses the plain, un-suffixed key.
 
@@ -640,6 +642,41 @@ Topic: `<discovery topic>/sensor/<hostname>/event/config`
   "enabled_by_default": true
 }
 ```
+
+### Binary sensor discovery
+
+With the [Unified firmware](unified_firmware.md), the alarm inputs of a [power supply with UPS function](power_supply_monitoring.md) are discovered as binary sensors, each only when the board configuration enables its port:
+
+| Binary sensor | Port and key | `device_class` | Home Assistant shows |
+| ------------- | ------------ | -------------- | -------------------- |
+| Power Supply AC | `powersupply_ac_ok` | `power` | **On** while AC mains is present, **Off** without it |
+| Power Supply Battery | `powersupply_bat_low` | `battery` | **Low** while the backup battery is low, **Normal** otherwise |
+
+Topic: `<discovery topic>/binary_sensor/<hostname>/<key>/config`
+
+Example (`homeassistant/binary_sensor/battery-emulator-a1b2/powersupply_ac_ok/config`):
+
+```json
+{
+  "name": "Power Supply AC",
+  "state_topic": "battery-emulator-a1b2/info",
+  "unique_id": "battery-emulator-a1b2_powersupply_ac_ok",
+  "default_entity_id": "binary_sensor.battery-emulator-a1b2_powersupply_ac_ok",
+  "value_template": "{{ value_json.powersupply_ac_ok | default(none) }}",
+  "device_class": "power",
+  "entity_category": "diagnostic",
+  "device": { "identifiers": ["battery-emulator-a1b2"], "model": "Battery Emulator", "manufacturer": "FOSS", "name": "battery-emulator-a1b2", "hw_version": "Waveshare ESP32-S3 RS485 CAN", "sw_version": "11.2.dev", "configuration_url": "http://192.168.1.50" },
+  "availability": [{ "topic": "battery-emulator-a1b2/status" }],
+  "payload_available": "online",
+  "payload_not_available": "offline",
+  "enabled_by_default": true
+}
+```
+
+The state is the `ON` or `OFF` of the same key on `.../info`, which are the default payloads of a binary sensor.
+
+!!! note "NOTE"
+    A port only gets its binary sensor if it is configured when the discovery is published. If the ports are added after that, tick **Publish at next boot** under [Enabling MQTT](#enabling-mqtt), so the next boot publishes the discovery again. A port removed later leaves its binary sensor *unknown*: to delete it, clear its retained config, for example with `mosquitto_pub -r -n -t homeassistant/binary_sensor/battery-emulator-a1b2/powersupply_ac_ok/config`.
 
 ### Button (command) discovery
 

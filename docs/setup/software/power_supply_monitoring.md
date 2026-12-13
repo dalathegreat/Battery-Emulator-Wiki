@@ -6,7 +6,7 @@ The Battery-Emulator board, the battery's BMS and the contactors all run from a 
 
 - raise a warning when mains fails, and another when the backup battery runs low
 - pause charging and discharging when the backup battery runs low during a mains outage, before it gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back
-- show the state of the supply on the main page
+- show the state of the supply on the main page, and publish it over MQTT, to Home Assistant and to ESP-NOW receivers
 
 This is recommended to **prevent running into welded contactors**.
 
@@ -51,6 +51,18 @@ On the [main page](webserver_guide.md#system-status), the status card gets a **P
 | `powersupply_bat_low` only | **Power supply: Battery OK** |
 
 As with the contactor state, the state is colored: **AC** and **OK** in green, **Battery** and **Low** (as in **on Battery** and **Battery Low**) in red.
+
+### MQTT, Home Assistant and ESP-NOW
+
+Each input the board has is published as well:
+
+| | `powersupply_ac_ok` | `powersupply_bat_low` |
+|---|---|---|
+| [MQTT](mqtt.md#published-data), key of the same name on `.../info` | `ON` with AC mains, `OFF` without | `ON` when the backup battery is low, `OFF` when not |
+| [Home Assistant](mqtt.md#binary-sensor-discovery) binary sensor | **Power Supply AC**: **On** with AC mains, **Off** without | **Power Supply Battery**: **Low** or **Normal** |
+| [ESP-NOW](espnow.md#emulator-wide-system), `SYSTEM` frame | `POWERSUPPLY_AC_OK` (0x13): true with AC mains | `POWERSUPPLY_BAT_LOW` (0x14): true when the backup battery is low |
+
+An input whose port is not configured is left out everywhere rather than given a default value, so Home Assistant gets no entity for it. The two binary sensors are diagnostic entities, so Home Assistant lists them under the device's Diagnostic section.
 
 ### Pausing before the backup battery runs out
 
@@ -163,6 +175,7 @@ Add the two ports to the board configuration file, with the IO numbers you wired
 
 1. Upload the file on the [Hardware configuration page](unified_firmware.md#the-hardware-configuration-page). The board reboots, and the page lists both ports as **active**.
 2. On the Settings page, under Hardware config, check that **Pause operation when power supply battery is low** is ticked - it is by default - and save.
+3. If the [Home Assistant autodiscovery](mqtt.md#home-assistant-discovery) was published before the ports were added, tick **Publish at next boot** in the [MQTT settings](mqtt.md#enabling-mqtt) and save, so that the next boot creates the two binary sensors.
 
 ### Checking the wiring
 
