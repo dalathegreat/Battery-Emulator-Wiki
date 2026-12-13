@@ -4995,32 +4995,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#events" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Events
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#main-page" class="md-nav__link">
     <span class="md-ellipsis">
       
         Main page
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mqtt-home-assistant-and-esp-now" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MQTT, Home Assistant and ESP-NOW
       
     </span>
   </a>
@@ -5074,6 +5052,28 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mqtt-home-assistant-and-esp-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MQTT, Home Assistant and ESP-NOW
+      
+    </span>
+  </a>
   
 </li>
         
@@ -5770,32 +5770,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#events" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Events
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#main-page" class="md-nav__link">
     <span class="md-ellipsis">
       
         Main page
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mqtt-home-assistant-and-esp-now" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MQTT, Home Assistant and ESP-NOW
       
     </span>
   </a>
@@ -5849,6 +5827,28 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mqtt-home-assistant-and-esp-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MQTT, Home Assistant and ESP-NOW
+      
+    </span>
+  </a>
   
 </li>
         
@@ -5975,33 +5975,6 @@
 </tbody>
 </table>
 <p>A new level counts once it has held for a second, so contact bounce and the short mains dips the supply rides through itself are ignored. At boot the inputs are taken as they read, so a board starting during an outage reports it at once.</p>
-<h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h3>
-<table>
-<thead>
-<tr>
-<th>Event</th>
-<th>Level</th>
-<th>Raised</th>
-<th>Cleared</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>SUPPLY_AC_FAULT</code></td>
-<td>Warning</td>
-<td>when the supply reports AC mains failure</td>
-<td>by itself, when mains is back</td>
-</tr>
-<tr>
-<td><code>SUPPLY_BATTERY_LOW</code></td>
-<td>Warning</td>
-<td>when the supply reports its backup battery low</td>
-<td>by itself, when the battery voltage is back above the supply's threshold</td>
-</tr>
-</tbody>
-</table>
-<p>Both show on the <a href="../webserver_guide/#events">Events page</a>, and go out over <a href="../mqtt/#published-data">MQTT</a> and the <a href="../webserver_guide/#remote-syslog">remote syslog</a> like every other event. While one is active, the system status is a warning: the <a href="../../../hardware/#status-led">status LED</a> pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.</p>
-<p>A Fronius inverter, on the <strong>BYD HVS/HVM over Modbus</strong> protocol, is told about <code>SUPPLY_BATTERY_LOW</code> as well: its event log lists it as <code>BYD2-47</code>, see <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Faults in the inverter's event log</a>.</p>
 <h3 id="main-page">Main page<a class="headerlink" href="#main-page" title="Permanent link">~</a></h3>
 <p>On the <a href="../webserver_guide/#system-status">main page</a>, the status card gets a <strong>Power supply</strong> row, between the contactor state and the time, with a part for each input the board has:</p>
 <table>
@@ -6027,35 +6000,6 @@
 </tbody>
 </table>
 <p>As with the contactor state, the state is colored: <strong>AC</strong> and <strong>OK</strong> in green, <strong>Battery</strong> and <strong>Low</strong> (as in <strong>on Battery</strong> and <strong>Battery Low</strong>) in red.</p>
-<h3 id="mqtt-home-assistant-and-esp-now">MQTT, Home Assistant and ESP-NOW<a class="headerlink" href="#mqtt-home-assistant-and-esp-now" title="Permanent link">~</a></h3>
-<p>Each input the board has is published as well:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th><code>powersupply_ac_ok</code></th>
-<th><code>powersupply_bat_low</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="../mqtt/#published-data">MQTT</a>, key of the same name on <code>.../info</code></td>
-<td><code>ON</code> with AC mains, <code>OFF</code> without</td>
-<td><code>ON</code> when the backup battery is low, <code>OFF</code> when not</td>
-</tr>
-<tr>
-<td><a href="../mqtt/#binary-sensor-discovery">Home Assistant</a> binary sensor</td>
-<td><strong>Power Supply AC</strong>: <strong>On</strong> with AC mains, <strong>Off</strong> without</td>
-<td><strong>Power Supply Battery</strong>: <strong>Low</strong> or <strong>Normal</strong></td>
-</tr>
-<tr>
-<td><a href="../espnow/#emulator-wide-system">ESP-NOW</a>, <code>SYSTEM</code> frame</td>
-<td><code>POWERSUPPLY_AC_OK</code> (0x13): true with AC mains</td>
-<td><code>POWERSUPPLY_BAT_LOW</code> (0x14): true when the backup battery is low</td>
-</tr>
-</tbody>
-</table>
-<p>An input whose port is not configured is left out everywhere rather than given a default value, so Home Assistant gets no entity for it. The two binary sensors are diagnostic entities, so Home Assistant lists them under the device's Diagnostic section.</p>
 <h3 id="pausing-before-the-backup-battery-runs-out">Pausing before the backup battery runs out<a class="headerlink" href="#pausing-before-the-backup-battery-runs-out" title="Permanent link">~</a></h3>
 <p><strong>Pause operation when power supply battery is low</strong>, under <a href="../webserver_guide/#hardware-config">Hardware config</a> on the Settings page, is on by default. It is only shown when the board configuration enables a <code>powersupply_bat_low</code> port. With it off, nothing pauses: only the warnings are raised.</p>
 <p><img alt="image" src="../../../images/power-supply-monitoring-02.png" /></p>
@@ -6155,6 +6099,62 @@
 <p class="admonition-title">Feeding the supply</p>
 <p>If the inverter backs up part of the house during a grid outage, consider feeding the supply from that backed-up circuit. The emulator then stays on mains for as long as the inverter runs, and the backup battery only has to bridge the inverter's switchover, or a shutdown.</p>
 </div>
+<h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Level</th>
+<th>Raised</th>
+<th>Cleared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SUPPLY_AC_FAULT</code></td>
+<td>Warning</td>
+<td>when the supply reports AC mains failure</td>
+<td>by itself, when mains is back</td>
+</tr>
+<tr>
+<td><code>SUPPLY_BATTERY_LOW</code></td>
+<td>Warning</td>
+<td>when the supply reports its backup battery low</td>
+<td>by itself, when the battery voltage is back above the supply's threshold</td>
+</tr>
+</tbody>
+</table>
+<p>Both show on the <a href="../webserver_guide/#events">Events page</a>, and go out over <a href="../mqtt/#published-data">MQTT</a> and the <a href="../webserver_guide/#remote-syslog">remote syslog</a> like every other event. While one is active, the system status is a warning: the <a href="../../../hardware/#status-led">status LED</a> pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.</p>
+<p>A Fronius inverter, on the <strong>BYD HVS/HVM over Modbus</strong> protocol, is told about <code>SUPPLY_BATTERY_LOW</code> as well: its event log lists it as <code>BYD2-47</code>, see <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Faults in the inverter's event log</a>.</p>
+<h3 id="mqtt-home-assistant-and-esp-now">MQTT, Home Assistant and ESP-NOW<a class="headerlink" href="#mqtt-home-assistant-and-esp-now" title="Permanent link">~</a></h3>
+<p>Each input the board has is published as well:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>powersupply_ac_ok</code></th>
+<th><code>powersupply_bat_low</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../mqtt/#published-data">MQTT</a>, key of the same name on <code>.../info</code></td>
+<td><code>ON</code> with AC mains, <code>OFF</code> without</td>
+<td><code>ON</code> when the backup battery is low, <code>OFF</code> when not</td>
+</tr>
+<tr>
+<td><a href="../mqtt/#binary-sensor-discovery">Home Assistant</a> binary sensor</td>
+<td><strong>Power Supply AC</strong>: <strong>On</strong> with AC mains, <strong>Off</strong> without</td>
+<td><strong>Power Supply Battery</strong>: <strong>Low</strong> or <strong>Normal</strong></td>
+</tr>
+<tr>
+<td><a href="../espnow/#emulator-wide-system">ESP-NOW</a>, <code>SYSTEM</code> frame</td>
+<td><code>POWERSUPPLY_AC_OK</code> (0x13): true with AC mains</td>
+<td><code>POWERSUPPLY_BAT_LOW</code> (0x14): true when the backup battery is low</td>
+</tr>
+</tbody>
+</table>
+<p>An input whose port is not configured is left out everywhere rather than given a default value, so Home Assistant gets no entity for it. The two binary sensors are diagnostic entities, so Home Assistant lists them under the device's Diagnostic section.</p>
 <h2 id="example-wiring-mean-well-drc-40a">Example wiring: Mean Well DRC-40A<a class="headerlink" href="#example-wiring-mean-well-drc-40a" title="Permanent link">~</a></h2>
 <p>The DRC-40A (<a href="https://www.meanwell.com/upload/pdf/DRC-40/DRC-40-SPEC.PDF">datasheet</a>) is a 40 W DIN rail supply with a 13.8 V output for 12 V systems, and charges a 12 V lead-acid backup battery that takes over the load when mains fails. Its alarm outputs are open collector transistors (a relay contact version is available as an option):</p>
 <table>
@@ -6184,15 +6184,15 @@
 <p>The datasheet suggests connecting TB2-6 and TB2-8 to the output -V, and applying an external voltage through a resistor to TB2-5 and TB2-7. On a Battery-Emulator board the GPIO input's own pull-up resistor to 3.3 V does that, so no external voltage source or resistor is needed:</p>
 <p><img alt="Wiring the Mean Well DRC-40A to a Battery-Emulator board" src="../../../images/power-supply-monitoring-01.svg" /></p>
 <ol>
-<li><strong>Mains</strong> to TB1-1 (L), TB1-2 (N) and TB1-3 (FG, protective earth).</li>
+<li><strong>Mains</strong> to TB1-1 (L), TB1-2 (N) and TB1-3 (⏚, protective earth).</li>
 <li><strong>Backup battery</strong> to TB2-3 (Bat.+) and TB2-4 (Bat.-), with a fuse close to the battery's positive terminal.</li>
 <li><strong>Loads</strong> on TB2-2 (+V) and TB2-1 (-V): the board's 12 V supply input, the BMS supply and the contactors. The DRC-40A's load output is rated 1.9 A, so add up what they draw; for more, see the <a href="#other-compatible-power-supplies">larger supplies</a> below.</li>
-<li><strong>AC OK</strong>: TB2-5 to the GPIO of the <code>powersupply_ac_ok</code> port, TB2-6 to GND.</li>
-<li><strong>Bat. Low</strong>: TB2-7 to the GPIO of the <code>powersupply_bat_low</code> port, TB2-8 to GND.</li>
+<li><strong>AC OK</strong>: TB2-5 (-) to the GPIO of the <code>powersupply_ac_ok</code> port, TB2-6 (+) to GND.</li>
+<li><strong>Bat. Low</strong>: TB2-7 (-) to the GPIO of the <code>powersupply_bat_low</code> port, TB2-8 (+) to GND.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">3.3 V inputs</p>
-<p>The GPIO inputs take 3.3 V at most. Never pull the alarm outputs up to the 13.8 V output, or to any other voltage source of the datasheet's suggested connection: the internal pull-up is all they need.</p>
+<p>The GPIO inputs take 3.3 V at most. Never pull the alarm outputs up to the 13.8 V output!</p>
 </div>
 <p>The board's GND and the supply's -V are the same once the board runs from the supply, which is what lets TB2-6 and TB2-8 go to either.</p>
 <h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">~</a></h3>
