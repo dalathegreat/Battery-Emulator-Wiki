@@ -100,7 +100,7 @@ For this battery type, use the option named **Nissan LEAF battery** under the **
 ![image](../images/nissan-leaf-e-nv200-09.png)
 
 - keep the **Automatic current offset correction** enabled, which will calibrate current measurement skew during open contactors (more info below).
-- On a ZE0 (2011-2012 24kWh) battery, you can enable **Interlock required** for extra safety. The system checks that the original high voltage connectors and SDS are properly seated in before you can start.
+- On a ZE0 (2011-2012 24kWh) battery, you can enable **Interlock required** for extra safety. The system checks that the original high voltage connectors and SDS are properly seated in before you can start, and raises [HVIL_FAILURE](../setup/software/events.md#hvil_failure) if they are not.
        - If you enable this setting on an AZE0 or ZE1 (2013-2023) battery, both HV plugs need to be seated (80kW motor and 6kW heater). Thus, for these, it is recommended to **not** use **Interlock required** due to the inconvenience of having to source both HV connectors (and manually insulate one of them). Instead, just block off the unused HV port with a 3D-printed [cover](../setup/hardware/list_of_3d_printable_parts.md#heater-port-cover).
 - the **Balancing strategy** setting is **Aggressive** by default. Start with this value if this pack is newly deployed, or experiences high cell voltage deltas (> 150mV). You can start experimenting with the **Conservative** when you have gained some experience on how balancing and degradation perform over time (using some monitoring solution over [MQTT](../setup/software/mqtt.md), like for example [Home Assistant](../setup/software/home_assistant.md), to observe behavior is strongly recommended). Changing this setting requires a BMS reset.
 
@@ -146,7 +146,7 @@ A BMS reset discards the progress and restarts the whole process, waiting includ
 
 The **More Battery Info** button at the bottom of the main page opens a window with additional information about the pack. A few notes about the most important ones:
 
-- **+12V BAT level**: the voltage level of the 12V source that you use to power up the pack (at **BAT** and **IGN** inputs). Should not go below 11 V!
+- **+12V BAT level**: the voltage level of the 12V source that you use to power up the pack (at **BAT** and **IGN** inputs). Should not go below 11 V, where [12V_LOW](../setup/software/events.md#12v_low) is raised!
 - **Insulation**: [insulation resistance](../setup/hardware/insulation_monitoring.md) measured by the BMS. When contactors are closed, this value averages around 100kΩ (may depend on the inverter). When contactors are open, this shows much higher values. Both are normal like this. This value should not be considered; it's the inverter that determines whether there's an insulation problem.
 - **Capacity as new**: is the estimated capacity in kWh when the pack was new out of the factory.
 - **Actual capacity**: is the degraded capacity in Ah (and multiplied by the pack's nominal voltage in kWh) corresponding to the BMS's health knowledge about the cells.
@@ -171,6 +171,22 @@ When the BMS limits the pack's output power, the [log](../setup/software/webserv
 
 !!! tip "TIP"
     The LEAF battery is fully charged at 92-96% SOC. Use the [Rescale SOC](../setup/software/webserver_guide.md#rescale-soc) function to get a nicer-looking 100% curve! However, Nissan specifically advises against habitually charging to 100%, which adds wear; thus, for a longer lifetime, you should set **SOC max percentage** to **80** long term (during the summer, when the pack would charge to 100% quickly and then stay full almost all day).
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md), for each pack separately in [double](../setup/software/battery_2x.md) or [triple](../setup/software/battery_3x.md) battery setups:
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the **+12V BAT level** drops below 11.0 V, cleared above 11.2 V. A pack that reports no level raises it when the BMS returns unreadable cell voltages.
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) with **Interlock required** enabled, when an HV connector or the service disconnect is open.
+- [BATTERY_CAUTION](../setup/software/events.md#battery_caution), [BATTERY_CHG_STOP_REQ](../setup/software/events.md#battery_chg_stop_req), [BATTERY_DISCHG_STOP_REQ](../setup/software/events.md#battery_dischg_stop_req) and [BATTERY_CHG_DISCHG_STOP_REQ](../setup/software/events.md#battery_chg_dischg_stop_req) from the failsafe status of the BMS. The stop requests stop the system until the BMS reports normal operation again.
+- [BATTERY_VALUE_UNAVAILABLE](../setup/software/events.md#battery_value_unavailable) while the BMS reports the pack voltage as unavailable.
+- [SOC_PLAUSIBILITY_ERROR](../setup/software/events.md#soc_plausibility_error) when the pack voltage is near its maximum, while the SOC is below 65%.
+- [BATTERY_COLD](../setup/software/events.md#battery_cold), [BATTERY_REQUESTS_HEAT](../setup/software/events.md#battery_requests_heat) and [BATTERY_TOO_LOW_TO_HEAT](../setup/software/events.md#battery_too_low_to_heat) from the heater requests of AZE0 (2013-2017) packs.
+- [BALANCING_START](../setup/software/events.md#balancing_start) and [BALANCING_END](../setup/software/events.md#balancing_end) when the [balancing status](../setup/software/webserver_guide.md#balancing-status) turns active, and back.
+- [BATTERY_FULL](../setup/software/events.md#battery_full) and [BATTERY_EMPTY](../setup/software/events.md#battery_empty) also when the BMS reports the pack full or empty, whatever the SOC reads.
+- [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
+
+While a [periodic BMS reset](#periodic-restart-of-bms) has the BMS powered off, the [CAN errors](../setup/software/events.md#can_buffer_full) of its interface are not reported, as nothing acknowledges the messages then.
 
 ## Part numbers for Nissan LEAF batteries
 
@@ -314,7 +330,7 @@ For example:
 ![image](../images/nissan-leaf-e-nv200-25.png){ width="2200" height="1000" }
 
 !!! tip "TIP"
-    The BMS will prevent damage to the cells during discharge to empty and charge to full. Battery Emulator will show these events as `Battery is completely discharged` and `Battery is fully charged`. You'll likely see `Large cell voltage deviation! Check balancing of cells` too. The goal is to find the thresholds you can manually set between which the battery can operate without regularly encountering these.
+    The BMS will prevent damage to the cells during discharge to empty and charge to full. Battery Emulator will show these events as [`Battery is completely discharged`](../setup/software/events.md#battery_empty) and [`Battery is fully charged`](../setup/software/events.md#battery_full). You'll likely see [`Large cell voltage deviation! Check balancing of cells`](../setup/software/events.md#cell_deviation_high) too. The goal is to find the thresholds you can manually set between which the battery can operate without regularly encountering these.
 
 Try to find the widest time window of **Cell Voltage Delta** where the value changes the least — that's the most comfortable and safest "zone" for the cells to operate. Look at the **SOH** graph over the same time period — that should give you the minimum and maximum percentage of SOC rescaling you can set in Battery Emulator to prevent the battery from entering the high cell voltage delta zone. Take into account the absolute minimum SOC value your inverter is willing to go until (eg. Fronius allows discharging to 5% only, doesn't go below), you can reduce min SOC rescale about by that amount. 
 

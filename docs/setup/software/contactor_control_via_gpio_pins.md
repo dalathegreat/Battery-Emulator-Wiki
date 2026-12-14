@@ -10,7 +10,7 @@ Start by familiarizing yourself with how contactor and precharge circuits work. 
 ## Automatic control 🤖
 The Battery-Emulator simulates an most of an entire car to get EV batteries to turn themselves on. Some batteries have CAN controlled contactors (e.g. Tesla, Kia, Hyundai) but some require hardwired signals (e.g. LEAF, Zoe) to turn on contactors and the precharge sequence. Battery Emulator can perform this with its feature called **Contactor control via GPIO**. This will automatically handle precharge, contactor closing, and optional economization. 
 
-It will also automatically open contactors when a critical FAULT event is encountered, if the FAULT event sticks for longer than 10 seconds contactors are opened. To recover from a latched fault, rebooting the emulator is required. You can then check which event led to the unrecoverable contactor opening via the [Webserver events](webserver_guide.md#events) view. This improves safety for batteries that require manual control over the contactors, compared to manual on/off switches that will stay in their set state when a critical FAULT occurs. So to summarize, if you have a battery that needs hardwired signals for contactors, this feature is highly recommended!
+It will also automatically open contactors when a critical FAULT event is encountered, if the FAULT event sticks for longer than 10 seconds contactors are opened. To recover from a latched fault, rebooting the emulator is required. You can then check which event led to the unrecoverable contactor opening via the [Webserver events](events.md) view, where [ERROR_OPEN_CONTACTOR](events.md#error_open_contactor) marks the opening. This improves safety for batteries that require manual control over the contactors, compared to manual on/off switches that will stay in their set state when a critical FAULT occurs. So to summarize, if you have a battery that needs hardwired signals for contactors, this feature is highly recommended!
 
 ### Hardware requirements
 
@@ -90,7 +90,7 @@ In a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, their con
 !!! warning "WARNING"
     In case the whole Emulator goes into Fault state, the contactors will open, and latch. To get them to close again, you need to restart the entire Battery-Emulator (after having analysed the fault)
 
-You can check the Event view in the webserver, to see if any critical Error has been encountered.
+You can check the [Event view](events.md) in the webserver, to see if any critical Error has been encountered.
 
 !!! tip "TIP"
     If you observe *after a longer time* that the contactors open by themselves, increase the **PWM Hold** value relatively to **PWM Frequency Hz**, to ensure that they remain held steadily.

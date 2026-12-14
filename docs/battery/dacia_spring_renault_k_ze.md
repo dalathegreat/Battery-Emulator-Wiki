@@ -175,6 +175,13 @@ A telltale sign is that some values become corrupted and the charge current drop
 
 ![image](../images/dacia-spring-renault-k-ze-17.png)
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V.
+- [BATTERY_FUSE](../setup/software/events.md#battery_fuse) when a cell voltage reads 0 mV, see [Note on missing cell voltages](#note-on-missing-cell-voltages). The cell monitor shows such a cell at 10 mV.
+
 ## Inside the battery:
 
 1. One 225A main DC fuse

@@ -142,6 +142,8 @@ It can be configured to either:
 
 This will make Battery Emulator ignore requests from the inverter to open contactors, and always report to the inverter that the contactors are closed (regardless of their actual state), preventing the inverter from waiting for the contactors to open.
 
+Each request of the inverter to open the contactors that Battery Emulator obeys raises the [INVERTER_OPEN_CONTACTOR](../setup/software/events.md#inverter_open_contactor) info event.
+
 ### Dual-battery inverters
 
 Some Solax inverters support two independent batteries. These only work reliably with batteries that are happy to open and reclose contactors, due to the special closing sequence that Solax use on these inverters. To make sure that the user has connected the CAN inputs the right way round, the battery will demand that both batteries open contactors, and wait for the voltage on both inputs to drop. It will then command the contactors to be closed one at a time, checking that the right bus is energized each time.

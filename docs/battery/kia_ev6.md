@@ -5,7 +5,7 @@ title: "Kia EV6"
 !!! info "IMPORTANT"
     The EGMP battery platform cannot communicate over CAN. It is only compatible with CAN FD!
 
-Similar to [E-GMP platform](hyundai_e_gmp_platform_58_2_77_4_kwh.md).
+Similar to [E-GMP platform](hyundai_e_gmp_platform_58_2_77_4_kwh.md), see there also for the [events](hyundai_e_gmp_platform_58_2_77_4_kwh.md#events) it raises.
     
 ## Pinout on battery
 

@@ -6,7 +6,7 @@ title: "BYD Vehicle Batteries"
 
 The code is compatible with a variety of BYD vehicle batteries. Check the product code sticker, and verify that the battery has already been tested with the Battery-Emulator, indicated by the ✅-mark that contactor closing works and the pack has been confirmed working.
 
-Make sure no FAULT events are active when trying to start, this will prevent contactor operation.
+Make sure no FAULT [events](../setup/software/events.md#severities) are active when trying to start, this will prevent contactor operation.
 
 |  Product Type |  Byd Model  | Energy | Capacity | Nominal voltage | Approx. weight | Status |
 | :-----------: | :---------: | :----: | :------: | :-------------: | :------------: | :----: |
@@ -211,6 +211,10 @@ Final insulation layer applied:
 It is recommended to check your handiwork, by performing an insulation test on the cable after completing the work.
 
 ![image](../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-21.png)
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [events](../setup/software/events.md#byd-atto-3-contactors-and-soc-calibration) of its own, about the [contactor control](#contactor-control-over-can-software-no-teardown) and the [SOC calibration](#charging-and-soc-calibration). It also raises [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
 
 ## Reading fault codes (DTCs)
 

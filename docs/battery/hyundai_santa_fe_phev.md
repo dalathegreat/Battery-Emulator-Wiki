@@ -29,6 +29,10 @@ For this battery type, use the option called "Santa Fe PHEV" under the "Battery 
 
 ![image](../images/hyundai-santa-fe-phev-04.png){ width="603" height="74" }
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V.
+
 # Credits
 Credits go to maciek16c for the CAN findings!
 Massive thanks to GoSmart on the Discord for testing this!

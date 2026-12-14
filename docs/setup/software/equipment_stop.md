@@ -15,6 +15,8 @@ The **Equipment Stop** feature was developed to enhance the overall safety and c
 
 This feature is essential for maintaining operational integrity, as it opens the battery contactors controlled by the emulator, interrupting high-voltage connections and mitigating potential hazards. Additionally, it signals a pause in power usage by setting both the maximum and minimum charge values to zero, thereby preventing any unintended operation of the equipment.
 
+While the stop is active, the [EQUIPMENT_STOP](events.md#equipment_stop) error event is raised, which keeps the system in FAULT. With [contactor control via GPIO](contactor_control_via_gpio_pins.md), a stop lasting more than 10 seconds therefore keeps the contactors open until the next reboot, even once the stop is released. The stop can also be activated with the **Open Contactors** button on the [main page](webserver_guide.md#buttons), or through [MQTT](mqtt.md#opening-and-closing-contactors-stop-and-pause-vs-resume).
+
 Overall, the development of the **Equipment Stop** functionality reflects our commitment to providing users with a comprehensive safety mechanism that promotes responsible equipment management and ensures the reliability of the system.
 
 ## Hardware setup

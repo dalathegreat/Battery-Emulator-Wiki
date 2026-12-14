@@ -102,3 +102,7 @@ There is also an option to request the DTC errors and clear the error codes, thi
 
 ![image](../images/mg5-marvel-r-11.png){ width="1362" height="1528" }
 
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), the legacy **MG 5 battery** integration raises [BATTERY_ISOLATION](../setup/software/events.md#battery_isolation) when the BMS reports an isolation fault.
