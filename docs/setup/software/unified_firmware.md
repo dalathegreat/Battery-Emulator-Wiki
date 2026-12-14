@@ -379,12 +379,12 @@ MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
 
 ### `mcp2518fd`
 
-MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 1 and 2.
+MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to four, as interface 1 to 4.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `interface` | 1, 2 | 1 | Which of the firmware's two CAN FD interfaces it is. See the note below. |
-| `bus` | bus id | required | The `spi` port it sits on, which both interfaces and an MCP2515 may share. |
+| `interface` | 1-4 | 1 | Which of the firmware's four CAN FD interfaces it is. See the note below. |
+| `bus` | bus id | required | The `spi` port it sits on, which the other interfaces and an MCP2515 may share. |
 | `gpio.cs` | IO | required | Chip select. |
 | `gpio.int` | IO | the bus's `int` | Interrupt. Required unless the [`spi`](#spi) port gives an `int` its MCP2518FDs share, and left out when it does. |
 | `freq_hz` | 4000000, 20000000, 40000000 | detected | The controller's crystal or oscillator frequency, in Hz. |
@@ -409,7 +409,7 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 
 !!! note "The interface key"
 
-    The firmware has two CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. `interface` says which of the two a controller is: which SPI lines a chip is wired to, and both controllers may sit on one bus - the BECom's do, told apart by their chip selects. A board with a single controller can leave it out, as interface 1. The MCP2515 has a single driver, and so a single interface, which is why `mcp2515` has no such key.
+    The firmware has four CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. `interface` says which of the four a controller is: which SPI lines a chip is wired to, and several controllers may sit on one bus - the BECom's two do, told apart by their chip selects. A board with a single controller can leave it out, as interface 1. The MCP2515 has a single driver, and so a single interface, which is why `mcp2515` has no such key.
 
 ### `rs485`
 
@@ -743,8 +743,8 @@ SPI and I2C devices sit on a **bus port**. An [`spi`](#spi) port gives a bus its
 - Enable a bus port together with the devices on it.
 - The ESP32-S3 has two SPI and two I2C controllers, so at most two enabled `spi` ports and two enabled `i2c` ports.
 - The firmware claims a bus's pins once for all the devices on it, and sets every SPI chip select high at boot, so no device takes another one's traffic for its own.
-- **What may share an SPI bus** depends on the drivers. The CAN controllers' driver takes its bus over completely, so a bus with an `mcp2515` or `mcp2518fd` on it carries CAN controllers only: up to four, the most their driver serves - the firmware has one MCP2515 and two MCP2518FD interfaces. The SD card needs a bus without CAN controllers.
-- **A shared interrupt line** saves pins: an `spi` port may give an `int`, which the MCP2518FDs on the bus share, each driving it open-drain. An `mcp2518fd` there leaves its own `int` out; one that gives its own is rejected, and so is one that gives none on a bus without an `int`. An `mcp2515` always gives its own `int`. An MCP2518FD on the line that nothing uses is reset at boot and set to open-drain too, so it does not hold the line against the one in use - which takes its port: keep the port of every MCP2518FD wired to the line enabled, used or not.
+- **What may share an SPI bus** depends on the drivers. The CAN controllers' driver takes its bus over completely, so a bus with an `mcp2515` or `mcp2518fd` on it carries CAN controllers only: up to four, the most their driver serves - the firmware has one MCP2515 and four MCP2518FD interfaces. The SD card needs a bus without CAN controllers.
+- **A shared interrupt line** saves pins: an `spi` port may give an `int`, which the MCP2518FDs on the bus share, each driving it open-drain. An `mcp2518fd` there leaves its own `int` out; one that gives its own is rejected, and so is one that gives none on a bus without an `int`. An `mcp2515` always gives its own `int`. An MCP2518FD on the line that nothing uses is reset at boot and set to open-drain too, so it does not hold the line against the ones in use - which takes its port: keep the port of every MCP2518FD wired to the line enabled, used or not.
 - Devices can only share a bus they are wired to: a chip with its own clock and data traces, like the T-2CAN's onboard CAN controller next to its add-on header, needs a bus port of its own.
 
 Two MCP2518FDs sharing IO10 as their interrupt line:
