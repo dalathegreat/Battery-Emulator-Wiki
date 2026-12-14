@@ -9592,7 +9592,7 @@
 </blockquote>
 <p>The board has lost the connection to the <a href="../mqtt/">MQTT</a> broker. Cleared when it is connected again.</p>
 <h3 id="not-raised-by-the-current-firmware">Not raised by the current firmware<a class="headerlink" href="#not-raised-by-the-current-firmware" title="Permanent link">~</a></h3>
-<p>These events still exist in the firmware, but nothing raises them in normal operation:</p>
+<p>These events exist in the firmware, but nothing raises them in normal operation:</p>
 <table>
 <thead>
 <tr>
@@ -9603,36 +9603,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>PRECHARGE_FAILURE</code></td>
-<td>🟩 Info</td>
-<td>Battery failed to precharge. Check that capacitor is seated on high voltage output.</td>
-<td>Unused, see <a href="#automatic_precharge_failure">AUTOMATIC_PRECHARGE_FAILURE</a></td>
-</tr>
-<tr>
-<td><code>INTERFACE_MISSING</code></td>
-<td>🟩 Info</td>
-<td>Configuration trying to use CAN interface not baked into the software. Recompile software!</td>
-<td>Unused</td>
-</tr>
-<tr>
-<td><code>PID_FAILED</code>, <code>PID_FAILED_BAT2</code>, <code>PID_FAILED_BAT3</code></td>
-<td>🟩 Info</td>
-<td>Failed to write PID request to battery</td>
-<td>Unused</td>
-</tr>
-<tr>
-<td><code>SERIAL_RX_WARNING</code></td>
-<td>🟨 Warning</td>
-<td>Error in serial function: No data received for some time, see data for minutes</td>
-<td>Unused</td>
-</tr>
-<tr>
-<td><code>SERIAL_RX_FAILURE</code>, <code>SERIAL_TX_FAILURE</code>, <code>SERIAL_TRANSMITTER_FAILURE</code></td>
-<td>🟥 Error</td>
-<td>Error in serial function: ...</td>
-<td>Unused</td>
-</tr>
 <tr>
 <td><code>UNKNOWN_EVENT_SET</code></td>
 <td>🟥 Error</td>
