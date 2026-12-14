@@ -25,7 +25,7 @@ title: "VW/Audi/Škoda/Cupra MEB"
 | 93MI / 93S4 (KBA 16271R / 16269R, March 2026) | ID.3, ID.4, ID.5, ID. Buzz and Cupra Born built 7 Feb 2022 to 23 Aug 2024, about 94,000 cars | Modules may be out of specification. Dealers inspect them, replace any that fail, and update the software. |
 
 !!! note "NOTE"
-    This list may be incomplete or out of date, and other brands on the platform (Audi, Škoda, Ford) may have their own campaigns. Always check the current recall status for the specific VIN.
+    This list may be incomplete or out of date, and other brands on the platform (Audi, Škoda, Ford) may have their own campaigns. Always check the current recall status for the specific VIN. [When you have the VIN, use this site to check the active campaigns](https://www.volkswagen.co.uk/en/owners-and-services/my-car/battery-recall-campaign.html)
 
 ---
 
