@@ -330,6 +330,7 @@ An SPI bus, shared by the [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) and [
 | `gpio.sck` | IO | required | Clock. |
 | `gpio.mosi` | IO | required | Data from the ESP32-S3 to the devices (SDI on the MCP2518FD). |
 | `gpio.miso` | IO | required | Data from the devices to the ESP32-S3 (SDO on the MCP2518FD). |
+| `gpio.int` | IO | optional | Interrupt line shared by the [`mcp2518fd`](#mcp2518fd) ports on the bus, which then leave out their own. See [Buses](#buses). |
 | `spi_bus` | `fspi`, `hspi` | whichever is free | Which of the two SPI controllers runs the bus. |
 
 ```json
@@ -385,7 +386,7 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 | `interface` | 1, 2 | 1 | Which of the firmware's two CAN FD interfaces it is. See the note below. |
 | `bus` | bus id | required | The `spi` port it sits on, which both interfaces and an MCP2515 may share. |
 | `gpio.cs` | IO | required | Chip select. |
-| `gpio.int` | IO | required | Interrupt. |
+| `gpio.int` | IO | the bus's `int` | Interrupt. Required unless the [`spi`](#spi) port gives an `int` its MCP2518FDs share, and left out when it does. |
 | `freq_hz` | 4000000, 20000000, 40000000 | detected | The controller's crystal or oscillator frequency, in Hz. |
 | `clkodiv` | 0-3 | 3 | Divider of the controller's clock output pin: 0 = 1, 1 = 2, 2 = 4, 3 = 10. |
 
@@ -742,8 +743,46 @@ SPI and I2C devices sit on a **bus port**. An [`spi`](#spi) port gives a bus its
 - Enable a bus port together with the devices on it.
 - The ESP32-S3 has two SPI and two I2C controllers, so at most two enabled `spi` ports and two enabled `i2c` ports.
 - The firmware claims a bus's pins once for all the devices on it, and sets every SPI chip select high at boot, so no device takes another one's traffic for its own.
-- **What may share an SPI bus** depends on the drivers. The CAN controllers' driver takes its bus over completely, so a bus with an `mcp2515` or `mcp2518fd` on it carries CAN controllers only: one MCP2515 and both MCP2518FD interfaces at most. The SD card needs a bus without CAN controllers.
+- **What may share an SPI bus** depends on the drivers. The CAN controllers' driver takes its bus over completely, so a bus with an `mcp2515` or `mcp2518fd` on it carries CAN controllers only: up to four, the most their driver serves - the firmware has one MCP2515 and two MCP2518FD interfaces. The SD card needs a bus without CAN controllers.
+- **A shared interrupt line** saves pins: an `spi` port may give an `int`, which the MCP2518FDs on the bus share, each driving it open-drain. An `mcp2518fd` there leaves its own `int` out; one that gives its own is rejected, and so is one that gives none on a bus without an `int`. An `mcp2515` always gives its own `int`. An MCP2518FD on the line that nothing uses is reset at boot and set to open-drain too, so it does not hold the line against the one in use - which takes its port: keep the port of every MCP2518FD wired to the line enabled, used or not.
 - Devices can only share a bus they are wired to: a chip with its own clock and data traces, like the T-2CAN's onboard CAN controller next to its add-on header, needs a bus port of its own.
+
+Two MCP2518FDs sharing IO10 as their interrupt line:
+
+```json
+{
+  "type": "spi",
+  "id": "spi_can",
+  "name": "SPI (CAN FD)",
+  "enabled": true,
+  "gpio": {
+    "sck": 12,
+    "mosi": 11,
+    "miso": 13,
+    "int": 10
+  }
+},
+{
+  "type": "mcp2518fd",
+  "name": "CAN FD Battery 1",
+  "enabled": true,
+  "interface": 1,
+  "bus": "spi_can",
+  "gpio": {
+    "cs": 14
+  }
+},
+{
+  "type": "mcp2518fd",
+  "name": "CAN FD Battery 2",
+  "enabled": true,
+  "interface": 2,
+  "bus": "spi_can",
+  "gpio": {
+    "cs": 21
+  }
+}
+```
 
 ## Validation
 
@@ -752,7 +791,7 @@ The firmware checks the file when it is uploaded and at every boot. Its findings
 - an **error** rejects that port: it reads as invalid and nothing of it is applied. The rest of the file still loads, so one wrong port does not put the board into minimal mode;
 - a **warning** is shown, and the port is used anyway. `"strict": true` turns warnings into errors.
 
-A port that leaves out a pin its type requires - one marked required in the [port reference](#port-reference) - is rejected with an error such as `wup1 is required`.
+A port that leaves out a pin its type requires - one marked required in the [port reference](#port-reference) - is rejected with an error such as `wup1 is required`. Once every port is read, the `spi` ports are settled first, then the devices on them: an `mcp2518fd` on a bus with an `int` must leave its own out, one on a bus without needs its own, a bus takes four CAN controllers at most, and an `int` that no `mcp2518fd` takes gets a warning.
 
 Problems with the file as a whole - broken JSON, a wrong `config_version` or `mcu` - make an upload fail and leave the active file in place.
 
