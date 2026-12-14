@@ -153,7 +153,7 @@ If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows it
 - **Events**: opens the [Events](events.md) page.
 - **Reboot Emulator**: restarts Battery Emulator, after a confirmation. See [Reboot](#reboot).
 - **Logout**: only shown when [password protection](#web-server-authentication) is enabled. Afterwards, cancel the browser's login prompt to finish logging out.
-- **Open Contactors** (red): after a confirmation, activates an [equipment stop](equipment_stop.md#what-is-equipment-stop), exactly as a physical equipment stop button would. It is stored, so it stays active after a reboot. While it is active the button changes to **Close Contactors** (green), which releases the stop and enables power transfer again. With [contactor control via GPIO](contactor_control_via_gpio_pins.md), a stop lasting more than 10 seconds also needs a reboot before the contactors close again, see [EQUIPMENT_STOP](events.md#equipment_stop).
+- **Open Contactors** (red): after a confirmation, activates an [equipment stop](equipment_stop.md#what-is-equipment-stop), exactly as a physical equipment stop button would. It is stored, so it stays active after a reboot. While it is active the button changes to **Close Contactors** (green), which releases the stop and enables power transfer again.
 
 ### Reboot
 

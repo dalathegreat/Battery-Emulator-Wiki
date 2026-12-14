@@ -41,14 +41,14 @@ While an error event is active, the system status is **FAULT**:
 
 - The maximum charge and discharge power sent to the inverter drop to 0 W.
 - **Emulator allows contactor closing** turns ✗. Battery integrations that control the contactors over CAN open them, and a [2ⁿᵈ or 3ʳᵈ battery](battery_2x.md) is not allowed to join the DC link.
-- With [contactor control via GPIO](contactor_control_via_gpio_pins.md), the contactors are opened once the FAULT has lasted 10 seconds, and they stay open until the next reboot (see [ERROR_OPEN_CONTACTOR](#error_open_contactor)).
+- With [contactor control via GPIO](contactor_control_via_gpio_pins.md), the contactors are opened once the FAULT has lasted 10 seconds, and they stay open until the next reboot (see [ERROR_OPEN_CONTACTOR](#error_open_contactor)). An [equipment stop](#equipment_stop) keeps them open only while it lasts.
 - Inverter protocols that can tell the inverter about a battery fault do so, for example [Fronius](../../inverter/fronius.md#faults-in-the-inverter-event-log).
 
 The only exception is the [undercharged emergency recovery mode](../hardware/recovering_undercharged_battery.md), which keeps the system running despite error events for as long as it lasts.
 
 ### How events come and go
 
-An event is **raised** when its condition occurs. Most conditions are checked once per second, and as long as one persists, the event is raised again at every check: **Count** goes up by one every second, and **Last Event** keeps showing the current time. Once the condition passes, the event is **cleared**: it stays in the list, but it no longer counts for the colour of the main page and of the LED. **Count** is a single byte, so after 255 it starts over from 0.
+An event is **raised** when its condition occurs. Most conditions are checked once per second, and as long as one persists, the event is raised again at every check: **Count** goes up by one every second, and **Last Event** keeps showing the current time. Once the condition passes, the event is **cleared**: it stays in the list, but it no longer counts for the colour of the main page and of the LED. **Count** stops at 255.
 
 Some events are never cleared by the firmware. These stay active until the next reboot, or until you press **Clear all events**:
 
@@ -72,7 +72,7 @@ The events that describe the whole installation, such as [BATTERY_FULL](#battery
 
 ### Offgrid installations
 
-With **Inverter run entirely offgrid** enabled in the [Inverter config](webserver_guide.md#inverter-config), [CAN_INVERTER_MISSING](#can_inverter_missing) and [MODBUS_INVERTER_MISSING](#modbus_inverter_missing) are raised as warnings instead of errors, so a missing inverter does not stop the battery. The Events page, MQTT and syslog show the warning level then.
+With **Inverter run entirely offgrid** enabled in the [Inverter config](webserver_guide.md#inverter-config), [CAN_INVERTER_MISSING](#can_inverter_missing) and [MODBUS_INVERTER_MISSING](#modbus_inverter_missing) are raised as warnings instead of errors, so a missing inverter does not stop the battery. The Events page, MQTT, ESPNow and syslog show the warning level then.
 
 ## Where else events show up
 
@@ -102,9 +102,9 @@ Raised once per boot, when the battery has sent its first message the battery in
 
 🟥 **Error**, 🟨 **Warning** for the 2ⁿᵈ and 3ʳᵈ battery · per battery: `CAN_BATTERY2_MISSING`, `CAN_BATTERY3_MISSING`
 
-> Battery not sending messages via CAN for the last 60 seconds. Check wiring!
+> Battery not sending messages for the last 60 seconds. Check wiring!
 
-The battery has sent no message the battery integration understands for 60 seconds, counted from boot, so this also comes up when the battery never answered. Losing the 1ˢᵗ battery stops the system, losing the 2ⁿᵈ or 3ʳᵈ is a warning. Cleared as soon as messages arrive again. A [BMS power reset](../hardware/periodic_bms_reset.md) does not raise it, even with an OFF time longer than a minute. The DALY RS485 integration raises it as well, although that BMS is on RS485. **Data**: the CAN interface the battery is configured on: 0 CAN (native), 1 CAN-FD native, 2 MCP2515 add-on, 3 MCP2518 CAN-FD add-on, 4 second MCP2518 CAN-FD add-on.
+The battery has sent no message the battery integration understands for 60 seconds, counted from boot, so this also comes up when the battery never answered. Losing the 1ˢᵗ battery stops the system, losing the 2ⁿᵈ or 3ʳᵈ is a warning. Cleared as soon as messages arrive again. A [BMS power reset](../hardware/periodic_bms_reset.md) does not raise it, even with an OFF time longer than a minute. The DALY RS485 integration raises it as well, for its RS485 link. **Data**: the CAN interface the battery is configured on: 0 CAN (native), 1 CAN-FD native, 2 MCP2515 add-on, 3 MCP2518 CAN-FD add-on, 4 second MCP2518 CAN-FD add-on.
 
 See [CAN wiring practices and troubleshooting](../can_related/can_wiring_practices_and_troubleshooting.md#can-troubleshooting).
 
@@ -114,7 +114,7 @@ See [CAN wiring practices and troubleshooting](../can_related/can_wiring_practic
 
 > High amount of corrupted CAN messages detected. Check CAN wire shielding!
 
-Some battery integrations check the checksum or the rolling counter of the messages they receive, and count those that fail. This warning is raised once more than 50 corrupted messages have been counted on any battery since boot. The count never decreases, so the warning stays until the next reboot, even if the bus has been clean since. **Data**: the CAN interface of the first battery over the limit, numbered as for [CAN_BATTERY_MISSING](#can_battery_missing).
+Some battery integrations check the checksum or the rolling counter of the messages they receive, and count those that fail. This warning is raised when more than 50 corrupted messages arrive from any battery within a minute, and cleared after a minute with no more than that. **Data**: the CAN interface of the first battery over the limit, numbered as for [CAN_BATTERY_MISSING](#can_battery_missing).
 
 Integrations counting corrupted messages: [BMW i3](../../battery/bmw_i3.md), [BYD Atto 3](../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more.md), [Fisker Ocean](../../battery/fisker_ocean.md), [Geely Geometry C](../../battery/geely_geometry_c.md), [Kia 64kWh FD](../../battery/kia_niro_hyundai_kona.md#special-notes-on-37501-ao050-battery), [Nissan LEAF](../../battery/nissan_leaf_e_nv200.md), [Renault Zoe Gen1](../../battery/renault_zoe_gen1.md), [Renault Zoe Gen2](../../battery/renault_zoe_gen2.md), [Rivian R1T](../../battery/rivian_r1t.md), [Stellantis CMP Smart Car](../../battery/stellantis_cmp_smart_car_platform.md), [Stellantis Pro One](../../battery/stellantis_pro_one.md), [VW MEB](../../battery/vw_meb.md) and [MQB Evo](../../battery/vw_mqb.md).
 
@@ -134,11 +134,11 @@ The [Sofar](../../inverter/sofar.md) protocol (**Sofar BMS (extended) via CAN**)
 
 🟥 **Error**, 🟨 **Warning** with [Inverter run entirely offgrid](#offgrid-installations)
 
-> Inverter not sending messages via CAN for the last 60 seconds. Check wiring!
+> Inverter not sending messages via CAN. Check wiring!
 
 The inverter has sent no message the inverter protocol understands for a while, counted from boot. Cleared as soon as messages arrive again. **Data**: the CAN interface the inverter is configured on, numbered as for [CAN_BATTERY_MISSING](#can_battery_missing).
 
-Despite the message, the time allowed depends on the protocol:
+The time allowed depends on the protocol:
 
 | Inverter protocol | Raised after | With **Allow longer CAN timeout** |
 |---|---|---|
@@ -161,7 +161,7 @@ Raised once per boot, at the first request of an inverter on RS485: **BYD HVS/HV
 
 🟥 **Error**, 🟨 **Warning** with [Inverter run entirely offgrid](#offgrid-installations)
 
-> Modbus inverter has not sent any data. Inspect communication wiring!
+> Inverter not communicating over Modbus/RS485. Inspect communication wiring!
 
 An inverter on RS485 stopped talking:
 
@@ -319,7 +319,7 @@ The difference between the highest and the lowest cell voltage is larger than wh
 
 > Battery exceeding maximum design voltage. Discharge battery to prevent damage!
 
-The pack voltage is above the maximum design voltage of the battery. Charging stops while it lasts, and the event is cleared when the voltage is back within the limit. **Data**: the pack voltage in 0.1 V, 4052 means 405.2 V. The [RJXZS BMS](#rjxzs_log) raises it from its protection log as well.
+The pack voltage is above the maximum design voltage of the battery. Charging stops while it lasts, and the event is cleared when the voltage is back within the limit. **Data**: the pack voltage in 0.1 V, 4052 means 405.2 V.
 
 #### BATTERY_UNDERVOLTAGE
 
@@ -327,7 +327,7 @@ The pack voltage is above the maximum design voltage of the battery. Charging st
 
 > Battery under minimum design voltage. Charge battery to prevent damage!
 
-The pack voltage is below the minimum design voltage of the battery. Discharging stops while it lasts, and the event is cleared when the voltage is back within the limit. **Data**: the pack voltage in 0.1 V. The [RJXZS BMS](#rjxzs_log) raises it from its protection log as well.
+The pack voltage is below the minimum design voltage of the battery. Discharging stops while it lasts, and the event is cleared when the voltage is back within the limit. **Data**: the pack voltage in 0.1 V.
 
 #### BATTERY_OVERHEAT
 
@@ -335,7 +335,7 @@ The pack voltage is below the minimum design voltage of the battery. Discharging
 
 > Battery overheated. Shutting down to prevent thermal runaway!
 
-The highest temperature of the battery is above 50.0 °C. Cleared when it is back at 50.0 °C or below. **Data**: the highest temperature in 0.1 °C, 512 means 51.2 °C. The [RJXZS BMS](#rjxzs_log) raises it from its protection log as well. See the [installation guidelines](../installation_guidelines.md) for keeping the battery cool.
+The highest temperature of the battery is above 50.0 °C. Cleared when it is back at 50.0 °C or below. **Data**: the highest temperature in 0.1 °C, 512 means 51.2 °C. See the [installation guidelines](../installation_guidelines.md) for keeping the battery cool.
 
 #### BATTERY_FROZEN
 
@@ -343,7 +343,7 @@ The highest temperature of the battery is above 50.0 °C. Cleared when it is bac
 
 > Battery is too cold to operate optimally. Consider warming it up!
 
-The lowest temperature of the battery is below -25.0 °C. The power limits stay with the battery's own BMS. Cleared when the temperature is back at -25.0 °C or above. **Data**: the lowest temperature in 0.1 °C, -262 means -26.2 °C. The [RJXZS BMS](#rjxzs_log) raises it from its protection log as well.
+The lowest temperature of the battery is below -25.0 °C. The power limits stay with the battery's own BMS. Cleared when the temperature is back at -25.0 °C or above. **Data**: the lowest temperature in 0.1 °C, -262 means -26.2 °C.
 
 #### BATTERY_TEMP_DEVIATION_HIGH
 
@@ -367,7 +367,7 @@ The charge power of the pack has been more than 2 kW above its maximum charge po
 
 > Inverter is discharging faster than battery is allowing.
 
-As [CHARGE_LIMIT_EXCEEDED](#charge_limit_exceeded), for discharging. The [RJXZS BMS](#rjxzs_log) raises it as well, for an overcurrent it logged in either direction.
+As [CHARGE_LIMIT_EXCEEDED](#charge_limit_exceeded), for discharging.
 
 #### SOC_PLAUSIBILITY_ERROR
 
@@ -409,7 +409,7 @@ The state of health sent to the inverter is below 25.00%. With several packs, th
 
 > Large deviation in State of health between packs. Inspect battery.
 
-Double or triple battery: the state of health of two packs differs by more than 25.00 percentage points. A pack reading exactly 99.00% is left out, as that is the value integrations keep when the battery reports no state of health. Cleared when every pair is within the limit. **Data**: always 25, the limit, not the measured difference.
+Double or triple battery: the state of health of two packs differs by more than 25.00 percentage points. A pack reading exactly 99.00% is left out, as that is the value integrations keep when the battery reports no state of health. Cleared when every pair is within the limit. **Data**: the largest difference between two packs, in percentage points.
 
 #### VOLTAGE_DIFFERENCE_BAT2
 
@@ -418,8 +418,6 @@ Double or triple battery: the state of health of two packs differs by more than 
 > Too large voltage diff between battery packs. Battery 2 join to DC bus deferred.
 
 The 2ⁿᵈ battery's voltage differs by more than 1.5 V from the 1ˢᵗ battery's for over 3 seconds. After 10 seconds the pack is held out of the DC link: its contactor is not allowed to close, and opens if it was closed, see [How the packs become one virtual battery](battery_2x.md#how-the-packs-become-one-virtual-battery). Cleared when the difference is back within 1.5 V, and the pack may join again. **Data**: the difference in V.
-
-The [RJXZS BMS](#rjxzs_log) raises it too, for the voltage difference protection it logged, with a different meaning.
 
 #### VOLTAGE_DIFFERENCE_BAT3
 
@@ -450,7 +448,7 @@ The 12 V supply of the battery, as measured by its BMS, is too low. A weak 12 V 
 | [Nissan LEAF](../../battery/nissan_leaf_e_nv200.md) | below 11.0 V | voltage in mV | above 11.2 V |
 | [Nissan LEAF](../../battery/nissan_leaf_e_nv200.md), packs reporting no 12 V level | the BMS returns unreadable cell voltages, the typical sign of a sagging 12 V supply | 0 | when readable again |
 | [Renault Zoe Gen2](../../battery/renault_zoe_gen2.md) | below 11.0 V | voltage in mV | never |
-| [RJXZS BMS](../../battery/bms/rjxzs_bms.md) | the BMS logged a low voltage power outage | 0 | never |
+| [RJXZS BMS](../../battery/bms/rjxzs_bms.md) | the BMS holds a low voltage power outage record | 0 | with the record, see [RJXZS_LOG](#rjxzs_log) |
 | [Stellantis e-CMP, ECMPv2 / STLA](../../battery/stellantis_ecmp_citroen_ds_opel_peugeot.md) | below 11.0 V | 11 | above 11.0 V |
 | [Tesla Model 3/Y](../../battery/tesla_model_3_y.md), [Model S/X 2021+](../../battery/tesla_model_s_x_2021.md) | below 11.7 V, measured while the contactors are open | 0 | above 11.7 V, or when the contactors close |
 | [Volvo/Zeekr/Geely SEA](../../battery/volvo_sea_ex30.md) | below 11.8 V | voltage in 0.01 V | above 11.8 V |
@@ -474,7 +472,7 @@ The high voltage interlock loop (HVIL) is open: this low current loop runs throu
 | [Renault Zoe Gen2](../../battery/renault_zoe_gen2.md#high-voltage-interlock-hvil) | the BMS does not report the interlock as closed | 0 |
 | [Stellantis e-CMP](../../battery/stellantis_ecmp_citroen_ds_opel_peugeot.md) | the BMS reports the interlock open | 0 |
 | [Stellantis ECMPv2 / STLA](../../battery/stellantis_ecmp_citroen_ds_opel_peugeot.md) | the BMS gives 5 (interlock line open) or 6 (e-Service plug disconnected) as the contactor opening reason | the reason, 5 or 6 |
-| [VW MEB](../../battery/vw_meb.md#important-information), [MQB Evo](../../battery/vw_mqb.md) | 1: the service disconnect (KL30C) input is missing; 2: the pilot line or the HVIL is open | 1 or 2 |
+| [VW MEB](../../battery/vw_meb.md#important-information), [MQB Evo](../../battery/vw_mqb.md) | 1: the service disconnect (KL30C) input is missing; 2: the pilot line or the HVIL is open, whether the service disconnect is missing or not | 1 or 2 |
 
 #### BATTERY_ISOLATION
 
@@ -486,7 +484,7 @@ The insulation between the high voltage and the chassis is too low, see [Insulat
 
 - [Jaguar I-PACE](../../battery/jaguar_i_pace.md): the BMS reports an isolation error.
 - [MG 5](../../battery/mg5_marvel_r.md), with the legacy **MG 5 battery** integration: the BMS status reports an isolation fault. **Data**: a raw status byte of the BMS.
-- [Tesla Model S/X 2012-2020](../../battery/tesla_model_s_x_2012_2020.md#notes-on-insulation): the isolation resistance the BMS measures is below 100 kΩ. In a double or triple setup, it is always reported for the 1ˢᵗ battery. **Data**: the isolation resistance in kΩ.
+- [Tesla Model S/X 2012-2020](../../battery/tesla_model_s_x_2012_2020.md#notes-on-insulation): the isolation resistance the BMS measures is below 100 kΩ. **Data**: the isolation resistance in kΩ.
 
 #### CONTACTOR_OPEN
 
@@ -497,7 +495,6 @@ The insulation between the high voltage and the chassis is too low, see [Insulat
 - [Kia/Hyundai E-GMP](../../battery/hyundai_e_gmp_platform_58_2_77_4_kwh.md): the pack reports its contactors open, while Battery Emulator allows them closed. Cleared when they close, or when Battery Emulator asks them to open.
 - [Stellantis e-CMP](../../battery/stellantis_ecmp_citroen_ds_opel_peugeot.md): the BMS gives 7 (invalid status) as the contactor opening reason. Cleared when it does not.
 - [Tesla Model S/X 2012-2020](../../battery/tesla_model_s_x_2012_2020.md): the BMS is in its FAULT state. Cleared when it is back in STANDBY or DRIVE.
-- [Kia/Hyundai 64/40kWh](../../battery/kia_niro_hyundai_kona.md): despite the message, it is Battery Emulator that asks the pack to open its contactors, because the system is in FAULT. The other active error events tell why. Never cleared.
 
 #### CONTACTOR_WELDED
 
@@ -515,7 +512,7 @@ The insulation between the high voltage and the chassis is too low, see [Insulat
 
 > Contactor watchdog: battery did not report engaged in time, running a recovery pulse (wakeup low/high) to clear the precharge error latch. Data: recovery attempt number.
 
-Only [BMW i3](../../battery/bmw_i3.md): the contactors were commanded to close, but the battery did not report them engaged within 3 seconds. Battery Emulator then pulls the wake-up line low and commands the contactors open for 2 seconds, then wakes the battery and commands the close again, at most 3 times. Never cleared. **Data**: the number of earlier attempts, 0 at the first one.
+Only [BMW i3](../../battery/bmw_i3.md): the contactors were commanded to close, but the battery did not report them engaged within 3 seconds. Battery Emulator then pulls the wake-up line low and commands the contactors open for 2 seconds, then wakes the battery and commands the close again, at most 3 times. Never cleared. **Data**: the number of the attempt, 1 to 3.
 
 #### CONTACTOR_WATCHDOG_FAILED
 
@@ -565,11 +562,9 @@ The water sensor inside a [Kia/Hyundai 64/40kWh](../../battery/kia_niro_hyundai_
 
 > Battery has raised a general caution flag. Might want to inspect it closely.
 
-Never cleared.
-
-- [AKASOL](../../battery/akasol_battery.md): the BMS reports an error. Its BMS status shows FAULT then, and the power limits drop to 0 W.
-- [Nissan LEAF](../../battery/nissan_leaf_e_nv200.md): the BMS requests the caution lamp.
-- [RJXZS BMS](#rjxzs_log): the BMS logged a battery string error.
+- [AKASOL](../../battery/akasol_battery.md): the BMS reports an error. Its BMS status shows FAULT then, and the power limits drop to 0 W. Never cleared.
+- [Nissan LEAF](../../battery/nissan_leaf_e_nv200.md): the BMS requests the caution lamp. Cleared when the BMS reports normal operation again.
+- [RJXZS BMS](#rjxzs_log): the BMS holds a battery string error record. Cleared with the record.
 
 #### BATTERY_CHG_STOP_REQ
 
@@ -578,7 +573,7 @@ Never cleared.
 > Battery raised caution indicator AND requested charge stop. Inspect battery status!
 
 - [Nissan LEAF](../../battery/nissan_leaf_e_nv200.md): the BMS requests the caution lamp, and a stop of charging. Cleared when the BMS reports normal operation again.
-- [RJXZS BMS](#rjxzs_log): the BMS logged a damaged charging relay. Never cleared.
+- [RJXZS BMS](#rjxzs_log): the BMS holds a damaged charging relay record. Cleared with the record.
 
 #### BATTERY_DISCHG_STOP_REQ
 
@@ -587,7 +582,7 @@ Never cleared.
 > Battery raised caution indicator AND requested discharge stop. Inspect battery status!
 
 - [Nissan LEAF](../../battery/nissan_leaf_e_nv200.md): the BMS requests the caution lamp, and a normal stop. Cleared when the BMS reports normal operation again.
-- [RJXZS BMS](#rjxzs_log): the BMS logged a damaged discharge relay. Never cleared.
+- [RJXZS BMS](#rjxzs_log): the BMS holds a damaged discharge relay record. Cleared with the record.
 
 #### BATTERY_CHG_DISCHG_STOP_REQ
 
@@ -620,10 +615,10 @@ The lowest and the highest cell voltage have not changed for a long time, which 
 
 🟨 **Warning** · per battery: `SOC_UNAVAILABLE_BAT2`, `SOC_UNAVAILABLE_BAT3`
 
-> SOC not sent by BMS. Calibrate BMS via app.
+> SOC not sent by BMS. Check the BMS, some like RJXZS need the SOC calibrated via their app.
 
 - [RJXZS BMS](../../battery/bms/rjxzs_bms.md): the BMS has reported 0% SOC for 60 seconds, calibrate it in the RJXZS app. Cleared when it reports an SOC.
-- [Tesla Model 3/Y](../../battery/tesla_model_3_y.md), [Model S/X 2021+](../../battery/tesla_model_s_x_2021.md): the BMS has sent no valid SOC for 30 seconds. The last valid SOC is kept for 30 minutes, then 0% is sent, which stops discharging. There is no app to use here, despite the message. Cleared when a valid SOC arrives. **Data**: the seconds since the last valid SOC.
+- [Tesla Model 3/Y](../../battery/tesla_model_3_y.md), [Model S/X 2021+](../../battery/tesla_model_s_x_2021.md): the BMS has sent no valid SOC for 30 seconds. The last valid SOC is kept for 30 minutes, then 0% is sent, which stops discharging. Cleared when a valid SOC arrives. **Data**: the seconds since the last valid SOC.
 
 #### KWH_PLAUSIBILITY_ERROR
 
@@ -720,26 +715,26 @@ The battery stopped balancing its cells: the [Nissan LEAF](../../battery/nissan_
 
 #### RJXZS_LOG
 
-🟩 **Info** · per battery: `RJXZS_LOG_BAT2`, `RJXZS_LOG_BAT3`
+🟨 **Warning** · per battery: `RJXZS_LOG_BAT2`, `RJXZS_LOG_BAT3`
 
 > Error code active in RJXZS BMS. Clear via their smartphone app!
 
-The [RJXZS BMS](../../battery/bms/rjxzs_bms.md) has a protection record in its log. Cleared when the record is cleared in the RJXZS app. While the record is there, Battery Emulator also raises the event matching it:
+The [RJXZS BMS](../../battery/bms/rjxzs_bms.md) holds a protection record, which waits there until it is cleared in the RJXZS app. Cleared then. **Data**: the record, as the BMS reports it:
 
-| Protection logged | Event raised |
-|---|---|
-| 1, overcurrent | [DISCHARGE_LIMIT_EXCEEDED](#discharge_limit_exceeded) |
-| 2, over-discharge | [BATTERY_UNDERVOLTAGE](#battery_undervoltage) |
-| 3, overcharge | [BATTERY_OVERVOLTAGE](#battery_overvoltage) |
-| 4, over temperature | [BATTERY_OVERHEAT](#battery_overheat) |
-| 5, battery string error | [BATTERY_CAUTION](#battery_caution) |
-| 6, damaged charging relay | [BATTERY_CHG_STOP_REQ](#battery_chg_stop_req) |
-| 7, damaged discharge relay | [BATTERY_DISCHG_STOP_REQ](#battery_dischg_stop_req) |
-| 8, low voltage power outage | [12V_LOW](#12v_low) |
-| 9, voltage difference | [VOLTAGE_DIFFERENCE_BAT2](#voltage_difference_bat2), with the voltage difference setting of the BMS as **Data**, whichever battery it is |
-| 10, low temperature | [BATTERY_FROZEN](#battery_frozen), with the low temperature protection setting of the BMS as **Data** |
+| Data | Protection | Also raised while the record is held |
+|---|---|---|
+| 1 | overcurrent | |
+| 2 | over-discharge | |
+| 3 | overcharge | |
+| 4 | over temperature | |
+| 5 | battery string error | [BATTERY_CAUTION](#battery_caution) |
+| 6 | damaged charging relay | [BATTERY_CHG_STOP_REQ](#battery_chg_stop_req) |
+| 7 | damaged discharge relay | [BATTERY_DISCHG_STOP_REQ](#battery_dischg_stop_req) |
+| 8 | low voltage power outage | [12V_LOW](#12v_low) |
+| 9 | voltage difference | |
+| 10 | low temperature | |
 
-The checks that run on every battery every second clear the events they evaluate themselves when the measurements are fine, so overcurrent, over-discharge, overcharge, over temperature and low temperature show up only briefly, each time the BMS repeats the record. The others stay until the next reboot or **Clear all events**.
+The records of a measured limit raise no event of their own: the [checks done on every battery](#checks-on-every-battery) act on the voltages, the temperatures and the current the BMS reports.
 
 ### BYD Atto 3 contactors and SOC calibration
 
@@ -823,9 +818,9 @@ The pause has been lifted. Cleared right away, it is a record.
 
 🟥 **Error**
 
-> User requested stop, either via equipment stop circuit or webserver Open Contactor button
+> User requested stop, via equipment stop circuit, webserver Open Contactor button or MQTT
 
-An [equipment stop](equipment_stop.md) is active: the equipment stop button, **Open Contactors** on the main page, or the [MQTT](mqtt.md#opening-and-closing-contactors-stop-and-pause-vs-resume) `STOP` command, which is the **Open Contactors** button in Home Assistant. It is stored, so it is raised again at boot while the stop is active. Cleared when the stop is released: by the button, by **Close Contactors** on the main page, or by `RESUME`. With [contactor control via GPIO](contactor_control_via_gpio_pins.md), a stop lasting more than 10 seconds keeps the contactors open until the next reboot, even once it is released, as for any other error, see [ERROR_OPEN_CONTACTOR](#error_open_contactor). **Data**: 1.
+An [equipment stop](equipment_stop.md) is active: the equipment stop button, **Open Contactors** on the main page, or the [MQTT](mqtt.md#opening-and-closing-contactors-stop-and-pause-vs-resume) `STOP` command, which is the **Open Contactors** button in Home Assistant. It is stored, so it is raised again at boot while the stop is active. Cleared when the stop is released: by the button, by **Close Contactors** on the main page, or by `RESUME`. With [contactor control via GPIO](contactor_control_via_gpio_pins.md), the contactors close again once the stop is released, however long it lasted. Only another error still active at that moment keeps them open until the next reboot, see [ERROR_OPEN_CONTACTOR](#error_open_contactor). **Data**: 1.
 
 #### ERROR_OPEN_CONTACTOR
 
@@ -833,18 +828,22 @@ An [equipment stop](equipment_stop.md) is active: the equipment stop button, **O
 
 > Too much time spent in error state. Opening contactors, not safe to continue. Check other active ERROR code for reason. Reboot emulator after problem is solved!
 
+With **Data** 1:
+
+> Equipment stop: current did not stop within 7 seconds, contactors opened under load. Check that the inverter follows a pause!
+
 Only with [contactor control via GPIO](contactor_control_via_gpio_pins.md). **Data**:
 
-- 0: the system was in FAULT for 10 seconds, so the contactors were opened, and they stay open until the next reboot. The other active error events tell why, an [equipment stop](#equipment_stop) counts as well. The event is raised again continuously until the reboot.
+- 0: the system was in FAULT for 10 seconds, so the contactors were opened, and they stay open until the next reboot. The other active error events tell why. An [equipment stop](#equipment_stop) is not counted while it lasts, but an error still active when it is released opens the contactors at once. The event is raised again continuously until the reboot.
 - 1: an [equipment stop](#equipment_stop) waited 7 seconds for the current to stop, then opened the contactors under load.
 
 #### AUTOMATIC_PRECHARGE_FAILURE
 
 🟥 **Error**
 
-> Automatic precharge FAILURE. Failed to reach target voltage or BMS timeout. Reboot emulator to retry!
+> Automatic precharge FAILURE. Data: 0 = not completed in time, 1 = BMS reported a fault. Reboot emulator to retry!
 
-[External precharge via HIA4V1](../hardware/high_voltage_source.md#software-configuration): the target voltage was not reached within **Precharge, maximum ms before fault** (15 seconds by default), or the BMS of the battery reported a fault meanwhile. No further attempt is made until the next reboot. Never cleared. See also the [VW MEB](../../battery/vw_meb.md#automatic_precharge_failure) page.
+[External precharge via HIA4V1](../hardware/high_voltage_source.md#software-configuration): the target voltage was not reached within **Precharge, maximum ms before fault** (15 seconds by default), or the BMS of the battery reported a fault meanwhile. No further attempt is made until the next reboot. Never cleared. **Data**: 0 when the precharge did not complete in time, 1 when the BMS reported a fault. See also the [VW MEB](../../battery/vw_meb.md#automatic_precharge_failure) page.
 
 #### PERIODIC_BMS_RESET
 
@@ -860,7 +859,7 @@ A [BMS power reset](../hardware/periodic_bms_reset.md) has completed, whether st
 
 > BMS reset aborted - contactors were still under load.
 
-The [BMS power reset](../hardware/periodic_bms_reset.md#reset-sequence) was abandoned, because current was still flowing 10 seconds after the pause was requested, and cutting the power of a BMS that drives its contactors would open them under load. Without contactor control via GPIO only. The pause the reset requested is not lifted: resume charging and discharging with **Resume charge/discharge** on the main page. Cleared right away, it is a record.
+The [BMS power reset](../hardware/periodic_bms_reset.md#reset-sequence) was abandoned, because current was still flowing 10 seconds after the pause was requested, and cutting the power of a BMS that drives its contactors would open them under load. Without contactor control via GPIO only. The pause the reset requested is lifted, so charging and discharging go on as before. Cleared right away, it is a record.
 
 #### RECOVERY_START
 
@@ -876,7 +875,11 @@ The [undercharged emergency recovery mode](../hardware/recovering_undercharged_b
 
 > Emergency charge recovery max time reached. Reboot and inspect if battery is able to continue normally
 
-The [undercharged emergency recovery mode](../hardware/recovering_undercharged_battery.md) has ended. Stays until the next reboot or **Clear all events**. **Data**: 0 when its 30 minutes have passed, 255 when it was aborted because a cell of any battery was below 2.0 V, not mentioned in the message.
+With **Data** 255:
+
+> Emergency charge recovery aborted, a cell is too low to charge safely. Inspect battery!
+
+The [undercharged emergency recovery mode](../hardware/recovering_undercharged_battery.md) has ended. Stays until the next reboot or **Clear all events**. **Data**: 0 when its 30 minutes have passed, 255 when it was aborted because a cell of any battery was below 2.0 V.
 
 #### RESTARTING
 
@@ -959,7 +962,7 @@ Less than 62 kB of memory has been free for more than 5 seconds. Cleared when th
 
 🟩 **Info**
 
-> Failed to save user settings. Namespace full?
+> Failed to open the stored user settings. Settings may not be read or saved!
 
 The settings storage in flash could not be opened, either to save settings or to read them. Settings changed meanwhile may not be stored. Never cleared.
 
@@ -983,7 +986,7 @@ Two enabled functions need the same pin, so the one starting later is not starte
 
 🟥 **Error**
 
-> Missing GPIO Assignment: The component '*component*' requires a GPIO pin that isn't configured. Please define a valid pin number in your settings.
+> Missing GPIO Assignment: The component '*component*' requires a GPIO pin this board does not assign to it. Check the board's pin options in the settings, or its board configuration.
 
 An enabled function needs a pin that the board, or with the [unified firmware](unified_firmware.md) its board configuration, does not have. Most pins are fixed for each board, and only a few can be chosen among the [board specific pin options](webserver_guide.md#hardware-config), so the fix is usually disabling the function, or using a board that supports it. If several functions are concerned, the message names the last one. Never cleared. **Data**: -1.
 
@@ -1009,7 +1012,7 @@ The board has lost the connection to the home Wi-Fi network. Only raised once it
 
 🟩 **Info**
 
-> The AP will be disabled after 5 idle minutes. Change default password to keep AP constantly on!
+> The AP will be disabled 5 minutes after it started, once no device is connected to it. Change default password to keep AP constantly on!
 
 The [access point](webserver_guide.md#b-through-the-access-point) started with the factory default password. It is switched off 5 minutes after it started, as soon as no device is connected to it, see [WIFI_AP_PROVISION_TIMEOUT](#wifi_ap_provision_timeout). Cleared then.
 

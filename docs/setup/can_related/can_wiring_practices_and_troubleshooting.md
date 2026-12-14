@@ -28,7 +28,7 @@ Battery Emulator is sending a CAN message to the battery or inverter, but it is 
 The number of transmit or receive errors has crossed the warning threshold. This threshold is roughly 15 failed or corrupted transmits, or 96 corrupted receives (or a combination of both), with the error counters slowly decrementing after successful communications. This can indicate wiring quality issues. See [CAN_..._BUS_ERROR](../software/events.md#can_bus_error).
 
 ### CAN_CORRUPTED_WARNING
-More than 50 messages from the battery failed their checksum or counter check since boot, a sign of noise on the bus. See [CAN_CORRUPTED_WARNING](../software/events.md#can_corrupted_warning).
+More than 50 messages from the battery failed their checksum or counter check within a minute, a sign of noise on the bus. See [CAN_CORRUPTED_WARNING](../software/events.md#can_corrupted_warning).
 
 ## CAN troubleshooting
 

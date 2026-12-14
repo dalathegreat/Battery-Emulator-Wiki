@@ -337,9 +337,9 @@ Each `EVENT` frame carries one entry of the emulator's [event list](events.md).
 | --- | --- | --- | --- |
 | 0xA0 | `EVENT_ID` | UINT16 | `EVENTS_ENUM_TYPE` ordinal |
 | 0xA1 | `EVENT_NAME` | STR | symbolic name, as listed on the [Events](events.md#event-reference) page, e.g. `CAN_BATTERY_MISSING` |
-| 0xA2 | `EVENT_SEVERITY` | UINT8 | `EVENTS_LEVEL_TYPE` |
+| 0xA2 | `EVENT_SEVERITY` | UINT8 | `EVENTS_LEVEL_TYPE`, as the [offgrid option](events.md#offgrid-installations) leaves it |
 | 0xA3 | `EVENT_STATE` | UINT8 | `EVENTS_STATE_TYPE` |
-| 0xA4 | `EVENT_COUNT` | UINT8 | occurrences since boot |
+| 0xA4 | `EVENT_COUNT` | UINT8 | occurrences since boot, up to 255 |
 | 0xA6 | `EVENT_MILLIS` | UINT64 | `millis64()` at the last occurrence |
 | 0xA7 | `EVENT_MESSAGE` | STR | human readable description |
 | 0xA8 | `EVENT_INDEX` | UINT8 | position in the replay batch, 0 = most recent |
