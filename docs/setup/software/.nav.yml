@@ -1,7 +1,7 @@
 nav:
   - webserver_guide.md
-  - events.md
   - software_installation.md
   - unified_firmware.md
   - ota_update.md
+  - events.md
   - "*.md"
