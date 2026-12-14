@@ -1042,14 +1042,9 @@ The board has lost the connection to the [MQTT](mqtt.md) broker. Cleared when it
 
 ### Not raised by the current firmware
 
-These events still exist in the firmware, but nothing raises them in normal operation:
+These events exist in the firmware, but nothing raises them in normal operation:
 
 | Event | Severity | Message | Why it exists |
 |---|---|---|---|
-| `PRECHARGE_FAILURE` | 🟩 Info | Battery failed to precharge. Check that capacitor is seated on high voltage output. | Unused, see [AUTOMATIC_PRECHARGE_FAILURE](#automatic_precharge_failure) |
-| `INTERFACE_MISSING` | 🟩 Info | Configuration trying to use CAN interface not baked into the software. Recompile software! | Unused |
-| `PID_FAILED`, `PID_FAILED_BAT2`, `PID_FAILED_BAT3` | 🟩 Info | Failed to write PID request to battery | Unused |
-| `SERIAL_RX_WARNING` | 🟨 Warning | Error in serial function: No data received for some time, see data for minutes | Unused |
-| `SERIAL_RX_FAILURE`, `SERIAL_TX_FAILURE`, `SERIAL_TRANSMITTER_FAILURE` | 🟥 Error | Error in serial function: ... | Unused |
 | `UNKNOWN_EVENT_SET` | 🟥 Error | An unknown event was set! Review your code! | Raised only if the firmware tries to raise an event that does not exist |
 | `DUMMY_INFO`, `DUMMY_DEBUG`, `DUMMY_WARNING`, `DUMMY_ERROR` | one of each | The dummy ... event was set! | Used by the automated tests of the firmware |
