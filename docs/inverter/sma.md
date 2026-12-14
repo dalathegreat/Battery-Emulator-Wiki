@@ -215,6 +215,14 @@ Steps:
 14. Battery functional test: charge/discharge the battery using the buttons in the installation assistant.
 15. Proceed with the next pages of the installation assistant to finalize the SMA configuration process.
 
+## Events
+
+With the SMA protocols, Battery Emulator raises a few [events](../setup/software/events.md) of its own:
+
+- [SMA_PAIRING](../setup/software/events.md#sma_pairing) at every pairing request of the inverter. This is normal while the battery is set up in the installation assistant.
+- [NO_ENABLE_DETECTED](../setup/software/events.md#no_enable_detected) when the [enable line](#connecting-the-enable-pin-from-inverter-to-battery-emulator) has not allowed the contactors to close for 20 minutes.
+- [CAN_INVERTER_MISSING](../setup/software/events.md#can_inverter_missing) after 180 seconds without a CAN message from the inverter, 540 seconds with **Allow longer CAN timeout**. With the HVS and BYD H protocols, it is not raised in the first 5 minutes after power-on, while the inverter boots.
+
 ## Battery emulator software update
 
 Updating the battery emulator software requires (at least in 1 case) to disconnect the SMA CAN-bus to reboot.

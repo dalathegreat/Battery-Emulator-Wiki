@@ -212,6 +212,15 @@ For controlling the contactors, it is enough to take out 3 wires outside the bat
 
 Connect these three wires to the GPIO via relay/SSR.
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), these integrations raise these [events](../setup/software/events.md):
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V, with all three integrations: Kia/Hyundai 64/40kWh, Hyundai Ioniq 28kWh and Kia 64kWh FD.
+- [WATER_INGRESS](../setup/software/events.md#water_ingress) when the water sensor inside the pack reads a short, see [Notes on water damage](#notes-on-water-damage), with Kia/Hyundai 64/40kWh.
+- [CONTACTOR_OPEN](../setup/software/events.md#contactor_open) when Battery Emulator, being in FAULT, asks the pack to open its contactors, with Kia/Hyundai 64/40kWh.
+- [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks, with Kia 64kWh FD.
+
 ## Troubleshooting 
 
 If you see Battery Voltage being reported as 6553.5V, it means that the battery is having internal issues.

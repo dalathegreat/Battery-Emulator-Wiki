@@ -50,7 +50,7 @@ After opening the release you want to update to, at the bottom of the page selec
 
 An update has to prove itself before it is kept. The board keeps the previous firmware in the second flash slot, and the new firmware is confirmed only once it has been running for 42 seconds.
 
-* If the new firmware crashes, trips the watchdog, or the board loses power within those first 42 seconds, the bootloader brings back the previous firmware by itself. No USB cable and no erase are needed, your settings are kept, and the event log records which version failed.
+* If the new firmware crashes, trips the watchdog, or the board loses power within those first 42 seconds, the bootloader brings back the previous firmware by itself. No USB cable and no erase are needed, your settings are kept, and the [event log](events.md#ota_rollback) records which version failed.
 * If the new firmware runs for 42 seconds, it is confirmed and becomes permanent. Later reboots keep it.
 * Restarting the board yourself from the webserver within those 42 seconds does not undo the update. A deliberate restart confirms the firmware first.
 

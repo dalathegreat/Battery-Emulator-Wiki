@@ -143,7 +143,7 @@ For the 12 V supply a 30 W power supply has been found to work fine; the BMS dra
 
 - The battery control unit uses **CAN-FD** for its communication!
 - If CAN communication is lost, the contactors open immediately (nice safety feature).
-- The **pilot line** circuit must be closed; without this connection, the control unit will not allow the contactors to close. Pins **16** and **22** must therefore be connected. If the pilot line circuit is broken, the Battery-Emulator raises an event.
+- The **pilot line** circuit must be closed; without this connection, the control unit will not allow the contactors to close. Pins **16** and **22** must therefore be connected. If the pilot line circuit is broken, the Battery-Emulator raises an [HVIL_FAILURE](../setup/software/events.md#hvil_failure) event.
 - The `KL30C` message on the **More battery info** page shows the status of the ~~+12 VDC ignition~~ service-disconnect input (pin C5). This needs to be high (12 VDC) to allow the battery to operate.
 
 Another requirement from the BMS: it evaluates the presence of voltage on the external terminals of the battery before closing the contactors. Under normal circumstances in the car, the main inverter starts generating the actual voltage (depending on battery model and SOC, 300–450 V) from the 12 V battery. The battery controller detects this external voltage; if it is close enough (within a few volts) and everything else is OK, the battery is switched on. This is to prevent arcing of the contactors — an alternative to a precharge resistor.
@@ -184,7 +184,7 @@ An alternative is to remove 12 V from `T30C` (service disconnect), which directl
 
 #### `AUTOMATIC_PRECHARGE_FAILURE`
 
-At startup, the HV init process starts and the precharge relay is activated. In case precharge fails for some reason (e.g. a cabling issue), the pack can log `P0C7800`, and BE logs `AUTOMATIC_PRECHARGE_FAILURE`, which can be recovered as follows:
+At startup, the HV init process starts and the precharge relay is activated. In case precharge fails for some reason (e.g. a cabling issue), the pack can log `P0C7800`, and BE logs [`AUTOMATIC_PRECHARGE_FAILURE`](../setup/software/events.md#automatic_precharge_failure), which can be recovered as follows:
 
 1. Remove power from the full system (BE and battery 12 V).
 2. Open the precharging breaker, which disconnects the HIA4V1 from the battery.
@@ -207,6 +207,16 @@ BATTERY_TYPE 131
 ```
 
 ---
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the service disconnect input (KL30C) is missing (data 1), or when the pilot line or the HVIL is open (data 2).
+- [BALANCING_START](../setup/software/events.md#balancing_start) and [BALANCING_END](../setup/software/events.md#balancing_end) when the BMS starts and ends balancing.
+- [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
+
+For 2 seconds after boot and after a BMS reset, the [CAN errors](../setup/software/events.md#can_buffer_full) of its interface are not reported, as the waking BMS does not acknowledge the first messages.
+
 # Water coolant connection:
 
 The connection is indicated as a VDA c-lock connection size NW16.

@@ -58,13 +58,15 @@ Safety features implemented in (most) inverters are respected. Parameters sent b
 Examples of additional safety features implemented on Battery Emulator side:
 
 - If the code enters `FAULT` state, inverter gets notified, all charging/discharging stops, and contactors are opened ([when controlled directly via GPIO](setup/software/contactor_control_via_gpio_pins.md)).
-- If CAN communication is lost between emulator and battery for more than 60s, `FAULT` state is triggered.
-- Total pack voltage is sampled, if it goes too high or too low, it sets allowed charge/discharge power to 0. If it continues to rise `FAULT` state is triggered.
-- Maximum and minimum cell voltage is sampled, and if one cell goes too high or too low `FAULT` state is triggered.
-- State of health % is sampled, if it is below 25% the code stops and informs the user that it is time to recycle the battery.
-- BMS fault codes are sampled, if any serious code is set, the code enters `FAULT` state (For instance the factory `LB_Failsafe_Status` on [Nissan LEAF packs](battery/nissan_leaf_e_nv200.md)).
-- In case of a high voltage leak to battery casing ([Protective earth](setup/hardware/wiring_tips_hv.md#protective-earth)), the code enters FAULT state.
-- High voltage wiring is unhooked during operation. This will trigger interlock messages, and the code enters `FAULT` state.
+- If CAN communication is lost between emulator and battery for more than 60s, `FAULT` state is triggered ([CAN_BATTERY_MISSING](setup/software/events.md#can_battery_missing)).
+- Total pack voltage is sampled, if it goes too high or too low, it sets allowed charge/discharge power to 0 ([BATTERY_OVERVOLTAGE](setup/software/events.md#battery_overvoltage), [BATTERY_UNDERVOLTAGE](setup/software/events.md#battery_undervoltage)). If it continues to rise `FAULT` state is triggered.
+- Maximum and minimum cell voltage is sampled, and if one cell reaches its limit, charging or discharging stops. If it goes 100 mV further, `FAULT` state is triggered ([cell voltage events](setup/software/events.md#cell_over_voltage)).
+- State of health % is sampled, if it is below 25% the code stops and informs the user that it is time to recycle the battery ([SOH_LOW](setup/software/events.md#soh_low)).
+- BMS fault codes are sampled, if any serious code is set, the code enters `FAULT` state (For instance the factory `LB_Failsafe_Status` on [Nissan LEAF packs](battery/nissan_leaf_e_nv200.md), see [events reported by the battery](setup/software/events.md#reported-by-the-battery)).
+- In case the battery reports a high voltage leak to battery casing ([Protective earth](setup/hardware/wiring_tips_hv.md#protective-earth)), a warning is raised ([BATTERY_ISOLATION](setup/software/events.md#battery_isolation)).
+- High voltage wiring is unhooked during operation. This will trigger interlock messages, and the code enters `FAULT` state ([HVIL_FAILURE](setup/software/events.md#hvil_failure)).
+
+See [Events](setup/software/events.md) for every check and what it does.
 
 !!! info "IMPORTANT"
     All actual limits are battery/inverter specific. The amount of safeties will vary depending on your choice of battery.
