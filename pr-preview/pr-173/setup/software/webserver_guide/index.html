@@ -6877,7 +6877,7 @@
 <ul>
 <li><strong>(BMS)</strong>: the limit requested by the battery</li>
 <li><strong>(Manual)</strong>: the <a href="#battery-chargedischarge-limit">Max charge/discharge current</a> set on the Settings page, because it is lower than what the battery allows</li>
-<li><strong>(Remote)</strong>: a temporary limit set through <a href="../mqtt/#set_limits">MQTT SET_LIMITS</a></li>
+<li><strong>(Remote)</strong>: a temporary limit set through <a href="../mqtt/#set_limits">MQTT SET_LIMITS</a>. With the <a href="../unified_firmware/">Unified firmware</a>, a remote discharge limit is set aside while the inverter runs off grid, see <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</li>
 </ul>
 <p>While an <a href="../equipment_stop/">equipment stop</a> is active, the limits are shown in red.</p>
 <h4 id="limiting-factor-display">Limiting factor display<a class="headerlink" href="#limiting-factor-display" title="Permanent link">~</a></h4>
@@ -7170,7 +7170,7 @@
 <p>For certain battery integrations tapering is mandatory: the checkbox is shown ticked and greyed out, and the start SOC is limited to 50-85%.</p>
 </div>
 <p><strong>Allow longer CAN timeout</strong>: an inverter communicating over CAN is reported missing after 60 seconds without messages from it. This option triples the timeout to 180 seconds, for inverters that are slow to start up.</p>
-<p><strong>Inverter run entirely offgrid</strong>: when the inverter is missing, an error event is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid. With the <a href="../unified_firmware/">Unified firmware</a>, that event is also raised as a warning while the inverter reports running off grid with <strong>Skip reset when inverter goes off grid</strong> on, whether this option is ticked or not, see <a href="../inverter_offgrid/#skip-reset-when-inverter-goes-off-grid">Inverter off grid</a>.</p>
+<p><strong>Inverter run entirely offgrid</strong>: when the inverter is missing, an error event is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid. With the <a href="../unified_firmware/">Unified firmware</a>, that event is also raised as a warning while the inverter reports running off grid with <strong>Keep battery available when inverter goes off grid</strong> on, whether this option is ticked or not, see <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</p>
 <h3 id="optional-components-config">Optional components config<a class="headerlink" href="#optional-components-config" title="Permanent link">~</a></h3>
 <table>
 <thead>
@@ -7220,8 +7220,8 @@
 <td>See <a href="../../hardware/periodic_bms_reset/#timed-trigger">Periodic BMS Power reset</a></td>
 </tr>
 <tr>
-<td><strong>Skip reset when inverter goes off grid</strong></td>
-<td>While the inverter reports running off grid, skips the periodic and MQTT BMS resets, and raises a missing inverter as a warning instead of an error, as <a href="#inverter-config">Inverter run entirely offgrid</a> does. On by default. Only with the <a href="../unified_firmware/">Unified firmware</a>, and an <a href="../unified_firmware/#inverter_off_grid"><code>inverter_off_grid</code></a> port. See <a href="../inverter_offgrid/#skip-reset-when-inverter-goes-off-grid">Inverter off grid</a>.</td>
+<td><strong>Keep battery available when inverter goes off grid</strong></td>
+<td>While the inverter reports running off grid, holds back what would take the battery away from the house: the periodic and MQTT BMS resets, restarts asked for over MQTT or by the inverter, and the BYD Atto 3 balancing cycle. Sets an MQTT discharge limit aside, and raises a missing inverter as a warning instead of an error, as <a href="#inverter-config">Inverter run entirely offgrid</a> does. On by default. Only with the <a href="../unified_firmware/">Unified firmware</a>, and an <a href="../unified_firmware/#inverter_off_grid"><code>inverter_off_grid</code></a> port. See <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</td>
 </tr>
 <tr>
 <td><strong>External precharge via HIA4V1</strong> and its options</td>
