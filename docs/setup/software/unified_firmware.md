@@ -552,7 +552,7 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
 
 ### `inverter_off_grid`
 
-The off grid signal of an inverter with a full backup function, such as the 12 V the Fronius GEN24 puts on `IO 0` to lock out its grid contactors, through an optocoupler. Raises the `INVERTER_OFF_GRID` event, and lets **Skip reset when inverter goes off grid** on the Settings page skip the periodic and MQTT BMS resets while the inverter is off grid, and raise a missing inverter as a warning instead of an error. The setting is only shown with this port. See [Inverter off grid](inverter_offgrid.md).
+The off grid signal of an inverter with a full backup function, such as the 12 V the Fronius GEN24 puts on `IO 0` to lock out its grid contactors, through an optocoupler. Raises the `INVERTER_OFF_GRID` event, and lets **Keep battery available when inverter goes off grid** on the Settings page hold back what would take the battery away from the house while the inverter is off grid - BMS resets and restarts not started on the web page, the BYD Atto 3 balancing cycle, an MQTT discharge limit - and raise a missing inverter as a warning instead of an error. The setting is only shown with this port. See [Inverter off grid](inverter_offgrid.md).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -941,7 +941,7 @@ The Unified firmware works like the board-specific builds, with these difference
     | 3ʳᵈ battery contactor control via GPIO | [`contactor_third_battery`](#contactor_third_battery) |
     | PWM contactor control | One of the three contactor ports, with its setting on |
     | Periodic BMS Power reset, Allow remote BMS Power reset, and the BMS reset rows below the settings | [`bms_power`](#bms_power) |
-    | Skip reset when inverter goes off grid | [`inverter_off_grid`](#inverter_off_grid) |
+    | Keep battery available when inverter goes off grid | [`inverter_off_grid`](#inverter_off_grid) |
     | External precharge via HIA4V1 | [`precharge_control`](#precharge_control) |
     | Status LED pattern | [`statusled`](#statusled) |
     | General and CAN message logging to SD card | [`sdcard`](#sdcard) |
