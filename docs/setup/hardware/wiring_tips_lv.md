@@ -14,6 +14,8 @@ Data cable max lengths may be specified by inverter manufacturers in their insta
 The easiest choice is shielded CAT6 cabling used for Ethernet networks, where you only use one pair of the four. Other options include cables designed for Modbus, BACnet MS/TP, CANopen, or DMX512. Choose a good quality shielded twister pair model of at least 0.2 - 0.3mm² (22 - 24 AWG) cross section per wire. As usual, the longer, the tchicker.
 
 If you're into deciding where to place Battery Emulator, closer to the battery, or closer to the inverter, if there are no other influencing factors, place it closer to the battery. This advice is based on the thought that the CAN interface in the battery is originally designed to take part in a network of CAN devices within a car, at maximum distance of a few meters, whilst inverter data interfaces (be it CAN or Modbus) are rated to work on longer cable runs on purpose. Do that especially if you using an RS485/Modbus inverter - that protocol is especially optimal for long distances.
+
+### Grounding
     
 !!! danger "CAUTION"
     Grounding everything is especially important for certain inverters. If you fail to ground inverter or battery casing to a commoon protective earth potential (PE), a voltage difference between the two components may develop, which can fry the CAN communication chips on the Battery Emulator board. Always connect every component, and the communication shield wire to **the same** protective earth before turning the system on!
@@ -33,6 +35,14 @@ Here is the best way to ensure that there are no paths for spikes in CAN voltage
 
 !!! warning "CAUTION"
     Again: **Never** connect the shield drain wire on both sides, to avoid creating a ground loop. One side of the shield should be free floating, like shown in the above pictures.
+
+Some boards provide **multiple ground connections points, which are designed for different purposes**. In case of a LILYGO T-2CAN, this is how they are meant to be used. Other boards act similar:
+
+`DGND` (protection ground) — It's the return node for the protection parts on the `CANH`/`CANL` lines at the transceiver: TVS diode arrays, varistors, and small (~100 pF) filter caps. It ties to the board's main `GND` through a ~120 Ω resistor (RZ1/RZ2). That's a loose but real connection, not an isolated one. Its job is to give surges and noise spikes on the bus somewhere to go before they reach the transceiver. **You normally connect nothing external to it.**
+
+`SGND` (shield ground) — It's the terminal for the cable's shield (braid or drain wire). It connects to `DGND` only through a 1 nF / 2 kV capacitor (CY3/CY6) in parallel with a 1 MΩ resistor (RY1/RY2). The capacitor lets fast transients and RF noise on the shield bleed to the board. The 1 MΩ resistor lets static charge leak off slowly. Neither passes meaningful steady current. The result is that the shield is grounded for noise and ESD purposes, but there's no DC ground loop between the board and whatever is at the other end of the cable (a battery pack, chassis, or inverter).
+
+Landing a shield on `DGND` ties it almost directly to board ground. If the shield is also touching something else at the far end, you've built a ground loop. Switching noise from an inverter can then flow through the shield instead of being drained by it. So use the `SGND` for the shielding on the T-2CAN side only and let the other side float.
 
 ## Control signal (12V)
 
