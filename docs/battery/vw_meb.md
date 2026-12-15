@@ -4,6 +4,31 @@ title: "VW/Audi/Škoda/Cupra MEB"
 
 # Volkswagen MEB battery platform
 
+!!! danger "WARNING: Check for recalls before you buy"
+    Some MEB batteries come from vehicles that are under an **active safety recall** for cell or module defects. Cells or modules that are out of specification can **overheat and catch fire**, and the risk is highest when the battery is charged above 80 %.
+
+    In the car, VW limits charging to 80 % until the recall software fix is installed. **This limit does not apply when you run the battery standalone**, so a battery from a recalled vehicle carries a greater risk of fire when you operate it, especially when fully charged.
+
+    Before buying a battery:
+
+    - Get the **VIN** of the donor car and check it against the campaigns below with the manufacturer or an official recall lookup.
+    - Ask whether the recall work (inspection, module replacement, software update) has actually been done on that car.
+    - If the donor car is affected and the recall was not completed, treat the battery as higher risk. Either avoid it, or limit charging to 80 % or less, keep it away from anything flammable, and use fire detection and protection around the installation.
+
+### Known MEB battery recalls
+
+| Campaign | Vehicles and build window | Cause and remedy |
+|----------|---------------------------|------------------|
+| 93MF | ID.3, ID.4, ID.7, ID. Buzz built 13 Jul 2022 to 6 Jun 2025, about 62,900 cars | Supplier cells out of specification, with an overheating and fire risk above 80 % charge. For now VW caps charging at 80 % until a software fix, which VW Denmark expects in Q1 2027. |
+| 93MV | The same models built 18 Sep 2023 to 27 Jun 2025, about 5,050 cars | Same cause and 80 % cap, plus a battery inspection at the dealer. |
+| 93W4 | Cupra Born, Sep 2022 to May 2024 | Cupra's version of the same 80 % campaign. |
+| 93MI / 93S4 (KBA 16271R / 16269R, March 2026) | ID.3, ID.4, ID.5, ID. Buzz and Cupra Born built 7 Feb 2022 to 23 Aug 2024, about 94,000 cars | Modules may be out of specification. Dealers inspect them, replace any that fail, and update the software. |
+
+!!! note "NOTE"
+    This list may be incomplete or out of date, and other brands on the platform (Audi, Škoda, Ford) may have their own campaigns. Always check the current recall status for the specific VIN. [When you have the VIN, use this site to check the active campaigns](https://www.volkswagen.co.uk/en/owners-and-services/my-car/battery-recall-campaign.html)
+
+---
+
 !!! info "IMPORTANT"
     The MEB batteries do **not** have any precharge resistors built in. They need to see actual battery voltage on the high voltage terminals before the battery can turn on the contactors. Due to this requirement the MEB batteries are harder to re-use compared to most EV battery packs. To achieve this, a standalone lab PSU or high voltage isolated boost converter can be used to generate the high voltage needed to start the battery.
 
