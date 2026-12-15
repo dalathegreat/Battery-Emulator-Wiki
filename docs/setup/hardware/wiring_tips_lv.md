@@ -42,7 +42,7 @@ Some boards provide **multiple ground connections points, which are designed for
 
 `SGND` (shield ground) — It's the terminal for the cable's shield (braid or drain wire). It connects to `DGND` only through a 1 nF / 2 kV capacitor (CY3/CY6) in parallel with a 1 MΩ resistor (RY1/RY2). The capacitor lets fast transients and RF noise on the shield bleed to the board. The 1 MΩ resistor lets static charge leak off slowly. Neither passes meaningful steady current. The result is that the shield is grounded for noise and ESD purposes, but there's no DC ground loop between the board and whatever is at the other end of the cable (a battery pack, chassis, or inverter).
 
-Landing a shield on `DGND` ties it almost directly to board ground. If the shield is also touching something else at the far end, you've built a ground loop. Switching noise from an inverter can then flow through the shield instead of being drained by it. So use the `SGND` for the shielding on the T-2CAN side only and let the other side float.
+Landing a shield on `DGND` ties it almost directly to board ground. If the shield is also touching something else at the far end, you've built a ground loop. Switching noise from an inverter can then flow through the shield instead of being drained by it. So use the `SGND` for the shielding on the T-2CAN side only and let the other side float, or leave `SGND` floating and connect the other end.
 
 ## Control signal (12V)
 
