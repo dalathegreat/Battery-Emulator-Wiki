@@ -6350,13 +6350,13 @@
 </ol>
 <p>Once synchronized, they will communicate reliably.</p>
 <h3 id="battery-emulators-clock">Battery Emulator's clock<a class="headerlink" href="#battery-emulators-clock" title="Permanent link">~</a></h3>
-<p>Battery Emulator has no network time, so it sets its clock from the time the Sungrow sends to the battery:</p>
+<p>The Sungrow sends its time to the battery, and Battery Emulator sets its <a href="../../setup/software/webserver_guide/#clock">clock</a> from it unless NTP keeps the clock:</p>
 <ul>
 <li>Over <strong>BYD HVS/HVM over CAN</strong> the inverter sends its time every 10 seconds.</li>
 <li>Over <strong>Sungrow SBRXXX over CAN</strong> it sends its time while it starts talking to the battery.</li>
 </ul>
-<p>Battery Emulator takes the first time it receives, and after that at most one an hour, even though the inverter sends it more often. Once synced, the time (UTC) is shown at the bottom of the main page's <a href="../../setup/software/webserver_guide/#system-status">status card</a>.</p>
-<p>The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle, or a restart more than 2 hours after the clock was last set, the time is lost until the inverter sends it again. The main page shows no time until then.</p>
+<p>Battery Emulator takes the first time it receives, and after that at most one an hour, even though the inverter sends it more often. NTP wins: the inverter's time is only taken when NTP has not set the clock for 2 hours, such as without Internet access or without an NTP server. Once set, the time (UTC) is shown at the bottom of the main page's <a href="../../setup/software/webserver_guide/#system-status">status card</a>.</p>
+<p>The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle, or a restart more than 2 hours after the clock was last set, the time is lost: NTP sets it again a few seconds after the board joins Wi-Fi, and without NTP the clock waits for the inverter's next time. The main page shows no time until the clock is set.</p>
 <h3 id="example-battery-procedure-with-nissan-leaf">Example Battery Procedure with Nissan Leaf<a class="headerlink" href="#example-battery-procedure-with-nissan-leaf" title="Permanent link">~</a></h3>
 <h4 id="startup">Startup<a class="headerlink" href="#startup" title="Permanent link">~</a></h4>
 <ol>
