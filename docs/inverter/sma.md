@@ -36,6 +36,10 @@ title: "SMA"
 * Sunny Tripower Smart Energy 8.0 (STP8.0-3SE-40) ✅
 * Sunny Tripower Smart Energy 10.0 (STP10.0-3SE-40) ✅
 
+### Sunny Tripower Hybrid X 
+
+* Sunny Tripower Hybrid X 12 (STPH12-60) ✅
+
 ### Sunny Island
 
 * Sunny Island 4.4M (SI4.4M-13) ❓
