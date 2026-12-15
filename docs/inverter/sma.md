@@ -163,9 +163,9 @@ Choose the appropriate option as **Inverter Protocol** setting:
 
 ## Battery Emulator's clock {#battery-emulators-clock}
 
-Battery Emulator has no network time, so it sets its clock from the time the SMA sends to the battery over **BYD HVS over SMA CAN**, **BYD HVS over SMA-SBS CAN** and **BYD H over SMA CAN** (not over **SMA LV (48V) via CAN**). The inverter sends its time several times a second. Battery Emulator takes the first time it receives, and after that at most one an hour. Once synced, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status).
+Over **BYD HVS over SMA CAN**, **BYD HVS over SMA-SBS CAN** and **BYD H over SMA CAN** (not over **SMA LV (48V) via CAN**) the inverter sends its time several times a second, and Battery Emulator sets its [clock](../setup/software/webserver_guide.md#clock) from it unless NTP keeps the clock: it takes the first time it receives, and after that at most one an hour. NTP wins: the inverter's time is only taken when NTP has not set the clock for 2 hours, such as without Internet access or without an NTP server. Once set, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status).
 
-The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle the time is lost until the inverter sends it again, which it does as soon as it talks to Battery Emulator.
+The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle the time is lost: NTP sets it again a few seconds after the board joins Wi-Fi, and without NTP the inverter's time sets it as soon as the inverter talks to Battery Emulator.
 
 ## Inverter setup
 
