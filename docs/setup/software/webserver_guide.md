@@ -210,7 +210,7 @@ The texts are fetched from GitHub by the browser and cached for an hour, so they
 | **Password** | The password of your home Wi-Fi network, 8-63 characters. The stored password is never shown, leave the field blank to keep it. |
 | **Hostname** | Letters, numbers, `_` and `-`. Leave it blank to use the default `battery-emulator-a1b2`. It is also the SSID of the access point, the mDNS name and the [MQTT](mqtt.md) topic name. As it is used as the SSID, keep it within 32 characters. |
 | **Use static IP address** | Use fixed addresses instead of the ones given by your router's DHCP server. Ticking it while the board is connected fills in the addresses currently in use, and the **NTP server** handed out by DHCP if there is one, so making the current address permanent is just a matter of saving. Fill in **Local IP**, **Gateway** and **Subnet mask**; leave **DNS server** blank to use the gateway, which is correct on most home networks. If the addresses are invalid, the board falls back to DHCP. |
-| **NTP server** | The time server Battery Emulator's clock is synced from, as a hostname or an IP address. See [Clock](#clock) for where it comes from by default, and which one to choose. Not available on the [small flash boards](../../hardware/index.md#small-flash-boards). |
+| **NTP server** | The time server Battery Emulator's clock is synced from, as a hostname or an IP address. See [Clock](#clock) for where it comes from by default, and which one to choose. |
 | **Broadcast Wi-Fi Access Point** | Enabled by default. See [B: Through the access point](#b-through-the-access-point). |
 | **Access Point password** | 8-63 characters, leave it blank to keep the current one. Change it from the default `123456789`! |
 | **Wifi channel 0-14** | Force a specific Wi-Fi channel, 0 (default) finds it automatically |
@@ -230,8 +230,6 @@ The clock keeps running through a restart of Battery Emulator, such as a reboot 
 
 !!! note "Always UTC"
     Battery Emulator's time is always UTC: it has no time zone or daylight saving time setting, and the web interface shows UTC too. Converting to local time is left to the user interface: a potential new web interface, part of the plans for future development, may support it.
-
-The [small flash boards](../../hardware/index.md#small-flash-boards) have no NTP, so only the inverter can set their clock. Once it has, their log lines and syslog carry the UTC time too.
 
 ### Web interface access { #web-server-authentication }
 
