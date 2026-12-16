@@ -62,7 +62,7 @@ Interlocks required on the following HV connectors circled in red
 | Parameter | Value |
 |----------|-------|
 | Interlock Required | Yes |
-| Number of Interlocks | 3x HV, Xx LV|
+| Number of Interlocks | 3x HV, 1x LV|
 
 ## Troubleshooting tips
 
