@@ -221,7 +221,7 @@ Codes that come up often:
 | Code | Meaning |
 | :--- | :--- |
 | P1A0000 | Serious electric leakage (insulation) fault. See [Insulation monitor and native charging](#insulation-monitor-and-native-charging). |
-| P1A3400 | Pre-charge failure. |
+| P1A3400 | Pre-charge failure. Too large capacitance, or HV shorted to ground. Check cable |
 | P1AC000 | Collision alarm from the airbag ECU: the pack is crash-locked. See [How do I unlock a crashed battery?](#how-do-i-unlock-a-crashed-battery) |
 | P1A5100 | Collision signal fault. Seen on DM packs with the collision input left floating; it does not stop the contactors closing. |
 | P1AC400 | Serious cell imbalance. |
