@@ -4,7 +4,7 @@ title: "SSD1306 Display"
 
 ## Hardwired screen
 
-Battery Emulator supports a 128x64 SSD1306/SSD1309-compatible I2C OLED display attached to the [compatible boards](../../../hardware/), that will display battery status, events and WiFi info:
+Battery Emulator supports a 128x64 SSD1306/SSD1309-compatible I2C OLED display attached to the [compatible boards](../../../hardware/), that will display battery status, [events](events.md) and WiFi info:
 
 ![Status](../../images/i2c-display-01.png)
 

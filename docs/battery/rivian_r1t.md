@@ -56,3 +56,7 @@ Another alternative for **high power connections**: This connector plugs into th
 
 ## High Voltage Interlock (HVIL)
 The battery pack has a few HVIL loops that need to be seated. You can add jumpers on the connectors you are not using, so for instance if you use the DCFC HV connector, attach jumpers on all unused HV ports. Be careful also to isolate the connectors, so nobody accidentally touches them when the pack is in operation.
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [THERMAL_RUNAWAY](../setup/software/events.md#thermal_runaway) when the BMS reports thermal runaway, and [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.

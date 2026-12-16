@@ -76,7 +76,7 @@ On the Waveshare and the T-2CAN, a pigtail with a 4-pin JST SH (1.0 mm pitch) pl
 * Waveshare: GPIO1 is also the I2C display's SDA pin, so the two cannot be used together: keep **GPIO 1/2 function** (Settings → Hardware config) at **Status LED (GPIO2)**. A status LED on GPIO2 can share the 3V3 and GND pins with the sensor.
 * T-2CAN: IO01 belongs to the configurable port. Keep **Configurable port** (Settings → Hardware config) at **WUP1 / WUP2**, and use neither a battery that needs wake-up pin 1 (CMP Smart Car) nor the I2C display or E-Stop / BMS Power options.
 * BECom: IO4 is not used for anything else.
-* If the pin is taken by something else after all, the Events page reports a GPIO conflict and the sensor is not used.
+* If the pin is taken by something else after all, the Events page reports a [GPIO conflict](../software/events.md#gpio_conflict) and the sensor is not used.
 * The leads can be extended: twist the output together with GND, or use shielded cable, and keep it away from HV cables and contactor coil wiring. The emulator averages up to a thousand readings every second, which smooths out noise.
 * Do not load the output: the datasheet asks for at least 4.7 kΩ. The ADC pin needs nothing added, no divider or pull resistor.
 

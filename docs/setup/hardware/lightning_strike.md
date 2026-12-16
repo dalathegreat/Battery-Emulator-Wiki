@@ -55,7 +55,7 @@ Below is an example of a damaged CAN transceiver, caused by direct lightning str
 ### 3) Check Modbus Communication Ports
 
 - Inspect the Modbus connections and ports for any visible signs of damage, like burn marks or scorched connectors.
-- Check if you have an event on the Battery-Emulator for INVERTER_MISSING_ON_MODBUS. If you see this, you might have a burned modbus chip somewhere.
+- Check if you have an event on the Battery-Emulator for [MODBUS_INVERTER_MISSING](../software/events.md#modbus_inverter_missing). If you see this, you might have a burned modbus chip somewhere.
 
 ### 4) Inspect power supplies and Protective Earth grounding
 

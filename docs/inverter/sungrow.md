@@ -22,7 +22,7 @@ title: "Sungrow"
 
 Use **"BYD HVS/HVM over CAN"** for inverters that are BYD compatible.
 
-Remember to enable "Long inverter CAN timeout" to avoid false positive CAN_INVERTER_MISSING events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.
+Remember to enable **Allow longer CAN timeout** to avoid false positive [CAN_INVERTER_MISSING](../setup/software/events.md#can_inverter_missing) events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.
 
 ![image](../images/sungrow-03.png){ width="572" height="215" }
 
@@ -167,7 +167,7 @@ To factory reset a Sungrow WiNet-S module, press and hold the small button on th
 
 If you experience these errors (common on SH10RT(AU)):
 
-1. Clear all faults, error codes, and battery emulator events
+1. Clear all faults, error codes, and [battery emulator events](../setup/software/events.md#clear-all-events)
 2. Wait for the system to complete automatic handshake
 3. Communication should restore automatically
 
