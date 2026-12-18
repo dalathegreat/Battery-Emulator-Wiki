@@ -122,6 +122,17 @@ The Sungrow inverter is sensitive to startup timing. If the inverter shows "batt
 
 Once synchronized, they will communicate reliably.
 
+### Battery Emulator's clock {#battery-emulators-clock}
+
+The Sungrow sends its time to the battery, and Battery Emulator sets its [clock](../setup/software/webserver_guide.md#clock) from it unless NTP keeps the clock:
+
+- Over **BYD HVS/HVM over CAN** the inverter sends its time every 10 seconds.
+- Over **Sungrow SBRXXX over CAN** it sends its time while it starts talking to the battery.
+
+Battery Emulator takes the first time it receives, and after that at most one an hour, even though the inverter sends it more often. NTP wins: the inverter's time is only taken when NTP has not set the clock for 2 hours, such as without Internet access or without an NTP server. Once set, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status).
+
+The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle, or a restart more than 2 hours after the clock was last set, the time is lost: NTP sets it again a few seconds after the board joins Wi-Fi, and without NTP the clock waits for the inverter's next time. The main page shows no time until the clock is set.
+
 ### Example Battery Procedure with Nissan Leaf
 
 #### Startup
