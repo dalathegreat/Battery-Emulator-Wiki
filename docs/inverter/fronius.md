@@ -78,7 +78,7 @@ For this inverter type, use the option called **BYD HVS/HVM over Modbus** under 
 
 ### Other settings
 
-- **Accept reboot command from inverter**, as the name says, when a non-zero `RebootCommand` is written by the inverter to Modbus register `407` will trigger the reboot of the emulator, pausing charge/discharge and opening the contactors first. Disabled by default, will raise an event. If you get this event, it's recommended to reboot Battery Emulator as soon as possible.
+- **Accept reboot command from inverter**, as the name says, when a non-zero `RebootCommand` is written by the inverter to Modbus register `407` will trigger the reboot of the emulator, pausing charge/discharge and opening the contactors first. Disabled by default, will raise an event. If you get this event, it's recommended to reboot Battery Emulator as soon as possible. With the [Unified firmware](../setup/software/unified_firmware.md) and an [off grid input](../setup/software/inverter_offgrid.md), a `RebootCommand` that comes while the inverter runs off grid is declined even with this option enabled, and raises the same event: reboot once the grid is back.
 - **WatchDog Timeout** is set by the inverter when it powers up, and is 60s by default. This is the time interval the inverter and Battery Emulator check each other for correct operation. It's persistently saved to flash. It's displayed purely for informational reasons.
 
 ### Battery Emulator's clock {#battery-emulators-clock}
@@ -240,6 +240,11 @@ Additionally, Full-Backup mode needs to be configured on the GEN24 as follows:
 `Pin0` is not used when hard wiring for full backup. Pin0 is used for automatic switchover to full-backup int the event of a grid failure. Follow the Fronius documentation for this type of configuration. 
 
 The Fronius GEN24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. 
+
+!!! tip "Telling Battery-Emulator when the GEN24 runs off grid"
+    With automatic switchover, `Pin0` (**Activate backup interlock**) is on from the moment the GEN24 separates from a failed grid until it reconnects. With the [Unified firmware](../setup/software/unified_firmware.md), an optocoupler can bring this signal to an input of the Battery-Emulator board. With **Keep battery available when inverter goes off grid** on, the default, what would pause or open the battery while it carries the house is then held back during an outage: the periodic and MQTT triggered BMS resets, restarts asked for over MQTT or with `RebootCommand`, and the balancing cycle of a BYD Atto 3. A discharge limit sent over MQTT is set aside, and a missing inverter raises a warning instead of the error that stops the battery from starting. See [Inverter off grid](../setup/software/inverter_offgrid.md#fronius-gen24-full-backup-example) for the wiring and the settings.
+
+    A GEN24 hard wired off grid, as above, does not use `Pin0`. For it, tick [Inverter run entirely offgrid](../setup/software/webserver_guide.md#inverter-config) instead, so that a missing inverter does not stop the battery from starting either.
 
 !!! note "NOTE"
     When running as Full-Backup, the inverter will run by default at 53Hz. As such, no other inverter can be active on the AC circuit. Only the GEN24 can be providing power! If you need additional power, then a true Micro-Grid should be used (AC coupling with Victron etc).
