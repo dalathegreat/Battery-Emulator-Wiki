@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -7659,6 +7659,12 @@
 <td><code>true</code>, <code>false</code></td>
 <td><code>false</code></td>
 <td><code>false</code> when the input reads high while the inverter is off grid, as with the optocoupler wired between 3.3 V and the input. <code>true</code> when it reads low instead, as with one pulling the input to GND.</td>
+</tr>
+<tr>
+<td><code>return_delay</code></td>
+<td>0-300</td>
+<td><code>0</code></td>
+<td>Seconds the input has to read on grid before the inverter counts as back on grid, when longer than the usual second. For a signal that comes back before the inverter reconnects, such as the grid's own voltage: see <a href="../inverter_offgrid/#sensing-the-grid-instead">Sensing the grid instead</a>. Going off grid is not delayed.</td>
 </tr>
 </tbody>
 </table>
