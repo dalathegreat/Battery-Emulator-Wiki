@@ -151,9 +151,12 @@ An inverter without such an output can still be followed through the grid itself
 
 ![Sensing the grid for the off grid input, through a small transformer and an optocoupler](../../images/inverter-offgrid-02.svg)
 
-Take the voltage from the grid side, ahead of the inverter's backup switchover, on a breaker of its own: a backed up circuit stays live through the outage, so it can't tell. On a three-phase supply, one phase catches an outage that takes all three, but not the failure of another phase alone.
+Take the voltage from the grid side, ahead of the inverter's backup switchover, on a breaker of its own: a backed up circuit stays live through the outage, so it can't tell. 
 
 The transformer can be a DIN rail bell transformer, from its 12 V AC output, or a small 12 V DIN rail power supply, such as a Mean Well HDR-15-12. On an AC output, D2 (1N4007) and C1 (47 µF, 35 V) in front of R1 keep the LED lit through the whole mains cycle; on a DC supply they can stay or go.
+
+!!! note "three-phase"
+    On a three-phase supply, the transformer only catches an outage that takes the phase it's connected to, but not the failure of another phase alone, which may still trigger the off-grid mechanism of the inverter.
 
 The LED is lit while the grid is there, so the input reads high on grid - the other way round from the Fronius example. And the grid comes back before the inverter does: once the grid is steady, the inverter waits a while before it reconnects - grid codes ask for a minute or more - and until then the battery still carries the house. `return_delay` covers that wait: the input has to read on grid for that many seconds, 0 to 300, before the inverter counts as back on grid. Set it to the time your inverter waits, from its grid code settings or its manual. Longer is the safe side: it only holds back the resets a little longer once the inverter is back.
 
