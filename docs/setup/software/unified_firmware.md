@@ -559,6 +559,7 @@ The off grid signal of an inverter with a full backup function, such as the 12 V
 | `gpio.pin` | IO | required | From the output side of the optocoupler. |
 | `pull` | `up`, `down`, `none` | `down` | See [Inputs and outputs](#inputs-and-outputs). Holds the input low while the optocoupler, between 3.3 V and the input, is off. `up` for an optocoupler or relay contact that pulls the input to GND. |
 | `active_low` | `true`, `false` | `false` | `false` when the input reads high while the inverter is off grid, as with the optocoupler wired between 3.3 V and the input. `true` when it reads low instead, as with one pulling the input to GND. |
+| `return_delay` | 0-300 | `0` | Seconds the input has to read on grid before the inverter counts as back on grid, when longer than the usual second. For a signal that comes back before the inverter reconnects, such as the grid's own voltage: see [Sensing the grid instead](inverter_offgrid.md#sensing-the-grid-instead). Going off grid is not delayed. |
 
 ```json
 {

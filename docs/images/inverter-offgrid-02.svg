@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="980" height="500" viewBox="0 0 980 500" role="img" aria-labelledby="title desc" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">Sensing the grid's voltage for the inverter_off_grid input, through a small transformer and an optocoupler</title>
+  <desc id="desc">On the grid side of the distribution board, a 2 A breaker F1 feeds a 230 V to 12 V AC transformer T1. Its 12 V goes through D2 (1N4007), smoothed by C1 (47 microfarad, 35 V), and R1 (3.3 kilohm) to the LED of a PC817 optocoupler, with D1 (1N4148) across the LED, reversed. On the isolated side the collector goes to the board's 3.3 V and the emitter to IOxx, with R2 (10 kilohm) to GND, so the input reads high while the grid is there.</desc>
+  <style>
+    text { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; fill: #24292f; }
+    .t { font-size: 15px; font-weight: 700; }
+    .s { font-size: 11.5px; fill: #57606a; }
+    .p { font-size: 11.5px; }
+    .pin { font-size: 10.5px; fill: #57606a; }
+    .lbl { font-size: 12px; font-weight: 600; }
+    .box { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.8; }
+    .w { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .c { fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .part { fill: #ffffff; stroke: #24292f; stroke-width: 1.6; }
+    .term { fill: #ffffff; stroke: #24292f; stroke-width: 1.6; }
+    .dot { fill: #24292f; }
+    .dash { fill: none; stroke: #8c959f; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .n { font-size: 11px; fill: #57606a; }
+  </style>
+  <rect x="1" y="1" width="978" height="498" rx="14" fill="#ffffff" stroke="#d0d7de" />
+
+  <text class="t" x="25" y="42">Sensing the grid with a small transformer</text>
+  <text class="s" x="25" y="60">Its 12 V drives the optocoupler of the Fronius example. The input reads high while the grid is there.</text>
+
+  <!-- Distribution board, grid side -->
+  <rect class="box" x="25" y="80" width="265" height="255" rx="6" />
+  <text class="t" x="157" y="106" text-anchor="middle">Distribution board</text>
+  <text class="s" x="157" y="123" text-anchor="middle">grid side, ahead of the inverter</text>
+  <text class="p" x="37" y="184">L</text>
+  <text class="p" x="37" y="254">N</text>
+  <path class="w" stroke="#7d4e24" d="M50,180 H70 M102,180 H150" />
+  <path class="w" stroke="#0969da" d="M50,250 H150" />
+  <!-- F1 -->
+  <rect class="part" x="70" y="173" width="32" height="14" />
+  <path class="c" d="M70,180 H102" />
+  <text class="lbl" x="86" y="167" text-anchor="middle">F1</text>
+  <text class="pin" x="86" y="203" text-anchor="middle">B2</text>
+  <!-- T1 -->
+  <path class="c" d="M150,180 a8.75,8.75 0 0,1 0,17.5 a8.75,8.75 0 0,1 0,17.5 a8.75,8.75 0 0,1 0,17.5 a8.75,8.75 0 0,1 0,17.5" />
+  <path class="c" stroke-width="2" d="M166,176 V254 M171,176 V254" />
+  <path class="c" d="M187,180 a8.75,8.75 0 0,0 0,17.5 a8.75,8.75 0 0,0 0,17.5 a8.75,8.75 0 0,0 0,17.5 a8.75,8.75 0 0,0 0,17.5" />
+  <path class="w" stroke="#bc4c00" d="M187,180 V165 H290" />
+  <path class="w" stroke="#24292f" d="M187,250 V265 H290" />
+  <text class="lbl" x="198" y="200">T1</text>
+  <text class="pin" x="198" y="215">230/12 V AC</text>
+  <text class="pin" x="198" y="229">bell transformer</text>
+  <text class="pin" x="198" y="243">or 12 V supply</text>
+  <text class="pin" x="37" y="296">from the meter, never</text>
+  <text class="pin" x="37" y="310">from a backed up circuit</text>
+
+  <!-- To the optocoupler -->
+  <path class="w" stroke="#bc4c00" d="M290,165 H360" />
+  <path class="w" stroke="#24292f" d="M290,265 H360" />
+  <text class="lbl" x="325" y="157" text-anchor="middle" style="fill:#bc4c00">12 V AC</text>
+  <text class="pin" x="325" y="283" text-anchor="middle">twisted pair</text>
+
+  <!-- Optocoupler board -->
+  <rect class="dash" x="360" y="80" width="390" height="270" rx="8" />
+  <text class="t" x="555" y="106" text-anchor="middle">Optocoupler</text>
+  <text class="s" x="555" y="123" text-anchor="middle">next to the Battery-Emulator board</text>
+  <!-- D2 in series -->
+  <path class="w" stroke="#bc4c00" d="M360,165 H380 M396,165 H470" />
+  <polygon class="part" points="380,157 380,173 396,165" />
+  <path class="c" d="M396,157 V173" />
+  <text class="lbl" x="388" y="150" text-anchor="middle">D2</text>
+  <text class="pin" x="388" y="190" text-anchor="middle">1N4007</text>
+  <!-- C1 across -->
+  <circle class="dot" cx="440" cy="165" r="4" />
+  <circle class="dot" cx="440" cy="265" r="4" />
+  <path class="c" d="M440,165 V207 M430,207 H450 M440,217 V265" />
+  <rect class="dot" x="430" y="213" width="20" height="4" />
+  <text class="pin" x="452" y="203">+</text>
+  <text class="lbl" x="426" y="210" text-anchor="end">C1</text>
+  <text class="pin" x="426" y="224" text-anchor="end">47 µF 35 V</text>
+  <!-- R1 -->
+  <rect class="part" x="470" y="157" width="50" height="16" />
+  <path class="w" stroke="#bc4c00" d="M520,165 H590" />
+  <text class="lbl" x="495" y="150" text-anchor="middle">R1</text>
+  <text class="pin" x="495" y="192" text-anchor="middle">3.3 kΩ ½ W</text>
+  <!-- D1 across the LED, reversed -->
+  <circle class="dot" cx="555" cy="165" r="4" />
+  <circle class="dot" cx="555" cy="265" r="4" />
+  <path class="c" d="M555,165 V203 M555,227 V265" />
+  <polygon class="part" points="555,203 544,227 566,227" />
+  <path class="c" d="M544,203 H566" />
+  <text class="lbl" x="539" y="213" text-anchor="end">D1</text>
+  <text class="pin" x="539" y="227" text-anchor="end">1N4148</text>
+  <path class="w" stroke="#24292f" d="M360,265 H590" />
+  <!-- U1, PC817: pin 1 anode, 2 cathode, 3 emitter, 4 collector -->
+  <rect class="part" x="590" y="132" width="110" height="166" rx="4" />
+  <path class="dash" d="M645,140 V290" />
+  <text class="lbl" x="645" y="314" text-anchor="middle">U1 PC817</text>
+  <text class="pin" x="645" y="328" text-anchor="middle">or EL817, LTV-817</text>
+  <text class="pin" x="597" y="159">1</text>
+  <text class="pin" x="597" y="281">2</text>
+  <text class="pin" x="687" y="159">4</text>
+  <text class="pin" x="687" y="281">3</text>
+  <!-- LED -->
+  <path class="c" d="M590,165 H618 V203 M618,227 V265 H590" />
+  <polygon class="part" points="606,203 630,203 618,227" />
+  <path class="c" d="M606,227 H630" />
+  <path class="c" d="M627,209 L639,205 M635,202 L639,205 L635,209" />
+  <path class="c" d="M627,221 L639,217 M635,214 L639,217 L635,221" />
+  <!-- Phototransistor -->
+  <path class="c" stroke-width="2.6" d="M656,199 V231" />
+  <path class="c" d="M656,207 L674,193 V165 H700" />
+  <path class="c" d="M656,223 L674,237 V265 H700" />
+  <polygon class="dot" points="674,237 666.4,235.5 670.2,230.3" />
+  <!-- Board side -->
+  <path class="w" stroke="#cf222e" d="M700,165 H800" />
+  <path class="w" stroke="#8250df" d="M700,265 H800" />
+  <path class="w" stroke="#24292f" d="M730,325 H800" />
+  <circle class="dot" cx="730" cy="265" r="4" />
+  <path class="c" d="M730,265 V279 M730,315 V325" />
+  <rect class="part" x="722" y="279" width="16" height="36" />
+  <text class="lbl" x="716" y="297" text-anchor="end">R2</text>
+  <text class="pin" x="716" y="311" text-anchor="end">10 kΩ</text>
+  <text class="lbl" x="722" y="157" text-anchor="middle" style="fill:#cf222e">3.3 V</text>
+  <text class="pin" x="470" y="342" text-anchor="middle">grid side</text>
+  <text class="pin" x="690" y="342" text-anchor="middle">board side</text>
+
+  <!-- Battery-Emulator board -->
+  <rect class="box" x="800" y="80" width="155" height="270" rx="6" />
+  <text class="t" x="877" y="106" text-anchor="middle">Battery-Emulator</text>
+  <text class="s" x="877" y="123" text-anchor="middle">Unified firmware</text>
+  <text class="p" x="810" y="169">3V3</text>
+  <text class="p" x="810" y="261">IOxx</text>
+  <text class="pin" x="810" y="277">inverter_off_grid</text>
+  <text class="pin" x="810" y="293" style="fill:#8250df">high while on grid</text>
+  <text class="p" x="810" y="329">GND</text>
+
+  <!-- Terminals on top of the wires -->
+  <circle class="term" cx="290" cy="165" r="4.5" />
+  <circle class="term" cx="290" cy="265" r="4.5" />
+  <circle class="term" cx="360" cy="165" r="4.5" />
+  <circle class="term" cx="360" cy="265" r="4.5" />
+  <circle class="term" cx="800" cy="165" r="4.5" />
+  <circle class="term" cx="800" cy="265" r="4.5" />
+  <circle class="term" cx="800" cy="325" r="4.5" />
+
+  <!-- Notes -->
+  <text class="n" x="25" y="392">Take the voltage from the grid side, ahead of the inverter's backup switchover: a backed up circuit stays live through the outage. F1 is a 2 A</text>
+  <text class="n" x="25" y="410">breaker of its own. Do the mains wiring in the distribution board or a closed enclosure, to the local rules. The two sides of U1 share no ground.</text>
+  <text class="n" x="25" y="434">D2 and C1 keep the LED lit through the whole mains cycle. With a 12 V DC supply in place of T1 they can stay or go. As the input reads high while</text>
+  <text class="n" x="25" y="452">the grid is there, set "active_low": true and keep "pull": "down". Set "return_delay" to the time the inverter waits before it reconnects.</text>
+  <text class="n" x="25" y="470">IOxx is an example: use the pin of your board config file.</text>
+</svg>
