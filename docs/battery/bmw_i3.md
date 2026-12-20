@@ -88,6 +88,26 @@ Two settings, shown on the Settings page under **SOC Havrla** when "BMW i3" is t
 
 On the small flash boards none of this is done: the BMS SOC and the power limits of the BMS are always used.
 
+### SOC calibration
+
+--8<-- "snippets/small_flash.md"
+
+After a power cut, the SOC from the BMS (SME) can end up far from the real state of charge. For example, it can show 0 % on a pack whose cell voltages say it is at about 60 %. The **SOC Calibration** button on the **More Battery Info** page asks the SME to set its SOC again from the cell rest voltage.
+
+Use it only when the SOC clearly does not match the cell voltages. It is not meant for differences of a few percent.
+
+When the button is pressed, the emulator:
+
+1. Sets the charge and discharge power to 0 W, and waits until the current is below 1 A (at most 10 s).
+2. Opens the contactors, and waits until the SME reports them open (at most 30 s).
+3. Waits 5 s for the cell voltages to settle, reads the SOC and sends the recalibration request to the SME.
+4. Waits 30 s for the SME to recalibrate, and reads the SOC again. Then the contactors may close again.
+
+The whole calibration takes about a minute. The **SOC calibration** card shows the progress and the result, with the SOC before and after, for example `done: 2.0 % → 95.5 %`. The SOC shown is the dash SOC, the BMS SOC that the emulator uses. The calibration cannot be started while a balancing is active.
+
+!!! tip "TIP"
+    For the best result, let the battery rest without charging or discharging for a while before you press the button. The cell voltage is not accurate right after high power.
+
 ## Connection diagram
 
 ### High voltage connector
