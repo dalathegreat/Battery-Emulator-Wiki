@@ -6089,17 +6089,17 @@
 <p>Take the voltage from the grid side, ahead of the inverter's backup switchover, on a breaker of its own: a backed up circuit stays live through the outage, so it can't tell. </p>
 <p>The transformer can be a DIN rail bell transformer, from its 12 V AC output, or a small 12 V DIN rail power supply, such as a Mean Well HDR-15-12. On an AC output, D2 (1N4007) and C1 (47 µF, 35 V) in front of R1 keep the LED lit through the whole mains cycle; on a DC supply they can stay or go.</p>
 <div class="admonition note">
-<p class="admonition-title">three-phase</p>
+<p class="admonition-title">Three-phase</p>
 <p>On a three-phase supply, the transformer only catches an outage that takes the phase it's connected to, but not the failure of another phase alone, which may still trigger the off-grid mechanism of the inverter.</p>
 </div>
-<p>The LED is lit while the grid is there, so the input reads high on grid - the other way round from the Fronius example. And the grid comes back before the inverter does: once the grid is steady, the inverter waits a while before it reconnects - grid codes ask for a minute or more - and until then the battery still carries the house. <code>return_delay</code> covers that wait: the input has to read on grid for that many seconds, 0 to 300, before the inverter counts as back on grid. Set it to the time your inverter waits, from its grid code settings or its manual. Longer is the safe side: it only holds back the resets a little longer once the inverter is back.</p>
+<p>The LED is lit while the grid is there, so the input reads high on grid - the other way round from the Fronius example. And the grid comes back before the inverter does: once the grid is steady, the inverter waits a while before it reconnects - grid codes ask for a minute or more - and until then the battery still carries the house. <code>return_delay</code> covers that wait: the input has to read on grid for that many seconds, <code>0</code> to <code>300</code>, before the inverter counts as back on grid. Set it to the time your inverter waits, from its grid code settings or its manual. Longer is the safe side: it only holds back the resets a little longer once the inverter is back.</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inverter_off_grid"</span><span class="p">,</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Grid sensing"</span><span class="p">,</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">"pull"</span><span class="p">:</span><span class="w"> </span><span class="s2">"down"</span><span class="p">,</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">"active_low"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">"return_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">"return_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nt">"gpio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">"pin"</span><span class="p">:</span><span class="w"> </span><span class="mi">38</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="p">}</span>
@@ -6109,10 +6109,6 @@
 <div class="admonition warning">
 <p class="admonition-title">It follows the grid, not the inverter</p>
 <p>The event is also raised when the grid fails on an inverter without a backup function, and an inverter that leaves the grid for a reason of its own goes unnoticed. Where the inverter has an off grid output of its own, prefer it.</p>
-</div>
-<div class="admonition danger">
-<p class="admonition-title">Mains voltage</p>
-<p>The transformer connects to the mains. Do the wiring in the distribution board or a closed enclosure, to the local rules, and have it done by an electrician where those rules ask for it.</p>
 </div>
 
 
