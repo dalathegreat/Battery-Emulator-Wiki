@@ -88,6 +88,37 @@ Two settings, shown on the Settings page under **SOC Havrla** when "BMW i3" is t
 
 On the small flash boards none of this is done: the BMS SOC and the power limits of the BMS are always used.
 
+### Diagnostic Trouble Codes (DTC)
+
+--8<-- "snippets/small_flash.md"
+
+The **Read DTC** button on the **More Battery Info** page reads the fault codes from the BMS (SME) that are active now or confirmed. They are shown in the DTC table with a description, when the code is known. **Erase DTC** erases the fault codes in the battery, and then reads them again after 2 s, so the table shows what is left.
+
+Once after startup the emulator also reads the DTCs, only to look for 21F0A3, the SME crash flag. If it is set, the battery status starts with a red warning: "SME crash flag active (DTC 21F0A3): the high voltage battery stays disabled until the flag is cleared". See "Word of caution when buying i3 batteries" at the top of this page for what this means.
+
+### Balancing panel
+
+--8<-- "snippets/small_flash.md"
+
+Offline balancing gives no feedback while it runs. The **Balancing** panel above the balancing button on the **More Battery Info** page shows what the battery has logged about it:
+
+| Line | What it shows |
+| ---- | ------------- |
+| **Cell delta now** | The difference between the highest and the lowest cell voltage. |
+| **Last balancing session** | The result of the last offline balancing since the emulator started. See below. |
+| **Balancing status** | The balancing status the battery reports. |
+| **Last balancing durations** | How long the battery balanced the last 5 times it logged a balancing, newest first. |
+| **Balancings in pack life** | How many balancings the battery has logged in its life. |
+| **Max SOC delta last 5 trips** | The largest SOC difference the battery logged for each of the last 5 trips, newest first. |
+
+The last three lines are read from the battery after startup and after an offline balancing is stopped. When the balancing is stopped, **Last balancing session** shows:
+
+- **successful, balanced 24 min / 4 mV** when the battery logged a new balancing. The time is how long it balanced, and the mV is how much the cell delta fell.
+- **not recorded by the battery, cell delta 12 → 8 mV** when it did not. The battery does not log every balancing: a 4 hour offline balancing on a test pack left no record, while the cell delta fell. The cell delta before and after is then shown, when it fell.
+- **checking...** until the history has been read again after the stop.
+
+On a test pack the battery rested about 14 minutes after it went to sleep before it started balancing, so a short session may not balance at all. The result is kept until the emulator restarts.
+
 ### SOC calibration
 
 --8<-- "snippets/small_flash.md"
