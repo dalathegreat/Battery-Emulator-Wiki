@@ -155,10 +155,10 @@ Take the voltage from the grid side, ahead of the inverter's backup switchover, 
 
 The transformer can be a DIN rail bell transformer, from its 12 V AC output, or a small 12 V DIN rail power supply, such as a Mean Well HDR-15-12. On an AC output, D2 (1N4007) and C1 (47 µF, 35 V) in front of R1 keep the LED lit through the whole mains cycle; on a DC supply they can stay or go.
 
-!!! note "three-phase"
+!!! note "Three-phase"
     On a three-phase supply, the transformer only catches an outage that takes the phase it's connected to, but not the failure of another phase alone, which may still trigger the off-grid mechanism of the inverter.
 
-The LED is lit while the grid is there, so the input reads high on grid - the other way round from the Fronius example. And the grid comes back before the inverter does: once the grid is steady, the inverter waits a while before it reconnects - grid codes ask for a minute or more - and until then the battery still carries the house. `return_delay` covers that wait: the input has to read on grid for that many seconds, 0 to 300, before the inverter counts as back on grid. Set it to the time your inverter waits, from its grid code settings or its manual. Longer is the safe side: it only holds back the resets a little longer once the inverter is back.
+The LED is lit while the grid is there, so the input reads high on grid - the other way round from the Fronius example. And the grid comes back before the inverter does: once the grid is steady, the inverter waits a while before it reconnects - grid codes ask for a minute or more - and until then the battery still carries the house. `return_delay` covers that wait: the input has to read on grid for that many seconds, `0` to `300`, before the inverter counts as back on grid. Set it to the time your inverter waits, from its grid code settings or its manual. Longer is the safe side: it only holds back the resets a little longer once the inverter is back.
 
 ```json
 {
@@ -167,7 +167,7 @@ The LED is lit while the grid is there, so the input reads high on grid - the ot
   "enabled": true,
   "pull": "down",
   "active_low": true,
-  "return_delay": 300,
+  "return_delay": 120,
   "gpio": {
     "pin": 38
   }
@@ -178,6 +178,3 @@ A broken wire or a dead supply reads as off grid, so it shows up as the `INVERTE
 
 !!! warning "It follows the grid, not the inverter"
     The event is also raised when the grid fails on an inverter without a backup function, and an inverter that leaves the grid for a reason of its own goes unnoticed. Where the inverter has an off grid output of its own, prefer it.
-
-!!! danger "Mains voltage"
-    The transformer connects to the mains. Do the wiring in the distribution board or a closed enclosure, to the local rules, and have it done by an electrician where those rules ask for it.
