@@ -2574,6 +2574,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#diagnostic-trouble-codes-dtc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostic Trouble Codes (DTC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#balancing-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Balancing panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#soc-calibration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5897,6 +5919,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#diagnostic-trouble-codes-dtc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostic Trouble Codes (DTC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#balancing-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Balancing panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#soc-calibration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6229,6 +6273,60 @@ Another alternative when dealing with a locked battery, is to open up the batter
 </tbody>
 </table>
 <p>On the small flash boards none of this is done: the BMS SOC and the power limits of the BMS are always used.</p>
+<h3 id="diagnostic-trouble-codes-dtc">Diagnostic Trouble Codes (DTC)<a class="headerlink" href="#diagnostic-trouble-codes-dtc" title="Permanent link">~</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Not available on small flash boards</p>
+<p>This is left out of the firmware for the <a href="../../hardware/lilygo_t_can485/">LilyGo T-CAN485</a> and the <a href="../../hardware/esp32_devkit_v1/">ESP32 DevKit</a> to save flash memory, it only works on the other boards. See <a href="../../hardware/#small-flash-boards">what else is left out</a>.</p>
+</div>
+<p>The <strong>Read DTC</strong> button on the <strong>More Battery Info</strong> page reads the fault codes from the BMS (SME) that are active now or confirmed. They are shown in the DTC table with a description, when the code is known. <strong>Erase DTC</strong> erases the fault codes in the battery, and then reads them again after 2 s, so the table shows what is left.</p>
+<p>Once after startup the emulator also reads the DTCs, only to look for 21F0A3, the SME crash flag. If it is set, the battery status starts with a red warning: "SME crash flag active (DTC 21F0A3): the high voltage battery stays disabled until the flag is cleared". See "Word of caution when buying i3 batteries" at the top of this page for what this means.</p>
+<h3 id="balancing-panel">Balancing panel<a class="headerlink" href="#balancing-panel" title="Permanent link">~</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Not available on small flash boards</p>
+<p>This is left out of the firmware for the <a href="../../hardware/lilygo_t_can485/">LilyGo T-CAN485</a> and the <a href="../../hardware/esp32_devkit_v1/">ESP32 DevKit</a> to save flash memory, it only works on the other boards. See <a href="../../hardware/#small-flash-boards">what else is left out</a>.</p>
+</div>
+<p>Offline balancing gives no feedback while it runs. The <strong>Balancing</strong> panel above the balancing button on the <strong>More Battery Info</strong> page shows what the battery has logged about it:</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cell delta now</strong></td>
+<td>The difference between the highest and the lowest cell voltage.</td>
+</tr>
+<tr>
+<td><strong>Last balancing session</strong></td>
+<td>The result of the last offline balancing since the emulator started. See below.</td>
+</tr>
+<tr>
+<td><strong>Balancing status</strong></td>
+<td>The balancing status the battery reports.</td>
+</tr>
+<tr>
+<td><strong>Last balancing durations</strong></td>
+<td>How long the battery balanced the last 5 times it logged a balancing, newest first.</td>
+</tr>
+<tr>
+<td><strong>Balancings in pack life</strong></td>
+<td>How many balancings the battery has logged in its life.</td>
+</tr>
+<tr>
+<td><strong>Max SOC delta last 5 trips</strong></td>
+<td>The largest SOC difference the battery logged for each of the last 5 trips, newest first.</td>
+</tr>
+</tbody>
+</table>
+<p>The last three lines are read from the battery after startup and after an offline balancing is stopped. When the balancing is stopped, <strong>Last balancing session</strong> shows:</p>
+<ul>
+<li><strong>successful, balanced 24 min / 4 mV</strong> when the battery logged a new balancing. The time is how long it balanced, and the mV is how much the cell delta fell.</li>
+<li><strong>not recorded by the battery, cell delta 12 → 8 mV</strong> when it did not. The battery does not log every balancing: a 4 hour offline balancing on a test pack left no record, while the cell delta fell. The cell delta before and after is then shown, when it fell.</li>
+<li><strong>checking...</strong> until the history has been read again after the stop.</li>
+</ul>
+<p>On a test pack the battery rested about 14 minutes after it went to sleep before it started balancing, so a short session may not balance at all. The result is kept until the emulator restarts.</p>
 <h3 id="soc-calibration">SOC calibration<a class="headerlink" href="#soc-calibration" title="Permanent link">~</a></h3>
 <div class="admonition info">
 <p class="admonition-title">Not available on small flash boards</p>
