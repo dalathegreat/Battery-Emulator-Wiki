@@ -5422,6 +5422,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pictures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasheets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-logs-needed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5606,6 +5628,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pictures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasheets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-logs-needed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5657,6 +5701,10 @@
 <p>This page describes the values that are used in the battery emulation SW. The values can come
 from various sources, such as battery communication, data sheets, manual configuration, etc.</p>
 <p>If you want to integrate a battery, this page will help you figure out what you need to be able to extract from the battery via CAN logs and such.</p>
+<h2 id="pictures">Pictures<a class="headerlink" href="#pictures" title="Permanent link">~</a></h2>
+<p>Pictures are really important. Close up of low voltage connectors, high voltage connectors, part number labels, overall pack measurements etc. are all needed for the Wiki. If you can, please attach pictures in Github issues/discussions</p>
+<h2 id="datasheets">Datasheets<a class="headerlink" href="#datasheets" title="Permanent link">~</a></h2>
+<p>In rare cases information about batteries can be deduced from datasheets. Module operating voltage ranges, temperature limits, weight, etc. all can help speed up the integration. If you find useful information, attach it in the Github issues/discussions</p>
 <h2 id="can-logs-needed">CAN logs needed<a class="headerlink" href="#can-logs-needed" title="Permanent link">~</a></h2>
 <p>Unless the communication protocol is already reverse engineered and available, it is usually far easier to start an integration with logs from a working vehicle. Usually, this capture will need to be completed from the powertrain bus (attached to the battery). The OBD port is most often behind a gateway that does not pass through the frames needed by the battery. Therefore, it is required to break into the harness at some point to get access to this CAN bus.</p>
 <p>The minimum battery CAN communication logs needed to integrate a new battery are:</p>
