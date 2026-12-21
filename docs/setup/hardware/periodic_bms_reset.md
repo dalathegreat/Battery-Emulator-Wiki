@@ -45,11 +45,11 @@ In other cases there may be a brief window during startup, before this init runs
 When a reset runs (via MQTT, the HA button, or the 24h timer), the pin goes **LOW** for the configured duration, then HIGH again:
 
 1. **Pause** the emulator so it stops requesting charge/discharge.
-2. **Wait for safe current** — proceeds when current is 0 A, or below 1.0 A after 5 s. If current is still flowing after 10 s the reset **aborts** (to avoid damaging contactors under load) and raises `EVENT_PERIODIC_BMS_RESET_FAILURE`. Exception: if the emulator drives the contactors directly, it cuts power immediately since it can hold the contactors closed.
+2. **Wait for safe current** — proceeds when current is 0 A, or below 1.0 A after 5 s. If current is still flowing after 10 s the reset **aborts** (to avoid damaging contactors under load) and raises [PERIODIC_BMS_RESET_FAILURE](../software/events.md#periodic_bms_reset_failure). Its pause is lifted then, so charging and discharging go on as before. Exception: if the emulator drives the contactors directly, it cuts power immediately since it can hold the contactors closed.
 3. **Cut BMS power** — drive `BMS_POWER` LOW.
 4. **Hold** for the *Periodic BMS Power reset OFF time* (`BMSRESETDUR`, default **30 s**, configurable in the webserver).
 5. **Power back on** — drive `BMS_POWER` HIGH, then wait a fixed **3 s** warmup.
-6. **Unpause**. Done.
+6. **Unpause**. Done: the [PERIODIC_BMS_RESET](../software/events.md#periodic_bms_reset) event is raised.
 
 By default the system will power off for 30 seconds during the daily reboots. This time can be tweaked in the Webserver settings if you want the reset to be shorter or longer (you can set values between 1 and 600 seconds). Some batteries are OK with as short resets as 2 seconds, some others require several minutes to save their settings. Here is the **Periodic BMS Power reset OFF time** setting:
 

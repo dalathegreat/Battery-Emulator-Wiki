@@ -96,6 +96,10 @@ Incase your battery is missing some wires/disconnect switches, here are the OEM 
 | Low voltage connector wire seal |  TE CONNECTIVITY 964971-1   |
 | DC-DC converter |  [Aliexpress](https://a.aliexpress.com/_EvAwmxw)   |
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [KWH_PLAUSIBILITY_ERROR](../setup/software/events.md#kwh_plausibility_error) when the BMS marks the energy it reports as invalid.
+
 ## How to compile the software for this battery type
 Integration under testing/development
 

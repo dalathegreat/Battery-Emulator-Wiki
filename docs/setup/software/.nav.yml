@@ -3,4 +3,5 @@ nav:
   - software_installation.md
   - unified_firmware.md
   - ota_update.md
+  - events.md
   - "*.md"

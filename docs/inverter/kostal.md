@@ -31,6 +31,8 @@ For this inverter type, use the option called "BYD HVS/HVM via Kostal RS485" und
 
 The Kostal inverter works via RS485. Connect pins A, B and GND from the Kostal connector X601 to the corresponding points of the RS485 connector on the Battery-Emulator hardware. Setup the Kostal inverter to use the BYD battery option.
 
+Battery Emulator reports the inverter [detected](../setup/software/events.md#modbus_inverter_detected) at its first valid message, and [missing](../setup/software/events.md#modbus_inverter_missing) after 12 seconds without one.
+
 --8<-- "snippets/grounding_termination.md"
 
 ## Traces for reverse engineering

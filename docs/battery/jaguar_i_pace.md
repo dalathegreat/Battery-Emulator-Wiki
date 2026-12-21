@@ -79,3 +79,7 @@ For this battery type, use the option called "Jaguar I-PACE" under the "Battery 
 ![image](../images/jaguar-i-pace-01.png){ width="591" height="73" }
 
 Also remember to enable "Contactor control via GPIO" to control the contactors manually.
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the BMS reports an HVIL error, and [BATTERY_ISOLATION](../setup/software/events.md#battery_isolation) when it reports an isolation error.
