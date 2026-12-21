@@ -494,7 +494,7 @@ When **General logging via Webserver** or **General logging to SD card** was ena
 
 The MCP2515 and MCP2518FD CAN controllers sit on SPI buses, several of them on one bus where the board allows. This page shows how much of each bus they use, and whether the bus keeps up with them. It has a card for every SPI bus in use, with the bus name (from the [board configuration](unified_firmware.md) on the Unified firmware) and its pins. The numbers refresh every second, and rates are over the last second. A value shows … until there are two readings to compare: when the page opens, after a reboot or a while in a background tab, and for the timing metrics, after ticking their box. The SPI bus of an SD card is not listed. Without an SPI bus in use, the page and its button are not there.
 
-<img width="821" height="430" alt="kép" src="https://github.com/user-attachments/assets/172cb192-88bb-4e70-b5fd-b6cbf091b25f" />
+![kép](../../images/webserver-guide-12.png)
 
 Each card shows:
 
