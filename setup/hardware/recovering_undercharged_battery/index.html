@@ -4766,6 +4766,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../software/battery_2x/" class="md-nav__link">
         
   
@@ -5693,13 +5721,14 @@
 <p><img alt="image" src="../../../images/recovering-undercharged-battery-01.png" /></p>
 <p>If user presses Start, they have to enter "1" to confirm going into the emergency recovery mode.</p>
 <p><img alt="image" src="../../../images/recovering-undercharged-battery-02.png" /></p>
-<p>User gets notified also via Events that this mode started</p>
+<p>User gets notified also via <a href="../../software/events/#recovery_start">Events</a> that this mode started</p>
 <p><img alt="image" src="../../../images/recovering-undercharged-battery-03.png" /></p>
 <p>In this mode, charging up to 5.0A is allowed. Current can be lowered manually via the max charge A setting. After 30 minutes, the mode is exited.</p>
 <div class="admonition info">
 <p class="admonition-title">IMPORTANT</p>
 <p>If one cell is below 2000mV, the function disables instantly. It is not safe to recover such an undercharged cell.</p>
 </div>
+<p>When the mode ends, the <a href="../../software/events/#recovery_end">RECOVERY_END</a> event tells whether the 30 minutes have passed, or a cell below 2000mV stopped it.</p>
 <h2 id="notes-on-soc">Notes on SOC<a class="headerlink" href="#notes-on-soc" title="Permanent link">~</a></h2>
 <p>Some inverters won't charge if SOC is 0.xx%. Use <a href="../../software/webserver_guide/#rescale-soc">Rescale SOC</a> and set <strong>SOC min percentage</strong> to -10%. This makes the SOC appear higher towards the inverter, and hopefully allows it to charge.</p>
 <p><img alt="image" height="191" src="../../../images/recovering-undercharged-battery-04.png" width="309" /></p>

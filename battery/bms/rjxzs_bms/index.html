@@ -1791,6 +1791,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-integrations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4793,6 +4804,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5699,6 +5738,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-integrations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5788,11 +5838,18 @@
 <p class="admonition-title">IMPORTANT</p>
 <p>During first startup, RJXZS will report faults, that is why the first thing you need to do is clear all events in bluetooth app by holding CLR button for a few seconds:</p>
 <p><img alt="image" src="../../../images/rjxzs-bms-04.png" /></p>
-<p>All events which are stored inside RJXZS BMS are marked very well in battery emulator Event List:</p>
+<p>All events which are stored inside RJXZS BMS are marked very well in battery emulator <a href="../../../setup/software/events/#rjxzs_log">Event List</a>:</p>
 <p><img alt="image" src="../../../images/rjxzs-bms-05.png" /></p>
 </div>
 <p>Example of value monitoring, and cellvoltage monitoring of a 70S battery</p>
 <p><img alt="image" src="../../../images/rjxzs-bms-06.png" /></p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises these <a href="../../../setup/software/events/">events</a>:</p>
+<ul>
+<li><a href="../../../setup/software/events/#rjxzs_log">RJXZS_LOG</a> while the BMS holds a protection record, with the record as its data, and for some records an event of their own, see the table there. Clear the record in the RJXZS app.</li>
+<li><a href="../../../setup/software/events/#soc_unavailable">SOC_UNAVAILABLE</a> when the BMS has reported 0% SOC for 60 seconds. Calibrate the SOC in the RJXZS app.</li>
+<li><a href="../../../setup/software/events/#balancing_start">BALANCING_START</a> and <a href="../../../setup/software/events/#balancing_end">BALANCING_END</a> as the BMS reports its balancing.</li>
+</ul>
 <h2 id="example-integrations">Example integrations<a class="headerlink" href="#example-integrations" title="Permanent link">~</a></h2>
 <p>Feel free to add your own pictures here!</p>
 <p><img alt="image" src="../../../images/rjxzs-bms-07.png" /></p>

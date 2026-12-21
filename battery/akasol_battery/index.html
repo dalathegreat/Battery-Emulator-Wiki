@@ -2538,6 +2538,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting-tips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4847,6 +4858,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5792,6 +5831,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting-tips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6179,6 +6229,8 @@
 </tbody>
 </table>
 <p>Earthing: the tray has M8 earthing bolts, tightened to 20 Nm, thread depth 11 mm. Bolt material minimum A2-70. Bond the housing before energising anything.</p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises <a href="../../setup/software/events/#battery_caution">BATTERY_CAUTION</a> when the BMS reports an error. The BMS status shows FAULT then, and the power limits drop to 0 W.</p>
 <h2 id="troubleshooting-tips">Troubleshooting tips<a class="headerlink" href="#troubleshooting-tips" title="Permanent link">~</a></h2>
 <p><strong>Battery never appears on CAN, or the driver sees nothing at all.</strong>
 Check the BMU-ID enumerator bridges first. Without the Tray 01 bridges (AD2 – AD3 and AD0 – AD1) the BMU claims address <code>0x00</code> instead of <code>0xF3</code>, and every message ID shifts with it. There is no <code>0x00</code> tray identity anywhere in the CAN matrix, so an unbridged BMU can also raise a generic configuration error.</p>

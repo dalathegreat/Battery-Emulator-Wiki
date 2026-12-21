@@ -4684,6 +4684,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../battery_2x/" class="md-nav__link">
         
   
@@ -5748,6 +5776,7 @@
 </div>
 <p>The <strong>Equipment Stop</strong> feature was developed to enhance the overall safety and control of the equipment. It provides users with a reliable method to <strong>halt operations</strong> when needed, ensuring that the system can be effectively managed during both routine use and unexpected situations.</p>
 <p>This feature is essential for maintaining operational integrity, as it opens the battery contactors controlled by the emulator, interrupting high-voltage connections and mitigating potential hazards. Additionally, it signals a pause in power usage by setting both the maximum and minimum charge values to zero, thereby preventing any unintended operation of the equipment.</p>
+<p>While the stop is active, the <a href="../events/#equipment_stop">EQUIPMENT_STOP</a> error event is raised, which keeps the system in FAULT. With <a href="../contactor_control_via_gpio_pins/">contactor control via GPIO</a>, the contactors close again once the stop is released, however long it lasted, unless another error is still active then. The stop can also be activated with the <strong>Open Contactors</strong> button on the <a href="../webserver_guide/#buttons">main page</a>, or through <a href="../mqtt/#opening-and-closing-contactors-stop-and-pause-vs-resume">MQTT</a>.</p>
 <p>Overall, the development of the <strong>Equipment Stop</strong> functionality reflects our commitment to providing users with a comprehensive safety mechanism that promotes responsible equipment management and ensures the reliability of the system.</p>
 <h2 id="hardware-setup">Hardware setup<a class="headerlink" href="#hardware-setup" title="Permanent link">~</a></h2>
 <p>Equipment stop should be added via a <strong>Normally Closed (NC) latching switch</strong>. This is how most equipment/emergency stop buttons work. The software also supports using a <strong>Normally Closed (NC) momentary switch</strong> but this is generally not recommended as it has to store the switch state in the memory, which is less safe. </p>

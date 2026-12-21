@@ -2783,6 +2783,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inside-the-battery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4907,6 +4918,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5929,6 +5968,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inside-the-battery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6079,6 +6129,12 @@ ex, for a 5kW inverter: 5000W / 218V = 23A =&gt; use a <a href="https://s.click.
 <p>If you don't see all 72 cells on the cell monitor page, the fuses on the cell taps may be damaged.
 A telltale sign is that some values become corrupted and the charge current drops to 0. You can fix this by opening the battery and repairing the damaged traces.</p>
 <p><img alt="image" src="../../images/dacia-spring-renault-k-ze-17.png" /></p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises these <a href="../../setup/software/events/">events</a>:</p>
+<ul>
+<li><a href="../../setup/software/events/#12v_low">12V_LOW</a> when the 12 V supply drops below 11.0 V.</li>
+<li><a href="../../setup/software/events/#battery_fuse">BATTERY_FUSE</a> when a cell voltage reads 0 mV, see <a href="#note-on-missing-cell-voltages">Note on missing cell voltages</a>. The cell monitor shows such a cell at 10 mV.</li>
+</ul>
 <h2 id="inside-the-battery">Inside the battery:<a class="headerlink" href="#inside-the-battery" title="Permanent link">~</a></h2>
 <ol>
 <li>

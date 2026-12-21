@@ -3450,6 +3450,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4780,6 +4791,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5685,6 +5724,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5759,6 +5809,8 @@
 </div>
 <h2 id="high-voltage-interlock-hvil">High Voltage Interlock (HVIL)<a class="headerlink" href="#high-voltage-interlock-hvil" title="Permanent link">~</a></h2>
 <p>The battery pack has a few HVIL loops that need to be seated. You can add jumpers on the connectors you are not using, so for instance if you use the DCFC HV connector, attach jumpers on all unused HV ports. Be careful also to isolate the connectors, so nobody accidentally touches them when the pack is in operation.</p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises <a href="../../setup/software/events/#thermal_runaway">THERMAL_RUNAWAY</a> when the BMS reports thermal runaway, and <a href="../../setup/software/events/#can_corrupted_warning">CAN_CORRUPTED_WARNING</a> when many of its messages fail their checks.</p>
 
 
 

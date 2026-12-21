@@ -4996,6 +4996,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -6300,7 +6328,7 @@
 <tr>
 <td>Accept reboot command from inverter</td>
 <td>off, unless you want it</td>
-<td>With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later</td>
+<td>With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later. With it off, the request raises the <a href="../../setup/software/events/#inverter_reboot_declined">INVERTER_REBOOT_DECLINED</a> warning</td>
 </tr>
 </tbody>
 </table>
@@ -6312,7 +6340,7 @@
 <li>It reports BMS firmware 3022. Above 3010 the inverter takes its charge and discharge limits from holding registers 26 and 27.</li>
 <li>The charge and discharge limits are the battery's own, after your settings, capped at 90 A.</li>
 <li>When the battery stops charge, it sends a charge limit of zero and no alarm. The inverter stops charging on that alone.</li>
-<li>It raises the "full" alarm bit only for an over-voltage or a fault, because the inverter treats that bit as a BMS over-voltage. An over-voltage here is the pack at your target charge voltage, or a pack or cell over-voltage event.</li>
+<li>It raises the "full" alarm bit only for an over-voltage or a fault, because the inverter treats that bit as a BMS over-voltage. An over-voltage here is the pack at your target charge voltage, or a <a href="../../setup/software/events/#battery_overvoltage">pack</a> or <a href="../../setup/software/events/#cell_over_voltage">cell</a> over-voltage event.</li>
 <li>It raises the "empty" alarm bit when the battery stops discharge.</li>
 <li>It passes through the cycle count, the rated capacity, and the highest and lowest temperature when the battery reports them.</li>
 <li>It stays silent until the battery has reported a voltage, so for the first seconds after a restart the inverter sees no battery. It then replies about 75 ms after each request, as a real battery does.</li>
@@ -6322,6 +6350,7 @@
 <li><strong>The discharge limit is enforced as power.</strong> The inverter turns the limit into watts on its own side, so the current at the battery runs about 3% over the limit. Leave that margin when you choose the limit for your cables and terminals.</li>
 <li><strong>The inverter slows its own charge near the top,</strong> from about 91% state of charge. The battery's BMS then tapers the last part.</li>
 <li><strong>The inverter's reserve setting still applies.</strong> Set it to suit the new battery.</li>
+<li><strong>The inverter is watched.</strong> Battery-Emulator reports the inverter <a href="../../setup/software/events/#modbus_inverter_detected">detected</a> at its first request, and <a href="../../setup/software/events/#modbus_inverter_missing">missing</a> after 12 seconds without one.</li>
 <li><strong>Home Assistant with GivTCP:</strong> restart GivTCP after the capacity that Battery-Emulator reports changes a lot, for example on first fit or after changing the SoC window. GivTCP discards battery data that jumps too far and keeps showing the old values until it is restarted.</li>
 </ul>
 <h2 id="battery-calibration">Battery calibration<a class="headerlink" href="#battery-calibration" title="Permanent link">~</a></h2>

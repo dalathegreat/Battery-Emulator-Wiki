@@ -2795,6 +2795,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reading-fault-codes-dtcs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5108,6 +5119,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -6170,6 +6209,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reading-fault-codes-dtcs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6371,7 +6421,7 @@
 
 <h2 id="compatible-byd-batteries">Compatible BYD batteries<a class="headerlink" href="#compatible-byd-batteries" title="Permanent link">~</a></h2>
 <p>The code is compatible with a variety of BYD vehicle batteries. Check the product code sticker, and verify that the battery has already been tested with the Battery-Emulator, indicated by the ✅-mark that contactor closing works and the pack has been confirmed working.</p>
-<p>Make sure no FAULT events are active when trying to start, this will prevent contactor operation.</p>
+<p>Make sure no FAULT <a href="../../setup/software/events/#severities">events</a> are active when trying to start, this will prevent contactor operation.</p>
 <table>
 <thead>
 <tr>
@@ -7004,6 +7054,8 @@ When accessing the internals of the battery, wear the appropriate safety gloves 
 <p><img alt="image" src="../../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-20.png" /></p>
 <p>It is recommended to check your handiwork, by performing an insulation test on the cable after completing the work.</p>
 <p><img alt="image" src="../../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-21.png" /></p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises <a href="../../setup/software/events/#byd-atto-3-contactors-and-soc-calibration">events</a> of its own, about the <a href="#contactor-control-over-can-software-no-teardown">contactor control</a> and the <a href="#charging-and-soc-calibration">SOC calibration</a>. It also raises <a href="../../setup/software/events/#can_corrupted_warning">CAN_CORRUPTED_WARNING</a> when many of its messages fail their checks.</p>
 <h2 id="reading-fault-codes-dtcs">Reading fault codes (DTCs)<a class="headerlink" href="#reading-fault-codes-dtcs" title="Permanent link">~</a></h2>
 <p><strong>More Battery Info</strong> has <strong>Read DTC</strong> and <strong>Erase DTC</strong> buttons. Read DTC lists the fault codes stored in the BMS, with a description of each.</p>
 <p>Codes that come up often:</p>

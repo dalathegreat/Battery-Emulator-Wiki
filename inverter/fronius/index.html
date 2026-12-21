@@ -4930,6 +4930,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -6075,8 +6103,8 @@
 </div>
 <h3 id="other-settings">Other settings<a class="headerlink" href="#other-settings" title="Permanent link">~</a></h3>
 <ul>
-<li><strong>Accept reboot command from inverter</strong>, as the name says, when a non-zero <code>RebootCommand</code> is written by the inverter to Modbus register <code>407</code> will trigger the reboot of the emulator, pausing charge/discharge and opening the contactors first. Disabled by default, will raise an event. If you get this event, it's recommended to reboot Battery Emulator as soon as possible.</li>
-<li><strong>WatchDog Timeout</strong> is set by the inverter when it powers up, and is 60s by default. This is the time interval the inverter and Battery Emulator check each other for correct operation. It's persistently saved to flash. It's displayed purely for informational reasons.</li>
+<li><strong>Accept reboot command from inverter</strong>, as the name says, when a non-zero <code>RebootCommand</code> is written by the inverter to Modbus register <code>407</code> will trigger the reboot of the emulator, pausing charge/discharge and opening the contactors first. Disabled by default, will raise an <a href="../../setup/software/events/#inverter_reboot_declined">INVERTER_REBOOT_DECLINED</a> event. If you get this event, it's recommended to reboot Battery Emulator as soon as possible.</li>
+<li><strong>WatchDog Timeout</strong> is set by the inverter when it powers up, and is 60s by default. This is the time interval the inverter and Battery Emulator check each other for correct operation: when the inverter misses 5 of these in a row, <a href="../../setup/software/events/#modbus_inverter_missing">MODBUS_INVERTER_MISSING</a> is raised. It's persistently saved to flash. It's displayed purely for informational reasons.</li>
 </ul>
 <h3 id="battery-emulators-clock">Battery Emulator's clock<a class="headerlink" href="#battery-emulators-clock" title="Permanent link">~</a></h3>
 <p>Battery Emulator has no network time, so it sets its clock from the time the inverter sends once an hour. Once synced, the time (UTC) is shown at the bottom of the main page's <a href="../../setup/software/webserver_guide/#system-status">status card</a>, and the <a href="#faults-in-the-inverter-event-log">faults it reports</a> are dated by it.</p>
@@ -6127,7 +6155,7 @@
 <li>Turn off the Solar DC isolator switch</li>
 </ol>
 <h2 id="faults-in-the-inverter-event-log">Faults in the inverter's event log<a class="headerlink" href="#faults-in-the-inverter-event-log" title="Permanent link">~</a></h2>
-<p>Battery Emulator reports these events to the inverter, with the codes it has for the BYD HVS/HVM. The inverter's event log shows each with a short text, and Solar.web with a cause and a solution:</p>
+<p>Battery Emulator reports these <a href="../../setup/software/events/">events</a> to the inverter, with the codes it has for the BYD HVS/HVM. The inverter's event log shows each with a short text, and Solar.web with a cause and a solution:</p>
 <table>
 <thead>
 <tr>
@@ -6142,97 +6170,97 @@
 <td><code>BYD2-0</code></td>
 <td>The battery control unit (BCU) cannot communicate with one of the battery modules</td>
 <td>The battery control unit (BCU) cannot communicate with one of the battery modules</td>
-<td>CAN_BATTERY_MISSING of the 2nd or 3rd battery (warning)</td>
+<td><a href="../../setup/software/events/#can_battery_missing">CAN_BATTERY_MISSING</a> of the 2nd or 3rd battery (warning)</td>
 </tr>
 <tr>
 <td><code>BYD2-1</code></td>
 <td>The battery control unit (BCU) cannot communicate with all the battery modules</td>
 <td>BCU communication error</td>
-<td>CAN_BATTERY_MISSING (error)</td>
+<td><a href="../../setup/software/events/#can_battery_missing">CAN_BATTERY_MISSING</a> (error)</td>
 </tr>
 <tr>
 <td><code>BYD2-7</code></td>
 <td>Over current during discharge detected</td>
 <td>The discharge current is too high</td>
-<td>DISCHARGE_LIMIT_EXCEEDED (info)</td>
+<td><a href="../../setup/software/events/#discharge_limit_exceeded">DISCHARGE_LIMIT_EXCEEDED</a> (info)</td>
 </tr>
 <tr>
 <td><code>BYD2-13</code></td>
 <td>Cell Under Voltage 3</td>
 <td>Undervoltage of the cells, voltage below 2.0 V</td>
-<td>CELL_UNDER_VOLTAGE (warning), BATTERY_UNDERVOLTAGE (warning)</td>
+<td><a href="../../setup/software/events/#cell_under_voltage">CELL_UNDER_VOLTAGE</a> (warning), <a href="../../setup/software/events/#battery_undervoltage">BATTERY_UNDERVOLTAGE</a> (warning)</td>
 </tr>
 <tr>
 <td><code>BYD2-18</code></td>
 <td>Charge Over Current</td>
 <td>The charging current is too high</td>
-<td>CHARGE_LIMIT_EXCEEDED (info)</td>
+<td><a href="../../setup/software/events/#charge_limit_exceeded">CHARGE_LIMIT_EXCEEDED</a> (info)</td>
 </tr>
 <tr>
 <td><code>BYD2-24</code></td>
 <td>Cell Over Voltage 3</td>
 <td>Cell-Overvoltage</td>
-<td>CELL_OVER_VOLTAGE (warning), CELL_CRITICAL_OVER_VOLTAGE (error), BATTERY_OVERVOLTAGE (warning)</td>
+<td><a href="../../setup/software/events/#cell_over_voltage">CELL_OVER_VOLTAGE</a> (warning), <a href="../../setup/software/events/#cell_critical_over_voltage">CELL_CRITICAL_OVER_VOLTAGE</a> (error), <a href="../../setup/software/events/#battery_overvoltage">BATTERY_OVERVOLTAGE</a> (warning)</td>
 </tr>
 <tr>
 <td><code>BYD2-27</code></td>
 <td>Charge Over Temperature 3</td>
 <td>The maximum cell temperature is more than 70 degrees centigrade</td>
-<td>BATTERY_OVERHEAT (error), THERMAL_RUNAWAY (error)</td>
+<td><a href="../../setup/software/events/#battery_overheat">BATTERY_OVERHEAT</a> (error), <a href="../../setup/software/events/#thermal_runaway">THERMAL_RUNAWAY</a> (error)</td>
 </tr>
 <tr>
 <td><code>BYD2-29</code></td>
 <td>Charge Under Temperature 3</td>
 <td>The minimum cell temperature is lower than -10 degrees centigrade</td>
-<td>BATTERY_FROZEN (info), BATTERY_COLD (info)</td>
+<td><a href="../../setup/software/events/#battery_frozen">BATTERY_FROZEN</a> (info), <a href="../../setup/software/events/#battery_cold">BATTERY_COLD</a> (info)</td>
 </tr>
 <tr>
 <td><code>BYD2-32</code></td>
 <td>Battery Imbalance</td>
 <td>Voltage differences between the cells</td>
-<td>CELL_DEVIATION_HIGH (warning)</td>
+<td><a href="../../setup/software/events/#cell_deviation_high">CELL_DEVIATION_HIGH</a> (warning)</td>
 </tr>
 <tr>
 <td><code>BYD2-38</code></td>
 <td>Cell Failure</td>
 <td>The minimum cell voltage is lower than 1.5 V</td>
-<td>CELL_CRITICAL_UNDER_VOLTAGE (error)</td>
+<td><a href="../../setup/software/events/#cell_critical_under_voltage">CELL_CRITICAL_UNDER_VOLTAGE</a> (error)</td>
 </tr>
 <tr>
 <td><code>BYD2-44</code></td>
 <td>BCU_Main Circuit Failure</td>
 <td>The battery can't be discharged</td>
-<td>BATTERY_DISCHG_STOP_REQ (error), BATTERY_CHG_DISCHG_STOP_REQ (error)</td>
+<td><a href="../../setup/software/events/#battery_dischg_stop_req">BATTERY_DISCHG_STOP_REQ</a> (error), <a href="../../setup/software/events/#battery_chg_dischg_stop_req">BATTERY_CHG_DISCHG_STOP_REQ</a> (error)</td>
 </tr>
 <tr>
 <td><code>BYD2-45</code></td>
 <td>Battery Break</td>
 <td>Battery main switch has tripped</td>
-<td>CONTACTOR_OPEN (warning), BYD_CONTACTOR_FORCE_OPEN (error), BATTERY_FUSE (warning), ERROR_OPEN_CONTACTOR (info), EQUIPMENT_STOP (error)</td>
+<td><a href="../../setup/software/events/#contactor_open">CONTACTOR_OPEN</a> (warning), <a href="../../setup/software/events/#byd_contactor_force_open">BYD_CONTACTOR_FORCE_OPEN</a> (error), <a href="../../setup/software/events/#battery_fuse">BATTERY_FUSE</a> (warning), <a href="../../setup/software/events/#error_open_contactor">ERROR_OPEN_CONTACTOR</a> (info), <a href="../../setup/software/events/#equipment_stop">EQUIPMENT_STOP</a> (error)</td>
 </tr>
 <tr>
 <td><code>BYD2-46</code></td>
 <td>Communication error between inverter and battery</td>
 <td>A restart process has been initiated</td>
-<td>MODBUS_INVERTER_MISSING (error), and after an unexpected restart its cause: RESET_UNKNOWN, RESET_PANIC, RESET_INT_WDT, RESET_TASK_WDT, RESET_WDT, RESET_BROWNOUT, RESET_EFUSE, RESET_PWR_GLITCH or RESET_CPU_LOCKUP (info or warning)</td>
+<td><a href="../../setup/software/events/#modbus_inverter_missing">MODBUS_INVERTER_MISSING</a> (error), and after an unexpected restart its cause: <a href="../../setup/software/events/#reset-reasons">RESET_UNKNOWN</a>, <a href="../../setup/software/events/#reset-reasons">RESET_PANIC</a>, <a href="../../setup/software/events/#reset-reasons">RESET_INT_WDT</a>, <a href="../../setup/software/events/#reset-reasons">RESET_TASK_WDT</a>, <a href="../../setup/software/events/#reset-reasons">RESET_WDT</a>, <a href="../../setup/software/events/#reset-reasons">RESET_BROWNOUT</a>, <a href="../../setup/software/events/#reset-reasons">RESET_EFUSE</a>, <a href="../../setup/software/events/#reset-reasons">RESET_PWR_GLITCH</a> or <a href="../../setup/software/events/#reset-reasons">RESET_CPU_LOCKUP</a> (info or warning)</td>
 </tr>
 <tr>
 <td><code>BYD2-47</code></td>
 <td>Hardware fault at the battery control unit (BCU)</td>
 <td>Internal hardware failure at the battery control unit (BCU)</td>
-<td>CONTACTOR_WELDED (warning), WATER_INGRESS (error)</td>
+<td><a href="../../setup/software/events/#contactor_welded">CONTACTOR_WELDED</a> (warning), <a href="../../setup/software/events/#water_ingress">WATER_INGRESS</a> (error)</td>
 </tr>
 <tr>
 <td><code>BYD2-48</code></td>
 <td>Pre-charge Fault - Fault2</td>
 <td>Precharging takes too long</td>
-<td>PRECHARGE_FAILURE (info), AUTOMATIC_PRECHARGE_FAILURE (error), CONTACTOR_WATCHDOG_FAILED (warning)</td>
+<td><a href="../../setup/software/events/#automatic_precharge_failure">AUTOMATIC_PRECHARGE_FAILURE</a> (error), <a href="../../setup/software/events/#contactor_watchdog_failed">CONTACTOR_WATCHDOG_FAILED</a> (warning)</td>
 </tr>
 <tr>
 <td><code>BYD2-49</code></td>
 <td>DCBusFault</td>
 <td>Faulty wiring of the battery supply line</td>
-<td>INTERNAL_OPEN_FAULT (error), HVIL_FAILURE (error), BATTERY_ISOLATION (warning)</td>
+<td><a href="../../setup/software/events/#internal_open_fault">INTERNAL_OPEN_FAULT</a> (error), <a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> (error), <a href="../../setup/software/events/#battery_isolation">BATTERY_ISOLATION</a> (warning)</td>
 </tr>
 </tbody>
 </table>
@@ -6254,7 +6282,7 @@
 <ul>
 <li>Make sure the Precharge/Positive has not been accidentally swapped (Easy mistake on GPIO controlled packs). This will show up as voltage still on inverter pins, but as soon as any load is put on the system the voltage will sag heavily and inverter will report <strong>Battery not detected</strong>.</li>
 <li>If using PWM contactors, make sure they are not dropping voltage momentarily. Try disabling PWM.</li>
-<li>Next step is checking that Modbus connection is active. Check the Events page, if you see this MODBUS_INVERTER_MISSING event;</li>
+<li>Next step is checking that Modbus connection is active. Check the <a href="../../setup/software/events/">Events</a> page, if you see this <a href="../../setup/software/events/#modbus_inverter_missing">MODBUS_INVERTER_MISSING</a> event;</li>
 </ul>
 <p><img alt="image" src="../../images/fronius-11.png" /></p>
 <p>It means that the Modbus connection is down. Verify that:</p>

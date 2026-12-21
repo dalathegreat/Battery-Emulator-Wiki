@@ -4832,6 +4832,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../software/battery_2x/" class="md-nav__link">
         
   
@@ -5991,7 +6019,7 @@
 <li>Waveshare: GPIO1 is also the I2C display's SDA pin, so the two cannot be used together: keep <strong>GPIO 1/2 function</strong> (Settings → Hardware config) at <strong>Status LED (GPIO2)</strong>. A status LED on GPIO2 can share the 3V3 and GND pins with the sensor.</li>
 <li>T-2CAN: IO01 belongs to the configurable port. Keep <strong>Configurable port</strong> (Settings → Hardware config) at <strong>WUP1 / WUP2</strong>, and use neither a battery that needs wake-up pin 1 (CMP Smart Car) nor the I2C display or E-Stop / BMS Power options.</li>
 <li>BECom: IO4 is not used for anything else.</li>
-<li>If the pin is taken by something else after all, the Events page reports a GPIO conflict and the sensor is not used.</li>
+<li>If the pin is taken by something else after all, the Events page reports a <a href="../../software/events/#gpio_conflict">GPIO conflict</a> and the sensor is not used.</li>
 <li>The leads can be extended: twist the output together with GND, or use shielded cable, and keep it away from HV cables and contactor coil wiring. The emulator averages up to a thousand readings every second, which smooths out noise.</li>
 <li>Do not load the output: the datasheet asks for at least 4.7 kΩ. The ADC pin needs nothing added, no divider or pull resistor.</li>
 </ul>

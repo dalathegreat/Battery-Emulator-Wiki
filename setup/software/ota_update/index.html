@@ -16,7 +16,7 @@
         <link rel="prev" href="../unified_firmware/">
       
       
-        <link rel="next" href="../battery_2x/">
+        <link rel="next" href="../events/">
       
       
         
@@ -4810,6 +4810,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../battery_2x/" class="md-nav__link">
         
   
@@ -5817,7 +5845,7 @@
 <h2 id="if-the-new-firmware-does-not-work">If the new firmware does not work<a class="headerlink" href="#if-the-new-firmware-does-not-work" title="Permanent link">~</a></h2>
 <p>An update has to prove itself before it is kept. The board keeps the previous firmware in the second flash slot, and the new firmware is confirmed only once it has been running for 42 seconds.</p>
 <ul>
-<li>If the new firmware crashes, trips the watchdog, or the board loses power within those first 42 seconds, the bootloader brings back the previous firmware by itself. No USB cable and no erase are needed, your settings are kept, and the event log records which version failed.</li>
+<li>If the new firmware crashes, trips the watchdog, or the board loses power within those first 42 seconds, the bootloader brings back the previous firmware by itself. No USB cable and no erase are needed, your settings are kept, and the <a href="../events/#ota_rollback">event log</a> records which version failed.</li>
 <li>If the new firmware runs for 42 seconds, it is confirmed and becomes permanent. Later reboots keep it.</li>
 <li>Restarting the board yourself from the webserver within those 42 seconds does not undo the update. A deliberate restart confirms the firmware first.</li>
 </ul>

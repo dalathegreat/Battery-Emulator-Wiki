@@ -4852,6 +4852,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../software/battery_2x/" class="md-nav__link">
         
   
@@ -5884,8 +5912,8 @@
 <p>Check out the dedicated <a href="../hardware/wiring_tips_hv/">High Voltage</a> and <a href="../hardware/wiring_tips_lv/">Low Voltage</a> wiring pages with tips and examples on how to make the connections safely. Consider protection against <a href="../hardware/lightning_strike/">lighning strikes</a> when choosing a location deploying cabling.</p>
 <h2 id="keeping-the-temperature-in-check">Keeping the temperature in check<a class="headerlink" href="#keeping-the-temperature-in-check" title="Permanent link">~</a></h2>
 <p>Lithium batteries are like humans, they perform best at 20°C. Many installs will have the batteries outside or in basic sheds/shelters. This means the battery might be subject to extreme temperatures, which will affect the battery performance. Depending on your climate, this might mean -40°C, or +40°C, both being bad for battery performance/longevity.</p>
-<p><strong>Hot tips</strong> <img alt="🥵" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f975.svg" title=":hot_face:" /> Many lithium battery chemistries stop taking charge/discharge at &gt;50°C. Having the battery in direct sunlight in a hot climate like Australia can cause high temperature shutdown. This can be avoided by placing the battery in a shaded area, and/or utilizing the coolant loops found on some battery packs like Tesla batteries. For <a href="https://en.wikipedia.org/wiki/Temperate_climate">temperate climates</a> this is usually not required at all. In the event that temperature cannot be maintained below 50°C, the Battery Emulator will automatically stop power transfer and raise an overheated fault event.</p>
-<p><strong>Cold tips</strong> <img alt="❄" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2744.svg" title=":snowflake:" /> The same is true for the other side of the thermometer, at low temperatures it is not possible to charge/discharge lithium batteries. This lower temperature limit depends on what chemistry is used. LFP batteries start to struggle already at &lt;0°C, while other cells such LMO and NMC can still perform at -20°C. Simply using the battery by charging and discharging it will generate heat, and by putting the battery in an isolated space, this self-generated heat can be enough to keep the battery performing thru winter. Simply keeping the contactors engaged in a battery will consume between 10-20Watts, which is excellent for keeping some heat in it. Some batteries also contain heating elements, which will automatically turn on when it gets too cold. An example of this is the Nissan LEAF battery, which can have internal heating elements that turn on at &lt; -17°C (provided the battery is equipped with the cold climate add-on). Other batteries like Tesla S/3/X/Y has coolant loops, which you can run a heated loop thru in order to keep the battery warm during the winter. A simple space heater can also be used to keep a battery shed heated during the winter. If the battery gets too cold, &lt;-25°C ,the Battery Emulator will automatically stop power transfer and raise a battery frozen fault event.</p>
+<p><strong>Hot tips</strong> <img alt="🥵" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f975.svg" title=":hot_face:" /> Many lithium battery chemistries stop taking charge/discharge at &gt;50°C. Having the battery in direct sunlight in a hot climate like Australia can cause high temperature shutdown. This can be avoided by placing the battery in a shaded area, and/or utilizing the coolant loops found on some battery packs like Tesla batteries. For <a href="https://en.wikipedia.org/wiki/Temperate_climate">temperate climates</a> this is usually not required at all. In the event that temperature cannot be maintained below 50°C, the Battery Emulator will automatically stop power transfer and raise an <a href="../software/events/#battery_overheat">overheated fault event</a>.</p>
+<p><strong>Cold tips</strong> <img alt="❄" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2744.svg" title=":snowflake:" /> The same is true for the other side of the thermometer, at low temperatures it is not possible to charge/discharge lithium batteries. This lower temperature limit depends on what chemistry is used. LFP batteries start to struggle already at &lt;0°C, while other cells such LMO and NMC can still perform at -20°C. Simply using the battery by charging and discharging it will generate heat, and by putting the battery in an isolated space, this self-generated heat can be enough to keep the battery performing thru winter. Simply keeping the contactors engaged in a battery will consume between 10-20Watts, which is excellent for keeping some heat in it. Some batteries also contain heating elements, which will automatically turn on when it gets too cold. An example of this is the Nissan LEAF battery, which can have internal heating elements that turn on at &lt; -17°C (provided the battery is equipped with the cold climate add-on). Other batteries like Tesla S/3/X/Y has coolant loops, which you can run a heated loop thru in order to keep the battery warm during the winter. A simple space heater can also be used to keep a battery shed heated during the winter. If the battery gets too cold, &lt;-25°C, the Battery Emulator raises a <a href="../software/events/#battery_frozen">battery frozen</a> info event, while the battery's own BMS limits the power it accepts.</p>
 <p><strong>SOC tips</strong> If you're using the battery with a solar system, it's very likely that in summer it will charge up very early during the day. For batteries of NMC chemistries it's specifically advised against habitual full charging, which adds wear - thus, for longer lifetime, you should set <strong>SOC max percentage</strong> to around <strong>80</strong> during the summer, when the pack charges to full quickly and then stays full almost all day, with shorter night times. Raise it higher during the winter as it likely charges slower, plus longer nights need more energy than during summer.</p>
 <h3 id="keeping-the-battery-emulator-cooler">Keeping the Battery-Emulator cooler<a class="headerlink" href="#keeping-the-battery-emulator-cooler" title="Permanent link">~</a></h3>
 <p>While on the topic of temperatures, it is also important to keep the hardware running the Battery-Emulator cool. The ESP32 CPU used in all hardware solutions will start to have Wifi issues if the chip gets too hot (at around 85-95°C), and if the CPU continues to heat up towards its maximum rating it will lock up and crash (at around 125°C). This temperature measurement works great on ESP32-S3 chips, but the older ESP32 is notorious for having poorly calibrated CPU temperature. So verify with external thermometer!</p>
