@@ -9,6 +9,12 @@ from various sources, such as battery communication, data sheets, manual configu
 
 If you want to integrate a battery, this page will help you figure out what you need to be able to extract from the battery via CAN logs and such.
 
+## Pictures
+Pictures are really important. Close up of low voltage connectors, high voltage connectors, part number labels, overall pack measurements etc. are all needed for the Wiki. If you can, please attach pictures in Github issues/discussions
+
+## Datasheets
+In rare cases information about batteries can be deduced from datasheets. Module operating voltage ranges, temperature limits, weight, etc. all can help speed up the integration. If you find useful information, attach it in the Github issues/discussions
+
 ## CAN logs needed
 
 Unless the communication protocol is already reverse engineered and available, it is usually far easier to start an integration with logs from a working vehicle. Usually, this capture will need to be completed from the powertrain bus (attached to the battery). The OBD port is most often behind a gateway that does not pass through the frames needed by the battery. Therefore, it is required to break into the harness at some point to get access to this CAN bus.
