@@ -6870,7 +6870,7 @@
 <tr>
 <td><a href="#spi-metrics">SPI metrics</a></td>
 <td><code>/spidebug</code></td>
-<td><strong>SPI metrics</strong> (only when an SPI bus is in use)</td>
+<td><strong>SPI metrics</strong> (only when an SPI bus is in use, not on the <a href="../../../hardware/#small-flash-boards">small flash boards</a>)</td>
 <td>Load of the SPI buses of the CAN add-ons</td>
 </tr>
 <tr>
@@ -6971,7 +6971,7 @@
 <li><strong>More Battery/Cell Info</strong>: opens the <a href="#more-battery-info">More battery info</a> page.</li>
 <li><strong>CAN tools</strong>: opens the <a href="#can-tools">CAN tools</a> page.</li>
 <li><strong>Log</strong>: opens the <a href="#log">Log</a> page. Only shown when <strong>General logging via Webserver</strong> or <strong>General logging to SD card</strong> was enabled when the board booted.</li>
-<li><strong>SPI metrics</strong>: opens the <a href="#spi-metrics">SPI metrics</a> page. Only shown when an SPI bus is in use, that is, when an MCP2515 or MCP2518FD CAN controller is.</li>
+<li><strong>SPI metrics</strong>: opens the <a href="#spi-metrics">SPI metrics</a> page. Only shown when an SPI bus is in use, that is, when an MCP2515 or MCP2518FD CAN controller is, and not on the <a href="../../../hardware/#small-flash-boards">small flash boards</a>.</li>
 <li><strong>Events</strong>: opens the <a href="#events">Events</a> page.</li>
 <li><strong>Reboot Emulator</strong>: restarts Battery Emulator, after a confirmation. See <a href="#reboot">Reboot</a>.</li>
 <li><strong>Logout</strong>: only shown when <a href="#web-server-authentication">password protection</a> is enabled. Afterwards, cancel the browser's login prompt to finish logging out.</li>
@@ -7432,7 +7432,7 @@
 <p>Logging adds overhead. Webserver and SD-card logging are fine for troubleshooting, but USB-serial logging in particular can cause performance issues and should be left off during normal operation.</p>
 </div>
 <h2 id="spi-metrics">SPI metrics<a class="headerlink" href="#spi-metrics" title="Permanent link">~</a></h2>
-<p>The MCP2515 and MCP2518FD CAN controllers sit on SPI buses, several of them on one bus where the board allows. This page shows how much of each bus they use, and whether the bus keeps up with them. It has a card for every SPI bus in use, with the bus name (from the <a href="../unified_firmware/">board configuration</a> on the Unified firmware) and its pins. The numbers refresh every second, and rates are over the last second. A value shows … until there are two readings to compare: when the page opens, after a reboot or a while in a background tab, and for the timing metrics, after ticking their box. The SPI bus of an SD card is not listed. Without an SPI bus in use, the page and its button are not there.</p>
+<p>The MCP2515 and MCP2518FD CAN controllers sit on SPI buses, several of them on one bus where the board allows. This page shows how much of each bus they use, and whether the bus keeps up with them. It has a card for every SPI bus in use, with the bus name (from the <a href="../unified_firmware/">board configuration</a> on the Unified firmware) and its pins. The numbers refresh every second, and rates are over the last second. A value shows … until there are two readings to compare: when the page opens, after a reboot or a while in a background tab, and for the timing metrics, after ticking their box. The SPI bus of an SD card is not listed. Without an SPI bus in use, the page and its button are not there. The <a href="../../../hardware/#small-flash-boards">small flash boards</a> (LilyGo T-CAN485, ESP32 DevKit) don't have this page.</p>
 <p><img alt="kép" src="../../../images/webserver-guide-12.png" /></p>
 <p>Each card shows:</p>
 <ul>
