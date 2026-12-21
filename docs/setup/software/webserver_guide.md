@@ -63,6 +63,7 @@ If you don't plan to use the access point on a regular basis, disable it with **
 | [Cellmonitor](#cellmonitor) | `/cellmonitor` | **Cellmonitor** on the More battery info page | Cell voltages and balancing |
 | [CAN tools](#can-tools) | `/canreplay` | **CAN tools** | CAN dump and CAN replay |
 | [Log](#log) | `/log` | **Log** (only when logging to the Webserver or to SD card is enabled) | General log |
+| [SPI metrics](#spi-metrics) | `/spidebug` | **SPI metrics** (only when an SPI bus is in use) | Load of the SPI buses of the CAN add-ons |
 | [Events](#events) | `/events` | **Events**, or **Inspect reason** next to a FAULT | What happened since boot |
 | [OTA update](#ota-update) | `/update` | **Perform OTA update** | Firmware update |
 
@@ -150,6 +151,7 @@ If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows it
 - **More Battery/Cell Info**: opens the [More battery info](#more-battery-info) page.
 - **CAN tools**: opens the [CAN tools](#can-tools) page.
 - **Log**: opens the [Log](#log) page. Only shown when **General logging via Webserver** or **General logging to SD card** was enabled when the board booted.
+- **SPI metrics**: opens the [SPI metrics](#spi-metrics) page. Only shown when an SPI bus is in use, that is, when an MCP2515 or MCP2518FD CAN controller is.
 - **Events**: opens the [Events](#events) page.
 - **Reboot Emulator**: restarts Battery Emulator, after a confirmation. See [Reboot](#reboot).
 - **Logout**: only shown when [password protection](#web-server-authentication) is enabled. Afterwards, cancel the browser's login prompt to finish logging out.
@@ -487,6 +489,35 @@ When **General logging via Webserver** or **General logging to SD card** was ena
 
 !!! note "NOTE"
     Logging adds overhead. Webserver and SD-card logging are fine for troubleshooting, but USB-serial logging in particular can cause performance issues and should be left off during normal operation.
+
+## SPI metrics
+
+The MCP2515 and MCP2518FD CAN controllers sit on SPI buses, several of them on one bus where the board allows. This page shows how much of each bus they use, and whether the bus keeps up with them. It has a card for every SPI bus in use, with the bus name (from the [board configuration](unified_firmware.md) on the Unified firmware) and its pins. The numbers refresh every second, and rates are over the last second. A value shows … until there are two readings to compare: when the page opens, after a reboot or a while in a background tab, and for the timing metrics, after ticking their box. The SPI bus of an SD card is not listed. Without an SPI bus in use, the page and its button are not there.
+
+Each card shows:
+
+- **Transfers/s**: SPI transactions on the bus.
+- **Throughput, kB/s**: the bytes they move.
+- **Clocking, % of time**: how much of the time the SPI clock runs.
+- **Average transfer, bytes**
+- **Driver CPU, % of a core**: the CPU time spent in the SPI driver's interrupt and run code, the overhead the controllers cost the processor.
+
+Then a table with a row for every controller on the bus, under the name the settings give its interface, with the chip, its CS pin and SPI clock:
+
+- **Transfers/s** and **Clocking %**: its share of the bus.
+- **INT edges/s**: the interrupts it raised.
+- **RX overflows**: frames the chip lost because its receive FIFO was not emptied in time, since boot. This means the bus, or the interrupt service, was too slow for the traffic. Only the MCP2518FD reports it, the MCP2515 shows –.
+- **Ring drops**: received frames dropped since boot because the firmware did not take them from the driver in time. This points at the rest of the firmware being busy, not at the SPI bus.
+
+### Timing metrics
+
+The **Timing metrics** checkbox of a card adds the measurements that need a timer read at every interrupt and controller handover on that bus. They cost a little more interrupt time, which shows in **Driver CPU**, so they are off by default, and off again after a reboot. Ticked, the card also shows:
+
+- **Busy, % of time**: how much of the time the bus is in use, the gaps between transfers included. This is the load of the bus: as it nears 100 %, the controllers wait longer to be served.
+- **Busiest 100 ms, % of it**: the busiest tenth of a second since the last refresh, as bursts are hidden in the average.
+- **Clocking ÷ busy, %**: how much of the busy time the SPI clock runs. A low value means the time between the transfers dominates, so a faster SPI clock would help little.
+- **Gap per transfer, µs**: the busy time between transfers, the driver's overhead per transfer.
+- **Worst wait, µs** in the table: the longest a controller waited from its interrupt to being served, since the last refresh.
 
 ## Events
 
