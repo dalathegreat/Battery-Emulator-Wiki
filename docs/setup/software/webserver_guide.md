@@ -63,7 +63,7 @@ If you don't plan to use the access point on a regular basis, disable it with **
 | [Cellmonitor](#cellmonitor) | `/cellmonitor` | **Cellmonitor** on the More battery info page | Cell voltages and balancing |
 | [CAN tools](#can-tools) | `/canreplay` | **CAN tools** | CAN dump and CAN replay |
 | [Log](#log) | `/log` | **Log** (only when logging to the Webserver or to SD card is enabled) | General log |
-| [SPI metrics](#spi-metrics) | `/spidebug` | **SPI metrics** (only when an SPI bus is in use) | Load of the SPI buses of the CAN add-ons |
+| [SPI metrics](#spi-metrics) | `/spidebug` | **SPI metrics** (only when an SPI bus is in use, not on the [small flash boards](../../hardware/index.md#small-flash-boards)) | Load of the SPI buses of the CAN add-ons |
 | [Events](#events) | `/events` | **Events**, or **Inspect reason** next to a FAULT | What happened since boot |
 | [OTA update](#ota-update) | `/update` | **Perform OTA update** | Firmware update |
 
@@ -151,7 +151,7 @@ If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows it
 - **More Battery/Cell Info**: opens the [More battery info](#more-battery-info) page.
 - **CAN tools**: opens the [CAN tools](#can-tools) page.
 - **Log**: opens the [Log](#log) page. Only shown when **General logging via Webserver** or **General logging to SD card** was enabled when the board booted.
-- **SPI metrics**: opens the [SPI metrics](#spi-metrics) page. Only shown when an SPI bus is in use, that is, when an MCP2515 or MCP2518FD CAN controller is.
+- **SPI metrics**: opens the [SPI metrics](#spi-metrics) page. Only shown when an SPI bus is in use, that is, when an MCP2515 or MCP2518FD CAN controller is, and not on the [small flash boards](../../hardware/index.md#small-flash-boards).
 - **Events**: opens the [Events](#events) page.
 - **Reboot Emulator**: restarts Battery Emulator, after a confirmation. See [Reboot](#reboot).
 - **Logout**: only shown when [password protection](#web-server-authentication) is enabled. Afterwards, cancel the browser's login prompt to finish logging out.
@@ -492,7 +492,7 @@ When **General logging via Webserver** or **General logging to SD card** was ena
 
 ## SPI metrics
 
-The MCP2515 and MCP2518FD CAN controllers sit on SPI buses, several of them on one bus where the board allows. This page shows how much of each bus they use, and whether the bus keeps up with them. It has a card for every SPI bus in use, with the bus name (from the [board configuration](unified_firmware.md) on the Unified firmware) and its pins. The numbers refresh every second, and rates are over the last second. A value shows … until there are two readings to compare: when the page opens, after a reboot or a while in a background tab, and for the timing metrics, after ticking their box. The SPI bus of an SD card is not listed. Without an SPI bus in use, the page and its button are not there.
+The MCP2515 and MCP2518FD CAN controllers sit on SPI buses, several of them on one bus where the board allows. This page shows how much of each bus they use, and whether the bus keeps up with them. It has a card for every SPI bus in use, with the bus name (from the [board configuration](unified_firmware.md) on the Unified firmware) and its pins. The numbers refresh every second, and rates are over the last second. A value shows … until there are two readings to compare: when the page opens, after a reboot or a while in a background tab, and for the timing metrics, after ticking their box. The SPI bus of an SD card is not listed. Without an SPI bus in use, the page and its button are not there. The [small flash boards](../../hardware/index.md#small-flash-boards) (LilyGo T-CAN485, ESP32 DevKit) don't have this page.
 
 ![kép](../../images/webserver-guide-12.png)
 

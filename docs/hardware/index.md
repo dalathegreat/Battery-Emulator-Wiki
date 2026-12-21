@@ -50,6 +50,7 @@ The [LilyGo T-CAN485](lilygo_t_can485.md) and the [ESP32 DevKit](esp32_devkit_v1
     | Built-in help texts of the [Settings page](../setup/software/webserver_guide.md#settings) | Shown only when the browser has Internet access |
     | Built-in DTC descriptions on the battery pages | Shown only when the browser has Internet access |
     | Web UI icon in the browser tab (favicon) | The browser shows its default icon |
+    | [SPI metrics page](../setup/software/webserver_guide.md#spi-metrics) | No SPI metrics page or button |
     | RS485 driver-enable (DE) pin control | Not driven (matters only for an RS485 transceiver that needs it) |
 
 ## Status LED 🟢
