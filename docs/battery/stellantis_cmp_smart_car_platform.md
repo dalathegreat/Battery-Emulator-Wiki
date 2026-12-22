@@ -82,6 +82,10 @@ To use this battery, select the "Stellantis CMP Smart Car Battery" battery optio
 
 ![image](../images/stellantis-cmp-smart-car-platform-08.png)
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [THERMAL_RUNAWAY](../setup/software/events.md#thermal_runaway) when the BMS reports thermal runaway, and [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
+
 ## Troubleshooting
 
 - If the battery is crashed hard or detects a massive isolation leak, it will lock itself and display Battery Fault Level 5. Currently, we have no way to reset this!

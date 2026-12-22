@@ -99,7 +99,7 @@ The H1 (CAN) and H2 (RS485) headers inside the case set the two 120 ohm terminat
 | GivEnergy, battery serial | 10 letters or digits, or empty | The serial the inverter and the GivEnergy app will show. Use your old battery's serial if you want its history to carry on in monitoring that names the battery by its serial, such as Home Assistant with GivTCP. Empty gives a default |
 | Max charge current, Max discharge current | to suit your cables and battery | Battery-Emulator's default is 30 A for both. The value sent is the lower of this and the battery's own limit, and never more than 90 A |
 | Manual charge voltage limits | on, with both values set | See below |
-| Accept reboot command from inverter | off, unless you want it | With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later. With the [Unified firmware](../setup/software/unified_firmware.md) and an [off grid input](../setup/software/inverter_offgrid.md), not while the inverter runs off grid |
+| Accept reboot command from inverter | off, unless you want it | With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later. With it off, the request raises the [INVERTER_REBOOT_DECLINED](../setup/software/events.md#inverter_reboot_declined) warning. With the [Unified firmware](../setup/software/unified_firmware.md) and an [off grid input](../setup/software/inverter_offgrid.md), a request that comes while the inverter runs off grid is declined the same way, even with it on |
 
 **Manual charge voltage limits.** With this on, Battery-Emulator stops charge when the pack reaches the target charge voltage, and stops discharge when it falls to the target discharge voltage. Each stop holds until the pack voltage moves 2 V back. While the pack is at or above the target charge voltage it also raises the "full" alarm bit, which the GivEnergy app shows as a "BMS over-voltage" notice. If the battery's BMS ends the charge below that voltage, the bit never goes out. Set both values before you turn it on. The defaults of 450 V and 300 V are for high-voltage batteries, and with them a 48 V pack always reads as empty. For a 16-cell LFP pack, 56.8 V (3.55 V a cell) and 48.0 V suit.
 
@@ -111,7 +111,7 @@ You don't need "Charge power tapering based on SOC" or "Ramp up charge limits gr
 - It reports BMS firmware 3022. Above 3010 the inverter takes its charge and discharge limits from holding registers 26 and 27.
 - The charge and discharge limits are the battery's own, after your settings, capped at 90 A.
 - When the battery stops charge, it sends a charge limit of zero and no alarm. The inverter stops charging on that alone.
-- It raises the "full" alarm bit only for an over-voltage or a fault, because the inverter treats that bit as a BMS over-voltage. An over-voltage here is the pack at your target charge voltage, or a pack or cell over-voltage event.
+- It raises the "full" alarm bit only for an over-voltage or a fault, because the inverter treats that bit as a BMS over-voltage. An over-voltage here is the pack at your target charge voltage, or a [pack](../setup/software/events.md#battery_overvoltage) or [cell](../setup/software/events.md#cell_over_voltage) over-voltage event.
 - It raises the "empty" alarm bit when the battery stops discharge.
 - It passes through the cycle count, the rated capacity, and the highest and lowest temperature when the battery reports them.
 - It stays silent until the battery has reported a voltage, so for the first seconds after a restart the inverter sees no battery. It then replies about 75 ms after each request, as a real battery does.
@@ -121,6 +121,7 @@ You don't need "Charge power tapering based on SOC" or "Ramp up charge limits gr
 - **The discharge limit is enforced as power.** The inverter turns the limit into watts on its own side, so the current at the battery runs about 3% over the limit. Leave that margin when you choose the limit for your cables and terminals.
 - **The inverter slows its own charge near the top,** from about 91% state of charge. The battery's BMS then tapers the last part.
 - **The inverter's reserve setting still applies.** Set it to suit the new battery.
+- **The inverter is watched.** Battery-Emulator reports the inverter [detected](../setup/software/events.md#modbus_inverter_detected) at its first request, and [missing](../setup/software/events.md#modbus_inverter_missing) after 12 seconds without one.
 - **Home Assistant with GivTCP:** restart GivTCP after the capacity that Battery-Emulator reports changes a lot, for example on first fit or after changing the SoC window. GivTCP discards battery data that jumps too far and keeps showing the old values until it is restarted.
 
 ## Battery calibration

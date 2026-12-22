@@ -6,7 +6,7 @@ hide:
 
 # Compatible batteries list
 
-Be sure to checkout the [installation guidelines](../setup/installation_guidelines.md) section for how to install your battery. Amount of stars ⭐ signal how mature and stable the integration is.
+Be sure to checkout the [installation guidelines](../setup/installation_guidelines.md) section for how to install your battery. Amount of stars ⭐ signal how mature and stable the integration is. For newcomers it is highly recommended to go with a ⭐⭐⭐-star battery that balances 🅱️
 
 - ⭐⭐⭐ Fully compatible battery. Longterm stability confirmed without user interaction. Many success stories from users.
 - ⭐⭐ Integration has minor known issues or missing features. Manual interventions sometimes required.
@@ -37,6 +37,7 @@ Be sure to checkout the [installation guidelines](../setup/installation_guidelin
 | Citroen<br>[Spacetourer (Stellantis eCMP)](stellantis_ecmp_citroen_ds_opel_peugeot.md) | 50/75<br>358 / 455 | ⭐⭐ | 🅱️ | 2️⃣3️⃣ | CAN |  |
 | Dacia<br>[Spring](dacia_spring_renault_k_ze.md) | 27<br>216 / 302 | ⭐⭐ |  | 2️⃣3️⃣ | GPIO |  |
 | Fiat<br>[Grande Panda (Stellantis CMP Smart Car)](stellantis_cmp_smart_car_platform.md) | 44<br>290 / 370 | ⭐⭐ | 🅱️ | 2️⃣ | CAN |  |
+| Fiat<br>[500e (2020+ FCA MiniBEV)](fiat_500e_FCA_minibev.md) | 44/21<br>270 / 400 | ⭐ |  |  | CAN |  |
 | Fisker<br>[Ocean](fisker_ocean.md) | 106 / 113 | ⭐⭐ |  |  | CAN | <sup>13</sup> |
 | Ford<br>[Mustang Mach-E](ford_mach_e.md) | 66/88<br>249 / 414 | ⭐⭐ |  |  | CAN |  |
 | Ford<br>[E-Transit](ford_mach_e.md) | 66<br>300 / 410 | ⭐⭐ |  |  | CAN |  |

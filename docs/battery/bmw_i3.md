@@ -4,7 +4,7 @@ title: "BMW i3 60/94/120AH"
 
 # BMW i3 60/94/120AH
 
-## Compatible BMW batteries
+## Compatible BMW / Mini batteries
 
 All i3 batteries have the following length/width/height 1660mm x 964mm x 174mm.
 
@@ -12,6 +12,10 @@ All i3 batteries have the following length/width/height 1660mm x 964mm x 174mm.
 - BMW i3 94 Ah, 27.2 kWh, 256kg, 2017+
 - BMW i3 120 Ah, 37.9 kWh, 273kg 2019+
 - Mini Cooper Electric (F56) 94Ah, 32.6kWh 2019+
+
+Mini Cooper on the left, BMW i3 on the right:
+
+![image](../images/bmw-i3-24.jpg)
 
 ## Word of caution when buying i3 batteries ⚠️
 
@@ -212,12 +216,22 @@ Perform this balancing as often as necessary to keep cell mV delta low. Failure 
 !!! note "NOTE"
     If you intend on using BYD-CAN with the BMW i3, the battery needs to be on a separate CAN bus. The BMW i3 is using the same CAN IDs as BYD do, so if you try to run them both on the same bus the IDs will collide and values get interpreted wrong.
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the battery reports its HVIL open, see [HVIL part of high voltage connector](#hvil-part-of-high-voltage-connector-e19601b).
+- [CONTACTOR_WELDED](../setup/software/events.md#contactor_welded) when the battery reports a fault of its contactors.
+- [CONTACTOR_WATCHDOG_ACTIVE](../setup/software/events.md#contactor_watchdog_active) and [CONTACTOR_WATCHDOG_FAILED](../setup/software/events.md#contactor_watchdog_failed) when the battery does not engage its contactors after a close command, and Battery Emulator tries to recover it.
+- [BALANCING_START](../setup/software/events.md#balancing_start) and [BALANCING_END](../setup/software/events.md#balancing_end) around the [balancing procedure](#note-on-balancing).
+- [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
+
 ## Troubleshooting tips
 
 | Problem | Suggested fix |
 | :-----: | :---: |
 | Contactors not closing | Check that the capacitor is seated between HV+ and HV-. Check that negative and positive are not accidentally shorted together. Worst case scenario HV fuse inside battery is blown and requires replacing |
-| Event "Error: Battery interlock loop broken. Check that high voltage / low voltage connectors are seated"  | Check that both interlocks are OK. 1. The High Voltage needs to have the two small HVIL wires joined together near the orange connector. 2. The Low Voltage connector also needs to have pin 6 and 12 connected via a 33 Ohm resistor. If you are doing the pins yourself, make sure they are seated all the way. |
+| Event [HVIL_FAILURE](../setup/software/events.md#hvil_failure) "Battery interlock loop broken. Check that high voltage / low voltage connectors are seated"  | Check that both interlocks are OK. 1. The High Voltage needs to have the two small HVIL wires joined together near the orange connector. 2. The Low Voltage connector also needs to have pin 6 and 12 connected via a 33 Ohm resistor. If you are doing the pins yourself, make sure they are seated all the way. |
 
 ## Example completed setup
 Fronius Gen24 with 2x BMW i3 batteries in [double battery mode](../setup/software/battery_2x.md)

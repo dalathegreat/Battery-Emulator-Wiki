@@ -331,13 +331,15 @@ There are no cell arrays, balancing, insulation or battery-specific keys here. T
 
 ### Events (`EVENT`)
 
+Each `EVENT` frame carries one entry of the emulator's [event list](events.md).
+
 | Key | Name | Type | Meaning |
 | --- | --- | --- | --- |
 | 0xA0 | `EVENT_ID` | UINT16 | `EVENTS_ENUM_TYPE` ordinal |
-| 0xA1 | `EVENT_NAME` | STR | symbolic name, e.g. `EVENT_CAN_RX_FAILURE` |
-| 0xA2 | `EVENT_SEVERITY` | UINT8 | `EVENTS_LEVEL_TYPE` |
+| 0xA1 | `EVENT_NAME` | STR | symbolic name, as listed on the [Events](events.md#event-reference) page, e.g. `CAN_BATTERY_MISSING` |
+| 0xA2 | `EVENT_SEVERITY` | UINT8 | `EVENTS_LEVEL_TYPE`, as the [offgrid option](events.md#offgrid-installations) leaves it |
 | 0xA3 | `EVENT_STATE` | UINT8 | `EVENTS_STATE_TYPE` |
-| 0xA4 | `EVENT_COUNT` | UINT8 | occurrences since boot |
+| 0xA4 | `EVENT_COUNT` | UINT8 | occurrences since boot, up to 255 |
 | 0xA6 | `EVENT_MILLIS` | UINT64 | `millis64()` at the last occurrence |
 | 0xA7 | `EVENT_MESSAGE` | STR | human readable description |
 | 0xA8 | `EVENT_INDEX` | UINT8 | position in the replay batch, 0 = most recent |
@@ -1484,8 +1486,8 @@ Cells (96):
     9:3876   10:3875   11:3877*  12:3875   13:3876   14:3875   15:3874   16:3875
   ...
 ======== EVENTS ========
-[Info/Active] EVENT_BATTERY_CHEMISTRY (#1, data 2, 4103 ms): Battery chemistry detected
-[Info/Inactive] EVENT_CAN_RX_FAILURE (#3, data 0, 118440 ms): No CAN communication detected for 60s
+[Info/Active] CAN_BATTERY_DETECTED (#1, data 1, 4103 ms): Successfully communicating with battery. Battery detected!
+[Info/Active] RESET_POWERON (#1, data 1, 412 ms): The board was reset from a power-on event. Normal operation
 ========================
 ```
 
