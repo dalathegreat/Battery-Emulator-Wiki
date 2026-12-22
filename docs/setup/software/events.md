@@ -74,6 +74,8 @@ The events that describe the whole installation, such as [BATTERY_FULL](#battery
 
 With **Inverter run entirely offgrid** enabled in the [Inverter config](webserver_guide.md#inverter-config), [CAN_INVERTER_MISSING](#can_inverter_missing) and [MODBUS_INVERTER_MISSING](#modbus_inverter_missing) are raised as warnings instead of errors, so a missing inverter does not stop the battery. The Events page, MQTT, ESPNow and syslog show the warning level then.
 
+With the [Unified firmware](unified_firmware.md), the same goes while [INVERTER_OFF_GRID](#inverter_off_grid) is active with **Keep battery available when inverter goes off grid** on, see [Inverter off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid).
+
 ## Where else events show up
 
 - **Main page and status LED**: the colour of the [battery cards](webserver_guide.md#battery-cards) and of the [status LED](../../hardware/index.md#status-led) follows the highest severity among the active events.
@@ -211,7 +213,16 @@ Raised at every pairing request of an [SMA](../../inverter/sma.md#inverter-setup
 !!! quote ""
     Inverter asked the emulator to restart, but the request was declined. Enable 'Accept reboot command from inverter' in the settings if you want to allow it next time.
 
-The inverter asked Battery Emulator to restart, but **Accept reboot command from inverter** is disabled in the [Inverter config](webserver_guide.md#inverter-config): with **BYD HVS/HVM over Modbus** ([Fronius](../../inverter/fronius.md#other-settings)) a non-zero value was written to register 407, with [GivEnergy](../../inverter/givenergy_lv.md) a restart request arrived (once per burst of requests). With the option enabled, Battery Emulator restarts instead, see [RESTARTING](#restarting). Stays active until the next reboot or **Clear all events**. **Data**: the value written to register 407 (BYD HVS/HVM over Modbus), or the battery number the request was addressed to (GivEnergy).
+The inverter asked Battery Emulator to restart, but **Accept reboot command from inverter** is disabled in the [Inverter config](webserver_guide.md#inverter-config): with **BYD HVS/HVM over Modbus** ([Fronius](../../inverter/fronius.md#other-settings)) a non-zero value was written to register 407, with [GivEnergy](../../inverter/givenergy_lv.md) a restart request arrived (once per burst of requests). With the option enabled, Battery Emulator restarts instead, see [RESTARTING](#restarting) - except while [INVERTER_OFF_GRID](#inverter_off_grid) is active with [Keep battery available when inverter goes off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid) on, which declines the request all the same. The [Unified firmware](unified_firmware.md) adds a sentence about that to the message. Stays active until the next reboot or **Clear all events**. **Data**: the value written to register 407 (BYD HVS/HVM over Modbus), or the battery number the request was addressed to (GivEnergy).
+
+#### INVERTER_OFF_GRID
+
+🟩 **Info**
+
+!!! quote ""
+    Inverter is running off grid. Until it is back on grid, the battery is kept available: BMS resets from the schedule or MQTT, restarts asked for over MQTT or by the inverter, and BYD Atto 3 balancing cycles are held back, MQTT discharge limits are set aside, and a missing inverter is only a warning.
+
+[Unified firmware](unified_firmware.md) only: the [`inverter_off_grid`](unified_firmware.md#inverter_off_grid) input reports that the inverter runs off grid. With [Keep battery available when inverter goes off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid) disabled, the message is only its first sentence, and nothing is held back. Cleared when the inverter is back on grid. See [Inverter off grid](inverter_offgrid.md).
 
 ### Charger
 
