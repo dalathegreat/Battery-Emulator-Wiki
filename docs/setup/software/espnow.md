@@ -357,7 +357,7 @@ Each `EVENT` frame carries one entry of the emulator's [event list](events.md).
 
 ### External temperature sensors (`TEMPERATURE`)
 
-Each `TEMPERATURE` frame describes one of the [DS18B20 temperature sensors](temperature_sensors.md) that the board configuration of the [Unified firmware](unified_firmware.md) enables, in the order of the file.
+Each `TEMPERATURE` frame describes one of the [temperature sensors](temperature_sensors.md) that the board configuration of the [Unified firmware](unified_firmware.md) enables, in the order of the file.
 
 | Key | Name | Type | Meaning |
 | --- | --- | --- | --- |
@@ -365,7 +365,7 @@ Each `TEMPERATURE` frame describes one of the [DS18B20 temperature sensors](temp
 | 0xD1 | `TEMP_SENSOR_TOTAL` | UINT8 | sensors in the batch, 1..16 |
 | 0xD2 | `TEMP_SENSOR_ID` | STR | `id` of the sensor's port, up to 32 bytes, unique among the sensors |
 | 0xD3 | `TEMP_SENSOR_NAME` | STR | `name` of the sensor's port, up to 64 bytes |
-| 0xD4 | `TEMP_SENSOR_ADDRESS` | UINT64 | 1-Wire address, **omitted** while a sensor whose port gives none has not been found |
+| 0xD4 | `TEMP_SENSOR_ADDRESS` | UINT64 | 1-Wire address, its lowest byte telling the model: 0x28 DS18B20, 0x10 DS18S20, 0x22 DS1822. **Omitted** while a sensor whose port gives none has not been found |
 | 0xD5 | `TEMP_SENSOR_C` | FLOAT | degrees C, **omitted** while the sensor gives no reading |
 
 Tell the sensors apart by `TEMP_SENSOR_ID`: the index and the address change when the file is reordered or a sensor is replaced.

@@ -2,12 +2,22 @@
 title: "Temperature sensors"
 ---
 
-Battery Emulator can read DS18B20 temperature sensors, for the temperatures the battery does not report: the air in the rack, the contactors, the inverter, the room. These are digital sensors on a **1-Wire bus**: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.
+Battery Emulator can read DS18B20, DS18S20 and DS1822 temperature sensors, for the temperatures the battery does not report: the air in the rack, the contactors, the inverter, the room. These are digital sensors on a **1-Wire bus**: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.
 
 The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. They are for information only: Battery Emulator does not limit or stop anything because of them.
 
 !!! note "Unified firmware only"
     The bus and the sensors are ports of the board configuration file, [`one_wire`](unified_firmware.md#one_wire) and [`dallas_temp`](unified_firmware.md#dallas_temp), so this works with the [Unified firmware](unified_firmware.md) only.
+
+## Supported sensors
+
+| Sensor | Accuracy between -10 and +85 °C | Address ends in |
+|---|---|---|
+| DS18B20, the most common one, also in most waterproof probes | ±0.5 °C | `28` |
+| DS18S20 | ±0.5 °C | `10` |
+| DS1822 | ±2 °C | `22` |
+
+They are wired and set up in the same way, and may share a bus: Battery Emulator tells them apart by their address.
 
 ## Where the temperatures show
 
@@ -18,12 +28,14 @@ When these are enabled, the temperatures are also sent to:
 | | What is sent | While there is no reading |
 |---|---|---|
 | [MQTT](mqtt.md#published-data) | The key `dallas_temp_<id>` on `.../info`, in °C, where `<id>` is the `id` of the sensor's port | The key is left out |
-| [Home Assistant](mqtt.md#temperature-sensor-discovery), with autodiscovery | A temperature sensor with the name of the port. The default entity ID contains a short form of the sensor's address: `sensor.battery_emulator_a1b2_dallas_temp_0b5a41c7` for the address `0x2200000b5a41c728` | *Unknown* |
+| [Home Assistant](mqtt.md#temperature-sensor-discovery), with autodiscovery | A temperature sensor with the name of the port. The default entity ID is `sensor.<hostname>_temp_<id>`, for example `sensor.battery_emulator_a1b2_temp_rack_top` | *Unknown* |
 | [ESPNow](espnow.md#external-temperature-sensors-temperature) | A `TEMPERATURE` frame for each sensor every 5 seconds, with its id, name, address and temperature | The temperature is left out |
 
 ## Wiring
 
 ![Wiring DS18B20 temperature sensors to a Battery Emulator board](../../images/temperature-sensors-01.svg)
+
+The DS18S20 and the DS1822 have the same pins as the DS18B20 in the drawing.
 
 1. **VDD** of every sensor to a 3.3 V output of the board, and **GND** to GND.
 2. **DQ**, the data pin, of every sensor to the same free GPIO.
@@ -105,7 +117,7 @@ Each sensor gets a port of its own that names the bus:
 ```
 
 - **`name`** is what the temperature is shown under, so change it as you like. **`id`** is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.
-- **`resolution`** is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. The sensors themselves are accurate to about ±0.5 °C.
+- **`resolution`** is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the [sensor](#supported-sensors), not on this.
 - **`update_interval`** is optional too: the time between readings, 5 to 300 seconds. 60 by default.
 
 Up to 16 sensors can be enabled, on one or more buses. After the upload, the Hardware configuration page lists the ports as **active**, or says what is wrong with them.
@@ -113,7 +125,7 @@ Up to 16 sensors can be enabled, on one or more buses. After the upload, the Har
 !!! note "Home Assistant"
     If the [autodiscovery](mqtt.md#temperature-sensor-discovery) was published before the sensors were added, tick **Publish at next boot** in the [MQTT settings](mqtt.md#enabling-mqtt) and save, so that the next boot adds them.
 
-To replace a broken sensor, change the `address` and keep the `id`: Home Assistant then carries on with the same entity and its history. A sensor without an `address` in its port can even be swapped while the board is running, and is found at one of the next readings.
+To replace a broken sensor, also by one of the other types, change the `address` and keep the `id`: Home Assistant then carries on with the same entity and its history. A sensor without an `address` in its port can even be swapped while the board is running, and is found at one of the next readings.
 
 ## Troubleshooting
 
@@ -125,7 +137,7 @@ A reading that fails is repeated twice. After that the sensor shows **Unknown** 
 | `1-Wire bus ...: held low, check for a short or a sensor connected the wrong way round` | Something pulls the data line to 0 V. A sensor with VDD and GND swapped can do that, and gets hot: disconnect it at once. |
 | `Temperature sensor ...: no answer, check its wiring and its address` | The sensor is not on the bus, or has another address than its port gives. Compare it with the ones listed at boot. |
 | `Temperature sensor ...: several devices on its bus, so its port needs an address` | The port gives no `address`, but its sensor is not alone. Add the addresses that the log lists at boot. |
-| `Temperature sensor ...: the device on its bus is not a DS18B20` | Only the DS18B20 is supported, not its relatives such as the DS18S20 or the DS1822. |
+| `Temperature sensor ...: the device on its bus is not a supported sensor` | Only the [DS18B20, DS18S20 and DS1822](#supported-sensors) are supported. The list of devices at boot says `not supported` for any other. |
 | `Temperature sensor ...: disturbed readings, check its wiring and the pull-up resistor` | The readings arrive with errors. Shorten the cable, keep it away from power cables, or use a lower resistor. |
 | `Temperature sensor ...: it restarted while measuring, check its supply` | The sensor loses its 3.3 V for moments: look for a loose contact. |
 

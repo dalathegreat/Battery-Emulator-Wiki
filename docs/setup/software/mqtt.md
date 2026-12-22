@@ -534,7 +534,7 @@ The full set of auto-discovered sensors is generated from the battery, combined-
 
 With a second (or third) battery, each battery sensor is duplicated with a ` 2` (or ` 3`) name suffix and a `_2` (`_3`) suffix on its `unique_id` and object ID; its `state_topic` points at `.../info_2` (`.../info_3`), and its `value_template` uses the plain, un-suffixed key.
 
-**Temperature sensors ([Unified firmware](unified_firmware.md) only):** the [DS18B20 sensors](temperature_sensors.md) in the board configuration, each under its own name. See [Temperature sensor discovery](#temperature-sensor-discovery).
+**Temperature sensors ([Unified firmware](unified_firmware.md) only):** the [1-Wire sensors](temperature_sensors.md) in the board configuration, each under its own name. See [Temperature sensor discovery](#temperature-sensor-discovery).
 
 ### Naming in multi-battery setups
 
@@ -588,7 +588,7 @@ The same sensor for a second battery (`.../SOC_2/config`) differs only in: `"nam
 - **`state_class`** is set to `measurement` for every sensor that has a `device_class`. The numeric sensors that deliberately have no `device_class` - `balancing_active_cells`, `insulation_resistance`, `bmwi3_pack_resistance_mohm`, `leaf_hx`, `heap_fragmentation` - get `measurement` explicitly.
 - **Capacity sensors use `device_class: energy_storage`**, not `energy`. Home Assistant rejects `energy` combined with `state_class: measurement`, and `total_capacity*` / `remaining_capacity*` represent a currently stored amount rather than a running total.
 - **`charged_energy` / `discharged_energy` keep `device_class: energy`** but use `state_class: total_increasing`, since they are genuine lifetime counters.
-- **`suggested_display_precision`** is set to 3 for cell min/max voltage, 2 for `leaf_hx`, 1 for battery current, CPU temperature, the DS18B20 sensors, both SoC sensors and heap fragmentation, and 0 for insulation resistance and the BMW i3 pack resistance. It is deliberately not applied to `battery_voltage`.
+- **`suggested_display_precision`** is set to 3 for cell min/max voltage, 2 for `leaf_hx`, 1 for battery current, CPU temperature, the 1-Wire temperature sensors, both SoC sensors and heap fragmentation, and 0 for insulation resistance and the BMW i3 pack resistance. It is deliberately not applied to `battery_voltage`.
 - **MDI icons** are assigned centrally: by entity for the status-like sensors (`mdi:fuel-cell` for the balancing pair, `mdi:information-box-outline` for BMS status, `mdi:resistor` for insulation and the BMW i3 pack resistance, `mdi:battery-heart-variant` for Hx, `mdi:home-battery` / `mdi:home-battery-outline` for charging state and limiting factor, `mdi:information-outline` for emulator status / event level, `mdi:battery-outline` for pause status, `mdi:tag-outline` for the version, `mdi:memory` for the heap sensors), and by device class for the rest (`mdi:current-dc` for voltage, `mdi:equal` for current).
 
 ### Cell-voltage discovery
@@ -625,18 +625,18 @@ There are no combined-battery cell-voltage entities. Cells belong to a physical 
 
 ### Temperature sensor discovery
 
-With the [Unified firmware](unified_firmware.md), every [DS18B20 temperature sensor](temperature_sensors.md) that the board configuration enables is discovered under the `name` of its port.
+With the [Unified firmware](unified_firmware.md), every [1-Wire temperature sensor](temperature_sensors.md) that the board configuration enables is discovered under the `name` of its port.
 
 Topic: `<discovery topic>/sensor/<hostname>/dallas_temp_<id>/config`, where `<id>` is the `id` of the port.
 
-Example (`homeassistant/sensor/battery-emulator-a1b2/dallas_temp_rack_top/config`), for a sensor at the address `0x2200000b5a41c728`:
+Example (`homeassistant/sensor/battery-emulator-a1b2/dallas_temp_rack_top/config`):
 
 ```json
 {
   "name": "Rack top",
   "state_topic": "battery-emulator-a1b2/info",
   "unique_id": "battery-emulator-a1b2_dallas_temp_rack_top",
-  "default_entity_id": "sensor.battery-emulator-a1b2_dallas_temp_0b5a41c7",
+  "default_entity_id": "sensor.battery-emulator-a1b2_temp_rack_top",
   "value_template": "{{ value_json['dallas_temp_rack_top'] | default(none) }}",
   "unit_of_measurement": "°C",
   "device_class": "temperature",
@@ -650,8 +650,7 @@ Example (`homeassistant/sensor/battery-emulator-a1b2/dallas_temp_rack_top/config
 }
 ```
 
-- **`default_entity_id`** has a short form of the sensor's address in it: the 8 digits before the final `28`. If a sensor whose port gives no `address` has not been found by the time the discovery is published, the `id` of the port takes their place.
-- **`unique_id`** goes by the `id` of the port, so the entity keeps its history when a sensor is replaced by another one with a new address, as long as the `id` stays.
+`unique_id` and `default_entity_id` go by the `id` of the port, so the entity keeps its history when a sensor is replaced by another one with a new address, as long as the `id` stays.
 
 !!! note "NOTE"
     Only the sensors configured when the discovery is published get an entity. If you add one later, tick **Publish at next boot** under [Enabling MQTT](#enabling-mqtt), so the next boot publishes the discovery again. A sensor removed later stays in Home Assistant as *unknown*: to delete it, clear its retained config, for example with `mosquitto_pub -r -n -t homeassistant/sensor/battery-emulator-a1b2/dallas_temp_rack_top/config`.

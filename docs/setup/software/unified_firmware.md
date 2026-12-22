@@ -639,7 +639,7 @@ A 1-Wire bus, shared by the [`dallas_temp`](#dallas_temp) ports that name it. It
 
 ### `dallas_temp`
 
-DS18B20 temperature sensor on a 1-Wire bus. Its temperature is shown on the main page, and sent over MQTT and ESPNow. Up to 16 of them. See [Temperature sensors](temperature_sensors.md) for how to connect and set up one.
+DS18B20, DS18S20 or DS1822 temperature sensor on a 1-Wire bus. Its temperature is shown on the main page, and sent over MQTT and ESPNow. Up to 16 of them. See [Temperature sensors](temperature_sensors.md) for how to connect and set up one.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
