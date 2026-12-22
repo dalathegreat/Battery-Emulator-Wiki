@@ -4,7 +4,7 @@ title: "ESPNow Display"
 
 ## **ESPNow in Battery Emulator**
 
-Any ESP32 device nearby can display Battery Emulator data without any physical connection to the hardware. The emulator broadcasts (or unicasts) its full telemetry set: emulator-wide state, per-battery values for all three batteries, cell voltages and balancing bits, and the recent event log. This data can be used for various purposes, however the most popular is to implement displays based on it.
+Any ESP32 device nearby can display Battery Emulator data without any physical connection to the hardware. The emulator broadcasts (or unicasts) its full telemetry set: emulator-wide state, per-battery values for all three batteries, cell voltages and balancing bits, the readings of external temperature sensors, and the recent event log. This data can be used for various purposes, however the most popular is to implement displays based on it.
 
 Battery Emulator implements ESPNow v2 in the **ESPNow** integration. 
 
@@ -160,6 +160,7 @@ Key `0xFF` is reserved as an escape for a future 16 bit key space. The extended 
 | 0x03 | `CELLS` | 1..3 | cell voltages + balancing bits |
 | 0x04 | `EVENT` | 0 | one emulator event |
 | 0x05 | `AGGREGATE` | 0 | every configured pack as one battery — **only sent when more than one battery is configured** |
+| 0x06 | `TEMPERATURE` | 0 | one external [temperature sensor](temperature_sensors.md) — **only sent by the Unified firmware, when sensors are configured** |
 
 ### Transmission schedule
 
@@ -167,6 +168,7 @@ One frame is emitted per tick with at least 20 ms between frames, so the Wi-Fi s
 
 * **SYSTEM + AGGREGATE + BATTERY** frames every **1 s**, in that order. `AGGREGATE` is skipped entirely with a single battery.
 * **CELLS** frames every **5 s** — the largest payload, so it goes out less often.
+* **TEMPERATURE** frames every **5 s**, after the cells — one for each external temperature sensor, all but the last with `MORE_CHUNKS` set.
 * **EVENT** frames every **10 s**, or immediately when something new happens.
 
 Events are not streamed as they occur: the **10 most recent** entries are re-sent as a batch, so a receiver that starts after the emulator still gets the history. Every frame of a batch carries `EVENT_INDEX` and `EVENT_TOTAL`, and all but the last set `MORE_CHUNKS`. A receiver should therefore **replace** its list on each batch rather than append, and should **not** de-duplicate — the repetition is intended.
@@ -191,7 +193,8 @@ Keys are globally unique across all frame types, so a receiver can use a single 
 | 0x90..0x9F | cell arrays |
 | 0xA0..0xAF | events |
 | 0xB0..0xCF | combined battery |
-| 0xD0..0xEF | free for future upstream use |
+| 0xD0..0xDF | external temperature sensors |
+| 0xE0..0xEF | free for future upstream use |
 | 0xF0..0xFE | **reserved for private forks** — upstream will never allocate here |
 | 0xFF | escape for a future 16 bit key space |
 
@@ -352,6 +355,21 @@ Each `EVENT` frame carries one entry of the emulator's [event list](events.md).
 !!! warning "Identify events by name"
     `EVENT_ID` is the event's position in the firmware's list of events. It shifts whenever a firmware version adds or removes events before it, so the same ID can mean a different event after an update. Match events on `EVENT_NAME` instead, which only changes when an event is renamed, and treat `EVENT_ID` as valid within one firmware version only.
 
+### External temperature sensors (`TEMPERATURE`)
+
+Each `TEMPERATURE` frame describes one of the [DS18B20 temperature sensors](temperature_sensors.md) that the board configuration of the [Unified firmware](unified_firmware.md) enables, in the order of the file.
+
+| Key | Name | Type | Meaning |
+| --- | --- | --- | --- |
+| 0xD0 | `TEMP_SENSOR_INDEX` | UINT8 | position in the batch, from 0 |
+| 0xD1 | `TEMP_SENSOR_TOTAL` | UINT8 | sensors in the batch, 1..16 |
+| 0xD2 | `TEMP_SENSOR_ID` | STR | `id` of the sensor's port, up to 32 bytes, unique among the sensors |
+| 0xD3 | `TEMP_SENSOR_NAME` | STR | `name` of the sensor's port, up to 64 bytes |
+| 0xD4 | `TEMP_SENSOR_ADDRESS` | UINT64 | 1-Wire address, **omitted** while a sensor whose port gives none has not been found |
+| 0xD5 | `TEMP_SENSOR_C` | FLOAT | degrees C, **omitted** while the sensor gives no reading |
+
+Tell the sensors apart by `TEMP_SENSOR_ID`: the index and the address change when the file is reordered or a sensor is replaced.
+
 ### Enumerated values
 
 | Enum | Values |
@@ -413,6 +431,7 @@ Contents of **be_espnow.h** — the protocol constants and a complete decoder. I
 #define BE_MAX_CELLS 192
 #define BE_MAX_BATTERIES 3
 #define BE_EVENT_LOG 10
+#define BE_MAX_TEMP_SENSORS 16
 
 /* ---- wire constants, mirrored from Software/src/devboard/espnow/espnow.h ---- */
 #define BE_MAGIC_0 0x42 /* 'B' */
@@ -426,7 +445,8 @@ enum be_frame_type {
   BE_FRAME_BATTERY = 0x02,
   BE_FRAME_CELLS = 0x03,
   BE_FRAME_EVENT = 0x04,
-  BE_FRAME_AGGREGATE = 0x05 /* every configured pack as one, only sent with >1 battery */
+  BE_FRAME_AGGREGATE = 0x05,  /* every configured pack as one, only sent with >1 battery */
+  BE_FRAME_TEMPERATURE = 0x06 /* one external temperature sensor, only sent when configured */
 };
 
 enum be_type {
@@ -547,7 +567,15 @@ enum be_key {
   BE_KEY_AGG_TOTAL_CHARGED_WH = 0xC2,
   BE_KEY_AGG_TOTAL_DISCHARGED_WH = 0xC3,
   BE_KEY_AGG_CHARGING_STATE = 0xC4,
-  BE_KEY_AGG_LIMITING_FACTOR = 0xC5
+  BE_KEY_AGG_LIMITING_FACTOR = 0xC5,
+
+  /* external temperature sensors, BE_FRAME_TEMPERATURE */
+  BE_KEY_TEMP_SENSOR_INDEX = 0xD0,
+  BE_KEY_TEMP_SENSOR_TOTAL = 0xD1,
+  BE_KEY_TEMP_SENSOR_ID = 0xD2,
+  BE_KEY_TEMP_SENSOR_NAME = 0xD3,
+  BE_KEY_TEMP_SENSOR_ADDRESS = 0xD4,
+  BE_KEY_TEMP_SENSOR_C = 0xD5
 };
 
 /* A 256 bit set recording which keys a frame actually carried, so "not supported by this
@@ -683,6 +711,14 @@ typedef struct {
 } be_event_t;
 
 typedef struct {
+  char id[33]; /* empty until the first frame of this sensor */
+  char name[65];
+  uint64_t address; /* 0 while the sensor has not been found */
+  bool valid;       /* false while the sensor gives no reading */
+  float celsius;
+} be_temp_sensor_t;
+
+typedef struct {
   uint16_t emulator_id;
   uint32_t uptime_s;
   bool valid;
@@ -694,6 +730,8 @@ typedef struct {
   /* scratch for reassembling one replay batch */
   be_event_t event_rx[BE_EVENT_LOG];
   uint8_t event_rx_total;
+  be_temp_sensor_t temp_sensors[BE_MAX_TEMP_SENSORS];
+  uint8_t temp_sensor_count;
 } be_state_t;
 
 /* ---- primitive readers ------------------------------------------------------------ */
@@ -1066,6 +1104,9 @@ static void be_espnow_receive(be_state_t* s, const uint8_t* buf, int len) {
   be_event_t ev;
   memset(&ev, 0, sizeof(ev));
   uint8_t ev_index = 0, ev_total = 0;
+  be_temp_sensor_t temp;
+  memset(&temp, 0, sizeof(temp));
+  uint8_t temp_index = 0, temp_total = 0;
   const uint8_t* cell_v = NULL;
   uint16_t cell_v_len = 0;
   const uint8_t* cell_b = NULL;
@@ -1169,6 +1210,32 @@ static void be_espnow_receive(be_state_t* s, const uint8_t* buf, int len) {
         }
         break;
 
+      case BE_FRAME_TEMPERATURE:
+        switch (key) {
+          case BE_KEY_TEMP_SENSOR_INDEX:
+            temp_index = (uint8_t)be_u(v, n);
+            break;
+          case BE_KEY_TEMP_SENSOR_TOTAL:
+            temp_total = (uint8_t)be_u(v, n);
+            break;
+          case BE_KEY_TEMP_SENSOR_ID:
+            be_str(temp.id, sizeof(temp.id), v, n);
+            break;
+          case BE_KEY_TEMP_SENSOR_NAME:
+            be_str(temp.name, sizeof(temp.name), v, n);
+            break;
+          case BE_KEY_TEMP_SENSOR_ADDRESS:
+            temp.address = be_u(v, n);
+            break;
+          case BE_KEY_TEMP_SENSOR_C:
+            temp.celsius = be_f(v, n);
+            temp.valid = true;
+            break;
+          default:
+            break;
+        }
+        break;
+
       default:
         break; /* unknown frame type: ignored, but the loop still parsed it */
     }
@@ -1202,6 +1269,17 @@ static void be_espnow_receive(be_state_t* s, const uint8_t* buf, int len) {
     if (ev_index + 1 >= ev_total) { /* last frame of the batch */
       memcpy(s->events, s->event_rx, sizeof(s->events));
       s->event_count = ev_total;
+    }
+  }
+
+  /* external temperature sensors: a frame describes one in full, so it takes its place at once */
+  if (frame_type == BE_FRAME_TEMPERATURE && temp_total > 0) {
+    if (temp_total > BE_MAX_TEMP_SENSORS) {
+      temp_total = BE_MAX_TEMP_SENSORS;
+    }
+    if (temp_index < temp_total) {
+      s->temp_sensors[temp_index] = temp;
+      s->temp_sensor_count = temp_total;
     }
   }
 }
@@ -1392,6 +1470,21 @@ static void print_battery(uint8_t n) {
   }
 }
 
+static void print_temperatures() {
+  if (state.temp_sensor_count == 0) {
+    return;
+  }
+  Serial.println("======== TEMPERATURES ========");
+  for (uint8_t t = 0; t < state.temp_sensor_count; t++) {
+    const be_temp_sensor_t* s = &state.temp_sensors[t];
+    if (s->valid) {
+      Serial.printf("%-20s = %.1f C\n", s->name, s->celsius);
+    } else if (s->id[0] != '\0') {
+      Serial.printf("%-20s = unknown\n", s->name);
+    }
+  }
+}
+
 static void print_events() {
   if (state.event_count == 0) {
     return;
@@ -1435,6 +1528,7 @@ void loop() {
   for (uint8_t n = 0; n < BE_MAX_BATTERIES; n++) {
     print_battery(n);
   }
+  print_temperatures();
   print_events();
   Serial.println("========================");
 }
@@ -1485,6 +1579,9 @@ Cells (96):
     1:3872    2:3874    3:3871    4:3877    5:3872    6:3874*   7:3873    8:3870
     9:3876   10:3875   11:3877*  12:3875   13:3876   14:3875   15:3874   16:3875
   ...
+======== TEMPERATURES ========
+Rack top             = 23.4 C
+Rack bottom          = 21.1 C
 ======== EVENTS ========
 [Info/Active] CAN_BATTERY_DETECTED (#1, data 1, 4103 ms): Successfully communicating with battery. Battery detected!
 [Info/Active] RESET_POWERON (#1, data 1, 412 ms): The board was reset from a power-on event. Normal operation

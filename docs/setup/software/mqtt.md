@@ -77,7 +77,7 @@ Values are only published once **valid data** exists. Battery values appear only
 - `battery_current` is in amperes, power values in watts, energy/capacity values in watt-hours.
 - `insulation_resistance` is in **kΩ**.
 - `bmwi3_pack_resistance_mohm` is in **mΩ**.
-- Temperatures are in °C. `cpu_temp` is published as a float (display precision is suggested to HA as 1 decimal).
+- Temperatures are in °C. `cpu_temp` is published as a float (display precision is suggested to HA as 1 decimal), and so are the [temperature sensors](temperature_sensors.md), on `.../info` only, as `dallas_temp_<id>`: `<id>` is the `id` of the sensor's port in the board configuration, for example `"dallas_temp_rack_top": 23.4375`.
 - Heap values are in **bytes**, `heap_fragmentation` in percent.
 - ESPNow running status in `espnow_running`, `1` = running, `0` = not running.
 
@@ -125,6 +125,7 @@ Keys appear conditionally:
 - `cell_max_voltage` / `cell_min_voltage` / `cell_voltage_delta` - only once per-cell voltages have been populated.
 - `insulation_resistance` - only on batteries that report insulation resistance, and only once a valid sample has been decoded.
 - `cpu_temp` - only when **Measure CPU temperature** is enabled in the settings.
+- `dallas_temp_<id>` - only with the [Unified firmware](unified_firmware.md), for the [temperature sensors](temperature_sensors.md) its board configuration enables, and only while the sensor gives readings.
 - `heap_free`, `heap_max_block`, `heap_min_free`, `heap_fragmentation` - only when **Publish heap metric diagnostics** is enabled.
 - `dc_dc_current` / `dc_dc_voltage` - only for Tesla Model 3/Y and Model S/X.
 - `autocal_taper`, `autocal_dwell_s`, `autocal_cooldown_ready`, `autocal_soc_drift`, `min_cell_number`, `max_cell_number` - only for the BYD Atto 3.
@@ -533,6 +534,8 @@ The full set of auto-discovered sensors is generated from the battery, combined-
 
 With a second (or third) battery, each battery sensor is duplicated with a ` 2` (or ` 3`) name suffix and a `_2` (`_3`) suffix on its `unique_id` and object ID; its `state_topic` points at `.../info_2` (`.../info_3`), and its `value_template` uses the plain, un-suffixed key.
 
+**Temperature sensors ([Unified firmware](unified_firmware.md) only):** the [DS18B20 sensors](temperature_sensors.md) in the board configuration, each under its own name. See [Temperature sensor discovery](#temperature-sensor-discovery).
+
 ### Naming in multi-battery setups
 
 Once more than one battery is configured the naming shifts, so that the unqualified name always means the installation:
@@ -585,7 +588,7 @@ The same sensor for a second battery (`.../SOC_2/config`) differs only in: `"nam
 - **`state_class`** is set to `measurement` for every sensor that has a `device_class`. The numeric sensors that deliberately have no `device_class` - `balancing_active_cells`, `insulation_resistance`, `bmwi3_pack_resistance_mohm`, `leaf_hx`, `heap_fragmentation` - get `measurement` explicitly.
 - **Capacity sensors use `device_class: energy_storage`**, not `energy`. Home Assistant rejects `energy` combined with `state_class: measurement`, and `total_capacity*` / `remaining_capacity*` represent a currently stored amount rather than a running total.
 - **`charged_energy` / `discharged_energy` keep `device_class: energy`** but use `state_class: total_increasing`, since they are genuine lifetime counters.
-- **`suggested_display_precision`** is set to 3 for cell min/max voltage, 2 for `leaf_hx`, 1 for battery current, CPU temperature, both SoC sensors and heap fragmentation, and 0 for insulation resistance and the BMW i3 pack resistance. It is deliberately not applied to `battery_voltage`.
+- **`suggested_display_precision`** is set to 3 for cell min/max voltage, 2 for `leaf_hx`, 1 for battery current, CPU temperature, the DS18B20 sensors, both SoC sensors and heap fragmentation, and 0 for insulation resistance and the BMW i3 pack resistance. It is deliberately not applied to `battery_voltage`.
 - **MDI icons** are assigned centrally: by entity for the status-like sensors (`mdi:fuel-cell` for the balancing pair, `mdi:information-box-outline` for BMS status, `mdi:resistor` for insulation and the BMW i3 pack resistance, `mdi:battery-heart-variant` for Hx, `mdi:home-battery` / `mdi:home-battery-outline` for charging state and limiting factor, `mdi:information-outline` for emulator status / event level, `mdi:battery-outline` for pause status, `mdi:tag-outline` for the version, `mdi:memory` for the heap sensors), and by device class for the rest (`mdi:current-dc` for voltage, `mdi:equal` for current).
 
 ### Cell-voltage discovery
@@ -619,6 +622,39 @@ Cell-voltage entities update every 60 seconds, matching the `spec_data` publish 
 Cell-voltage discovery is **retried until the cell count is known**. A battery that has not yet reported how many cells it has does not block the rest of the discovery pack - the per-cell configs are simply published on a later cycle, once the count arrives.
 
 There are no combined-battery cell-voltage entities. Cells belong to a physical pack, so each pack keeps its own.
+
+### Temperature sensor discovery
+
+With the [Unified firmware](unified_firmware.md), every [DS18B20 temperature sensor](temperature_sensors.md) that the board configuration enables is discovered under the `name` of its port.
+
+Topic: `<discovery topic>/sensor/<hostname>/dallas_temp_<id>/config`, where `<id>` is the `id` of the port.
+
+Example (`homeassistant/sensor/battery-emulator-a1b2/dallas_temp_rack_top/config`), for a sensor at the address `0x2200000b5a41c728`:
+
+```json
+{
+  "name": "Rack top",
+  "state_topic": "battery-emulator-a1b2/info",
+  "unique_id": "battery-emulator-a1b2_dallas_temp_rack_top",
+  "default_entity_id": "sensor.battery-emulator-a1b2_dallas_temp_0b5a41c7",
+  "value_template": "{{ value_json['dallas_temp_rack_top'] | default(none) }}",
+  "unit_of_measurement": "°C",
+  "device_class": "temperature",
+  "state_class": "measurement",
+  "suggested_display_precision": 1,
+  "device": { "identifiers": ["battery-emulator-a1b2"], "model": "Battery Emulator", "manufacturer": "FOSS", "name": "battery-emulator-a1b2", "hw_version": "Waveshare ESP32-S3-RS485-CAN", "sw_version": "13.1.dev", "configuration_url": "http://192.168.1.50" },
+  "availability": [{ "topic": "battery-emulator-a1b2/status" }],
+  "payload_available": "online",
+  "payload_not_available": "offline",
+  "enabled_by_default": true
+}
+```
+
+- **`default_entity_id`** has a short form of the sensor's address in it: the 8 digits before the final `28`. If a sensor whose port gives no `address` has not been found by the time the discovery is published, the `id` of the port takes their place.
+- **`unique_id`** goes by the `id` of the port, so the entity keeps its history when a sensor is replaced by another one with a new address, as long as the `id` stays.
+
+!!! note "NOTE"
+    Only the sensors configured when the discovery is published get an entity. If you add one later, tick **Publish at next boot** under [Enabling MQTT](#enabling-mqtt), so the next boot publishes the discovery again. A sensor removed later stays in Home Assistant as *unknown*: to delete it, clear its retained config, for example with `mosquitto_pub -r -n -t homeassistant/sensor/battery-emulator-a1b2/dallas_temp_rack_top/config`.
 
 ### Event discovery
 
