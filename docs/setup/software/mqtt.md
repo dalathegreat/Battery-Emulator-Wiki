@@ -109,7 +109,7 @@ Example payload (single battery), published to `battery-emulator-a1b2/info`:
   "charging_state": "Discharging",
   "limiting_factor": "Battery",
   "event_level": "INFO",
-  "emulator_status": "RUNNING",
+  "emulator_status": "OK",
   "hardware": "Waveshare ESP32-S3 RS485 CAN",
   "software_version": "11.2.dev",
   "cpu_temp": 41.3,
@@ -141,6 +141,8 @@ Keys appear conditionally:
 `charging_state` is one of: `Idle`, `Charging`, `Discharging` (derived from the sign of the battery current).
 
 `limiting_factor` tells you what is currently capping the allowed power in the active direction: `Inverter`, `UserSetting`, `Battery`, or `Idle` when the battery is neither charging nor discharging.
+
+`event_level` is the highest [severity](events.md#severities) among the active events: `INFO`, `DEBUG`, `WARNING`, `UPDATE` or `ERROR`. `emulator_status` is the matching status: `OK` (info or debug), `WARNING`, `UPDATING` or `ERROR`.
 
 **Heap metric diagnostics**
 
@@ -240,7 +242,7 @@ The whole message must fit the 4 KB MQTT message buffer. If a pack has so many c
 
 **`<hostname>/events`**
 
-One message is published per new, not-yet-published event, in ascending timestamp order. All values are strings.
+One message is published per new, not-yet-published [event](events.md), in ascending timestamp order: an event is published when it becomes active, not every time it is raised again while active. All values are strings. `count`, `data` and `message` are the **Count**, **Data** and **Message** of the [Events page](events.md#the-events-page), `millis` the uptime in milliseconds when the event was last raised.
 
 ```json
 {
@@ -248,7 +250,7 @@ One message is published per new, not-yet-published event, in ascending timestam
   "severity": "INFO",
   "count": "1",
   "data": "3",
-  "message": "Info: The board was reset via software, webserver or OTA. Normal operation",
+  "message": "The board was reset via software, webserver or OTA. Normal operation",
   "millis": "10001"
 }
 ```
@@ -330,8 +332,8 @@ How they behave:
 
 - **The payload is ignored.** Any message published to the command topic runs the command, for example `battery-emulator-a1b2/command/TESLA_BMS_RESET`.
 - **They are not the BMS Power reset.** `BMSRESET` (the **BMS Power reset** button) power-cycles the BMS through a GPIO pin and has to be enabled in the settings. The Tesla commands restart the BMS controller, or run its SOC reset routine, over CAN. They need no extra wiring and no setting.
-- **The battery decides whether to run them.** The commands only raise the same request as the web page buttons. The battery then checks its own conditions: for the BMS Reset the contactors have to be open and the BMS must allow the reset; for the SOC Reset the contactors have to be open and the real SOC below 15% or above 90%. If they are not met, nothing is sent to the BMS and an info event is raised instead (*BMS reset request failed - check contactors are open.* or *SOC reset routine failed - check SOC is < 15 or > 90, and contactors are open.*). Open the contactors first, for example with `PAUSE` and `STOP`. This describes the Model 3/Y and Model S/X integrations; the Model S/X 2012-2020 runs its own BMS reset sequence, which writes its progress to the log instead of raising these events.
-- **The result is reported as an event** (Model 3/Y and Model S/X). On success the event is *BMS reset request completed successfully.* or *SOC reset routine was successful.* Events are published on the `events` topic and show up in the **Event** entity, so an automation can follow the outcome and log it. After a successful SOC reset the emulator also resets the BMS controller by itself.
+- **The battery decides whether to run them.** The commands only raise the same request as the web page buttons. The battery then checks its own conditions: for the BMS Reset the contactors have to be open and the BMS must allow the reset; for the SOC Reset the contactors have to be open and the real SOC below 15% or above 90%. If they are not met, nothing is sent to the BMS and an info event is raised instead ([*BMS reset request failed - check contactors are open.*](events.md#bms_reset_req_fail) or [*SOC reset routine failed - check SOC is < 15 or > 90, and contactors are open.*](events.md#battery_soc_reset_fail)). Open the contactors first, for example with `PAUSE` and `STOP`. This describes the Model 3/Y and Model S/X integrations; the Model S/X 2012-2020 runs its own BMS reset sequence, which writes its progress to the log instead of raising these events.
+- **The result is reported as an event** (Model 3/Y and Model S/X). On success the event is [*BMS reset request completed successfully.*](events.md#bms_reset_req_success) or [*SOC reset routine was successful.*](events.md#battery_soc_reset_success) Events are published on the `events` topic and show up in the **Event** entity, so an automation can follow the outcome and log it. After a successful SOC reset the emulator also resets the BMS controller by itself.
 - **All Tesla packs are reset.** With a [double](battery_2x.md) Tesla setup one command reaches both packs, and each pack applies the conditions above on its own. The web page resets one pack at a time, selected by the tabs at the top.
 - **Other batteries ignore them.** The buttons are only auto-discovered when a Tesla battery is selected, and with any other battery the commands do nothing.
 
@@ -621,6 +623,8 @@ Cell-voltage discovery is **retried until the cell count is known**. A battery t
 There are no combined-battery cell-voltage entities. Cells belong to a physical pack, so each pack keeps its own.
 
 ### Event discovery
+
+The **Event** sensor shows the last event published on the `events` topic, with all its fields as attributes. See [Events](events.md) for what each event means.
 
 Topic: `<discovery topic>/sensor/<hostname>/event/config`
 

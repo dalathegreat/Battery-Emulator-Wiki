@@ -178,7 +178,7 @@ You can print your own cases and mounts for this board, check out the [3D‐prin
 
 ### Troubleshooting 🔧
 
-If you see `CAN_NATIVE_BUS_ERROR` / `CANMCP2515_BUS_ERROR` events and have problems with CAN interfaces, supply the board with 12V instead of 5V. This stabilizes the CAN hardware significantly
+If you see `CAN_NATIVE_BUS_ERROR` / `CANMCP2515_BUS_ERROR` [events](../setup/software/events.md#can_bus_error) and have problems with CAN interfaces, supply the board with 12V instead of 5V. This stabilizes the CAN hardware significantly
 
 ### See also
 

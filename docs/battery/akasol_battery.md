@@ -126,6 +126,10 @@ The HV connector is an HVP800. HV+ is on pin 2 and HV− on pin 1. HV wires must
 
 Earthing: the tray has M8 earthing bolts, tightened to 20 Nm, thread depth 11 mm. Bolt material minimum A2-70. Bond the housing before energising anything.
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [BATTERY_CAUTION](../setup/software/events.md#battery_caution) when the BMS reports an error. The BMS status shows FAULT then, and the power limits drop to 0 W.
+
 ## Troubleshooting tips
 
 **Battery never appears on CAN, or the driver sees nothing at all.**

@@ -114,6 +114,8 @@ If you use [SOC scaling](webserver_guide.md#rescale-soc) in the Settings page, t
 
 Some values only exist for the installation and are not published per pack, because they describe the whole system: the limiting factor, and the SOC-scaled figures.
 
+[Events](events.md) follow the same split. The events about a single pack exist once for each pack, named after it, `BATTERY2_OVERHEAT` or `CELL_OVER_VOLTAGE_BAT2` for example, and their message ends with *(Battery 2)*. Events about the whole installation, such as a full or an empty battery, name no pack. See [Events of the 2ⁿᵈ and 3ʳᵈ battery](events.md#events-of-the-2nd-and-3rd-battery).
+
 !!! note "NOTE"
     If you had enabled MQTT **before** enabling **Double Battery** and you use [Home Assistant](home_assistant.md), make sure you enable once the **Publish at next boot:** setting, so that Autodiscovery publishes the appropriate configuration changes to Home Assistant about the entities related to Double Battery setup.
 
@@ -186,7 +188,7 @@ Enable **2ⁿᵈ battery contactor control via GPIO:** in the Settings page. Whe
 Check out the pinout table for each board, to see which pin is defined to actuate the extra contactor.
 
 !!! tip "TIP"
-    If you enable **PWM contactor control** and you observe *after a longer time* that the second battery disconnects raising the event `Too large voltage diff between the batteries. Second battery cannot join the DC-link`, increase the **PWM Hold** value relatively to **PWM Frequency Hz**, to ensure the contactors remain held steadily.
+    If you enable **PWM contactor control** and you observe *after a longer time* that the second battery disconnects raising the event [VOLTAGE_DIFFERENCE_BAT2](events.md#voltage_difference_bat2) (*Too large voltage diff between battery packs. Battery 2 join to DC bus deferred.*), increase the **PWM Hold** value relatively to **PWM Frequency Hz**, to ensure the contactors remain held steadily.
 
 #### CAN-controlled contactors
 

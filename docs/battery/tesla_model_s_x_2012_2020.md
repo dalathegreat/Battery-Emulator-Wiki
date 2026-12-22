@@ -70,7 +70,17 @@ The Legacy tesla batteries have very sensitive insulating monitoring. When the T
 
 One user notes; "Battery completely isolated from environment via rubber. Only in such case it works."
 
+When the isolation resistance the BMS measures drops below 100 kΩ, the [BATTERY_ISOLATION](../setup/software/events.md#battery_isolation) warning is raised.
+
 ![](../images/tesla-model-s-x-2012-2020-06.png)
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [CONTACTOR_OPEN](../setup/software/events.md#contactor_open) while the BMS is in its FAULT state, and [CONTACTOR_WELDED](../setup/software/events.md#contactor_welded) while it is in its WELD state.
+- [BATTERY_ISOLATION](../setup/software/events.md#battery_isolation) when the isolation resistance drops below 100 kΩ, see [Notes on insulation](#notes-on-insulation).
+- [BATTERY_VALUE_UNAVAILABLE](../setup/software/events.md#battery_value_unavailable) when the hardware ID of the pack is unknown to Battery Emulator, so its capacity is not known.
 
 ## Examples
 

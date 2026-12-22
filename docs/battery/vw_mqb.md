@@ -45,5 +45,5 @@ This platform shares a lot of similarities with the [Volkswagen MEB platform](vw
 
 ## Software configuration
 
-For this battery type, use the option called **VW Group MQB Evo 2024+ via CAN-FD** under the **Battery Protocol** section.
+For this battery type, use the option called **VW Group MQB Evo 2024+ via CAN-FD** under the **Battery Protocol** section. It works like the [VW MEB](vw_meb.md) integration, and raises the same [events](vw_meb.md#events).
 

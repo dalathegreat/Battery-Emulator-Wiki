@@ -4,6 +4,31 @@ title: "VW/Audi/Škoda/Cupra MEB"
 
 # Volkswagen MEB battery platform
 
+!!! danger "WARNING: Check for recalls before you buy"
+    Some MEB batteries come from vehicles that are under an **active safety recall** for cell or module defects. Cells or modules that are out of specification can **overheat and catch fire**, and the risk is highest when the battery is charged above 80 %.
+
+    In the car, VW limits charging to 80 % until the recall software fix is installed. **This limit does not apply when you run the battery standalone**, so a battery from a recalled vehicle carries a greater risk of fire when you operate it, especially when fully charged.
+
+    Before buying a battery:
+
+    - Get the **VIN** of the donor car and check it against the campaigns below with the manufacturer or an official recall lookup.
+    - Ask whether the recall work (inspection, module replacement, software update) has actually been done on that car.
+    - If the donor car is affected and the recall was not completed, treat the battery as higher risk. Either avoid it, or limit charging to 80 % or less, keep it away from anything flammable, and use fire detection and protection around the installation.
+
+### Known MEB battery recalls
+
+| Campaign | Vehicles and build window | Cause and remedy |
+|----------|---------------------------|------------------|
+| 93MF | ID.3, ID.4, ID.7, ID. Buzz built 13 Jul 2022 to 6 Jun 2025, about 62,900 cars | Supplier cells out of specification, with an overheating and fire risk above 80 % charge. For now VW caps charging at 80 % until a software fix, which VW Denmark expects in Q1 2027. |
+| 93MV | The same models built 18 Sep 2023 to 27 Jun 2025, about 5,050 cars | Same cause and 80 % cap, plus a battery inspection at the dealer. |
+| 93W4 | Cupra Born, Sep 2022 to May 2024 | Cupra's version of the same 80 % campaign. |
+| 93MI / 93S4 (KBA 16271R / 16269R, March 2026) | ID.3, ID.4, ID.5, ID. Buzz and Cupra Born built 7 Feb 2022 to 23 Aug 2024, about 94,000 cars | Modules may be out of specification. Dealers inspect them, replace any that fail, and update the software. |
+
+!!! note "NOTE"
+    This list may be incomplete or out of date, and other brands on the platform (Audi, Škoda, Ford) may have their own campaigns. Always check the current recall status for the specific VIN. [When you have the VIN, use this site to check the active campaigns](https://www.volkswagen.co.uk/en/owners-and-services/my-car/battery-recall-campaign.html)
+
+---
+
 !!! info "IMPORTANT"
     The MEB batteries do **not** have any precharge resistors built in. They need to see actual battery voltage on the high voltage terminals before the battery can turn on the contactors. Due to this requirement the MEB batteries are harder to re-use compared to most EV battery packs. To achieve this, a standalone lab PSU or high voltage isolated boost converter can be used to generate the high voltage needed to start the battery.
 
@@ -118,7 +143,7 @@ For the 12 V supply a 30 W power supply has been found to work fine; the BMS dra
 
 - The battery control unit uses **CAN-FD** for its communication!
 - If CAN communication is lost, the contactors open immediately (nice safety feature).
-- The **pilot line** circuit must be closed; without this connection, the control unit will not allow the contactors to close. Pins **16** and **22** must therefore be connected. If the pilot line circuit is broken, the Battery-Emulator raises an event.
+- The **pilot line** circuit must be closed; without this connection, the control unit will not allow the contactors to close. Pins **16** and **22** must therefore be connected. If the pilot line circuit is broken, the Battery-Emulator raises an [HVIL_FAILURE](../setup/software/events.md#hvil_failure) event.
 - The `KL30C` message on the **More battery info** page shows the status of the ~~+12 VDC ignition~~ service-disconnect input (pin C5). This needs to be high (12 VDC) to allow the battery to operate.
 
 Another requirement from the BMS: it evaluates the presence of voltage on the external terminals of the battery before closing the contactors. Under normal circumstances in the car, the main inverter starts generating the actual voltage (depending on battery model and SOC, 300–450 V) from the 12 V battery. The battery controller detects this external voltage; if it is close enough (within a few volts) and everything else is OK, the battery is switched on. This is to prevent arcing of the contactors — an alternative to a precharge resistor.
@@ -159,7 +184,7 @@ An alternative is to remove 12 V from `T30C` (service disconnect), which directl
 
 #### `AUTOMATIC_PRECHARGE_FAILURE`
 
-At startup, the HV init process starts and the precharge relay is activated. In case precharge fails for some reason (e.g. a cabling issue), the pack can log `P0C7800`, and BE logs `AUTOMATIC_PRECHARGE_FAILURE`, which can be recovered as follows:
+At startup, the HV init process starts and the precharge relay is activated. In case precharge fails for some reason (e.g. a cabling issue), the pack can log `P0C7800`, and BE logs [`AUTOMATIC_PRECHARGE_FAILURE`](../setup/software/events.md#automatic_precharge_failure), which can be recovered as follows:
 
 1. Remove power from the full system (BE and battery 12 V).
 2. Open the precharging breaker, which disconnects the HIA4V1 from the battery.
@@ -182,6 +207,16 @@ BATTERY_TYPE 131
 ```
 
 ---
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the service disconnect input (KL30C) is missing (data 1), or when the pilot line or the HVIL is open (data 2).
+- [BALANCING_START](../setup/software/events.md#balancing_start) and [BALANCING_END](../setup/software/events.md#balancing_end) when the BMS starts and ends balancing.
+- [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
+
+For 2 seconds after boot and after a BMS reset, the [CAN errors](../setup/software/events.md#can_buffer_full) of its interface are not reported, as the waking BMS does not acknowledge the first messages.
+
 # Water coolant connection:
 
 The connection is indicated as a VDA c-lock connection size NW16.
