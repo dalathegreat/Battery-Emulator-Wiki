@@ -11,7 +11,7 @@ The temperatures show on the main page, and are sent over MQTT, to Home Assistan
 
 ## Where the temperatures show
 
-On the [main page](webserver_guide.md#system-status), they are listed below the **Power status**, a line for each sensor under the name you give it, such as **Rack top: 23.4 °C**. A sensor that gives no reading shows **Unknown**.
+On the [main page](webserver_guide.md#system-status), they are listed below the **Power status**, a line for each sensor under the name you give it, such as **Fuse box: 23.4 °C**. A sensor that gives no reading shows **Unknown**.
 
 When these are enabled, the temperatures are also sent to:
 
@@ -128,3 +128,7 @@ A reading that fails is repeated twice. After that the sensor shows **Unknown** 
 | `Temperature sensor ...: the device on its bus is not a DS18B20` | Only the DS18B20 is supported, not its relatives such as the DS18S20 or the DS1822. |
 | `Temperature sensor ...: disturbed readings, check its wiring and the pull-up resistor` | The readings arrive with errors. Shorten the cable, keep it away from power cables, or use a lower resistor. |
 | `Temperature sensor ...: it restarted while measuring, check its supply` | The sensor loses its 3.3 V for moments: look for a loose contact. |
+
+### See also
+
+- [Guidelines for Reliable Long Line 1-Wire Networks](https://www.analog.com/en/resources/technical-articles/guidelines-for-reliable-long-line-1wire-networks.html)
