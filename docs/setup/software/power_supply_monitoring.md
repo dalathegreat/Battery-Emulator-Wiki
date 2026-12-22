@@ -101,10 +101,10 @@ A few details:
 
 | Event | Level | Raised | Cleared |
 |---|---|---|---|
-| `SUPPLY_AC_FAULT` | Warning | when the supply reports AC mains failure | by itself, when mains is back |
-| `SUPPLY_BATTERY_LOW` | Warning | when the supply reports its backup battery low | by itself, when the battery voltage is back above the supply's threshold |
+| [`SUPPLY_AC_FAULT`](events.md#supply_ac_fault) | Warning | when the supply reports AC mains failure | by itself, when mains is back |
+| [`SUPPLY_BATTERY_LOW`](events.md#supply_battery_low) | Warning | when the supply reports its backup battery low | by itself, when the battery voltage is back above the supply's threshold |
 
-Both show on the [Events page](webserver_guide.md#events), and go out over [MQTT](mqtt.md#published-data) and the [remote syslog](webserver_guide.md#remote-syslog) like every other event. While one is active, the system status is a warning: the [status LED](../../hardware/index.md#status-led) pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.
+Both show on the [Events page](events.md#the-events-page), and go out over [MQTT](mqtt.md#published-data) and the [remote syslog](webserver_guide.md#remote-syslog) like every other event. While one is active, the system status is a warning: the [status LED](../../hardware/index.md#status-led) pulses yellow and the battery card turns yellow. The log also says when mains comes back and when the battery is no longer low.
 
 A Fronius inverter, on the **BYD HVS/HVM over Modbus** protocol, is told about `SUPPLY_BATTERY_LOW` as well: its event log lists it as `BYD2-47`, see [Faults in the inverter's event log](../../inverter/fronius.md#faults-in-the-inverter-event-log).
 
