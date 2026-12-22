@@ -103,7 +103,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#where-the-temperatures-show" class="md-skip">
+        <a href="#supported-sensors" class="md-skip">
           Skip to content
         </a>
       
@@ -5028,6 +5028,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#supported-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported sensors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-the-temperatures-show" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5731,6 +5742,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#supported-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported sensors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-the-temperatures-show" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5847,12 +5869,40 @@
 
   <h1>Temperature sensors</h1>
 
-<p>Battery Emulator can read DS18B20 temperature sensors, for the temperatures the battery does not report: the air in the rack, the contactors, the inverter, the room. These are digital sensors on a <strong>1-Wire bus</strong>: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.</p>
+<p>Battery Emulator can read DS18B20, DS18S20 and DS1822 temperature sensors, for the temperatures the battery does not report: the air in the rack, the contactors, the inverter, the room. These are digital sensors on a <strong>1-Wire bus</strong>: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.</p>
 <p>The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. They are for information only: Battery Emulator does not limit or stop anything because of them.</p>
 <div class="admonition note">
 <p class="admonition-title">Unified firmware only</p>
 <p>The bus and the sensors are ports of the board configuration file, <a href="../unified_firmware/#one_wire"><code>one_wire</code></a> and <a href="../unified_firmware/#dallas_temp"><code>dallas_temp</code></a>, so this works with the <a href="../unified_firmware/">Unified firmware</a> only.</p>
 </div>
+<h2 id="supported-sensors">Supported sensors<a class="headerlink" href="#supported-sensors" title="Permanent link">~</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Accuracy between -10 and +85 °C</th>
+<th>Address ends in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DS18B20, the most common one, also in most waterproof probes</td>
+<td>±0.5 °C</td>
+<td><code>28</code></td>
+</tr>
+<tr>
+<td>DS18S20</td>
+<td>±0.5 °C</td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td>DS1822</td>
+<td>±2 °C</td>
+<td><code>22</code></td>
+</tr>
+</tbody>
+</table>
+<p>They are wired and set up in the same way, and may share a bus: Battery Emulator tells them apart by their address.</p>
 <h2 id="where-the-temperatures-show">Where the temperatures show<a class="headerlink" href="#where-the-temperatures-show" title="Permanent link">~</a></h2>
 <p>On the <a href="../webserver_guide/#system-status">main page</a>, they are listed below the <strong>Power status</strong>, a line for each sensor under the name you give it, such as <strong>Fuse box: 23.4 °C</strong>. A sensor that gives no reading shows <strong>Unknown</strong>.</p>
 <p>When these are enabled, the temperatures are also sent to:</p>
@@ -5872,7 +5922,7 @@
 </tr>
 <tr>
 <td><a href="../mqtt/#temperature-sensor-discovery">Home Assistant</a>, with autodiscovery</td>
-<td>A temperature sensor with the name of the port. The default entity ID contains a short form of the sensor's address: <code>sensor.battery_emulator_a1b2_dallas_temp_0b5a41c7</code> for the address <code>0x2200000b5a41c728</code></td>
+<td>A temperature sensor with the name of the port. The default entity ID is <code>sensor.&lt;hostname&gt;_temp_&lt;id&gt;</code>, for example <code>sensor.battery_emulator_a1b2_temp_rack_top</code></td>
 <td><em>Unknown</em></td>
 </tr>
 <tr>
@@ -5884,6 +5934,7 @@
 </table>
 <h2 id="wiring">Wiring<a class="headerlink" href="#wiring" title="Permanent link">~</a></h2>
 <p><img alt="Wiring DS18B20 temperature sensors to a Battery Emulator board" src="../../../images/temperature-sensors-01.svg" /></p>
+<p>The DS18S20 and the DS1822 have the same pins as the DS18B20 in the drawing.</p>
 <ol>
 <li><strong>VDD</strong> of every sensor to a 3.3 V output of the board, and <strong>GND</strong> to GND.</li>
 <li><strong>DQ</strong>, the data pin, of every sensor to the same free GPIO.</li>
@@ -5963,7 +6014,7 @@
 </span></code></pre></div>
 <ul>
 <li><strong><code>name</code></strong> is what the temperature is shown under, so change it as you like. <strong><code>id</code></strong> is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.</li>
-<li><strong><code>resolution</code></strong> is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. The sensors themselves are accurate to about ±0.5 °C.</li>
+<li><strong><code>resolution</code></strong> is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the <a href="#supported-sensors">sensor</a>, not on this.</li>
 <li><strong><code>update_interval</code></strong> is optional too: the time between readings, 5 to 300 seconds. 60 by default.</li>
 </ul>
 <p>Up to 16 sensors can be enabled, on one or more buses. After the upload, the Hardware configuration page lists the ports as <strong>active</strong>, or says what is wrong with them.</p>
@@ -5971,7 +6022,7 @@
 <p class="admonition-title">Home Assistant</p>
 <p>If the <a href="../mqtt/#temperature-sensor-discovery">autodiscovery</a> was published before the sensors were added, tick <strong>Publish at next boot</strong> in the <a href="../mqtt/#enabling-mqtt">MQTT settings</a> and save, so that the next boot adds them.</p>
 </div>
-<p>To replace a broken sensor, change the <code>address</code> and keep the <code>id</code>: Home Assistant then carries on with the same entity and its history. A sensor without an <code>address</code> in its port can even be swapped while the board is running, and is found at one of the next readings.</p>
+<p>To replace a broken sensor, also by one of the other types, change the <code>address</code> and keep the <code>id</code>: Home Assistant then carries on with the same entity and its history. A sensor without an <code>address</code> in its port can even be swapped while the board is running, and is found at one of the next readings.</p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">~</a></h2>
 <p>A reading that fails is repeated twice. After that the sensor shows <strong>Unknown</strong> until one of its next readings succeeds, and the log says why:</p>
 <table>
@@ -5999,8 +6050,8 @@
 <td>The port gives no <code>address</code>, but its sensor is not alone. Add the addresses that the log lists at boot.</td>
 </tr>
 <tr>
-<td><code>Temperature sensor ...: the device on its bus is not a DS18B20</code></td>
-<td>Only the DS18B20 is supported, not its relatives such as the DS18S20 or the DS1822.</td>
+<td><code>Temperature sensor ...: the device on its bus is not a supported sensor</code></td>
+<td>Only the <a href="#supported-sensors">DS18B20, DS18S20 and DS1822</a> are supported. The list of devices at boot says <code>not supported</code> for any other.</td>
 </tr>
 <tr>
 <td><code>Temperature sensor ...: disturbed readings, check its wiring and the pull-up resistor</code></td>

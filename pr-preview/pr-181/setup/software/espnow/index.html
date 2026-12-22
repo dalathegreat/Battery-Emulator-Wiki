@@ -7305,7 +7305,7 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
 <p><code>EVENT_ID</code> is the event's position in the firmware's list of events. It shifts whenever a firmware version adds or removes events before it, so the same ID can mean a different event after an update. Match events on <code>EVENT_NAME</code> instead, which only changes when an event is renamed, and treat <code>EVENT_ID</code> as valid within one firmware version only.</p>
 </div>
 <h3 id="external-temperature-sensors-temperature">External temperature sensors (<code>TEMPERATURE</code>)<a class="headerlink" href="#external-temperature-sensors-temperature" title="Permanent link">~</a></h3>
-<p>Each <code>TEMPERATURE</code> frame describes one of the <a href="../temperature_sensors/">DS18B20 temperature sensors</a> that the board configuration of the <a href="../unified_firmware/">Unified firmware</a> enables, in the order of the file.</p>
+<p>Each <code>TEMPERATURE</code> frame describes one of the <a href="../temperature_sensors/">temperature sensors</a> that the board configuration of the <a href="../unified_firmware/">Unified firmware</a> enables, in the order of the file.</p>
 <table>
 <thead>
 <tr>
@@ -7344,7 +7344,7 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
 <td>0xD4</td>
 <td><code>TEMP_SENSOR_ADDRESS</code></td>
 <td>UINT64</td>
-<td>1-Wire address, <strong>omitted</strong> while a sensor whose port gives none has not been found</td>
+<td>1-Wire address, its lowest byte telling the model: 0x28 DS18B20, 0x10 DS18S20, 0x22 DS1822. <strong>Omitted</strong> while a sensor whose port gives none has not been found</td>
 </tr>
 <tr>
 <td>0xD5</td>
