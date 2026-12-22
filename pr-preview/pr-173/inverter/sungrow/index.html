@@ -2941,6 +2941,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4983,6 +5011,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -6223,7 +6279,7 @@
 <h2 id="protocol-selection">Protocol Selection<a class="headerlink" href="#protocol-selection" title="Permanent link">~</a></h2>
 <h3 id="byd-can-protocol">BYD CAN Protocol<a class="headerlink" href="#byd-can-protocol" title="Permanent link">~</a></h3>
 <p>Use <strong>"BYD HVS/HVM over CAN"</strong> for inverters that are BYD compatible.</p>
-<p>Remember to enable "Long inverter CAN timeout" to avoid false positive CAN_INVERTER_MISSING events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.</p>
+<p>Remember to enable <strong>Allow longer CAN timeout</strong> to avoid false positive <a href="../../setup/software/events/#can_inverter_missing">CAN_INVERTER_MISSING</a> events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.</p>
 <p><img alt="image" height="215" src="/Battery-Emulator-Wiki/images/sungrow-03.png" width="572" /></p>
 <h3 id="sungrow-sbrxxx-protocol">Sungrow SBRXXX Protocol<a class="headerlink" href="#sungrow-sbrxxx-protocol" title="Permanent link">~</a></h3>
 <p>Use <strong>"Sungrow SBRXXX over CAN"</strong> for inverters that are not BYD compatible (e.g., Australian models).</p>
@@ -6389,7 +6445,7 @@ Once I corrected the schema setting, everything started working perfectly.So now
 <h3 id="error-codes-714-703-inverter_missing">Error Codes 714, 703, "Inverter_missing"<a class="headerlink" href="#error-codes-714-703-inverter_missing" title="Permanent link">~</a></h3>
 <p>If you experience these errors (common on SH10RT(AU)):</p>
 <ol>
-<li>Clear all faults, error codes, and battery emulator events</li>
+<li>Clear all faults, error codes, and <a href="../../setup/software/events/#clear-all-events">battery emulator events</a></li>
 <li>Wait for the system to complete automatic handshake</li>
 <li>Communication should restore automatically</li>
 </ol>

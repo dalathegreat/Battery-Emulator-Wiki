@@ -2729,6 +2729,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4771,6 +4799,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5764,6 +5820,7 @@
 <p><img alt="image" height="66" src="/Battery-Emulator-Wiki/images/kostal-02.png" width="488" /></p>
 <h2 id="communication-wiring">Communication wiring<a class="headerlink" href="#communication-wiring" title="Permanent link">~</a></h2>
 <p>The Kostal inverter works via RS485. Connect pins A, B and GND from the Kostal connector X601 to the corresponding points of the RS485 connector on the Battery-Emulator hardware. Setup the Kostal inverter to use the BYD battery option.</p>
+<p>Battery Emulator reports the inverter <a href="../../setup/software/events/#modbus_inverter_detected">detected</a> at its first valid message, and <a href="../../setup/software/events/#modbus_inverter_missing">missing</a> after 12 seconds without one.</p>
 <div class="admonition danger">
 <p class="admonition-title">Attention</p>
 <p>Always check the termination resistance of the system! That way you know if resistor needs to be removed or not.</p>

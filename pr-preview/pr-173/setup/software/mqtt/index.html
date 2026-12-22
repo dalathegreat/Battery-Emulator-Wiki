@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4664,6 +4692,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../battery_2x/" class="md-nav__link">
         
   
@@ -6521,7 +6577,7 @@
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="nt">"charging_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Discharging"</span><span class="p">,</span>
 </span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">  </span><span class="nt">"limiting_factor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery"</span><span class="p">,</span>
 </span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">  </span><span class="nt">"event_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INFO"</span><span class="p">,</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="nt">"emulator_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RUNNING"</span><span class="p">,</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="nt">"emulator_status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OK"</span><span class="p">,</span>
 </span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">  </span><span class="nt">"hardware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span>
 </span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">  </span><span class="nt">"software_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span>
 </span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">  </span><span class="nt">"cpu_temp"</span><span class="p">:</span><span class="w"> </span><span class="mf">41.3</span><span class="p">,</span>
@@ -6548,6 +6604,7 @@
 <p><code>balancing_status</code> is one of: <code>Unknown</code>, <code>Error</code>, <code>Ready</code>, <code>Active</code>, <code>Pending</code>. <code>Pending</code> means cells are flagged for balancing but the BMS is not bleeding them yet.</p>
 <p><code>charging_state</code> is one of: <code>Idle</code>, <code>Charging</code>, <code>Discharging</code> (derived from the sign of the battery current).</p>
 <p><code>limiting_factor</code> tells you what is currently capping the allowed power in the active direction: <code>Inverter</code>, <code>UserSetting</code>, <code>Battery</code>, or <code>Idle</code> when the battery is neither charging nor discharging.</p>
+<p><code>event_level</code> is the highest <a href="../events/#severities">severity</a> among the active events: <code>INFO</code>, <code>DEBUG</code>, <code>WARNING</code>, <code>UPDATE</code> or <code>ERROR</code>. <code>emulator_status</code> is the matching status: <code>OK</code> (info or debug), <code>WARNING</code>, <code>UPDATING</code> or <code>ERROR</code>.</p>
 <p><strong>Heap metric diagnostics</strong></p>
 <p>When enabled, four internal-RAM heap values are added to <code>.../info</code>, using the same sources and fragmentation formula as the ESPHome debug component, so they are directly comparable with an ESPHome node's:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
@@ -6666,13 +6723,13 @@
 <p>The two arrays always have the same length and describe the same snapshot: element <em>N</em> of <code>cell_balancing</code> is the balancing state of the cell whose voltage is element <em>N</em> of <code>cell_voltages</code>. The <code>cell_voltages</code> key is <strong>absent</strong> until the BMS has actually filled the voltages in, so the very first messages after boot may contain only <code>cell_balancing</code>.</p>
 <p>The whole message must fit the 4 KB MQTT message buffer. If a pack has so many cells that the payload would overflow it, the message is skipped (with <code>Cell data MQTT msg too large for buffer</code> in the log) rather than truncated, and the rest of the publish cycle continues normally.</p>
 <p><strong><code>&lt;hostname&gt;/events</code></strong></p>
-<p>One message is published per new, not-yet-published event, in ascending timestamp order. All values are strings.</p>
+<p>One message is published per new, not-yet-published <a href="../events/">event</a>, in ascending timestamp order: an event is published when it becomes active, not every time it is raised again while active. All values are strings. <code>count</code>, <code>data</code> and <code>message</code> are the <strong>Count</strong>, <strong>Data</strong> and <strong>Message</strong> of the <a href="../events/#the-events-page">Events page</a>, <code>millis</code> the uptime in milliseconds when the event was last raised.</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"event_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RESET_SW"</span><span class="p">,</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"INFO"</span><span class="p">,</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span><span class="p">,</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Info: The board was reset via software, webserver or OTA. Normal operation"</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The board was reset via software, webserver or OTA. Normal operation"</span><span class="p">,</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">"millis"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10001"</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">}</span>
 </span></code></pre></div>
@@ -6776,8 +6833,8 @@
 <ul>
 <li><strong>The payload is ignored.</strong> Any message published to the command topic runs the command, for example <code>battery-emulator-a1b2/command/TESLA_BMS_RESET</code>.</li>
 <li><strong>They are not the BMS Power reset.</strong> <code>BMSRESET</code> (the <strong>BMS Power reset</strong> button) power-cycles the BMS through a GPIO pin and has to be enabled in the settings. The Tesla commands restart the BMS controller, or run its SOC reset routine, over CAN. They need no extra wiring and no setting.</li>
-<li><strong>The battery decides whether to run them.</strong> The commands only raise the same request as the web page buttons. The battery then checks its own conditions: for the BMS Reset the contactors have to be open and the BMS must allow the reset; for the SOC Reset the contactors have to be open and the real SOC below 15% or above 90%. If they are not met, nothing is sent to the BMS and an info event is raised instead (<em>BMS reset request failed - check contactors are open.</em> or <em>SOC reset routine failed - check SOC is &lt; 15 or &gt; 90, and contactors are open.</em>). Open the contactors first, for example with <code>PAUSE</code> and <code>STOP</code>. This describes the Model 3/Y and Model S/X integrations; the Model S/X 2012-2020 runs its own BMS reset sequence, which writes its progress to the log instead of raising these events.</li>
-<li><strong>The result is reported as an event</strong> (Model 3/Y and Model S/X). On success the event is <em>BMS reset request completed successfully.</em> or <em>SOC reset routine was successful.</em> Events are published on the <code>events</code> topic and show up in the <strong>Event</strong> entity, so an automation can follow the outcome and log it. After a successful SOC reset the emulator also resets the BMS controller by itself.</li>
+<li><strong>The battery decides whether to run them.</strong> The commands only raise the same request as the web page buttons. The battery then checks its own conditions: for the BMS Reset the contactors have to be open and the BMS must allow the reset; for the SOC Reset the contactors have to be open and the real SOC below 15% or above 90%. If they are not met, nothing is sent to the BMS and an info event is raised instead (<a href="../events/#bms_reset_req_fail"><em>BMS reset request failed - check contactors are open.</em></a> or <a href="../events/#battery_soc_reset_fail"><em>SOC reset routine failed - check SOC is &lt; 15 or &gt; 90, and contactors are open.</em></a>). Open the contactors first, for example with <code>PAUSE</code> and <code>STOP</code>. This describes the Model 3/Y and Model S/X integrations; the Model S/X 2012-2020 runs its own BMS reset sequence, which writes its progress to the log instead of raising these events.</li>
+<li><strong>The result is reported as an event</strong> (Model 3/Y and Model S/X). On success the event is <a href="../events/#bms_reset_req_success"><em>BMS reset request completed successfully.</em></a> or <a href="../events/#battery_soc_reset_success"><em>SOC reset routine was successful.</em></a> Events are published on the <code>events</code> topic and show up in the <strong>Event</strong> entity, so an automation can follow the outcome and log it. After a successful SOC reset the emulator also resets the BMS controller by itself.</li>
 <li><strong>All Tesla packs are reset.</strong> With a <a href="../battery_2x/">double</a> Tesla setup one command reaches both packs, and each pack applies the conditions above on its own. The web page resets one pack at a time, selected by the tabs at the top.</li>
 <li><strong>Other batteries ignore them.</strong> The buttons are only auto-discovered when a Tesla battery is selected, and with any other battery the commands do nothing.</li>
 </ul>
@@ -7124,6 +7181,7 @@
 <p>Cell-voltage discovery is <strong>retried until the cell count is known</strong>. A battery that has not yet reported how many cells it has does not block the rest of the discovery pack - the per-cell configs are simply published on a later cycle, once the count arrives.</p>
 <p>There are no combined-battery cell-voltage entities. Cells belong to a physical pack, so each pack keeps its own.</p>
 <h3 id="event-discovery">Event discovery<a class="headerlink" href="#event-discovery" title="Permanent link">~</a></h3>
+<p>The <strong>Event</strong> sensor shows the last event published on the <code>events</code> topic, with all its fields as attributes. See <a href="../events/">Events</a> for what each event means.</p>
 <p>Topic: <code>&lt;discovery topic&gt;/sensor/&lt;hostname&gt;/event/config</code></p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Event"</span><span class="p">,</span>

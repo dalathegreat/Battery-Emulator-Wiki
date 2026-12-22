@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4807,6 +4835,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../software/battery_2x/" class="md-nav__link">
         
   
@@ -5815,7 +5871,7 @@
 
 <h2 id="why-is-periodic-reset-needed">Why is Periodic Reset needed?<a class="headerlink" href="#why-is-periodic-reset-needed" title="Permanent link">~</a></h2>
 <p>Some EV batteries are not able to operate as turned on 24/7 nonstop under all conditions. Since they were designed to operate in a car, they expect to be turned off from time to time. Without that, various symptoms may appear, like over time the SOC% will become less and less accurate, and in some integrations like the Nissan LEAF, even the GIDS (Wh remaining) becomes confused (<a href="https://github.com/dalathegreat/Battery-Emulator/issues/86">more details</a>). Balancing also becomes a problem on some packs.</p>
-<p>The solution is to periodically reset the 12V IGN input going into the BMS. Just like when you would normally turn off the vehicle. The purpose is to force the BMS to recalculate SOC and clear drift/memory leaks by removing its power for a configured time. </p>
+<p>The solution is to periodically cut the 12V <code>IGN</code> input going into the BMS. Just like when you would normally turn off the vehicle. The purpose is to force the BMS to recalculate SOC and clear drift/memory leaks by removing its power for a configured time. </p>
 <h3 id="batteries-that-benefit-from-periodic-reset">Batteries that benefit from Periodic Reset<a class="headerlink" href="#batteries-that-benefit-from-periodic-reset" title="Permanent link">~</a></h3>
 <ul>
 <li><a href="../../../battery/nissan_leaf_e_nv200/">Nissan LEAF</a></li>
@@ -5824,7 +5880,7 @@
 </ul>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
-<p>Check the battery-specific page for what settings are required for the BMS reset to be effective. This includes wiring (you may need to cut both VBAT and IGN, or only IGN; you may need to wait a certain amount of time before re-applying power).</p>
+<p>Check the battery-specific page for what settings are required for the BMS reset to be effective. This includes wiring (you may need to cut both <code>VBAT</code> and <code>IGN</code>, or only <code>IGN</code>; you may need to wait a certain amount of time before re-applying power).</p>
 </div>
 <h3 id="gpio-behavior">GPIO behavior<a class="headerlink" href="#gpio-behavior" title="Permanent link">~</a></h3>
 <p>Check out the pinout table for each board, to see which pin is defined for <strong>BMS power</strong>, and wire your SSR to that.</p>
@@ -5849,11 +5905,11 @@
 <p>When a reset runs (via MQTT, the HA button, or the 24h timer), the pin goes <strong>LOW</strong> for the configured duration, then HIGH again:</p>
 <ol>
 <li><strong>Pause</strong> the emulator so it stops requesting charge/discharge.</li>
-<li><strong>Wait for safe current</strong> — proceeds when current is 0 A, or below 1.0 A after 5 s. If current is still flowing after 10 s the reset <strong>aborts</strong> (to avoid damaging contactors under load) and raises <code>EVENT_PERIODIC_BMS_RESET_FAILURE</code>. Exception: if the emulator drives the contactors directly, it cuts power immediately since it can hold the contactors closed.</li>
+<li><strong>Wait for safe current</strong> — proceeds when current is 0 A, or below 1.0 A after 5 s. If current is still flowing after 10 s the reset <strong>aborts</strong> (to avoid damaging contactors under load) and raises <a href="../../software/events/#periodic_bms_reset_failure">PERIODIC_BMS_RESET_FAILURE</a>. Its pause is lifted then, so charging and discharging go on as before. Exception: if the emulator drives the contactors directly, it cuts power immediately since it can hold the contactors closed.</li>
 <li><strong>Cut BMS power</strong> — drive <code>BMS_POWER</code> LOW.</li>
 <li><strong>Hold</strong> for the <em>Periodic BMS Power reset OFF time</em> (<code>BMSRESETDUR</code>, default <strong>30 s</strong>, configurable in the webserver).</li>
 <li><strong>Power back on</strong> — drive <code>BMS_POWER</code> HIGH, then wait a fixed <strong>3 s</strong> warmup.</li>
-<li><strong>Unpause</strong>. Done.</li>
+<li><strong>Unpause</strong>. Done: the <a href="../../software/events/#periodic_bms_reset">PERIODIC_BMS_RESET</a> event is raised.</li>
 </ol>
 <p>By default the system will power off for 30 seconds during the daily reboots. This time can be tweaked in the Webserver settings if you want the reset to be shorter or longer (you can set values between 1 and 600 seconds). Some batteries are OK with as short resets as 2 seconds, some others require several minutes to save their settings. Here is the <strong>Periodic BMS Power reset OFF time</strong> setting:</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/periodic-bms-reset-04.png" /></p>

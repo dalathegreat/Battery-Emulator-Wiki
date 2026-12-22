@@ -2768,6 +2768,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4810,6 +4838,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -6176,6 +6232,7 @@
 <li>Lock contactors closed after first close request (Only the initial Solax demand goes thru, afterwards contactors are no longer obeying Solax)</li>
 </ul>
 <p>This will make Battery Emulator ignore requests from the inverter to open contactors, and always report to the inverter that the contactors are closed (regardless of their actual state), preventing the inverter from waiting for the contactors to open.</p>
+<p>Each request of the inverter to open the contactors that Battery Emulator obeys raises the <a href="../../setup/software/events/#inverter_open_contactor">INVERTER_OPEN_CONTACTOR</a> info event.</p>
 <h3 id="dual-battery-inverters">Dual-battery inverters<a class="headerlink" href="#dual-battery-inverters" title="Permanent link">~</a></h3>
 <p>Some Solax inverters support two independent batteries. These only work reliably with batteries that are happy to open and reclose contactors, due to the special closing sequence that Solax use on these inverters. To make sure that the user has connected the CAN inputs the right way round, the battery will demand that both batteries open contactors, and wait for the voltage on both inputs to drop. It will then command the contactors to be closed one at a time, checking that the right bus is energized each time.</p>
 <p>The <code>Keep contactors always closed</code> workaround is ineffective with these inverters. You may be able to get the Solax to start up by manually isolating both HV inputs, and closing them in the correct order.</p>

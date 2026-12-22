@@ -2620,6 +2620,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fisker_ocean/" class="md-nav__link">
         
   
@@ -3256,6 +3284,17 @@
     <span class="md-ellipsis">
       
         More Battery Info 📜
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
       
     </span>
   </a>
@@ -5011,6 +5050,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -6029,6 +6096,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#part-numbers-for-nissan-leaf-batteries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6389,7 +6467,7 @@ This is how the SDS is used <a href="https://www.youtube.com/watch?v=tbo2Qzdj-Rg
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/nissan-leaf-e-nv200-09.png" /></p>
 <ul>
 <li>keep the <strong>Automatic current offset correction</strong> enabled, which will calibrate current measurement skew during open contactors (more info below).</li>
-<li>On a ZE0 (2011-2012 24kWh) battery, you can enable <strong>Interlock required</strong> for extra safety. The system checks that the original high voltage connectors and SDS are properly seated in before you can start.<ul>
+<li>On a ZE0 (2011-2012 24kWh) battery, you can enable <strong>Interlock required</strong> for extra safety. The system checks that the original high voltage connectors and SDS are properly seated in before you can start, and raises <a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> if they are not.<ul>
 <li>If you enable this setting on an AZE0 or ZE1 (2013-2023) battery, both HV plugs need to be seated (80kW motor and 6kW heater). Thus, for these, it is recommended to <strong>not</strong> use <strong>Interlock required</strong> due to the inconvenience of having to source both HV connectors (and manually insulate one of them). Instead, just block off the unused HV port with a 3D-printed <a href="../../setup/hardware/list_of_3d_printable_parts/#heater-port-cover">cover</a>.</li>
 </ul>
 </li>
@@ -6429,7 +6507,7 @@ So a small difference between cells is normal, and the flagged cells aren't alwa
 <h2 id="more-battery-info">More Battery Info 📜<a class="headerlink" href="#more-battery-info" title="Permanent link">~</a></h2>
 <p>The <strong>More Battery Info</strong> button at the bottom of the main page opens a window with additional information about the pack. A few notes about the most important ones:</p>
 <ul>
-<li><strong>+12V BAT level</strong>: the voltage level of the 12V source that you use to power up the pack (at <strong>BAT</strong> and <strong>IGN</strong> inputs). Should not go below 11 V!</li>
+<li><strong>+12V BAT level</strong>: the voltage level of the 12V source that you use to power up the pack (at <strong>BAT</strong> and <strong>IGN</strong> inputs). Should not go below 11 V, where <a href="../../setup/software/events/#12v_low">12V_LOW</a> is raised!</li>
 <li><strong>Insulation</strong>: <a href="../../setup/hardware/insulation_monitoring/">insulation resistance</a> measured by the BMS. When contactors are closed, this value averages around 100kΩ (may depend on the inverter). When contactors are open, this shows much higher values. Both are normal like this. This value should not be considered; it's the inverter that determines whether there's an insulation problem.</li>
 <li><strong>Capacity as new</strong>: is the estimated capacity in kWh when the pack was new out of the factory.</li>
 <li><strong>Actual capacity</strong>: is the degraded capacity in Ah (and multiplied by the pack's nominal voltage in kWh) corresponding to the BMS's health knowledge about the cells.</li>
@@ -6456,6 +6534,20 @@ So a small difference between cells is normal, and the flagged cells aren't alwa
 <p class="admonition-title">TIP</p>
 <p>The LEAF battery is fully charged at 92-96% SOC. Use the <a href="../../setup/software/webserver_guide/#rescale-soc">Rescale SOC</a> function to get a nicer-looking 100% curve! However, Nissan specifically advises against habitually charging to 100%, which adds wear; thus, for a longer lifetime, you should set <strong>SOC max percentage</strong> to <strong>80</strong> long term (during the summer, when the pack would charge to 100% quickly and then stay full almost all day).</p>
 </div>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises these <a href="../../setup/software/events/">events</a>, for each pack separately in <a href="../../setup/software/battery_2x/">double</a> or <a href="../../setup/software/battery_3x/">triple</a> battery setups:</p>
+<ul>
+<li><a href="../../setup/software/events/#12v_low">12V_LOW</a> when the <strong>+12V BAT level</strong> drops below 11.0 V, cleared above 11.2 V. A pack that reports no level raises it when the BMS returns unreadable cell voltages.</li>
+<li><a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> with <strong>Interlock required</strong> enabled, when an HV connector or the service disconnect is open.</li>
+<li><a href="../../setup/software/events/#battery_caution">BATTERY_CAUTION</a>, <a href="../../setup/software/events/#battery_chg_stop_req">BATTERY_CHG_STOP_REQ</a>, <a href="../../setup/software/events/#battery_dischg_stop_req">BATTERY_DISCHG_STOP_REQ</a> and <a href="../../setup/software/events/#battery_chg_dischg_stop_req">BATTERY_CHG_DISCHG_STOP_REQ</a> from the failsafe status of the BMS, cleared when it reports normal operation again. The stop requests stop the system meanwhile.</li>
+<li><a href="../../setup/software/events/#battery_value_unavailable">BATTERY_VALUE_UNAVAILABLE</a> while the BMS reports the pack voltage as unavailable.</li>
+<li><a href="../../setup/software/events/#soc_plausibility_error">SOC_PLAUSIBILITY_ERROR</a> when the pack voltage is near its maximum, while the SOC is below 65%.</li>
+<li><a href="../../setup/software/events/#battery_cold">BATTERY_COLD</a>, <a href="../../setup/software/events/#battery_requests_heat">BATTERY_REQUESTS_HEAT</a> and <a href="../../setup/software/events/#battery_too_low_to_heat">BATTERY_TOO_LOW_TO_HEAT</a> from the heater requests of AZE0 (2013-2017) packs.</li>
+<li><a href="../../setup/software/events/#balancing_start">BALANCING_START</a> and <a href="../../setup/software/events/#balancing_end">BALANCING_END</a> when the <a href="../../setup/software/webserver_guide/#balancing-status">balancing status</a> turns active, and back.</li>
+<li><a href="../../setup/software/events/#battery_full">BATTERY_FULL</a> and <a href="../../setup/software/events/#battery_empty">BATTERY_EMPTY</a> also when the BMS reports the pack full or empty, whatever the SOC reads.</li>
+<li><a href="../../setup/software/events/#can_corrupted_warning">CAN_CORRUPTED_WARNING</a> when many of its messages fail their checks.</li>
+</ul>
+<p>While a <a href="#periodic-restart-of-bms">periodic BMS reset</a> has the BMS powered off, the <a href="../../setup/software/events/#can_buffer_full">CAN errors</a> of its interface are not reported, as nothing acknowledges the messages then.</p>
 <h2 id="part-numbers-for-nissan-leaf-batteries">Part numbers for Nissan LEAF batteries<a class="headerlink" href="#part-numbers-for-nissan-leaf-batteries" title="Permanent link">~</a></h2>
 <p>If your battery is missing any wires/disconnect switches, here are the OEM part numbers and purchase links. Do note that it might be cheaper to source from your local scrapyard!</p>
 <table>
@@ -6612,7 +6704,7 @@ So a small difference between cells is normal, and the flagged cells aren't alwa
 <img alt="image" height="1000" src="/Battery-Emulator-Wiki/images/nissan-leaf-e-nv200-25.png" width="2200" /></p>
 <div class="admonition tip">
 <p class="admonition-title">TIP</p>
-<p>The BMS will prevent damage to the cells during discharge to empty and charge to full. Battery Emulator will show these events as <code>Battery is completely discharged</code> and <code>Battery is fully charged</code>. You'll likely see <code>Large cell voltage deviation! Check balancing of cells</code> too. The goal is to find the thresholds you can manually set between which the battery can operate without regularly encountering these.</p>
+<p>The BMS will prevent damage to the cells during discharge to empty and charge to full. Battery Emulator will show these events as <a href="../../setup/software/events/#battery_empty"><code>Battery is completely discharged</code></a> and <a href="../../setup/software/events/#battery_full"><code>Battery is fully charged</code></a>. You'll likely see <a href="../../setup/software/events/#cell_deviation_high"><code>Large cell voltage deviation! Check balancing of cells</code></a> too. The goal is to find the thresholds you can manually set between which the battery can operate without regularly encountering these.</p>
 </div>
 <p>Try to find the widest time window of <strong>Cell Voltage Delta</strong> where the value changes the least — that's the most comfortable and safest "zone" for the cells to operate. Look at the <strong>SOH</strong> graph over the same time period — that should give you the minimum and maximum percentage of SOC rescaling you can set in Battery Emulator to prevent the battery from entering the high cell voltage delta zone. Take into account the absolute minimum SOC value your inverter is willing to go until (eg. Fronius allows discharging to 5% only, doesn't go below), you can reduce min SOC rescale about by that amount. </p>
 <p>In the example above, the top graph establishes the red lines, which show the comfortable area of <strong>Cell Voltage Delta</strong>. The green lines show where the SOC curve intersects the red lines: this gives the min and max SOC rescale values for a safe zone. (Note the slight hysteresis between charge and discharge; take the highest value for safety.</p>

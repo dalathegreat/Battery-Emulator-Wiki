@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4644,6 +4672,34 @@
     
   
     OTA Update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
   
 
     
@@ -7134,6 +7190,7 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
 </tbody>
 </table>
 <h3 id="events-event">Events (<code>EVENT</code>)<a class="headerlink" href="#events-event" title="Permanent link">~</a></h3>
+<p>Each <code>EVENT</code> frame carries one entry of the emulator's <a href="../events/">event list</a>.</p>
 <table>
 <thead>
 <tr>
@@ -7154,13 +7211,13 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
 <td>0xA1</td>
 <td><code>EVENT_NAME</code></td>
 <td>STR</td>
-<td>symbolic name, e.g. <code>EVENT_CAN_RX_FAILURE</code></td>
+<td>symbolic name, as listed on the <a href="../events/#event-reference">Events</a> page, e.g. <code>CAN_BATTERY_MISSING</code></td>
 </tr>
 <tr>
 <td>0xA2</td>
 <td><code>EVENT_SEVERITY</code></td>
 <td>UINT8</td>
-<td><code>EVENTS_LEVEL_TYPE</code></td>
+<td><code>EVENTS_LEVEL_TYPE</code>, as the <a href="../events/#offgrid-installations">offgrid option</a> leaves it</td>
 </tr>
 <tr>
 <td>0xA3</td>
@@ -7172,7 +7229,7 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
 <td>0xA4</td>
 <td><code>EVENT_COUNT</code></td>
 <td>UINT8</td>
-<td>occurrences since boot</td>
+<td>occurrences since boot, up to 255</td>
 </tr>
 <tr>
 <td>0xA6</td>
@@ -8375,8 +8432,8 @@ It’s ideal for smart home devices, remote controls, and sensor networks, suppo
 </span><span id="__span-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>    9:3876   10:3875   11:3877*  12:3875   13:3876   14:3875   15:3874   16:3875
 </span><span id="__span-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>  ...
 </span><span id="__span-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>======== EVENTS ========
-</span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a>[Info/Active] EVENT_BATTERY_CHEMISTRY (#1, data 2, 4103 ms): Battery chemistry detected
-</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a>[Info/Inactive] EVENT_CAN_RX_FAILURE (#3, data 0, 118440 ms): No CAN communication detected for 60s
+</span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a>[Info/Active] CAN_BATTERY_DETECTED (#1, data 1, 4103 ms): Successfully communicating with battery. Battery detected!
+</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a>[Info/Active] RESET_POWERON (#1, data 1, 412 ms): The board was reset from a power-on event. Normal operation
 </span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a>========================
 </span></code></pre></div>
 <h2 id="protocol-version-2">Protocol version 2<a class="headerlink" href="#protocol-version-2" title="Permanent link">~</a></h2>

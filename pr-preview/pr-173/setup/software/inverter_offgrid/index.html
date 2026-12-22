@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4664,6 +4692,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../battery_2x/" class="md-nav__link">
         
   
@@ -5958,14 +6014,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>INVERTER_OFF_GRID</code></td>
+<td><a href="../events/#inverter_off_grid"><code>INVERTER_OFF_GRID</code></a></td>
 <td>Info</td>
 <td>when the inverter reports running off grid</td>
 <td>by itself, when the inverter is back on grid</td>
 </tr>
 </tbody>
 </table>
-<p>It shows on the <a href="../webserver_guide/#events">Events page</a>, and goes out over <a href="../mqtt/#event-discovery">MQTT</a> like every other event. An info event does not change the system status, so the <a href="../../../hardware/#status-led">status LED</a> does not change either. In the log, and on the <a href="../webserver_guide/#remote-syslog">remote syslog</a> at Notice severity, the event's message marks the start of the outage, and the line <code>Inverter back on grid</code> its end.</p>
+<p>It shows on the <a href="../events/">Events page</a>, and goes out over <a href="../mqtt/#event-discovery">MQTT</a> like every other event. An info event does not change the system status, so the <a href="../../../hardware/#status-led">status LED</a> does not change either. In the log, and on the <a href="../webserver_guide/#remote-syslog">remote syslog</a> at Notice severity, the event's message marks the start of the outage, and the line <code>Inverter back on grid</code> its end.</p>
 <p>With <strong>Keep battery available when inverter goes off grid</strong> on, the message also lists what is held back until the inverter is back on grid, as <a href="#keep-battery-available-when-inverter-goes-off-grid">described below</a>.</p>
 <h3 id="keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid<a class="headerlink" href="#keep-battery-available-when-inverter-goes-off-grid" title="Permanent link">~</a></h3>
 <p><strong>Keep battery available when inverter goes off grid</strong>, under <a href="../webserver_guide/#hardware-config">Hardware config</a> on the Settings page, right below the options of the <a href="../../hardware/periodic_bms_reset/#timed-trigger">Periodic BMS Power reset</a>, is on by default. It is only shown when the board configuration enables an <code>inverter_off_grid</code> port.</p>
@@ -5974,7 +6030,7 @@
 <li><strong>The periodic BMS reset is skipped</strong> whenever it falls due, and its period starts again from that moment: with <strong>Every 24h</strong>, the next try comes 24 hours later. Unlike <strong>Skip reset for one period if balancing</strong>, there is no limit - an outage of several days skips every reset that falls due during it - and it does not use up the one period the balancing option may skip. It also ends a reset held back by <strong>Defer reset if SOC less than 15%</strong>: the next try is a new one. The log shows <code>BMS reset: Periodic reset skipped for one period, inverter is off grid.</code></li>
 <li><strong>The <code>BMSRESET</code> MQTT command is ignored</strong>, and with it the <em>BMS Power reset</em> button in Home Assistant. The log shows <code>MQTT: BMS reset skipped, inverter is off grid</code>.</li>
 <li><strong>The <code>RESTART</code> MQTT command is ignored</strong>, and with it the <em>Reboot Emulator</em> button in Home Assistant: a restart sets the battery's limits to zero for up to ten seconds before the reboot. The log shows <code>MQTT: restart skipped, inverter is off grid</code>.</li>
-<li><strong>A restart the inverter asks for is declined</strong>, even with <strong>Accept reboot command from inverter</strong> ticked. <code>INVERTER_REBOOT_DECLINED</code> is raised, as when that option is off, so you can restart Battery-Emulator yourself once the grid is back. The log shows <code>Restart asked for by the inverter declined, inverter is off grid</code>, or with a GivEnergy inverter <code>GivEnergy: restart asked for by the inverter declined, inverter is off grid</code>. A GivEnergy restart that was accepted before the outage, and is still waiting out its 20 seconds when the inverter goes off grid, is called off the same way.</li>
+<li><strong>A restart the inverter asks for is declined</strong>, even with <strong>Accept reboot command from inverter</strong> ticked. <a href="../events/#inverter_reboot_declined"><code>INVERTER_REBOOT_DECLINED</code></a> is raised, as when that option is off, so you can restart Battery-Emulator yourself once the grid is back. The log shows <code>Restart asked for by the inverter declined, inverter is off grid</code>, or with a GivEnergy inverter <code>GivEnergy: restart asked for by the inverter declined, inverter is off grid</code>. A GivEnergy restart that was accepted before the outage, and is still waiting out its 20 seconds when the inverter goes off grid, is called off the same way.</li>
 <li><strong>The <a href="../../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/#cell-balancing">balancing cycle of a BYD Atto 3</a> does not open the battery.</strong> A full charge during the outage skips it, and the next full charge after the outage gets it. A cycle that is holding the battery open when the inverter goes off grid closes it again at once. The log shows <code>BYD balancing: cycle skipped, inverter is off grid</code>, or <code>BYD balancing: closing the pack early, inverter is off grid</code>.</li>
 <li><strong>A discharge limit sent with the <a href="../mqtt/#set_limits"><code>SET_LIMITS</code></a> MQTT command is set aside</strong>, and the manual <strong>Max discharge current</strong> from the Settings page applies instead. An automation that holds the battery back for later would otherwise go on holding it back while it is all the house has. The charge limit of the same command still applies. On the main page, the discharge current shows the limit in force: <em>(Manual)</em> or <em>(BMS)</em>, not <em>(Remote)</em>.</li>
 <li><strong>What is started on the web page still runs</strong>: <strong>Perform a BMS Power reset now</strong> on the Settings page, the reset the Settings page offers after a change of the Nissan LEAF's balancing strategy, a reboot, and a firmware update. Whoever starts them does so on purpose.</li>

@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4664,6 +4692,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../battery_2x/" class="md-nav__link">
         
   
@@ -6011,7 +6067,7 @@
 
   <h1>Home Assistant quick start</h1>
 
-<p>This page walks through setting up <a href="https://www.home-assistant.io/">Home Assistant</a> with an MQTT broker so that the Battery Emulator shows up as a device with all of its sensors, buttons and events - without any manual YAML. This will give you the possibility to do longer term monitoring and analysis of how your battery pack performs in your specific environment.</p>
+<p>This page walks through setting up <a href="https://www.home-assistant.io/">Home Assistant</a> with an MQTT broker so that the Battery Emulator shows up as a device with all of its sensors, buttons and <a href="../events/">events</a> - without any manual YAML. This will give you the possibility to do longer term monitoring and analysis of how your battery pack performs in your specific environment.</p>
 <p>Home Assistant supports integrations for many other components that you may already use along Battery Emulator, like inverters, smart meters, EV chargers, etc. You can not only organize and display data together from all these sources of information, but also automate them together so your system can become more efficient.</p>
 <p>Only the parts that are specific to the Battery Emulator are described in detail here. For everything else, follow the official Home Assistant documentation, which is linked at each step and is always up to date with the current Home Assistant version.</p>
 <p>Before you start, the Battery Emulator should already be flashed and joined to your home network, and its <a href="../webserver_guide/">Webserver</a> should be reachable from a browser.</p>
@@ -6123,7 +6179,7 @@
 <p>The full list of settings, published topics, payloads and commands is documented on the <a href="../mqtt/">MQTT</a> page.</p>
 <h2 id="7-result">7. Result<a class="headerlink" href="#7-result" title="Permanent link">~</a></h2>
 <ul>
-<li>On the emulator: the event log shows that MQTT is connected.</li>
+<li>On the emulator: the <a href="../events/">event log</a> shows that MQTT is connected (<a href="../events/#mqtt_connect">MQTT_CONNECT</a>).</li>
 <li>In Home Assistant: go to <strong>Settings</strong> → <strong>Devices &amp; services</strong> → <strong>MQTT</strong> → <strong>devices</strong>. A device named after the emulator's hostname (for example <code>battery-emulator-a1b2</code>) should be listed, with its sensors, its buttons and its event entity. Emulator-level entities such as <em>BMS Status</em> or <em>Emulator Uptime</em> live under the device's <strong>Diagnostic</strong> section. Wait a couple of minutes for all the entities to start getting values.</li>
 </ul>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/home-assistant-07.png" /></p>
