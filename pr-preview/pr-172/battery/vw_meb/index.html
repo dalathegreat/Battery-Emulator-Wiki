@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2620,6 +2620,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fisker_ocean/" class="md-nav__link">
         
   
@@ -3716,6 +3744,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#known-meb-battery-recalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known MEB battery recalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#testing-the-battery-before-purchase" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3890,6 +3929,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4887,6 +4937,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5768,6 +5846,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#known-meb-battery-recalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known MEB battery recalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#testing-the-battery-before-purchase" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5945,6 +6034,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5972,6 +6072,54 @@
 
 
 <h1 id="volkswagen-meb-battery-platform">Volkswagen MEB battery platform<a class="headerlink" href="#volkswagen-meb-battery-platform" title="Permanent link">~</a></h1>
+<div class="admonition danger">
+<p class="admonition-title">WARNING: Check for recalls before you buy</p>
+<p>Some MEB batteries come from vehicles that are under an <strong>active safety recall</strong> for cell or module defects. Cells or modules that are out of specification can <strong>overheat and catch fire</strong>, and the risk is highest when the battery is charged above 80 %.</p>
+<p>In the car, VW limits charging to 80 % until the recall software fix is installed. <strong>This limit does not apply when you run the battery standalone</strong>, so a battery from a recalled vehicle carries a greater risk of fire when you operate it, especially when fully charged.</p>
+<p>Before buying a battery:</p>
+<ul>
+<li>Get the <strong>VIN</strong> of the donor car and check it against the campaigns below with the manufacturer or an official recall lookup.</li>
+<li>Ask whether the recall work (inspection, module replacement, software update) has actually been done on that car.</li>
+<li>If the donor car is affected and the recall was not completed, treat the battery as higher risk. Either avoid it, or limit charging to 80 % or less, keep it away from anything flammable, and use fire detection and protection around the installation.</li>
+</ul>
+</div>
+<h3 id="known-meb-battery-recalls">Known MEB battery recalls<a class="headerlink" href="#known-meb-battery-recalls" title="Permanent link">~</a></h3>
+<table>
+<thead>
+<tr>
+<th>Campaign</th>
+<th>Vehicles and build window</th>
+<th>Cause and remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>93MF</td>
+<td>ID.3, ID.4, ID.7, ID. Buzz built 13 Jul 2022 to 6 Jun 2025, about 62,900 cars</td>
+<td>Supplier cells out of specification, with an overheating and fire risk above 80 % charge. For now VW caps charging at 80 % until a software fix, which VW Denmark expects in Q1 2027.</td>
+</tr>
+<tr>
+<td>93MV</td>
+<td>The same models built 18 Sep 2023 to 27 Jun 2025, about 5,050 cars</td>
+<td>Same cause and 80 % cap, plus a battery inspection at the dealer.</td>
+</tr>
+<tr>
+<td>93W4</td>
+<td>Cupra Born, Sep 2022 to May 2024</td>
+<td>Cupra's version of the same 80 % campaign.</td>
+</tr>
+<tr>
+<td>93MI / 93S4 (KBA 16271R / 16269R, March 2026)</td>
+<td>ID.3, ID.4, ID.5, ID. Buzz and Cupra Born built 7 Feb 2022 to 23 Aug 2024, about 94,000 cars</td>
+<td>Modules may be out of specification. Dealers inspect them, replace any that fail, and update the software.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">NOTE</p>
+<p>This list may be incomplete or out of date, and other brands on the platform (Audi, Škoda, Ford) may have their own campaigns. Always check the current recall status for the specific VIN. <a href="https://www.volkswagen.co.uk/en/owners-and-services/my-car/battery-recall-campaign.html">When you have the VIN, use this site to check the active campaigns</a></p>
+</div>
+<hr />
 <div class="admonition info">
 <p class="admonition-title">IMPORTANT</p>
 <p>The MEB batteries do <strong>not</strong> have any precharge resistors built in. They need to see actual battery voltage on the high voltage terminals before the battery can turn on the contactors. Due to this requirement the MEB batteries are harder to re-use compared to most EV battery packs. To achieve this, a standalone lab PSU or high voltage isolated boost converter can be used to generate the high voltage needed to start the battery.</p>
@@ -6105,7 +6253,7 @@ You can either reuse an existing connector or buy a new one.</p>
 <ul>
 <li>The battery control unit uses <strong>CAN-FD</strong> for its communication!</li>
 <li>If CAN communication is lost, the contactors open immediately (nice safety feature).</li>
-<li>The <strong>pilot line</strong> circuit must be closed; without this connection, the control unit will not allow the contactors to close. Pins <strong>16</strong> and <strong>22</strong> must therefore be connected. If the pilot line circuit is broken, the Battery-Emulator raises an event.</li>
+<li>The <strong>pilot line</strong> circuit must be closed; without this connection, the control unit will not allow the contactors to close. Pins <strong>16</strong> and <strong>22</strong> must therefore be connected. If the pilot line circuit is broken, the Battery-Emulator raises an <a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> event.</li>
 <li>The <code>KL30C</code> message on the <strong>More battery info</strong> page shows the status of the ~~+12 VDC ignition~~ service-disconnect input (pin C5). This needs to be high (12 VDC) to allow the battery to operate.</li>
 </ul>
 <p>Another requirement from the BMS: it evaluates the presence of voltage on the external terminals of the battery before closing the contactors. Under normal circumstances in the car, the main inverter starts generating the actual voltage (depending on battery model and SOC, 300–450 V) from the 12 V battery. The battery controller detects this external voltage; if it is close enough (within a few volts) and everything else is OK, the battery is switched on. This is to prevent arcing of the contactors — an alternative to a precharge resistor.</p>
@@ -6136,7 +6284,7 @@ You can either reuse an existing connector or buy a new one.</p>
 </ul>
 <p>An alternative is to remove 12 V from <code>T30C</code> (service disconnect), which directly results in the contactors opening.</p>
 <h4 id="automatic_precharge_failure"><code>AUTOMATIC_PRECHARGE_FAILURE</code><a class="headerlink" href="#automatic_precharge_failure" title="Permanent link">~</a></h4>
-<p>At startup, the HV init process starts and the precharge relay is activated. In case precharge fails for some reason (e.g. a cabling issue), the pack can log <code>P0C7800</code>, and BE logs <code>AUTOMATIC_PRECHARGE_FAILURE</code>, which can be recovered as follows:</p>
+<p>At startup, the HV init process starts and the precharge relay is activated. In case precharge fails for some reason (e.g. a cabling issue), the pack can log <code>P0C7800</code>, and BE logs <a href="../../setup/software/events/#automatic_precharge_failure"><code>AUTOMATIC_PRECHARGE_FAILURE</code></a>, which can be recovered as follows:</p>
 <ol>
 <li>Remove power from the full system (BE and battery 12 V).</li>
 <li>Open the precharging breaker, which disconnects the HIA4V1 from the battery.</li>
@@ -6154,6 +6302,14 @@ You can either reuse an existing connector or buy a new one.</p>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>BATTERY_TYPE 131
 </span></code></pre></div>
 <hr />
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises these <a href="../../setup/software/events/">events</a>:</p>
+<ul>
+<li><a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> when the service disconnect input (KL30C) is missing (data 1), or when the pilot line or the HVIL is open (data 2).</li>
+<li><a href="../../setup/software/events/#balancing_start">BALANCING_START</a> and <a href="../../setup/software/events/#balancing_end">BALANCING_END</a> when the BMS starts and ends balancing.</li>
+<li><a href="../../setup/software/events/#can_corrupted_warning">CAN_CORRUPTED_WARNING</a> when many of its messages fail their checks.</li>
+</ul>
+<p>For 2 seconds after boot and after a BMS reset, the <a href="../../setup/software/events/#can_buffer_full">CAN errors</a> of its interface are not reported, as the waking BMS does not acknowledge the first messages.</p>
 <h1 id="water-coolant-connection">Water coolant connection:<a class="headerlink" href="#water-coolant-connection" title="Permanent link">~</a></h1>
 <p>The connection is indicated as a VDA c-lock connection size NW16.
 After some searching i found these at Autodock for a few Euro's.

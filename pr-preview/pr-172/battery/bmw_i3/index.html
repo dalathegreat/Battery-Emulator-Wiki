@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2512,10 +2512,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#compatible-bmw-batteries" class="md-nav__link">
+  <a href="#compatible-bmw-mini-batteries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compatible BMW batteries
+        Compatible BMW / Mini batteries
       
     </span>
   </a>
@@ -2724,6 +2724,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting-tips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2881,6 +2892,34 @@
     
   
     Fake battery (for testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
   
 
     
@@ -4943,6 +4982,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5824,10 +5891,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#compatible-bmw-batteries" class="md-nav__link">
+  <a href="#compatible-bmw-mini-batteries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compatible BMW batteries
+        Compatible BMW / Mini batteries
       
     </span>
   </a>
@@ -6036,6 +6103,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting-tips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6084,7 +6162,7 @@
 
 
 <h1 id="bmw-i3-6094120ah">BMW i3 60/94/120AH<a class="headerlink" href="#bmw-i3-6094120ah" title="Permanent link">~</a></h1>
-<h2 id="compatible-bmw-batteries">Compatible BMW batteries<a class="headerlink" href="#compatible-bmw-batteries" title="Permanent link">~</a></h2>
+<h2 id="compatible-bmw-mini-batteries">Compatible BMW / Mini batteries<a class="headerlink" href="#compatible-bmw-mini-batteries" title="Permanent link">~</a></h2>
 <p>All i3 batteries have the following length/width/height 1660mm x 964mm x 174mm.</p>
 <ul>
 <li>BMW i3 60 Ah, 18.2 kWh, 233kg, 2013+</li>
@@ -6092,6 +6170,8 @@
 <li>BMW i3 120 Ah, 37.9 kWh, 273kg 2019+</li>
 <li>Mini Cooper Electric (F56) 94Ah, 32.6kWh 2019+</li>
 </ul>
+<p>Mini Cooper on the left, BMW i3 on the right:</p>
+<p><img alt="image" src="/Battery-Emulator-Wiki/images/bmw-i3-24.jpg" /></p>
 <h2 id="word-of-caution-when-buying-i3-batteries">Word of caution when buying i3 batteries ⚠️<a class="headerlink" href="#word-of-caution-when-buying-i3-batteries" title="Permanent link">~</a></h2>
 <div class="admonition info">
 <p class="admonition-title">IMPORTANT</p>
@@ -6338,6 +6418,15 @@ Can also be bridged with jumper wires.</li>
 <p class="admonition-title">NOTE</p>
 <p>If you intend on using BYD-CAN with the BMW i3, the battery needs to be on a separate CAN bus. The BMW i3 is using the same CAN IDs as BYD do, so if you try to run them both on the same bus the IDs will collide and values get interpreted wrong.</p>
 </div>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises these <a href="../../setup/software/events/">events</a>:</p>
+<ul>
+<li><a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> when the battery reports its HVIL open, see <a href="#hvil-part-of-high-voltage-connector-e19601b">HVIL part of high voltage connector</a>.</li>
+<li><a href="../../setup/software/events/#contactor_welded">CONTACTOR_WELDED</a> when the battery reports a fault of its contactors.</li>
+<li><a href="../../setup/software/events/#contactor_watchdog_active">CONTACTOR_WATCHDOG_ACTIVE</a> and <a href="../../setup/software/events/#contactor_watchdog_failed">CONTACTOR_WATCHDOG_FAILED</a> when the battery does not engage its contactors after a close command, and Battery Emulator tries to recover it.</li>
+<li><a href="../../setup/software/events/#balancing_start">BALANCING_START</a> and <a href="../../setup/software/events/#balancing_end">BALANCING_END</a> around the <a href="#note-on-balancing">balancing procedure</a>.</li>
+<li><a href="../../setup/software/events/#can_corrupted_warning">CAN_CORRUPTED_WARNING</a> when many of its messages fail their checks.</li>
+</ul>
 <h2 id="troubleshooting-tips">Troubleshooting tips<a class="headerlink" href="#troubleshooting-tips" title="Permanent link">~</a></h2>
 <table>
 <thead>
@@ -6352,7 +6441,7 @@ Can also be bridged with jumper wires.</li>
 <td style="text-align: center;">Check that the capacitor is seated between HV+ and HV-. Check that negative and positive are not accidentally shorted together. Worst case scenario HV fuse inside battery is blown and requires replacing</td>
 </tr>
 <tr>
-<td style="text-align: center;">Event "Error: Battery interlock loop broken. Check that high voltage / low voltage connectors are seated"</td>
+<td style="text-align: center;">Event <a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> "Battery interlock loop broken. Check that high voltage / low voltage connectors are seated"</td>
 <td style="text-align: center;">Check that both interlocks are OK. 1. The High Voltage needs to have the two small HVIL wires joined together near the orange connector. 2. The Low Voltage connector also needs to have pin 6 and 12 connected via a 33 Ohm resistor. If you are doing the pins yourself, make sure they are seated all the way.</td>
 </tr>
 </tbody>

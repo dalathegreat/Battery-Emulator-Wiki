@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2620,6 +2620,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fisker_ocean/" class="md-nav__link">
         
   
@@ -2918,6 +2946,17 @@
     <span class="md-ellipsis">
       
         Note on contactors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
       
     </span>
   </a>
@@ -4842,6 +4881,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5828,6 +5895,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wiring-diagram" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5961,6 +6039,13 @@
 <p>The EGMP driver can request contactor opening and closing. When opening is requested, it stops sending the fixed CAN-FD template messages. No explicit BMS open command has been identified, so opening relies on the BMS watchdog timing out; it may not happen immediately.</p>
 <p>Before sending the template messages needed for closing, the driver checks that contactor feedback is known and fresh, the inverter allows closing, the system is not in a fault state, and a complete set of cell voltages is fresh and within the configured limits (strictly above 2950 mV and below 4220 mV per cell). Supported cell counts are 144, 180, and 192. If feedback reports open while closing is allowed, the driver queues one BMS soft reset attempt. A manual open request remains latched until a close request is made.</p>
 <p>Contactor control has been tested, but the cell-voltage interlock has not yet been validated on hardware. GPIO contactor control may be used as an alternative if it is appropriate for your installation; this requires wiring changes.</p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises these <a href="../../setup/software/events/">events</a>:</p>
+<ul>
+<li><a href="../../setup/software/events/#contactor_open">CONTACTOR_OPEN</a> when the pack reports its contactors open, while Battery Emulator allows them closed.</li>
+<li><a href="../../setup/software/events/#12v_low">12V_LOW</a> when the 12 V supply drops below 11.0 V.</li>
+<li><a href="../../setup/software/events/#water_ingress">WATER_INGRESS</a> when the water sensor inside the pack reads a short.</li>
+</ul>
 <h2 id="wiring-diagram">Wiring diagram<a class="headerlink" href="#wiring-diagram" title="Permanent link">~</a></h2>
 <p>See <a href="../kia_ev6/">KIA EV6 Battery</a></p>
 <h3 id="more-information-about-battery-and-its-internals">More information about battery and it's internals<a class="headerlink" href="#more-information-about-battery-and-its-internals" title="Permanent link">~</a></h3>

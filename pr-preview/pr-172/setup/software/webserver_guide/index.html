@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2595,6 +2595,34 @@
     
   
     Fake battery (for testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
   
 
     
@@ -5250,6 +5278,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../battery_2x/" class="md-nav__link">
         
   
@@ -6753,7 +6809,7 @@
 <p>Once the address of the board has been determined, open a web browser on a device that is connected to the same home network, and type in the address. This opens the main page of the web interface.</p>
 <h3 id="b-through-the-access-point">B: Through the access point<a class="headerlink" href="#b-through-the-access-point" title="Permanent link">~</a></h3>
 <p>By default, the board broadcasts a Wi-Fi access point (AP) with the SSID <code>battery-emulator-a1b2</code> (containing the last two bytes of its MAC address). If you set a custom <strong>Hostname</strong>, the access point takes that name instead. The default password is <code>123456789</code>. After connecting your laptop/phone to this network, open a web browser and browse to <a href="http://192.168.4.1">192.168.4.1</a>.</p>
-<p>You have to change the access point password in the <a href="#network-config">Network config</a> to improve cyber-security: while the access point is running with the factory-default password, it is automatically switched off after 5 minutes, raising a corresponding event. It is not switched off while a device is connected to it, and it gets a new 5 minute window after every reboot. If a custom access point password has been set, it stays enabled indefinitely. The default-password access point being limited to a short provisioning window mitigates the attack vector while keeping first-time setup and recovery access fully functional.</p>
+<p>You have to change the access point password in the <a href="#network-config">Network config</a> to improve cyber-security: while the access point is running with the factory-default password, it is automatically switched off after 5 minutes, raising a <a href="../events/#wifi_ap_provision_timeout">corresponding event</a>. It is not switched off while a device is connected to it, and it gets a new 5 minute window after every reboot. If a custom access point password has been set, it stays enabled indefinitely. The default-password access point being limited to a short provisioning window mitigates the attack vector while keeping first-time setup and recovery access fully functional.</p>
 <p>If a home network is configured but the board can’t join it after booting (wrong password, network out of range), the access point is brought up automatically as a rescue path, even if it’s disabled in the settings. This lasts for that boot only; the setting itself isn’t changed, and with the default password it will be up for 5 minutes as described above.</p>
 <p>If you don't plan to use the access point on a regular basis, disable it with <strong>Broadcast Wi-Fi Access Point</strong>. Not only will the system be more secure, it will also consume less energy and the board will run 10 degrees cooler, because the radio will not be transmitting continuously. Bonus: less radio interference.</p>
 <div class="admonition tip">
@@ -6812,7 +6868,7 @@
 <td>General log</td>
 </tr>
 <tr>
-<td><a href="#events">Events</a></td>
+<td><a href="../events/">Events</a></td>
 <td><code>/events</code></td>
 <td><strong>Events</strong>, or <strong>Inspect reason</strong> next to a FAULT</td>
 <td>What happened since boot</td>
@@ -6870,7 +6926,7 @@
 </tr>
 </tbody>
 </table>
-<p>When there is a warning or an error, check the <a href="#events">Events</a> page to see what went wrong. The <a href="../../../hardware/#status-led">status LED</a> of the board follows the same colours.</p>
+<p>When there is a warning or an error, check the <a href="../events/">Events</a> page to see what went wrong. The <a href="../../../hardware/#status-led">status LED</a> of the board follows the same colours.</p>
 <p>With a <a href="../battery_2x/">double</a> or <a href="../battery_3x/">triple</a> battery setup, a combined card on top shows the whole installation, which is what the inverter sees, and one card per battery pack below it shows that pack's own data, unscaled, with the power limits its own BMS asked for. The combined card's charge limit can be higher than any single pack's (<a href="../battery_2x/#parallel-headroom-tracking">Parallel headroom tracking</a>). See <a href="../battery_2x/#how-the-packs-become-one-virtual-battery">How the packs become one virtual battery</a> for details.</p>
 <p>Next to the <strong>Max discharge current</strong> and <strong>Max charge current</strong> you can see what is setting the limit:</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/webserver-guide-06.png" /></p>
@@ -6892,7 +6948,7 @@
 <p>If no current is flowing in or out of the battery, the text simply says <strong>Battery idle</strong>.</p>
 <h3 id="system-status">System status<a class="headerlink" href="#system-status" title="Permanent link">~</a></h3>
 <ul>
-<li><strong>System status</strong>: OK, STANDBY, INACTIVE, UPDATING or FAULT. Next to a FAULT, an <strong>Inspect reason</strong> button opens the <a href="#events">Events</a> page.</li>
+<li><strong>System status</strong>: OK, STANDBY, INACTIVE, UPDATING or FAULT. Next to a FAULT, an <strong>Inspect reason</strong> button opens the <a href="../events/">Events</a> page.</li>
 <li><strong>Power status</strong>: RUNNING, or in red PAUSING, PAUSED or RESUMING (see <a href="#buttons">Pause charge/discharge</a>)</li>
 <li><strong>Emulator allows contactor closing</strong>: ✗ while there is a FAULT</li>
 <li><strong>Inverter allows contactor closing</strong>: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)</li>
@@ -6910,7 +6966,7 @@
 <li><strong>More Battery/Cell Info</strong>: opens the <a href="#more-battery-info">More battery info</a> page.</li>
 <li><strong>CAN tools</strong>: opens the <a href="#can-tools">CAN tools</a> page.</li>
 <li><strong>Log</strong>: opens the <a href="#log">Log</a> page. Only shown when <strong>General logging via Webserver</strong> or <strong>General logging to SD card</strong> was enabled when the board booted.</li>
-<li><strong>Events</strong>: opens the <a href="#events">Events</a> page.</li>
+<li><strong>Events</strong>: opens the <a href="../events/">Events</a> page.</li>
 <li><strong>Reboot Emulator</strong>: restarts Battery Emulator, after a confirmation. See <a href="#reboot">Reboot</a>.</li>
 <li><strong>Logout</strong>: only shown when <a href="#web-server-authentication">password protection</a> is enabled. Afterwards, cancel the browser's login prompt to finish logging out.</li>
 <li><strong>Open Contactors</strong> (red): after a confirmation, activates an <a href="../equipment_stop/#what-is-equipment-stop">equipment stop</a>, exactly as a physical equipment stop button would. It is stored, so it stays active after a reboot. While it is active the button changes to <strong>Close Contactors</strong> (green), which releases the stop and enables power transfer again.</li>
@@ -7170,8 +7226,8 @@
 <p class="admonition-title">NOTE</p>
 <p>For certain battery integrations tapering is mandatory: the checkbox is shown ticked and greyed out, and the start SOC is limited to 50-85%.</p>
 </div>
-<p><strong>Allow longer CAN timeout</strong>: an inverter communicating over CAN is reported missing after 60 seconds without messages from it. This option triples the timeout to 180 seconds, for inverters that are slow to start up.</p>
-<p><strong>Inverter run entirely offgrid</strong>: when the inverter is missing, an error event is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid.</p>
+<p><strong>Allow longer CAN timeout</strong>: an inverter communicating over CAN is <a href="../events/#can_inverter_missing">reported missing</a> after 60 seconds without messages from it (180 seconds with the SMA protocols). This option triples the timeout to 180 seconds (540 seconds), for inverters that are slow to start up.</p>
+<p><strong>Inverter run entirely offgrid</strong>: when the inverter is missing, an <a href="../events/#offgrid-installations">error event</a> is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid.</p>
 <h3 id="optional-components-config">Optional components config<a class="headerlink" href="#optional-components-config" title="Permanent link">~</a></h3>
 <table>
 <thead>
@@ -7290,7 +7346,7 @@
 </div>
 <h4 id="remote-syslog">Remote syslog<a class="headerlink" href="#remote-syslog" title="Permanent link">~</a></h4>
 <p><strong>General logging to syslog server</strong> forwards each general log line as a UDP <strong>syslog</strong> datagram in <strong>RFC 5424</strong> format to a server of your choice — handy for aggregating logs from a permanently installed system into an existing logging/monitoring setup. Configure the <strong>Syslog server</strong> (IP address or hostname), the <strong>Syslog UDP port</strong> (default 514) and the <strong>Syslog facility</strong> (0–23, default 1 = user).</p>
-<p>Each line is tagged with a syslog <strong>severity</strong>: lines that originate from an event carry that event's level (error → <em>err</em>, warning → <em>warning</em>, firmware update → <em>notice</em>, info → <em>info</em>), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to <em>notice</em>, and all other lines are sent as <em>debug</em> unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. The timestamp field is left empty (NILVALUE <code>-</code>), so the receiving syslog server stamps each message on arrival.</p>
+<p>Each line is tagged with a syslog <strong>severity</strong>: lines that originate from an <a href="../events/">event</a> carry that event's level (error → <em>err</em>, warning → <em>warning</em>, firmware update → <em>notice</em>, info → <em>info</em>), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to <em>notice</em>, and all other lines are sent as <em>debug</em> unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. The timestamp field is left empty (NILVALUE <code>-</code>), so the receiving syslog server stamps each message on arrival.</p>
 <p>Datagrams are sent while the board is connected to the home network, or while a device is connected to its access point. Lines logged before that, for example during boot or while the network connection briefly drops, are kept in a 4 KB backlog and sent in a batch once the connection is up, each prefixed with the uptime it was logged at (<code>[boot +12.345s]</code>). If the backlog fills up, the earliest lines are kept and a warning reports how many lines were dropped.</p>
 <div class="admonition tip">
 <p class="admonition-title">TIP</p>
@@ -7352,7 +7408,7 @@
 <h3 id="interpreting-the-values">Interpreting the values<a class="headerlink" href="#interpreting-the-values" title="Permanent link">~</a></h3>
 <p>In general, the lower the voltage deviation in mV, the better. A battery with 10 mV deviation is considerably healthier than one with 100 mV deviation. Individual cells that are lower than the rest can be a sign of early stages of cell failures/degradation/overheating, however, this depends heavily on the chemistry of the battery. Some chemistries like LMO can have way larger deviations at lower SOC% compared to NCM chemistries.</p>
 <p>Deviations can also grow under heavy load. If you pull higher power out of the battery, the mV deviation usually increases. This is completely normal.</p>
-<p>The system will automatically go into a warning state in case a cell voltage goes too high or too low. The value is battery-specific. If this happens, an event will be raised (see the <a href="#events">Events</a> page), and further charging/discharging will be halted.</p>
+<p>The system will automatically go into a warning state in case a cell voltage goes too high or too low. The value is battery-specific. If this happens, an event will be raised (see <a href="../events/#cell_over_voltage">cell voltage events</a>), and further charging/discharging will be halted.</p>
 <h3 id="balancing-status">Balancing status<a class="headerlink" href="#balancing-status" title="Permanent link">~</a></h3>
 <p>On some battery types (like Nissan LEAF, Renault Zoe Gen1 and Gen2, Pylon, Fake battery) we visualize the balancing status that the BMS reports for each cell. Cells that are balancing are shown as cyan bars, and <strong>(balancing)</strong> is added to the readout of a selected balancing cell. The legend below the graph says <strong>Balancing</strong>, or <strong>Pending</strong> while the BMS has flagged the cells for measurement. If the battery reports that balancing is active, the legend says <strong>Balancing is active now!</strong>, and <strong>(balancing now!)</strong> is added to the Delta at the top.</p>
 <h2 id="can-tools">CAN tools<a class="headerlink" href="#can-tools" title="Permanent link">~</a></h2>
@@ -7374,49 +7430,9 @@
 <p>Logging adds overhead. Webserver and SD-card logging are fine for troubleshooting, but USB-serial logging in particular can cause performance issues and should be left off during normal operation.</p>
 </div>
 <h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
-<p>At the bottom of the main page, clicking the <strong>Events</strong> button will show information about events that have occurred while the system has been running. Each event is shown with its name (<strong>Event Type</strong>), its <strong>Severity</strong>, the time it occurred last (<strong>Last Event</strong>, in your browser's local time), an occurrence counter (<strong>Count</strong>) so you know if many events of the same type have triggered, an additional value (<strong>Data</strong>, for example an error code or which battery it relates to), and a <strong>Message</strong> describing it. The list is ordered with the newest events on top, and refreshes itself every 5 seconds when something changes.</p>
-<p><img alt="image" src="/Battery-Emulator-Wiki/images/webserver-guide-16.png" /></p>
-<p>The list shows every event that has occurred since the board booted, including the ones whose condition has passed in the meantime. The colour of the main page and of the status LED shows only the events that are still active. <strong>Clear all events</strong> empties the list: events whose condition is still present are raised again.</p>
-<p>The events are grouped into these severities:</p>
-<table>
-<thead>
-<tr>
-<th>Severity</th>
-<th>Colour</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>INFO</strong></td>
-<td>🟩 Green</td>
-<td>Useful information like when the battery has been charged full, completely discharged, reset reason etc. Having info events present does not warrant any user action.</td>
-</tr>
-<tr>
-<td><strong>WARNING</strong></td>
-<td>🟨 Orange</td>
-<td>Information that users might want to act upon. The system will try to mitigate certain warnings, like in case the battery is reaching too high voltage, the system will raise a warning event and prevent further charging (only discharging will be possible). Warning events should be analyzed when spotted. The main page, plus the LED on the board, will also turn yellow while a warning event is active.</td>
-</tr>
-<tr>
-<td><strong>ERROR</strong></td>
-<td>🟥 Red</td>
-<td>Information about why the system has stopped operation. In case it is no longer safe to continue using the battery, an error event will be generated and charging/discharging is set to 0 W allowed. Check the error event description for information on how to proceed or what to check. The main page, plus the LED on the board, will also turn red while an error event is active.</td>
-</tr>
-<tr>
-<td><strong>UPDATE</strong></td>
-<td>No colour</td>
-<td>A firmware update is in progress. The main page, plus the LED on the board, turns blue meanwhile.</td>
-</tr>
-<tr>
-<td><strong>DEBUG</strong></td>
-<td>No colour</td>
-<td>Information for developers</td>
-</tr>
-</tbody>
-</table>
-<p>The events are also published through <a href="../mqtt/#event-discovery">MQTT</a>, and sent to <a href="#remote-syslog">syslog</a> when it is enabled.</p>
+<p>The <strong>Events</strong> button of the main page, or <strong>Inspect reason</strong> next to a FAULT, opens the list of the events that have occurred since the board booted: what went wrong, what changed, and when. See <a href="../events/">Events</a> for how to read the page and what each event means.</p>
 <h2 id="ota-update">OTA update<a class="headerlink" href="#ota-update" title="Permanent link">~</a></h2>
-<p>The <strong>Perform OTA update</strong> button opens the page for updating the firmware over-the-air. It shows the hardware and the firmware version the board is running. Charging and discharging are paused during the update. If the upload makes no progress for 15 seconds, a timeout event is raised and charging and discharging resume. <a href="../ota_update/">See the page OTA Update for more info how</a>.</p>
+<p>The <strong>Perform OTA update</strong> button opens the page for updating the firmware over-the-air. It shows the hardware and the firmware version the board is running. Charging and discharging are paused during the update. If the upload makes no progress for 15 seconds, a <a href="../events/#ota_update_timeout">timeout event</a> is raised and charging and discharging resume. <a href="../ota_update/">See the page OTA Update for more info how</a>.</p>
 
 
 

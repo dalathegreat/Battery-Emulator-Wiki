@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4812,6 +4840,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../software/battery_2x/" class="md-nav__link">
         
   
@@ -5999,7 +6055,7 @@
 <li>Waveshare: GPIO1 is also the I2C display's SDA pin, so the two cannot be used together: keep <strong>GPIO 1/2 function</strong> (Settings → Hardware config) at <strong>Status LED (GPIO2)</strong>. A status LED on GPIO2 can share the 3V3 and GND pins with the sensor.</li>
 <li>T-2CAN: IO01 belongs to the configurable port. Keep <strong>Configurable port</strong> (Settings → Hardware config) at <strong>WUP1 / WUP2</strong>, and use neither a battery that needs wake-up pin 1 (CMP Smart Car) nor the I2C display or E-Stop / BMS Power options.</li>
 <li>BECom: IO4 is not used for anything else.</li>
-<li>If the pin is taken by something else after all, the Events page reports a GPIO conflict and the sensor is not used.</li>
+<li>If the pin is taken by something else after all, the Events page reports a <a href="../../software/events/#gpio_conflict">GPIO conflict</a> and the sensor is not used.</li>
 <li>The leads can be extended: twist the output together with GND, or use shielded cable, and keep it away from HV cables and contactor coil wiring. The emulator averages up to a thousand readings every second, which smooths out noise.</li>
 <li>Do not load the output: the datasheet asks for at least 4.7 kΩ. The ADC pin needs nothing added, no divider or pull resistor.</li>
 </ul>

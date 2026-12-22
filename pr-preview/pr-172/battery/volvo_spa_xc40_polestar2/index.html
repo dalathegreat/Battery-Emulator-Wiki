@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2620,6 +2620,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fisker_ocean/" class="md-nav__link">
         
   
@@ -3832,6 +3860,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reading-dtcs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4855,6 +4894,34 @@
     
   
     OTA Update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
   
 
     
@@ -5900,6 +5967,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reading-dtcs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6068,6 +6146,13 @@ You can connect a 120ohm resistor between pin 44 and 45 to terminate the bus in 
 <p>When 12V power is applied to the battery and the Battery-Emulator hardware, there is occasionally an issue where the CAN bus and the transceiver in the BMS control unit do not "wake up," making communication impossible. So far, I’ve found only one solution to this problem — adding an external MCP2515 module and configuring it for communication with the BMS. In this setup, everything works smoothly and without any issues, ensuring reliable data transmission over the CAN bus.</p>
 <p>Another thing to test if issue with comm is to leave pin 24 (+12V) disconnected during the first startup of BECM.</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/volvo-xc40-polestar-2-10.png" /></p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises these <a href="../../setup/software/events/">events</a>:</p>
+<ul>
+<li><a href="../../setup/software/events/#12v_low">12V_LOW</a> when the 12 V supply of the BMS drops below 11.8 V.</li>
+<li><a href="../../setup/software/events/#battery_chg_dischg_stop_req">BATTERY_CHG_DISCHG_STOP_REQ</a> when it drops below 11.0 V. Battery Emulator then stops the battery until the next reboot, to keep the contactors from chattering.</li>
+<li><a href="../../setup/software/events/#kwh_plausibility_error">KWH_PLAUSIBILITY_ERROR</a> when the BMS marks the energy it reports as invalid.</li>
+</ul>
 <h2 id="reading-dtcs">Reading DTCs<a class="headerlink" href="#reading-dtcs" title="Permanent link">~</a></h2>
 <p>To read Diagnostic Trouble Codes, go to the More Battery Info page and press Read DTC.</p>
 <p>In normal operation the emulator erases the battery's DTCs at startup, so the contactors are allowed to close. To see the fault codes the battery had stored, turn on <a href="#inspection-mode">Inspection mode</a> before connecting the battery.</p>

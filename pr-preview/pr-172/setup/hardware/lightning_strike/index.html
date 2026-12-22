@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4829,6 +4857,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../software/battery_2x/" class="md-nav__link">
         
   
@@ -5906,7 +5962,7 @@
 <h3 id="3-check-modbus-communication-ports">3) Check Modbus Communication Ports<a class="headerlink" href="#3-check-modbus-communication-ports" title="Permanent link">~</a></h3>
 <ul>
 <li>Inspect the Modbus connections and ports for any visible signs of damage, like burn marks or scorched connectors.</li>
-<li>Check if you have an event on the Battery-Emulator for INVERTER_MISSING_ON_MODBUS. If you see this, you might have a burned modbus chip somewhere.</li>
+<li>Check if you have an event on the Battery-Emulator for <a href="../../software/events/#modbus_inverter_missing">MODBUS_INVERTER_MISSING</a>. If you see this, you might have a burned modbus chip somewhere.</li>
 </ul>
 <h3 id="4-inspect-power-supplies-and-protective-earth-grounding">4) Inspect power supplies and Protective Earth grounding<a class="headerlink" href="#4-inspect-power-supplies-and-protective-earth-grounding" title="Permanent link">~</a></h3>
 <p>Lightning strikes can also affect the power supply used by the Battery-Emulator, so check the voltage regulation and grounding of your system. You can also try to use another power supply for the Battery-Emulator, a phone charger usually works great. </p>

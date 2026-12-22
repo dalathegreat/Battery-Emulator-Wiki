@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4334,6 +4362,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Data signal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#grounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grounding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4720,6 +4765,34 @@
     
   
     OTA Update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
   
 
     
@@ -5627,6 +5700,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Data signal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#grounding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grounding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5688,6 +5778,7 @@
 <p>Data cable max lengths may be specified by inverter manufacturers in their installer manuals. Respect these distances if possible, to avoid problems. However, since EV batteries may not be installed <a href="../../installation_guidelines/">in the same circumstances</a> as home battery packs, you may need to use longer cable runs. Compensation can be made by choosing carefully. </p>
 <p>The easiest choice is shielded CAT6 cabling used for Ethernet networks, where you only use one pair of the four. Other options include cables designed for Modbus, BACnet MS/TP, CANopen, or DMX512. Choose a good quality shielded twister pair model of at least 0.2 - 0.3mm² (22 - 24 AWG) cross section per wire. As usual, the longer, the tchicker.</p>
 <p>If you're into deciding where to place Battery Emulator, closer to the battery, or closer to the inverter, if there are no other influencing factors, place it closer to the battery. This advice is based on the thought that the CAN interface in the battery is originally designed to take part in a network of CAN devices within a car, at maximum distance of a few meters, whilst inverter data interfaces (be it CAN or Modbus) are rated to work on longer cable runs on purpose. Do that especially if you using an RS485/Modbus inverter - that protocol is especially optimal for long distances.</p>
+<h3 id="grounding">Grounding<a class="headerlink" href="#grounding" title="Permanent link">~</a></h3>
 <div class="admonition danger">
 <p class="admonition-title">CAUTION</p>
 <p>Grounding everything is especially important for certain inverters. If you fail to ground inverter or battery casing to a commoon protective earth potential (PE), a voltage difference between the two components may develop, which can fry the CAN communication chips on the Battery Emulator board. Always connect every component, and the communication shield wire to <strong>the same</strong> protective earth before turning the system on!</p>
@@ -5705,6 +5796,10 @@
 <p class="admonition-title">CAUTION</p>
 <p>Again: <strong>Never</strong> connect the shield drain wire on both sides, to avoid creating a ground loop. One side of the shield should be free floating, like shown in the above pictures.</p>
 </div>
+<p>Some boards provide <strong>multiple ground connections points, which are designed for different purposes</strong>. In case of a LILYGO T-2CAN, this is how they are meant to be used. Other boards act similar:</p>
+<p><code>DGND</code> (protection ground) — It's the return node for the protection parts on the <code>CANH</code>/<code>CANL</code> lines at the transceiver: TVS diode arrays, varistors, and small (~100 pF) filter caps. It ties to the board's main <code>GND</code> through a ~120 Ω resistor (RZ1/RZ2). That's a loose but real connection, not an isolated one. Its job is to give surges and noise spikes on the bus somewhere to go before they reach the transceiver. <strong>You normally connect nothing external to it.</strong></p>
+<p><code>SGND</code> (shield ground) — It's the terminal for the cable's shield (braid or drain wire). It connects to <code>DGND</code> only through a 1 nF / 2 kV capacitor (CY3/CY6) in parallel with a 1 MΩ resistor (RY1/RY2). The capacitor lets fast transients and RF noise on the shield bleed to the board. The 1 MΩ resistor lets static charge leak off slowly. Neither passes meaningful steady current. The result is that the shield is grounded for noise and ESD purposes, but there's no DC ground loop between the board and whatever is at the other end of the cable (a battery pack, chassis, or inverter).</p>
+<p>Landing a shield on <code>DGND</code> ties it almost directly to board ground. If the shield is also touching something else at the far end, you've built a ground loop. Switching noise from an inverter can then flow through the shield instead of being drained by it. So use the <code>SGND</code> for the shielding on the T-2CAN side only and let the other side float, or leave <code>SGND</code> floating and connect the other end.</p>
 <h2 id="control-signal-12v">Control signal (12V)<a class="headerlink" href="#control-signal-12v" title="Permanent link">~</a></h2>
 <p>HV battery packs from EVs usually require an external 12V input at least to power the BMS. Many packs despite having built-in HV contactors, they are controlled externally with 12V signals. Since contactors themselves contain coils which draw rather high currents compared to what a microcontroller can provide, external relays/SSRs/Mosfets are used to drive these. For example, this is the wiring principle of a Nissan LEAF battery pack: </p>
 <p><img alt="nissan_leaf_priniciple" src="/Battery-Emulator-Wiki/images/wiring-tips-lv-01.png" /></p>

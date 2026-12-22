@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://dalathegreat.github.io/Battery-Emulator-Wiki/pr-preview/pr-172/setup/software/battery_2x/">
       
       
-        <link rel="prev" href="../ota_update/">
+        <link rel="prev" href="../events/">
       
       
         <link rel="next" href="../battery_3x/">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4661,6 +4689,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -6204,6 +6260,7 @@
 </tbody>
 </table>
 <p>Some values only exist for the installation and are not published per pack, because they describe the whole system: the limiting factor, and the SOC-scaled figures.</p>
+<p><a href="../events/">Events</a> follow the same split. The events about a single pack exist once for each pack, named after it, <code>BATTERY2_OVERHEAT</code> or <code>CELL_OVER_VOLTAGE_BAT2</code> for example, and their message ends with <em>(Battery 2)</em>. Events about the whole installation, such as a full or an empty battery, name no pack. See <a href="../events/#events-of-the-2nd-and-3rd-battery">Events of the 2ⁿᵈ and 3ʳᵈ battery</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
 <p>If you had enabled MQTT <strong>before</strong> enabling <strong>Double Battery</strong> and you use <a href="../home_assistant/">Home Assistant</a>, make sure you enable once the <strong>Publish at next boot:</strong> setting, so that Autodiscovery publishes the appropriate configuration changes to Home Assistant about the entities related to Double Battery setup.</p>
@@ -6264,7 +6321,7 @@
 <p>Check out the pinout table for each board, to see which pin is defined to actuate the extra contactor.</p>
 <div class="admonition tip">
 <p class="admonition-title">TIP</p>
-<p>If you enable <strong>PWM contactor control</strong> and you observe <em>after a longer time</em> that the second battery disconnects raising the event <code>Too large voltage diff between the batteries. Second battery cannot join the DC-link</code>, increase the <strong>PWM Hold</strong> value relatively to <strong>PWM Frequency Hz</strong>, to ensure the contactors remain held steadily.</p>
+<p>If you enable <strong>PWM contactor control</strong> and you observe <em>after a longer time</em> that the second battery disconnects raising the event <a href="../events/#voltage_difference_bat2">VOLTAGE_DIFFERENCE_BAT2</a> (<em>Too large voltage diff between battery packs. Battery 2 join to DC bus deferred.</em>), increase the <strong>PWM Hold</strong> value relatively to <strong>PWM Frequency Hz</strong>, to ensure the contactors remain held steadily.</p>
 </div>
 <h4 id="can-controlled-contactors">CAN-controlled contactors<a class="headerlink" href="#can-controlled-contactors" title="Permanent link">~</a></h4>
 <p>To control the second battery if it only has CAN activated contactors, you <strong>need to an additional GPIO controlled contactor in series</strong> with it. External contactros controlled like this behave deterministically based on Battery-Emulator status. Contactors get connected directly to GPIO pins on the Battery-Emulator hardware, and the batteries are started up in a controlled manner. The second battery is allowed to join if the voltages are close enough.</p>

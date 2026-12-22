@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1327,6 +1327,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2893,6 +2904,34 @@
     
   
     Fake battery (for testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
   
 
     
@@ -4955,6 +4994,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -6034,6 +6101,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#battery-emulator-software-update" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6298,6 +6376,13 @@ If the inverter, which likes to see only BYD CAN frames, sees standard automotiv
 <li>Battery functional test: charge/discharge the battery using the buttons in the installation assistant.</li>
 <li>Proceed with the next pages of the installation assistant to finalize the SMA configuration process.</li>
 </ol>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>With the SMA protocols, Battery Emulator raises a few <a href="../../setup/software/events/">events</a> of its own:</p>
+<ul>
+<li><a href="../../setup/software/events/#sma_pairing">SMA_PAIRING</a> at every pairing request of the inverter. This is normal while the battery is set up in the installation assistant.</li>
+<li><a href="../../setup/software/events/#no_enable_detected">NO_ENABLE_DETECTED</a> when the <a href="#connecting-the-enable-pin-from-inverter-to-battery-emulator">enable line</a> has not allowed the contactors to close for 20 minutes.</li>
+<li><a href="../../setup/software/events/#can_inverter_missing">CAN_INVERTER_MISSING</a> after 180 seconds without a CAN message from the inverter, 540 seconds with <strong>Allow longer CAN timeout</strong>. With the HVS and BYD H protocols, it is not raised in the first 5 minutes after power-on, while the inverter boots.</li>
+</ul>
 <h2 id="battery-emulator-software-update">Battery emulator software update<a class="headerlink" href="#battery-emulator-software-update" title="Permanent link">~</a></h2>
 <p>Updating the battery emulator software requires (at least in 1 case) to disconnect the SMA CAN-bus to reboot.</p>
 <ol>

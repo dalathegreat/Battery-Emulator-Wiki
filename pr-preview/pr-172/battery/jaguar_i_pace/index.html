@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2620,6 +2620,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fisker_ocean/" class="md-nav__link">
         
   
@@ -3031,6 +3059,17 @@
     <span class="md-ellipsis">
       
         Software setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
       
     </span>
   </a>
@@ -4843,6 +4882,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5859,6 +5926,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5889,6 +5967,17 @@
 
 <h3 id="jaguar-ipace-battery-wiki">Jaguar I‐PACE battery Wiki<a class="headerlink" href="#jaguar-ipace-battery-wiki" title="Permanent link">~</a></h3>
 <p>This battery is currently being reverse engineered by <a href="https://github.com/obbardc">@obbardc</a> and <a href="https://www.youtube.com/@corymac">Cory Mac - ØY Electrical</a> (along with lots of help from <a href="https://github.com/dalathegreat">@dalathegreat</a> and other community members).</p>
+<div class="admonition danger">
+<p class="admonition-title">WARNING: Check for recalls before you buy</p>
+<p>Some I-PACE batteries built from 2019 to 2021 come from vehicles that are under an <strong>active safety recall</strong> for cell or module defects. Cells or modules that are out of specification can <strong>overheat and catch fire</strong>, and the risk is highest when the battery is charged above 90 %.</p>
+<p>In the car, Jaguar limits charging to 90 % permanently. <strong>This limit does not apply when you run the battery standalone</strong>, so a battery from a recalled vehicle carries a greater risk of fire when you operate it, especially when fully charged.</p>
+<p>Before buying a battery:</p>
+<ul>
+<li>Get the <strong>VIN</strong> of the donor car and check it against the recall</li>
+<li>Ask whether the recall work ( recall (H570 and H571)) has actually been done on that car.</li>
+<li>If the donor car is affected and the recall was not completed, treat the battery as higher risk. Either avoid it, or limit charging to 90 % or less, keep it away from anything flammable, and use fire detection and protection around the installation.</li>
+</ul>
+</div>
 <h3 id="battery-specifications">Battery specifications<a class="headerlink" href="#battery-specifications" title="Permanent link">~</a></h3>
 <p>90kWh battery, Model years 2018–2024</p>
 <h3 id="note-on-contactor-control">Note on Contactor Control<a class="headerlink" href="#note-on-contactor-control" title="Permanent link">~</a></h3>
@@ -5941,6 +6030,8 @@
 <p>For this battery type, use the option called "Jaguar I-PACE" under the "Battery Protocol" setting.</p>
 <p><img alt="image" height="73" src="/Battery-Emulator-Wiki/images/jaguar-i-pace-01.png" width="591" /></p>
 <p>Also remember to enable "Contactor control via GPIO" to control the contactors manually.</p>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">~</a></h2>
+<p>Besides the <a href="../../setup/software/events/#checks-on-every-battery">checks done on every battery</a>, this integration raises <a href="../../setup/software/events/#hvil_failure">HVIL_FAILURE</a> when the BMS reports an HVIL error, and <a href="../../setup/software/events/#battery_isolation">BATTERY_ISOLATION</a> when it reports an isolation error.</p>
 
 
 

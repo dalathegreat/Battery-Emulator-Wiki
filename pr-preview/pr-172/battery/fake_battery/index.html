@@ -16,14 +16,14 @@
         <link rel="prev" href="../dacia_spring_renault_k_ze/">
       
       
-        <link rel="next" href="../fisker_ocean/">
+        <link rel="next" href="../fiat_500e_FCA_minibev/">
       
       
         
       
       
       <link rel="icon" href="../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2790,6 +2790,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../fisker_ocean/" class="md-nav__link">
         
   
@@ -4832,6 +4860,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/battery_2x/" class="md-nav__link">
         
   
@@ -5886,7 +5942,7 @@
 <li>Optionally tick <strong>Double battery</strong> and/or <strong>Triple battery</strong> (both are supported, see below) and select their interfaces.</li>
 <li>Press <strong>Save</strong>, then <strong>Reboot</strong>.</li>
 </ol>
-<p>After the reboot the status page shows the protocol name <code>Fake battery for testing purposes</code>, the emulator raises the normal "battery detected" event, and the system goes to ACTIVE just as with a real pack.</p>
+<p>After the reboot the status page shows the protocol name <code>Fake battery for testing purposes</code>, the emulator raises the normal <a href="../../setup/software/events/#can_battery_detected">"battery detected"</a> event, and the system goes to ACTIVE just as with a real pack.</p>
 <h3 id="its-own-settings-voltage-and-soh">Its own settings: Voltage and SOH<a class="headerlink" href="#its-own-settings-voltage-and-soh" title="Permanent link">~</a></h3>
 <p>The Fake battery's settings live on the <strong>More Battery/Cell Info</strong> page (the button on the status page, <code>/advanced</code>), not on the Settings page. Below the panel listing the pack's properties there is a blue card with two rows:</p>
 <p><img alt="image" src="/Battery-Emulator-Wiki/images/fake-battery-01.png" /></p>
@@ -6126,7 +6182,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">More than 1.5 V, over 3 seconds</td>
-<td style="text-align: left;"><code>Voltage difference between batteries</code> event is raised</td>
+<td style="text-align: left;"><a href="../../setup/software/events/#voltage_difference_bat2">VOLTAGE_DIFFERENCE_BAT2</a> or <a href="../../setup/software/events/#voltage_difference_bat3">_BAT3</a> event is raised</td>
 </tr>
 <tr>
 <td style="text-align: left;">More than 1.5 V, over 10 seconds</td>
@@ -6140,7 +6196,7 @@
 <p>In firmware older than this, packs 2 and 3 simply mirrored battery 1's voltage, so they could never be made to disagree. Older builds also refused to close the second and third contactors while the packs sat at exactly 370.0 V: the voltage-sync check treats 3700 dV as "no data read yet" and returned before comparing. It now only does so while the cell voltages are still at their 3700 mV default too, so a pack genuinely at 370.0 V joins normally. If the extra contactors stay open at the default voltage on your build, it predates that fix — change the voltage to 370.1 V and they close.</p>
 </div>
 <h3 id="events-you-can-provoke-on-purpose">Events you can provoke on purpose<a class="headerlink" href="#events-you-can-provoke-on-purpose" title="Permanent link">~</a></h3>
-<p>Because the pack voltage and SOH are free inputs, the Fake battery is a convenient way to walk the safety layer through its states:</p>
+<p>Because the pack voltage and SOH are free inputs, the Fake battery is a convenient way to walk the safety layer through its states and <a href="../../setup/software/events/">events</a>:</p>
 <table>
 <thead>
 <tr>
@@ -6151,19 +6207,19 @@
 <tbody>
 <tr>
 <td style="text-align: left;">Voltage below 245.0 V</td>
-<td style="text-align: left;">Battery undervoltage event, then cell undervoltage below about 242 V</td>
+<td style="text-align: left;"><a href="../../setup/software/events/#battery_undervoltage">Battery undervoltage</a> event, then <a href="../../setup/software/events/#cell_under_voltage">cell undervoltage</a> below about 242 V</td>
 </tr>
 <tr>
 <td style="text-align: left;">Voltage exactly 245.0 V or lower</td>
-<td style="text-align: left;">SOC 0.00 %, battery empty event, discharge power forced to 0 W</td>
+<td style="text-align: left;">SOC 0.00 %, <a href="../../setup/software/events/#battery_empty">battery empty</a> event, discharge power forced to 0 W</td>
 </tr>
 <tr>
 <td style="text-align: left;">Voltage 404.0 V</td>
-<td style="text-align: left;">SOC 100.00 %, battery full event, charge power forced to 0 W</td>
+<td style="text-align: left;">SOC 100.00 %, <a href="../../setup/software/events/#battery_full">battery full</a> event, charge power forced to 0 W</td>
 </tr>
 <tr>
 <td style="text-align: left;">Voltage above 404.0 V</td>
-<td style="text-align: left;">Battery overvoltage event, followed by cell overvoltage and critical cell overvoltage</td>
+<td style="text-align: left;"><a href="../../setup/software/events/#battery_overvoltage">Battery overvoltage</a> event, followed by <a href="../../setup/software/events/#cell_over_voltage">cell overvoltage</a> and <a href="../../setup/software/events/#cell_critical_over_voltage">critical cell overvoltage</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">Voltage around 380 V and up</td>
@@ -6171,21 +6227,21 @@
 </tr>
 <tr>
 <td style="text-align: left;">Voltage of one pack moved away from battery 1</td>
-<td style="text-align: left;">Voltage difference event and, after 10 seconds, that pack is dropped from the DC link</td>
+<td style="text-align: left;"><a href="../../setup/software/events/#voltage_difference_bat2">Voltage difference</a> event and, after 10 seconds, that pack is dropped from the DC link</td>
 </tr>
 <tr>
-<td style="text-align: left;">SOH of battery 1 below 25.00 %</td>
-<td style="text-align: left;">Battery state of health low event</td>
+<td style="text-align: left;">SOH of any pack below 25.00 %</td>
+<td style="text-align: left;"><a href="../../setup/software/events/#soh_low">State of health low</a> event</td>
 </tr>
 <tr>
 <td style="text-align: left;">SOH of two packs more than 25.00 % apart</td>
-<td style="text-align: left;">SOH difference event</td>
+<td style="text-align: left;"><a href="../../setup/software/events/#soh_difference">SOH difference</a> event</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
-<p>The SOH difference check ignores any pack that reads exactly 99.00 %, because that is the value integrations leave behind when they have no SOH to report. Since 99.00 % is also the Fake battery's default, both packs have to be moved off it before the event can fire. The state of health low event only looks at battery 1.</p>
+<p>The SOH difference check ignores any pack that reads exactly 99.00 %, because that is the value integrations leave behind when they have no SOH to report. Since 99.00 % is also the Fake battery's default, both packs have to be moved off it before the event can fire. The state of health low event looks at the lowest SOH of the packs, which is the one sent to the inverter.</p>
 </div>
 <h3 id="quirks">Quirks<a class="headerlink" href="#quirks" title="Permanent link">~</a></h3>
 <ul>

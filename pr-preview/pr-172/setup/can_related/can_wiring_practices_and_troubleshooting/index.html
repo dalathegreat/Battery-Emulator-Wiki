@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/be.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -78,7 +78,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2615,6 +2615,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../battery/fiat_500e_FCA_minibev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FCA MiniBEV (Fiat 500e)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../battery/fisker_ocean/" class="md-nav__link">
         
   
@@ -4662,6 +4690,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../software/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../software/battery_2x/" class="md-nav__link">
         
   
@@ -5335,10 +5391,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#battery_missing-inverter_missing" class="md-nav__link">
+  <a href="#can_battery_missing-can_inverter_missing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        BATTERY_MISSING, INVERTER_MISSING
+        CAN_BATTERY_MISSING, CAN_INVERTER_MISSING
       
     </span>
   </a>
@@ -5346,7 +5402,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#can__buffer_full" class="md-nav__link">
+  <a href="#can_buffer_full" class="md-nav__link">
     <span class="md-ellipsis">
       
         CAN_..._BUFFER_FULL
@@ -5357,10 +5413,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#can__bus_error" class="md-nav__link">
+  <a href="#can_bus_error" class="md-nav__link">
     <span class="md-ellipsis">
       
         CAN_..._BUS_ERROR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can_corrupted_warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAN_CORRUPTED_WARNING
       
     </span>
   </a>
@@ -5709,10 +5776,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#battery_missing-inverter_missing" class="md-nav__link">
+  <a href="#can_battery_missing-can_inverter_missing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        BATTERY_MISSING, INVERTER_MISSING
+        CAN_BATTERY_MISSING, CAN_INVERTER_MISSING
       
     </span>
   </a>
@@ -5720,7 +5787,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#can__buffer_full" class="md-nav__link">
+  <a href="#can_buffer_full" class="md-nav__link">
     <span class="md-ellipsis">
       
         CAN_..._BUFFER_FULL
@@ -5731,10 +5798,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#can__bus_error" class="md-nav__link">
+  <a href="#can_bus_error" class="md-nav__link">
     <span class="md-ellipsis">
       
         CAN_..._BUS_ERROR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can_corrupted_warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAN_CORRUPTED_WARNING
       
     </span>
   </a>
@@ -5825,17 +5903,19 @@
 <p>To save yourself a lot of trouble, always terminate the CAN bus properly.</p>
 </div>
 <h2 id="can-error-messages">CAN error messages<a class="headerlink" href="#can-error-messages" title="Permanent link">~</a></h2>
-<p>Battery Emulator raises several CAN-related events:</p>
-<h3 id="battery_missing-inverter_missing">BATTERY_MISSING, INVERTER_MISSING<a class="headerlink" href="#battery_missing-inverter_missing" title="Permanent link">~</a></h3>
-<p>There has been no CAN communication on the battery or inverter interface for a long time (60s+).</p>
-<h3 id="can__buffer_full">CAN_..._BUFFER_FULL<a class="headerlink" href="#can__buffer_full" title="Permanent link">~</a></h3>
-<p>Battery Emulator is sending a CAN message to the battery or inverter, but it is not being acknowledged by the other end, so it keeps trying to send it over and over again. So many unsent messages have now queued up that the buffer is full. This can sometimes be a software issue, caused by trying to send too many messages in one go. It can also be a hardware issue, for instance missing INT pin on an add-on board.</p>
-<h3 id="can__bus_error">CAN_..._BUS_ERROR<a class="headerlink" href="#can__bus_error" title="Permanent link">~</a></h3>
-<p>The number of transmit or receive errors has crossed the warning threshold. This threshold is roughly 15 failed or corrupted transmits, or 96 corrupted receives (or a combination of both), with the error counters slowly decrementing after successful communications. This can indicate wiring quality issues.</p>
+<p>Battery Emulator raises several CAN-related <a href="../../software/events/">events</a>. The most common ones:</p>
+<h3 id="can_battery_missing-can_inverter_missing">CAN_BATTERY_MISSING, CAN_INVERTER_MISSING<a class="headerlink" href="#can_battery_missing-can_inverter_missing" title="Permanent link">~</a></h3>
+<p>There has been no CAN communication on the battery or inverter interface for a long time (60 s or more, depending on the inverter protocol). See <a href="../../software/events/#can_battery_missing">CAN_BATTERY_MISSING</a> and <a href="../../software/events/#can_inverter_missing">CAN_INVERTER_MISSING</a>.</p>
+<h3 id="can_buffer_full">CAN_..._BUFFER_FULL<a class="headerlink" href="#can_buffer_full" title="Permanent link">~</a></h3>
+<p>Battery Emulator is sending a CAN message to the battery or inverter, but it is not being acknowledged by the other end, so it keeps trying to send it over and over again. So many unsent messages have now queued up that the buffer is full. This can sometimes be a software issue, caused by trying to send too many messages in one go. It can also be a hardware issue, for instance missing INT pin on an add-on board. See <a href="../../software/events/#can_buffer_full">CAN_..._BUFFER_FULL</a>.</p>
+<h3 id="can_bus_error">CAN_..._BUS_ERROR<a class="headerlink" href="#can_bus_error" title="Permanent link">~</a></h3>
+<p>The number of transmit or receive errors has crossed the warning threshold. This threshold is roughly 15 failed or corrupted transmits, or 96 corrupted receives (or a combination of both), with the error counters slowly decrementing after successful communications. This can indicate wiring quality issues. See <a href="../../software/events/#can_bus_error">CAN_..._BUS_ERROR</a>.</p>
+<h3 id="can_corrupted_warning">CAN_CORRUPTED_WARNING<a class="headerlink" href="#can_corrupted_warning" title="Permanent link">~</a></h3>
+<p>More than 50 messages from the battery failed their checksum or counter check within a minute, a sign of noise on the bus. See <a href="../../software/events/#can_corrupted_warning">CAN_CORRUPTED_WARNING</a>.</p>
 <h2 id="can-troubleshooting">CAN troubleshooting<a class="headerlink" href="#can-troubleshooting" title="Permanent link">~</a></h2>
-<p>If you get events like <code>BATTERY_MISSING</code> or <code>INVERTER_MISSING</code>, you need to check the CAN wiring. Here are some basic tips:</p>
+<p>If you get events like <code>CAN_BATTERY_MISSING</code> or <code>CAN_INVERTER_MISSING</code>, you need to check the CAN wiring. Here are some basic tips:</p>
 <ul>
-<li>Make sure the Webserver settings is configured correctly, with the right CAN configuration. Example, make sure the Battery is configured to use the correct CAN interface if you see BATTERY_MISSING, for instance if you use LilyGo T-2CAN and connect the battery to CAN-A, configure that port under the Battery Interface.</li>
+<li>Make sure the Webserver settings is configured correctly, with the right CAN configuration. Example, make sure the Battery is configured to use the correct CAN interface if you see CAN_BATTERY_MISSING, for instance if you use LilyGo T-2CAN and connect the battery to CAN-A, configure that port under the Battery Interface.</li>
 <li>Make sure you have flashed the correct software onto your Battery-Emulator board (T-CAN485 instead of T-2CAN is a classic mistake)</li>
 <li>Make sure all CAN devices are turned ON. Verify that the device you are troubleshooting is getting 12V, and that the device is consuming power (typically a few 100mA)</li>
 <li>Verify that the 12V source provides enough voltage. 13.5V is good, 11V will cause issues</li>
