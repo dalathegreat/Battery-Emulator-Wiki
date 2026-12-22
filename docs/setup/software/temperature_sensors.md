@@ -2,7 +2,9 @@
 title: "Temperature sensors"
 ---
 
-Battery Emulator can read DS18B20, DS18S20 and DS1822 temperature sensors, for the temperatures the battery does not report: the air in the rack, the contactors, the inverter, the room. These are digital sensors on a **1-Wire bus**: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.
+Battery Emulator can read DS18B20, DS18S20 and DS1822 temperature sensors, for the temperatures the battery does not report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a **1-Wire bus**: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.
+
+<img width="1500" height="1500" alt="DS18B20" src="https://github.com/user-attachments/assets/bb94d0ad-6bc6-4901-b78b-d24a9a30a0e0" />
 
 The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. They are for information only: Battery Emulator does not limit or stop anything because of them.
 
