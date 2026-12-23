@@ -28,6 +28,8 @@ For >255Ah batteries, the latest version contains a [bugfix](https://github.com/
 
 Specific settings are not needed regarding geometry of the battery.
 
+--8<-- "snippets/bms_temperature_source.md"
+
 For a 72-cell battery 280Ah LFP battery, this works for me:
 
 * TOTAL_CELL_AMOUNT = 72;

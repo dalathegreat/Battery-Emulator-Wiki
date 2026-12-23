@@ -18,6 +18,8 @@ For this inverter type, use the option called "Solxpow over CAN" under the "Inve
 
 ![image](../images/solxpow-01.png){ width="573" height="221" }
 
+--8<-- "snippets/bms_temperature_source.md"
+
 ## Reverse engineering info
 
 The Solxpow inverters use a slightly modified version of the Pylontech HV protocol.

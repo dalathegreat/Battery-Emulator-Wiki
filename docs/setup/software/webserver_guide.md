@@ -284,6 +284,7 @@ Depending on the protocol selected, more options appear right below:
 | **Reported cell count**, **module count**, **cells per module**, **voltage level**, **Ah capacity** | Ferroamp, Pylon HV, Solxpow (module count also Solax) | Override what is reported to the inverter, 0 keeps the default |
 | **Reported battery type** | Solax | See [Solax battery type information](../../inverter/solax.md#battery-type-information) |
 | **FoxESS battery type**, **subtype**, **module count** | FoxESS | Override what is reported to the inverter, 0 keeps the default |
+| **Ambient**, **BMS**, **Environment** or **Main control unit temperature source** | BYD Modbus (ambient), Ferroamp, Pylon HV, Pylontech LV over RS485 and Solxpow (BMS), Growatt WIT (environment), Growatt HV (main control unit), with a temperature sensor in the [Unified firmware](unified_firmware.md) | What the inverter gets as a temperature that batteries don't report: one of the battery's own by default, or that of a sensor. If the sensor fails, it's the battery's again. See [Using a sensor as a temperature source](temperature_sensors.md#temperature-source) |
 | **Battery model** | Sungrow | See [Sungrow SBRXXX protocol](../../inverter/sungrow.md#sungrow-sbrxxx-protocol) |
 | **Inverter Contactor Workaround** | Kostal, Solax | See [Notes on CAN controlled contactors](../../inverter/solax.md#notes-on-can-controlled-contactors) |
 

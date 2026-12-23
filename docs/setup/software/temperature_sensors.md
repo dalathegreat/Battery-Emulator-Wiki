@@ -6,7 +6,7 @@ Battery Emulator can read Analog Devices / Maxim Integrated / Dallas Semiconduct
 
 ![DS18B20](../../images/temperature-sensors-02.png)
 
-The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. 
+The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. A sensor can also give the inverter a temperature that [batteries don't report](#temperature-source).
 
 !!! note "Unified firmware only"
     The bus and the sensors are ports of the board configuration file, [`one_wire`](unified_firmware.md#one_wire) and [`dallas_temp`](unified_firmware.md#dallas_temp), so this works with the [Unified firmware](unified_firmware.md) only.
@@ -118,7 +118,7 @@ Each sensor gets a port of its own that names the bus:
 }
 ```
 
-- **`name`** is what the temperature is shown under: up to 32 characters, and you can change it as you like. **`id`** is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.
+- **`name`** is what the temperature is shown under: up to 32 characters, and you can change it as you like. **`id`** is what MQTT, Home Assistant, ESPNow receivers and the [settings](#temperature-source) know the sensor by, so it should stay the same.
 - **`resolution`** is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the [sensor](#supported-sensor-types), not on this.
 - **`update_interval`** is optional too: the time between readings, 5 to 300 seconds. 60 by default.
 
@@ -128,6 +128,27 @@ Up to 24 sensors can be enabled, on one or more buses. After the upload, the Har
     If the [autodiscovery](mqtt.md#temperature-sensor-discovery) was published before the sensors were added, tick **Publish at next boot** in the [MQTT settings](mqtt.md#enabling-mqtt) and save, so that the next boot adds them.
 
 To replace a broken sensor, also by one of the other types, change the `address` and keep the `id`: Home Assistant then carries on with the same entity and its history. A sensor without an `address` in its port can even be swapped while the board is running, and is found at one of the next readings. The old one going missing raises [DALLAS_TEMP_ERROR](events.md#dallas_temp_error), which you can clear afterwards.
+
+## Using a sensor as a temperature source { #temperature-source }
+
+Some integrations ask for a temperature that batteries don't report, such as that of the air around them. By default they get one of the battery's own temperatures instead. Once a sensor is set up, you can pick it for that purpose on the [Settings page](webserver_guide.md#settings):
+
+| Integration | Setting | First item, the default |
+|---|---|---|
+| **BYD HVS/HVM over Modbus** ([Fronius](../../inverter/fronius.md#other-settings)) | **Ambient temperature source** | Battery reported max. |
+| **Growatt HV over CAN** ([Growatt HV](../../inverter/growatt_hv.md#growatt-hv)) | **Main control unit temperature source** | Battery reported max. |
+| **Growatt WIT over CAN** ([Growatt WIT](../../inverter/growatt_hv.md#growatt-wit)) | **Environment temperature source** | Battery reported min. |
+| **Ferroamp Pylon over CAN** ([Ferroamp](../../inverter/ferroamp.md)), **Pylontech HV over CAN**, **Pylontech LV over RS485**, **Solxpow over CAN** ([Solxpow](../../inverter/solxpow.md)) | **BMS temperature source** | Battery reported max. |
+| **QNHCK2-16 Clamp** ([DC current clamp](../hardware/shunt_qnhck2_16.md#ambient-temperature-source)) | **Ambient temperature source** | Battery reported average |
+
+The list offers all the sensors by their names. The setting is hidden while the configuration file has no sensor enabled. Save and reboot after changing it.
+
+!!! note "If the sensor fails"
+    Whenever the picked sensor has no reading, for whatever reason, the integration gets the battery's temperature from the table again, until the sensor works. The [log](#troubleshooting) tells what is wrong with it.
+
+- Nothing else the inverter gets is replaced: the cell temperatures it protects the battery by are always the battery's.
+- The setting stores the `id` of the sensor. If no enabled port has that `id` any more, the list shows it with **(missing)**, and the battery's temperature is used.
+- A sensor is picked for one purpose, so when you select another inverter protocol, the list goes back to its first item.
 
 ## Troubleshooting
 

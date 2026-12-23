@@ -10,6 +10,8 @@ This inverter works with pylon can.
 It has been tested with the Ferroamp compatible pylon protocol. 
 There seem to be no issues as of now. 
 
+--8<-- "snippets/bms_temperature_source.md"
+
 ## Setting up the Yingfa inverter for a I3 battery
 
 The i3 battery cannot handle the precharge because the capacitance of the inverter is larger than it expects, so a switch with a resistor has to be added.

@@ -41,6 +41,8 @@ For this inverter type, use the option called "Ferroamp Pylon over CAN" under th
 
 *If you want Ferroamp support to see our battery in correct way you can't change in 30 steps since the battery that matches EV-packs voltage comes in 4 modules 30x4=120. So to look good to Ferroamp support you can only change in steps of 120.
 
+--8<-- "snippets/bms_temperature_source.md"
+
 ## Troubleshooting
 Experiences with various troubles and solutions.
 
