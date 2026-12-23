@@ -220,9 +220,9 @@ The inverter asked Battery Emulator to restart, but **Accept reboot command from
 🟩 **Info**
 
 !!! quote ""
-    Inverter is running off grid. Until it is back on grid, the battery is kept available: BMS resets from the schedule or MQTT, restarts asked for over MQTT or by the inverter, and BYD Atto 3 balancing cycles are held back, MQTT discharge limits are set aside, and a missing inverter is only a warning.
+    Inverter is running off grid. Battery maintenance skipped until back on grid.
 
-[Unified firmware](unified_firmware.md) only: the [`inverter_off_grid`](unified_firmware.md#inverter_off_grid) input reports that the inverter runs off grid. With [Keep battery available when inverter goes off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid) disabled, the message is only its first sentence, and nothing is held back. Cleared when the inverter is back on grid. See [Inverter off grid](inverter_offgrid.md).
+[Unified firmware](unified_firmware.md) only: the [`inverter_off_grid`](unified_firmware.md#inverter_off_grid) input reports that the inverter runs off grid. With [Keep battery available when inverter goes off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid) disabled, the message is only its first sentence, and nothing is held back. **Power status** on the main page shows OFF GRID meanwhile. Cleared when the inverter is back on grid. See [Inverter off grid](inverter_offgrid.md).
 
 ### Charger
 

@@ -133,7 +133,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 ### System status
 
 - **System status**: OK, STANDBY, INACTIVE, UPDATING or FAULT. Next to a FAULT, an **Inspect reason** button opens the [Events](events.md) page.
-- **Power status**: RUNNING, or in red PAUSING, PAUSED or RESUMING (see [Pause charge/discharge](#buttons))
+- **Power status**: RUNNING, or in red PAUSING, PAUSED or RESUMING (see [Pause charge/discharge](#buttons)). With the [Unified firmware](unified_firmware.md), followed by OFF GRID while the inverter reports [running off grid](inverter_offgrid.md)
 - **Emulator allows contactor closing**: ✗ while there is a FAULT
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
 - **2ⁿᵈ / 3ʳᵈ battery allowed to join**: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel

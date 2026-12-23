@@ -30,9 +30,9 @@ A new level counts once it has held for a second, so contact bounce and the rela
 |---|---|---|---|
 | [`INVERTER_OFF_GRID`](events.md#inverter_off_grid) | Info | when the inverter reports running off grid | by itself, when the inverter is back on grid |
 
-It shows on the [Events page](events.md), and goes out over [MQTT](mqtt.md#event-discovery) like every other event. An info event does not change the system status, so the [status LED](../../hardware/index.md#status-led) does not change either. In the log, and on the [remote syslog](webserver_guide.md#remote-syslog) at Notice severity, the event's message marks the start of the outage, and the line `Inverter back on grid` its end.
+While it is active, **Power status** on the [main page](webserver_guide.md#system-status) shows OFF GRID after the usual state, whether the setting below is on or not. The event shows on the [Events page](events.md), and goes out over [MQTT](mqtt.md#event-discovery) like every other event. An info event does not change the system status, so the [status LED](../../hardware/index.md#status-led) does not change either. In the log, and on the [remote syslog](webserver_guide.md#remote-syslog) at Notice severity, the event's message marks the start of the outage, and the line `Inverter back on grid` its end.
 
-With **Keep battery available when inverter goes off grid** on, the message also lists what is held back until the inverter is back on grid, as [described below](#keep-battery-available-when-inverter-goes-off-grid).
+With **Keep battery available when inverter goes off grid** on, the message also says that battery maintenance is skipped until the inverter is back on grid: what that covers is [described below](#keep-battery-available-when-inverter-goes-off-grid).
 
 ### Keep battery available when inverter goes off grid
 
