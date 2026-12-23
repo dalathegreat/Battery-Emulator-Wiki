@@ -5869,7 +5869,7 @@
 
   <h1>Temperature sensors</h1>
 
-<p>Battery Emulator can read Analog Devices / Maxim Integrated / Dallas Semiconductor manufactured DS18B20, DS18S20 and DS1822 temperature sensors, for temperatures the battery can't report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a <strong>1-Wire bus</strong>: you can connect up to 16 of them in parallel to a single GPIO on the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others. The sensor is available in either TO-92 form factor or in a waterproof probe.</p>
+<p>Battery Emulator can read Analog Devices / Maxim Integrated / Dallas Semiconductor manufactured DS18B20, DS18S20 and DS1822 temperature sensors, for temperatures the battery can't report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a <strong>1-Wire bus</strong>: you can connect up to 24 of them in parallel to a single GPIO on the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others. The sensor is available in either TO-92 form factor or in a waterproof probe.</p>
 <p><img alt="DS18B20" src="../../../images/temperature-sensors-02.png" /></p>
 <p>The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. </p>
 <div class="admonition note">
@@ -5920,14 +5920,31 @@
 <ul>
 <li><strong>Which GPIO</strong>: any one that is free. Avoid IO45 and IO46: the resistor holds the pin high at reset, which on these two changes how the board starts. With IO45 high it may not start at all.</li>
 <li><strong>All three wires are needed.</strong> Two-wire operation, with the sensor powered through the data line (<em>parasite power</em>), is not supported.</li>
-<li><strong>Long cables</strong>: run the three wires from one sensor to the next, rather than a cable to each sensor from the board. Beyond some 10 m of cable in all, use a lower resistor, such as 2.2 kΩ.</li>
+<li><strong>Long cables and many sensors</strong>: run the three wires from one sensor to the next, rather than a cable to each sensor from the board. Beyond some 10 m of cable in all, or with more than a dozen sensors on the bus, use a lower resistor, such as 2.2 kΩ.</li>
 </ul>
 <h2 id="supported-sensor-types">Supported sensor types<a class="headerlink" href="#supported-sensor-types" title="Permanent link">~</a></h2>
-<p>| Sensor type | Accuracy between -10 and +85 °C |
-|---|---|---|
-| DS18B20 | ±0.5 °C |
-| DS18S20 | ±0.5 °C |
-| DS1822 | ±2 °C |</p>
+<table>
+<thead>
+<tr>
+<th>Sensor type</th>
+<th>Accuracy between -10 and +85 °C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DS18B20</td>
+<td>±0.5 °C</td>
+</tr>
+<tr>
+<td>DS18S20</td>
+<td>±0.5 °C</td>
+</tr>
+<tr>
+<td>DS1822</td>
+<td>±2 °C</td>
+</tr>
+</tbody>
+</table>
 <p>They are wired and set up in the same way, and may share a bus: Battery Emulator tells them apart by their address.</p>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">~</a></h2>
 <p>Both ports go into the <code>ports</code> list of the <a href="../unified_firmware/#the-configuration-file">configuration file</a>, which is uploaded on the <a href="../unified_firmware/#the-hardware-configuration-page">Hardware configuration page</a>.</p>
@@ -5993,11 +6010,11 @@
 </span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="p">}</span>
 </span></code></pre></div>
 <ul>
-<li><strong><code>name</code></strong> is what the temperature is shown under, so change it as you like. <strong><code>id</code></strong> is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.</li>
-<li><strong><code>resolution</code></strong> is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the <a href="#supported-sensors">sensor</a>, not on this.</li>
+<li><strong><code>name</code></strong> is what the temperature is shown under: up to 32 characters, and you can change it as you like. <strong><code>id</code></strong> is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.</li>
+<li><strong><code>resolution</code></strong> is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the <a href="#supported-sensor-types">sensor</a>, not on this.</li>
 <li><strong><code>update_interval</code></strong> is optional too: the time between readings, 5 to 300 seconds. 60 by default.</li>
 </ul>
-<p>Up to 16 sensors can be enabled, on one or more buses. After the upload, the Hardware configuration page lists the ports as <strong>active</strong>, or says what is wrong with them.</p>
+<p>Up to 24 sensors can be enabled, on one or more buses. After the upload, the Hardware configuration page lists the ports as <strong>active</strong>, or says what is wrong with them.</p>
 <div class="admonition note">
 <p class="admonition-title">Home Assistant</p>
 <p>If the <a href="../mqtt/#temperature-sensor-discovery">autodiscovery</a> was published before the sensors were added, tick <strong>Publish at next boot</strong> in the <a href="../mqtt/#enabling-mqtt">MQTT settings</a> and save, so that the next boot adds them.</p>
@@ -6031,7 +6048,7 @@
 </tr>
 <tr>
 <td><code>Temperature sensor ...: the device on its bus is not a supported sensor</code></td>
-<td>Only the <a href="#supported-sensors">DS18B20, DS18S20 and DS1822</a> are supported. The list of devices at boot says <code>not supported</code> for any other.</td>
+<td>Only the <a href="#supported-sensor-types">DS18B20, DS18S20 and DS1822</a> are supported. The list of devices at boot says <code>not supported</code> for any other.</td>
 </tr>
 <tr>
 <td><code>Temperature sensor ...: disturbed readings, check its wiring and the pull-up resistor</code></td>
