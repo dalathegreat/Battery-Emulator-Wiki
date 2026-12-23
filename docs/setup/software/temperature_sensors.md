@@ -100,7 +100,7 @@ Each sensor gets a port of its own that names the bus:
 },
 {
   "type": "dallas_temp",
-  "id": "rack_top",
+  "id": "battery_connector",
   "name": "Battery connector",
   "enabled": true,
   "one_wire_id": "one_wire_1",
@@ -108,7 +108,7 @@ Each sensor gets a port of its own that names the bus:
 },
 {
   "type": "dallas_temp",
-  "id": "rack_bottom",
+  "id": "fuse_box",
   "name": "Fuse box",
   "enabled": true,
   "one_wire_id": "one_wire_1",
