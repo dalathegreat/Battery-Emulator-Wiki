@@ -221,40 +221,68 @@ A quick solution is to enable the "450V maxvoltage cap" setting. This fakes it s
 
 Symo/Primo GEN24 inverters that are smaller than 6.0kW are **not** compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the "PV Point" outlet to get power out of the battery. There's even an official accessory board named "PV Point Comfort", which can provide an automatically backup-switched single phase circuit for emergency situations.
 
-A SmartMeter is mandatory for battery use when connected to a grid (or generator). However, the GEN24 can run **Off-Grid** if configured specifically for this scenario and limitations. 
+The other GEN24 models can power the house from the battery and PV without a grid, in **Full-Backup** mode. There are two ways to use it, and each has its own setting in Battery Emulator:
 
-To run the GEN24 as off-grid but have the facility to connect to a grid (or generator) at some point, then you must follow the Full-Backup configuration design as documented by Fronius. 
+- [Off-Grid Backup for temporary outages](#off-grid-backup-for-temporary-outages): the house is connected to the grid, and the GEN24 takes over when the grid fails. The setting for it is **Keep battery available when inverter goes off grid**.
+- [Permanent Off-Grid](#permanent-off-grid): the GEN24 is hard wired as off-grid, and never connects to a grid. The setting for it is **Inverter run entirely offgrid**.
 
-If you intend to never connect the inverter to a grid source (or generator), then you can hard wire the GEN24 in Full-Backup mode. In both cases, the smart-meter **MUST NOT** be detected when running in Full-Backup mode. 
-
-If needed for a future grid or generator power source, the smart-meter can be wired in as per normal ready for a grid or generator input, but the modbus comms (D+) must be disconnected to ensure it does not send data to the GEN24. If the gen24 detects a smart-meter when running in full-backup, then it assumes the grid is connected and will shutdown the inverter and not work reliably.  
-
-To hard wire the GEN24 as off-grid and 'cold-start' using the EV battery pack or PV, I/O pins `6` and `7` need to be jumpered to the `V+` on the I/O connector as shown below: 
-
-![pins](../images/fronius-15.png)
-
-Additionally, Full-Backup mode needs to be configured on the GEN24 as follows:
+For both, Full-Backup mode needs to be configured on the GEN24 as follows:
 
 ![image](../images/fronius-16.png)
 
-`Pin0` is not used when hard wiring for full backup. `Pin0` is used for automatic switchover to full-backup in the event of a grid failure. Follow the Fronius documentation for this type of configuration. 
-
-The Fronius GEN24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. 
-
-!!! tip "Telling Battery-Emulator when the GEN24 runs off grid"
-    With automatic switchover, `Pin0` (**Activate backup interlock**) is on from the moment the GEN24 separates from a failed grid until it reconnects. With the [Unified firmware](../setup/software/unified_firmware.md), an optocoupler can bring this signal to an input of the Battery-Emulator board. With **Keep battery available when inverter goes off grid** on, the default, what would pause or open the battery while it carries the house is then held back during an outage: the periodic and MQTT triggered BMS resets, restarts asked for over MQTT or with `RebootCommand`, and the balancing cycle of a BYD Atto 3. A discharge limit sent over MQTT is set aside, and a missing inverter raises a warning instead of the error that stops the battery from starting. See [Inverter off grid](../setup/software/inverter_offgrid.md#fronius-gen24-full-backup-example) for the wiring and the settings.
-
-    A GEN24 hard wired off grid, as above, does not use `Pin0`. For it, tick [Inverter run entirely offgrid](../setup/software/webserver_guide.md#inverter-config) instead, so that a missing inverter does not stop the battery from starting either.
-
 !!! note "NOTE"
     When running as Full-Backup, the inverter will run by default at 53Hz. As such, no other inverter can be active on the AC circuit. Only the GEN24 can be providing power! If you need additional power, then a true Micro-Grid should be used (AC coupling with Victron etc).
+
+All normal earthing requirements when running in 'off-grid' must still be followed. Consult a qualified electrician for advice.
+
+### Off-Grid Backup for temporary outages
+
+Follow the Full-Backup configuration design as documented by Fronius. It describes both automatic and manual switch-over to backup mode, using a combination of switches and/or relays. Both options can be commercially sourced. The same design is needed when the GEN24 runs off-grid most of the time, but has the facility to connect to a grid (or generator) at some point.
+
+A SmartMeter is mandatory for battery use when connected to a grid (or generator). It goes at the feed-in point, on the grid side of the switch-over: this is how the GEN24 knows that the grid has failed, and that it is back and stable. With a manual switch-over, the switch can also interrupt the meter's data line while in the backup position, so that backup mode does not end by itself when the grid returns.
+
+During an outage the battery is all the house has, so anything that pauses or opens it takes the power away from the house too. **Keep battery available when inverter goes off grid** prevents that for as long as the GEN24 runs off-grid:
+
+- the periodic and the MQTT triggered BMS resets are skipped
+- restarts asked for over MQTT, or by the inverter with `RebootCommand`, are declined
+- the balancing cycle of a BYD Atto 3 does not open the battery
+- a discharge limit sent over MQTT is set aside
+- a missing inverter raises a warning, instead of the error that stops the battery from starting
+
+Meanwhile, **Power status** on the main page shows OFF GRID, and the [INVERTER_OFF_GRID](../setup/software/events.md#inverter_off_grid) event is active. When the GEN24 is back on grid, all of this ends by itself. What you start on the web page, such as a BMS reset or a reboot, runs at any time. See [Inverter off grid](../setup/software/inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid) for the details.
+
+For this, Battery Emulator has to know when the GEN24 runs off-grid. It needs the [Unified firmware](../setup/software/unified_firmware.md), and a signal from the inverter:
+
+1. With automatic switch-over, `Pin0` (**Activate backup interlock**) is on from the moment the GEN24 separates from the failed grid until it reconnects. Bring it to an input of the Battery Emulator board through an optocoupler, see the [wiring example](../setup/software/inverter_offgrid.md#fronius-gen24-full-backup-example). A manual switch-over has no such signal: [sense the grid instead](../setup/software/inverter_offgrid.md#sensing-the-grid-instead). The setting then ends when the grid returns, even if the house has not been switched back yet.
+2. Add the [`inverter_off_grid`](../setup/software/unified_firmware.md#inverter_off_grid) port to the board configuration file, with the pin you wired.
+3. Check that **Keep battery available when inverter goes off grid** is ticked under [Hardware config](../setup/software/webserver_guide.md#hardware-config) on the Settings page. It is on by default, and only shown when the port is enabled.
+
+Leave **Inverter run entirely offgrid** off in this case. While on grid, an inverter that goes silent should stop the battery, and during an outage the setting above already takes care of it.
+
+!!! note "Without the Unified firmware"
+    Battery Emulator cannot tell that the grid is gone. A [periodic BMS reset](../setup/hardware/periodic_bms_reset.md) that falls due during an outage runs, and leaves the house without power until it is over.
+
+### Permanent Off-Grid
+
+If you intend to never connect the inverter to a grid source (or generator), then you can hard wire the GEN24 in Full-Backup mode. To do this, and to 'cold-start' using the EV battery pack or PV, I/O pins `6` and `7` need to be jumpered to the `V+` on the I/O connector as shown below:
+
+![pins](../images/fronius-15.png)
+
+`Pin0` is not used when hard wiring for full backup.
+
+The SmartMeter **MUST NOT** be detected when running this way. If the GEN24 detects a SmartMeter when running in Full-Backup, then it assumes the grid is connected and will shutdown the inverter and not work reliably. If needed for a future grid or generator power source, the SmartMeter can be wired in as per normal, but the modbus comms (D+) must be disconnected to ensure it does not send data to the GEN24.
+
+In Battery Emulator, tick **Inverter run entirely offgrid** under [Inverter config](../setup/software/webserver_guide.md#inverter-config) on the Settings page, then save and reboot. Without a grid, the GEN24 may have nothing but the battery to start from, so the battery has to be available before the inverter can be heard. Normally that silence counts as a fault: if the GEN24 has not reported within a minute after Battery Emulator boots, or later goes silent for about 5 minutes, [MODBUS_INVERTER_MISSING](../setup/software/events.md#modbus_inverter_missing) is raised as an error. That stops the battery, and with it the inverter that was starting from it. Contactors controlled by Battery Emulator then stay open until it is power cycled. With this setting on, the event is only a warning, and the battery stays available.
+
+This is all the setting does, so also keep in mind:
+
+- **BMS resets still run**, both the [periodic](../setup/hardware/periodic_bms_reset.md#timed-trigger) and the MQTT triggered ones, and the house is without power until the reset is over. If your battery needs them, choose the moment: the periodic reset counts its 24 or 48 hours from boot, so boot Battery Emulator at a time of day that suits you.
+- **Do not add an `inverter_off_grid` input.** It would report off-grid all the time, and **Keep battery available when inverter goes off grid** would then skip every periodic BMS reset.
 
 !!! warning "IMPORTANT"
     Fronius officially supports a maximum of 2000h off-grid (full-backup) per year on the GEN24. Exceeding this hour count voids the warranty. There are no reports of any inverters shutting down after 2000hours. 
 
     To get around this off-grid limitation, you can create a microgrid using a 48V battery that powers a small inverter, and then connect the GEN24 to this microgrid. Then it will be essentially offgrid, without incrementing the 2000h max counter. Example of this running successfully has been done with a Victron a 7.2kwh(LV) , and FroniusGEN24 with a 75Kwh battery(HV). A smart meter is required if running as a true micro-grid.
-
-All normal earthing requirements when running in 'off-grid' must still be followed. Consult a qualified electrician for advice. 
 
 ## Advanced control of energy (Spot price, scheduled charge/discharge etc.)
 
