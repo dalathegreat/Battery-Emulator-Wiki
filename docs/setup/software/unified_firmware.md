@@ -764,7 +764,8 @@ Some rules depend on whether the firmware drives a pin or reads a pin that somet
 |---|---|---|
 | 22-25 | Do not exist on the ESP32-S3 | error |
 | 26-32 | Used by the flash memory | error |
-| 19, 20 | Used by the USB port | error |
+| 19, 20 | The USB port's data lines. USB is [switched off](#using-the-usb-pins-io19-and-io20) while an active port uses either | warning |
+| 20 as an output | [Held high by USB](#using-the-usb-pins-io19-and-io20) from reset until the firmware starts | warning |
 | A pin used by two enabled ports | Conflict | error |
 | 0 as an input, other than `longpress_reset` | Held low at reset, it starts the bootloader, so the board would not boot | error |
 | 0 as an output | A status LED here is fine. A file without `longpress_reset` then has no long-press button | none |
@@ -777,6 +778,19 @@ Some rules depend on whether the firmware drives a pin or reads a pin that somet
 | 33-37 | Usable only because the Unified firmware leaves PSRAM unused | none |
 
 Strapping pin misuse warns rather than refuses, because shipping hardware does it: the BECom drives its precharge contactor from IO45, which works because of how its module is set up, but the firmware cannot check that. IO0 is the exception, because a board that cannot leave the bootloader cannot be recovered through the web interface.
+
+#### Using the USB pins, IO19 and IO20
+
+IO19 (D-) and IO20 (D+) are the ESP32-S3's USB port. They can be used like other pins, but [not together with USB](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html): when an active port uses either of them, the firmware switches the USB port off at boot, both lines at once. As long as such a configuration is loaded:
+
+- the board does not show up on a computer, and [logging via USB serial](webserver_guide.md#usb-serial) **does nothing**. The web interface, OTA updates and the other logging options work as before;
+- to flash over USB, first disconnect what is wired to the two pins, then hold the BOOT button while you reset the board or plug it in.
+
+USB is back after you upload a configuration that leaves both pins free.
+
+!!! warning "Before you wire anything to them"
+    - **Keep the USB connector empty** if your board's connector goes to these pins, and power the board another way: a computer drives both lines, and many chargers connect them to each other.
+    - **Do not put a contactor or precharge output on IO20**, unless the output is [`active_low`](#inputs-and-outputs). USB holds IO20 high from reset until the firmware starts, so the contactor would close at every reset. IO19 is not held high.
 
 ## Example
 
