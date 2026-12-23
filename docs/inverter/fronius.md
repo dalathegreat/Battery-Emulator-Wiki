@@ -219,9 +219,9 @@ A quick solution is to enable the "450V maxvoltage cap" setting. This fakes it s
 
 ## Off-Grid/Backup Configuration
 
-Symo/Primo GEN24 inverters that are smaller than 6.0kW are **not** compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the PVpoint outlet to get power out of the battery.
+Symo/Primo GEN24 inverters that are smaller than 6.0kW are **not** compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the "PV Point" outlet to get power out of the battery. There's even an official accessory board named "PV Point Comfort", which can provide an automatically backup-switched single phase circuit for emergency situations.
 
-A Smart-Meter is mandatory for battery use when connected to a grid (or generator). However, the GEN24 can run 'Off-Grid' if configured specifically for this scenario and limitations. 
+A SmartMeter is mandatory for battery use when connected to a grid (or generator). However, the GEN24 can run **Off-Grid** if configured specifically for this scenario and limitations. 
 
 To run the GEN24 as off-grid but have the facility to connect to a grid (or generator) at some point, then you must follow the Full-Backup configuration design as documented by Fronius. 
 
@@ -231,13 +231,13 @@ If needed for a future grid or generator power source, the smart-meter can be wi
 
 To hard wire the GEN24 as off-grid and 'cold-start' using the EV battery pack or PV, I/O pins `6` and `7` need to be jumpered to the `V+` on the I/O connector as shown below: 
 
-![Screenshot 2026-05-12 at 12 19 41 pm](../images/fronius-15.png){ width="403" height="478" }
+![pins](../images/fronius-15.png)
 
 Additionally, Full-Backup mode needs to be configured on the GEN24 as follows:
 
-![image](../images/fronius-16.png){ width="610" height="671" }
+![image](../images/fronius-16.png)
 
-`Pin0` is not used when hard wiring for full backup. Pin0 is used for automatic switchover to full-backup int the event of a grid failure. Follow the Fronius documentation for this type of configuration. 
+`Pin0` is not used when hard wiring for full backup. `Pin0` is used for automatic switchover to full-backup in the event of a grid failure. Follow the Fronius documentation for this type of configuration. 
 
 The Fronius GEN24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. 
 
@@ -257,6 +257,7 @@ The Fronius GEN24 configuration documents describe both automatic and manual swi
 All normal earthing requirements when running in 'off-grid' must still be followed. Consult a qualified electrician for advice. 
 
 ## Advanced control of energy (Spot price, scheduled charge/discharge etc.)
+
 Once you have your battery connected to the Fronius, it is possible to add additional hardware into the mix for advanced control of how energy should flow in the system. This is useful for those with spot-price electricity, or a nightly tariff. Below are some examples you can utilize to control the Fronius GEN24 directly via Modbus TCP.
 
 - You can setup forced nightly charging via the webinterface of the GEN24 (Requires connecting to the inverter directly, not available via SolarWeb). This is very useful if you have a cheap night tariff, and want to charge the battery during the night and use the energy during the day
