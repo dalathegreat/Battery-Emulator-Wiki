@@ -2,24 +2,14 @@
 title: "Temperature sensors"
 ---
 
-Battery Emulator can read DS18B20, DS18S20 and DS1822 temperature sensors, for the temperatures the battery does not report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a **1-Wire bus**: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.
+Battery Emulator can read Analog Devices / Maxim Integrated / Dallas Semiconductor manufactured DS18B20, DS18S20 and DS1822 temperature sensors, for temperatures the battery can't report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a **1-Wire bus**: you can connect up to 16 of them in parallel to a single GPIO on the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others. The sensor is available in either TO-92 form factor or in a waterproof probe.
 
 ![DS18B20](../../images/temperature-sensors-02.png)
 
-The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. They are for information only: Battery Emulator does not limit or stop anything because of them.
+The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. 
 
 !!! note "Unified firmware only"
     The bus and the sensors are ports of the board configuration file, [`one_wire`](unified_firmware.md#one_wire) and [`dallas_temp`](unified_firmware.md#dallas_temp), so this works with the [Unified firmware](unified_firmware.md) only.
-
-## Supported sensors
-
-| Sensor | Accuracy between -10 and +85 °C | Address ends in |
-|---|---|---|
-| DS18B20, the most common one, also in most waterproof probes | ±0.5 °C | `28` |
-| DS18S20 | ±0.5 °C | `10` |
-| DS1822 | ±2 °C | `22` |
-
-They are wired and set up in the same way, and may share a bus: Battery Emulator tells them apart by their address.
 
 ## Where the temperatures show
 
@@ -43,12 +33,22 @@ The DS18S20 and the DS1822 have the same pins as the DS18B20 in the drawing.
 2. **DQ**, the data pin, of every sensor to the same free GPIO.
 3. A **4.7 kΩ resistor** between the data line and 3.3 V, one for the whole bus. Sensor modules on a small circuit board usually have it fitted.
 
-!!! danger "Keep the sensors away from high voltage"
+!!! warning "Keep the sensors away from high voltage"
     The sensors are wired straight to the board, and neither the metal tube of a probe nor a layer of tape insulates against the voltage of the battery. Never attach a sensor to a busbar, a cell or a terminal of a contactor. Measure the air, a housing or a grounded heatsink instead.
 
 - **Which GPIO**: any one that is free. Avoid IO45 and IO46: the resistor holds the pin high at reset, which on these two changes how the board starts. With IO45 high it may not start at all.
 - **All three wires are needed.** Two-wire operation, with the sensor powered through the data line (*parasite power*), is not supported.
 - **Long cables**: run the three wires from one sensor to the next, rather than a cable to each sensor from the board. Beyond some 10 m of cable in all, use a lower resistor, such as 2.2 kΩ.
+
+## Supported sensor types
+
+| Sensor type | Accuracy between -10 and +85 °C |
+|---|---|---|
+| DS18B20 | ±0.5 °C |
+| DS18S20 | ±0.5 °C |
+| DS1822 | ±2 °C |
+
+They are wired and set up in the same way, and may share a bus: Battery Emulator tells them apart by their address.
 
 ## Configuration
 
@@ -56,7 +56,7 @@ Both ports go into the `ports` list of the [configuration file](unified_firmware
 
 ### Finding the addresses
 
-A sensor that has the bus to itself needs no address: skip this step if there is only one. Where several share a bus, the port of each has to give its address, which Battery Emulator lists in the log at boot:
+A single sensor on the bus needs no address: it's detected automatically. Where several share a bus, the port of each has to give its address, which Battery Emulator lists in the log at boot:
 
 1. Add the bus to the configuration file, without any sensors yet, with the GPIO you wired:
 
@@ -101,7 +101,7 @@ Each sensor gets a port of its own that names the bus:
 {
   "type": "dallas_temp",
   "id": "rack_top",
-  "name": "Rack top",
+  "name": "Battery connector",
   "enabled": true,
   "one_wire_id": "one_wire_1",
   "address": "0x2200000b5a41c728"
@@ -109,7 +109,7 @@ Each sensor gets a port of its own that names the bus:
 {
   "type": "dallas_temp",
   "id": "rack_bottom",
-  "name": "Rack bottom",
+  "name": "Fuse box",
   "enabled": true,
   "one_wire_id": "one_wire_1",
   "address": "0x47000001c3a59e28",
