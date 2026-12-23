@@ -103,7 +103,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#supported-sensors" class="md-skip">
+        <a href="#where-the-temperatures-show" class="md-skip">
           Skip to content
         </a>
       
@@ -5028,17 +5028,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-sensors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported sensors
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#where-the-temperatures-show" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5054,6 +5043,17 @@
     <span class="md-ellipsis">
       
         Wiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-sensor-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported sensor types
       
     </span>
   </a>
@@ -5742,17 +5742,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-sensors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported sensors
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#where-the-temperatures-show" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5768,6 +5757,17 @@
     <span class="md-ellipsis">
       
         Wiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-sensor-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported sensor types
       
     </span>
   </a>
@@ -5869,41 +5869,13 @@
 
   <h1>Temperature sensors</h1>
 
-<p>Battery Emulator can read DS18B20, DS18S20 and DS1822 temperature sensors, for the temperatures the battery does not report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a <strong>1-Wire bus</strong>: three wires run past all of them, and the one that carries the data takes a single GPIO of the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others.</p>
+<p>Battery Emulator can read Analog Devices / Maxim Integrated / Dallas Semiconductor manufactured DS18B20, DS18S20 and DS1822 temperature sensors, for temperatures the battery can't report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a <strong>1-Wire bus</strong>: you can connect up to 16 of them in parallel to a single GPIO on the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others. The sensor is available in either TO-92 form factor or in a waterproof probe.</p>
 <p><img alt="DS18B20" src="../../../images/temperature-sensors-02.png" /></p>
-<p>The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. They are for information only: Battery Emulator does not limit or stop anything because of them.</p>
+<p>The temperatures show on the main page, and are sent over MQTT, to Home Assistant and to ESPNow receivers. </p>
 <div class="admonition note">
 <p class="admonition-title">Unified firmware only</p>
 <p>The bus and the sensors are ports of the board configuration file, <a href="../unified_firmware/#one_wire"><code>one_wire</code></a> and <a href="../unified_firmware/#dallas_temp"><code>dallas_temp</code></a>, so this works with the <a href="../unified_firmware/">Unified firmware</a> only.</p>
 </div>
-<h2 id="supported-sensors">Supported sensors<a class="headerlink" href="#supported-sensors" title="Permanent link">~</a></h2>
-<table>
-<thead>
-<tr>
-<th>Sensor</th>
-<th>Accuracy between -10 and +85 °C</th>
-<th>Address ends in</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>DS18B20, the most common one, also in most waterproof probes</td>
-<td>±0.5 °C</td>
-<td><code>28</code></td>
-</tr>
-<tr>
-<td>DS18S20</td>
-<td>±0.5 °C</td>
-<td><code>10</code></td>
-</tr>
-<tr>
-<td>DS1822</td>
-<td>±2 °C</td>
-<td><code>22</code></td>
-</tr>
-</tbody>
-</table>
-<p>They are wired and set up in the same way, and may share a bus: Battery Emulator tells them apart by their address.</p>
 <h2 id="where-the-temperatures-show">Where the temperatures show<a class="headerlink" href="#where-the-temperatures-show" title="Permanent link">~</a></h2>
 <p>On the <a href="../webserver_guide/#system-status">main page</a>, they are listed below the <strong>Power status</strong>, a line for each sensor under the name you give it, such as <strong>Fuse box: 23.4 °C</strong>. A sensor that gives no reading shows <strong>Unknown</strong>.</p>
 <p>When these are enabled, the temperatures are also sent to:</p>
@@ -5941,7 +5913,7 @@
 <li><strong>DQ</strong>, the data pin, of every sensor to the same free GPIO.</li>
 <li>A <strong>4.7 kΩ resistor</strong> between the data line and 3.3 V, one for the whole bus. Sensor modules on a small circuit board usually have it fitted.</li>
 </ol>
-<div class="admonition danger">
+<div class="admonition warning">
 <p class="admonition-title">Keep the sensors away from high voltage</p>
 <p>The sensors are wired straight to the board, and neither the metal tube of a probe nor a layer of tape insulates against the voltage of the battery. Never attach a sensor to a busbar, a cell or a terminal of a contactor. Measure the air, a housing or a grounded heatsink instead.</p>
 </div>
@@ -5950,10 +5922,17 @@
 <li><strong>All three wires are needed.</strong> Two-wire operation, with the sensor powered through the data line (<em>parasite power</em>), is not supported.</li>
 <li><strong>Long cables</strong>: run the three wires from one sensor to the next, rather than a cable to each sensor from the board. Beyond some 10 m of cable in all, use a lower resistor, such as 2.2 kΩ.</li>
 </ul>
+<h2 id="supported-sensor-types">Supported sensor types<a class="headerlink" href="#supported-sensor-types" title="Permanent link">~</a></h2>
+<p>| Sensor type | Accuracy between -10 and +85 °C |
+|---|---|---|
+| DS18B20 | ±0.5 °C |
+| DS18S20 | ±0.5 °C |
+| DS1822 | ±2 °C |</p>
+<p>They are wired and set up in the same way, and may share a bus: Battery Emulator tells them apart by their address.</p>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">~</a></h2>
 <p>Both ports go into the <code>ports</code> list of the <a href="../unified_firmware/#the-configuration-file">configuration file</a>, which is uploaded on the <a href="../unified_firmware/#the-hardware-configuration-page">Hardware configuration page</a>.</p>
 <h3 id="finding-the-addresses">Finding the addresses<a class="headerlink" href="#finding-the-addresses" title="Permanent link">~</a></h3>
-<p>A sensor that has the bus to itself needs no address: skip this step if there is only one. Where several share a bus, the port of each has to give its address, which Battery Emulator lists in the log at boot:</p>
+<p>A single sensor on the bus needs no address: it's detected automatically. Where several share a bus, the port of each has to give its address, which Battery Emulator lists in the log at boot:</p>
 <ol>
 <li>
 <p>Add the bus to the configuration file, without any sensors yet, with the GPIO you wired:</p>
@@ -5997,7 +5976,7 @@
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">{</span>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dallas_temp"</span><span class="p">,</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rack_top"</span><span class="p">,</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rack top"</span><span class="p">,</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery connector"</span><span class="p">,</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">  </span><span class="nt">"one_wire_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"one_wire_1"</span><span class="p">,</span>
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">  </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2200000b5a41c728"</span>
@@ -6005,7 +5984,7 @@
 </span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">{</span>
 </span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dallas_temp"</span><span class="p">,</span>
 </span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rack_bottom"</span><span class="p">,</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rack bottom"</span><span class="p">,</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fuse box"</span><span class="p">,</span>
 </span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">  </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 </span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">  </span><span class="nt">"one_wire_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"one_wire_1"</span><span class="p">,</span>
 </span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">  </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x47000001c3a59e28"</span><span class="p">,</span>
