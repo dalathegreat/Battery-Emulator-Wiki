@@ -8740,9 +8740,9 @@
 <h4 id="inverter_off_grid">INVERTER_OFF_GRID<a class="headerlink" href="#inverter_off_grid" title="Permanent link">~</a></h4>
 <p>🟩 <strong>Info</strong></p>
 <div class="admonition quote">
-<p>Inverter is running off grid. Until it is back on grid, the battery is kept available: BMS resets from the schedule or MQTT, restarts asked for over MQTT or by the inverter, and BYD Atto 3 balancing cycles are held back, MQTT discharge limits are set aside, and a missing inverter is only a warning.</p>
+<p>Inverter is running off grid. Battery maintenance skipped until back on grid.</p>
 </div>
-<p><a href="../unified_firmware/">Unified firmware</a> only: the <a href="../unified_firmware/#inverter_off_grid"><code>inverter_off_grid</code></a> input reports that the inverter runs off grid. With <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid</a> disabled, the message is only its first sentence, and nothing is held back. Cleared when the inverter is back on grid. See <a href="../inverter_offgrid/">Inverter off grid</a>.</p>
+<p><a href="../unified_firmware/">Unified firmware</a> only: the <a href="../unified_firmware/#inverter_off_grid"><code>inverter_off_grid</code></a> input reports that the inverter runs off grid. With <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid</a> disabled, the message is only its first sentence, and nothing is held back. <strong>Power status</strong> on the main page shows OFF GRID meanwhile. Cleared when the inverter is back on grid. See <a href="../inverter_offgrid/">Inverter off grid</a>.</p>
 <h3 id="charger">Charger<a class="headerlink" href="#charger" title="Permanent link">~</a></h3>
 <p>Only with a <a href="../../chargers/">charger</a> configured. Chargers are not available on the <a href="../../../hardware/#small-flash-boards">small flash boards</a>.</p>
 <h4 id="can_charger_detected">CAN_CHARGER_DETECTED<a class="headerlink" href="#can_charger_detected" title="Permanent link">~</a></h4>
