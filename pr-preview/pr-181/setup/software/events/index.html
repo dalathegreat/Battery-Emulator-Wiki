@@ -9651,9 +9651,9 @@
 <h4 id="dallas_temp_error">DALLAS_TEMP_ERROR<a class="headerlink" href="#dallas_temp_error" title="Permanent link">~</a></h4>
 <p>🟨 <strong>Warning</strong></p>
 <div class="admonition quote">
-<p>1-Wire temperature sensor disturbed or restarted. Check cabling and logs for more information. Data: sensor number.</p>
+<p>1-Wire temperature sensor could not be read. Check cabling and logs for more information. Data: sensor number.</p>
 </div>
-<p><a href="../unified_firmware/">Unified firmware</a> only: the readings of a <a href="../temperature_sensors/">temperature sensor</a> arrived with errors, or it restarted while measuring, and repeating the reading twice did not help. The log names the sensor and tells which of the two it was, see <a href="../temperature_sensors/#troubleshooting">Troubleshooting</a>. Raised again at every reading that fails this way, also after <strong>Clear all events</strong>. Latched, so it stays once the sensor works again. A sensor that does not answer at all raises no event. Reported to a <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Fronius</a> inverter as <code>BYD2-47</code>. <strong>Data</strong>: which sensor, counted from 1 in the order of the main page.</p>
+<p><a href="../unified_firmware/">Unified firmware</a> only: a <a href="../temperature_sensors/">temperature sensor</a> that had worked since boot stopped answering, or the readings of a sensor arrived with errors, or it restarted while measuring, and repeating the reading twice did not help. The log names the sensor and tells which of these it was, see <a href="../temperature_sensors/#troubleshooting">Troubleshooting</a>. Raised again at every reading that fails this way, also after <strong>Clear all events</strong>. Latched, so it stays once the sensor works again. A sensor that has not answered since boot raises no event. Reported to a <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Fronius</a> inverter as <code>BYD2-47</code>. <strong>Data</strong>: which sensor, counted from 1 in the order of the main page.</p>
 <h4 id="gpio_conflict">GPIO_CONFLICT<a class="headerlink" href="#gpio_conflict" title="Permanent link">~</a></h4>
 <p>🟥 <strong>Error</strong></p>
 <div class="admonition quote">
