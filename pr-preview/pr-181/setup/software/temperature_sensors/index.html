@@ -6035,7 +6035,7 @@
 <td>No sensor on the bus answers. Check all three wires, the resistor, and that the data line is on the GPIO the port gives.</td>
 </tr>
 <tr>
-<td><code>1-Wire bus ...: held low, check for a short or a sensor connected the wrong way round</code></td>
+<td><code>1-Wire bus ...: held low, check for a short or a sensor connected the wrong way round</code>, <code>Temperature sensor ...: its bus is held low, check for a short or a sensor connected the wrong way round</code></td>
 <td>Something pulls the data line to 0 V. A sensor with VDD and GND swapped can do that, and gets hot: disconnect it at once.</td>
 </tr>
 <tr>
@@ -6060,6 +6060,12 @@
 </tr>
 </tbody>
 </table>
+<p>Some of these also raise a warning on the <a href="../events/">Events page</a>, which a <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Fronius</a> inverter gets as <code>BYD2-47</code>:</p>
+<ul>
+<li><a href="../events/#onewire_bus_error">ONEWIRE_BUS_ERROR</a> when the bus is held low</li>
+<li><a href="../events/#dallas_temp_error">DALLAS_TEMP_ERROR</a> for disturbed readings, and when the sensor restarted while measuring</li>
+</ul>
+<p>The warnings stay when the sensors work again, until you press <strong>Clear all events</strong> or reboot the board.</p>
 <h3 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">~</a></h3>
 <ul>
 <li><a href="https://www.analog.com/en/resources/technical-articles/guidelines-for-reliable-long-line-1wire-networks.html">Guidelines for Reliable Long Line 1-Wire Networks</a></li>
