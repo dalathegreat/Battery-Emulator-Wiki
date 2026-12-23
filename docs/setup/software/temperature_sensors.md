@@ -43,7 +43,7 @@ The DS18S20 and the DS1822 have the same pins as the DS18B20 in the drawing.
 ## Supported sensor types
 
 | Sensor type | Accuracy between -10 and +85 °C |
-|---|---|---|
+|---|---|
 | DS18B20 | ±0.5 °C |
 | DS18S20 | ±0.5 °C |
 | DS1822 | ±2 °C |
@@ -119,7 +119,7 @@ Each sensor gets a port of its own that names the bus:
 ```
 
 - **`name`** is what the temperature is shown under: up to 32 characters, and you can change it as you like. **`id`** is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.
-- **`resolution`** is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the [sensor](#supported-sensors), not on this.
+- **`resolution`** is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the [sensor](#supported-sensor-types), not on this.
 - **`update_interval`** is optional too: the time between readings, 5 to 300 seconds. 60 by default.
 
 Up to 24 sensors can be enabled, on one or more buses. After the upload, the Hardware configuration page lists the ports as **active**, or says what is wrong with them.
@@ -139,7 +139,7 @@ A reading that fails is repeated twice. After that the sensor shows **Unknown** 
 | `1-Wire bus ...: held low, check for a short or a sensor connected the wrong way round` | Something pulls the data line to 0 V. A sensor with VDD and GND swapped can do that, and gets hot: disconnect it at once. |
 | `Temperature sensor ...: no answer, check its wiring and its address` | The sensor is not on the bus, or has another address than its port gives. Compare it with the ones listed at boot. |
 | `Temperature sensor ...: several devices on its bus, so its port needs an address` | The port gives no `address`, but its sensor is not alone. Add the addresses that the log lists at boot. |
-| `Temperature sensor ...: the device on its bus is not a supported sensor` | Only the [DS18B20, DS18S20 and DS1822](#supported-sensors) are supported. The list of devices at boot says `not supported` for any other. |
+| `Temperature sensor ...: the device on its bus is not a supported sensor` | Only the [DS18B20, DS18S20 and DS1822](#supported-sensor-types) are supported. The list of devices at boot says `not supported` for any other. |
 | `Temperature sensor ...: disturbed readings, check its wiring and the pull-up resistor` | The readings arrive with errors. Shorten the cable, keep it away from power cables, or use a lower resistor. |
 | `Temperature sensor ...: it restarted while measuring, check its supply` | The sensor loses its 3.3 V for moments: look for a loose contact. |
 
