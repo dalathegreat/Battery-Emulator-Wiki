@@ -6348,16 +6348,16 @@
 <p>Fronius inverters are designed to work with maximum 3x22kWh BYD batteries, and the protocol has a max value of 65535 Wh (unsigned 16bit value) for reporting Wh towards inverter. That means we have to restrict reported Wh number towards the inverter, for example when using a 75kWh Tesla battery, it will show up as max 60kWh in Fronius portal. This is just a REPORTED value, you can still use the full capacity of the battery. For instance, a 400kWh battery will be displayed as 60kWh, but the inverter will still be able to use the full 400kWh.</p>
 </div>
 <h2 id="off-gridbackup-configuration">Off-Grid/Backup Configuration<a class="headerlink" href="#off-gridbackup-configuration" title="Permanent link">~</a></h2>
-<p>Symo/Primo GEN24 inverters that are smaller than 6.0kW are <strong>not</strong> compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the PVpoint outlet to get power out of the battery.</p>
-<p>A Smart-Meter is mandatory for battery use when connected to a grid (or generator). However, the GEN24 can run 'Off-Grid' if configured specifically for this scenario and limitations. </p>
+<p>Symo/Primo GEN24 inverters that are smaller than 6.0kW are <strong>not</strong> compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the "PV Point" outlet to get power out of the battery. There's even an official accessory board named "PV Point Comfort", which can provide an automatically backup-switched single phase circuit for emergency situations.</p>
+<p>A SmartMeter is mandatory for battery use when connected to a grid (or generator). However, the GEN24 can run <strong>Off-Grid</strong> if configured specifically for this scenario and limitations. </p>
 <p>To run the GEN24 as off-grid but have the facility to connect to a grid (or generator) at some point, then you must follow the Full-Backup configuration design as documented by Fronius. </p>
 <p>If you intend to never connect the inverter to a grid source (or generator), then you can hard wire the GEN24 in Full-Backup mode. In both cases, the smart-meter <strong>MUST NOT</strong> be detected when running in Full-Backup mode. </p>
 <p>If needed for a future grid or generator power source, the smart-meter can be wired in as per normal ready for a grid or generator input, but the modbus comms (D+) must be disconnected to ensure it does not send data to the GEN24. If the gen24 detects a smart-meter when running in full-backup, then it assumes the grid is connected and will shutdown the inverter and not work reliably.  </p>
 <p>To hard wire the GEN24 as off-grid and 'cold-start' using the EV battery pack or PV, I/O pins <code>6</code> and <code>7</code> need to be jumpered to the <code>V+</code> on the I/O connector as shown below: </p>
-<p><img alt="Screenshot 2026-05-12 at 12 19 41 pm" height="478" src="/Battery-Emulator-Wiki/images/fronius-15.png" width="403" /></p>
+<p><img alt="pins" src="/Battery-Emulator-Wiki/images/fronius-15.png" /></p>
 <p>Additionally, Full-Backup mode needs to be configured on the GEN24 as follows:</p>
-<p><img alt="image" height="671" src="/Battery-Emulator-Wiki/images/fronius-16.png" width="610" /></p>
-<p><code>Pin0</code> is not used when hard wiring for full backup. Pin0 is used for automatic switchover to full-backup int the event of a grid failure. Follow the Fronius documentation for this type of configuration. </p>
+<p><img alt="image" src="/Battery-Emulator-Wiki/images/fronius-16.png" /></p>
+<p><code>Pin0</code> is not used when hard wiring for full backup. <code>Pin0</code> is used for automatic switchover to full-backup in the event of a grid failure. Follow the Fronius documentation for this type of configuration. </p>
 <p>The Fronius GEN24 configuration documents describe both automatic and manual switch-over to backup mode using combination of switches and/or relays. Both options can be commercially sourced if you need a non hard-wired off-grid only solution. </p>
 <div class="admonition tip">
 <p class="admonition-title">Telling Battery-Emulator when the GEN24 runs off grid</p>
