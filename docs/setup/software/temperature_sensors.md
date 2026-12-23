@@ -2,7 +2,7 @@
 title: "Temperature sensors"
 ---
 
-Battery Emulator can read Analog Devices / Maxim Integrated / Dallas Semiconductor manufactured DS18B20, DS18S20 and DS1822 temperature sensors, for temperatures the battery can't report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a **1-Wire bus**: you can connect up to 16 of them in parallel to a single GPIO on the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others. The sensor is available in either TO-92 form factor or in a waterproof probe.
+Battery Emulator can read Analog Devices / Maxim Integrated / Dallas Semiconductor manufactured DS18B20, DS18S20 and DS1822 temperature sensors, for temperatures the battery can't report: the air in the battery environment, the enclosure surface, in the fuse box, the inverter, the room, etc. These are digital sensors on a **1-Wire bus**: you can connect up to 24 of them in parallel to a single GPIO on the board. Every sensor has an address of its own, fixed at the factory, that tells it from the others. The sensor is available in either TO-92 form factor or in a waterproof probe.
 
 ![DS18B20](../../images/temperature-sensors-02.png)
 
@@ -38,7 +38,7 @@ The DS18S20 and the DS1822 have the same pins as the DS18B20 in the drawing.
 
 - **Which GPIO**: any one that is free. Avoid IO45 and IO46: the resistor holds the pin high at reset, which on these two changes how the board starts. With IO45 high it may not start at all.
 - **All three wires are needed.** Two-wire operation, with the sensor powered through the data line (*parasite power*), is not supported.
-- **Long cables**: run the three wires from one sensor to the next, rather than a cable to each sensor from the board. Beyond some 10 m of cable in all, use a lower resistor, such as 2.2 kΩ.
+- **Long cables and many sensors**: run the three wires from one sensor to the next, rather than a cable to each sensor from the board. Beyond some 10 m of cable in all, or with more than a dozen sensors on the bus, use a lower resistor, such as 2.2 kΩ.
 
 ## Supported sensor types
 
@@ -118,11 +118,11 @@ Each sensor gets a port of its own that names the bus:
 }
 ```
 
-- **`name`** is what the temperature is shown under, so change it as you like. **`id`** is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.
+- **`name`** is what the temperature is shown under: up to 32 characters, and you can change it as you like. **`id`** is what MQTT, Home Assistant and ESPNow receivers know the sensor by, so it should stay the same.
 - **`resolution`** is optional: 9, 10, 11 or 12 bits, for readings in steps of 0.5, 0.25, 0.125 or 0.0625 °C. 12 by default. How accurate the readings are depends on the [sensor](#supported-sensors), not on this.
 - **`update_interval`** is optional too: the time between readings, 5 to 300 seconds. 60 by default.
 
-Up to 16 sensors can be enabled, on one or more buses. After the upload, the Hardware configuration page lists the ports as **active**, or says what is wrong with them.
+Up to 24 sensors can be enabled, on one or more buses. After the upload, the Hardware configuration page lists the ports as **active**, or says what is wrong with them.
 
 !!! note "Home Assistant"
     If the [autodiscovery](mqtt.md#temperature-sensor-discovery) was published before the sensors were added, tick **Publish at next boot** in the [MQTT settings](mqtt.md#enabling-mqtt) and save, so that the next boot adds them.

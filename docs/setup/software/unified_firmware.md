@@ -639,12 +639,12 @@ A 1-Wire bus, shared by the [`dallas_temp`](#dallas_temp) ports that name it. It
 
 ### `dallas_temp`
 
-DS18B20, DS18S20 or DS1822 temperature sensor on a 1-Wire bus. Its temperature is shown on the main page, and sent over MQTT and ESPNow. Up to 16 of them. See [Temperature sensors](temperature_sensors.md) for how to connect and set up one.
+DS18B20, DS18S20 or DS1822 temperature sensor on a 1-Wire bus. Its temperature is shown on the main page, and sent over MQTT and ESPNow. Up to 24 of them. See [Temperature sensors](temperature_sensors.md) for how to connect and set up one.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `id` | text | required | Identifies the sensor in the MQTT and ESPNow messages. Letters, digits, `_` and `-`, up to 32 characters, and different for each sensor. |
-| `name` | text | required | What the temperature is shown under, on the main page and in Home Assistant. Up to 64 characters. |
+| `name` | text | required | What the temperature is shown under, on the main page and in Home Assistant. Up to 32 characters. |
 | `one_wire_id` | bus id | required | The `one_wire` port it sits on. |
 | `address` | `0x` and 16 hexadecimal digits | the only device on the bus | The sensor's address, as [the log lists it at boot](temperature_sensors.md#finding-the-addresses). Required if there is more than one device on the bus. |
 | `resolution` | 9-12 | 12 | Bits in a reading, for steps of 0.5, 0.25, 0.125 or 0.0625 °C. |

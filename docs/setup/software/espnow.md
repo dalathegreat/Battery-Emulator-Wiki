@@ -362,9 +362,9 @@ Each `TEMPERATURE` frame describes one of the [temperature sensors](temperature_
 | Key | Name | Type | Meaning |
 | --- | --- | --- | --- |
 | 0xD0 | `TEMP_SENSOR_INDEX` | UINT8 | position in the batch, from 0 |
-| 0xD1 | `TEMP_SENSOR_TOTAL` | UINT8 | sensors in the batch, 1..16 |
+| 0xD1 | `TEMP_SENSOR_TOTAL` | UINT8 | sensors in the batch, 1..24 |
 | 0xD2 | `TEMP_SENSOR_ID` | STR | `id` of the sensor's port, up to 32 bytes, unique among the sensors |
-| 0xD3 | `TEMP_SENSOR_NAME` | STR | `name` of the sensor's port, up to 64 bytes |
+| 0xD3 | `TEMP_SENSOR_NAME` | STR | `name` of the sensor's port, up to 32 characters: at most 128 bytes, as an accented letter takes two or more |
 | 0xD4 | `TEMP_SENSOR_ADDRESS` | UINT64 | 1-Wire address, its lowest byte telling the model: 0x28 DS18B20, 0x10 DS18S20, 0x22 DS1822. **Omitted** while a sensor whose port gives none has not been found |
 | 0xD5 | `TEMP_SENSOR_C` | FLOAT | degrees C, **omitted** while the sensor gives no reading |
 
@@ -431,7 +431,7 @@ Contents of **be_espnow.h** — the protocol constants and a complete decoder. I
 #define BE_MAX_CELLS 192
 #define BE_MAX_BATTERIES 3
 #define BE_EVENT_LOG 10
-#define BE_MAX_TEMP_SENSORS 16
+#define BE_MAX_TEMP_SENSORS 24
 
 /* ---- wire constants, mirrored from Software/src/devboard/espnow/espnow.h ---- */
 #define BE_MAGIC_0 0x42 /* 'B' */
@@ -712,7 +712,7 @@ typedef struct {
 
 typedef struct {
   char id[33]; /* empty until the first frame of this sensor */
-  char name[65];
+  char name[129]; /* 32 characters, of up to 4 bytes each */
   uint64_t address; /* 0 while the sensor has not been found */
   bool valid;       /* false while the sensor gives no reading */
   float celsius;
