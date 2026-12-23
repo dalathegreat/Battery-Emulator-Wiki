@@ -779,11 +779,11 @@ Some rules depend on whether the firmware drives a pin or reads a pin that somet
 
 Strapping pin misuse warns rather than refuses, because shipping hardware does it: the BECom drives its precharge contactor from IO45, which works because of how its module is set up, but the firmware cannot check that. IO0 is the exception, because a board that cannot leave the bootloader cannot be recovered through the web interface.
 
-### Using the USB pins, IO19 and IO20
+#### Using the USB pins, IO19 and IO20
 
 IO19 (D-) and IO20 (D+) are the ESP32-S3's USB port. They can be used like other pins, but [not together with USB](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html): when an active port uses either of them, the firmware switches the USB port off at boot, both lines at once. As long as such a configuration is loaded:
 
-- the board does not show up on a computer, and [logging via USB serial](webserver_guide.md#usb-serial) does nothing. The web interface, OTA updates and the other logging options work as before;
+- the board does not show up on a computer, and [logging via USB serial](webserver_guide.md#usb-serial) **does nothing**. The web interface, OTA updates and the other logging options work as before;
 - to flash over USB, first disconnect what is wired to the two pins, then hold the BOOT button while you reset the board or plug it in.
 
 USB is back after you upload a configuration that leaves both pins free.
