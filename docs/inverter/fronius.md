@@ -219,7 +219,7 @@ A quick solution is to enable the "450V maxvoltage cap" setting. This fakes it s
 
 ## Off-Grid/Backup Configuration
 
-The Symo GEN24 3.0, 4.0 and 5.0 are **not** compatible with running full backup mode: [Fronius offers it](https://www.fronius.com/en/solar-energy/installers-partners/service-support/tech-support/how-to-install/content/installation-guide-gen24-plus) on the Symo GEN24 Plus from 6.0kW, and on the Primo GEN24 Plus from 3.0kW. On the smaller Symo inverters, your best bet is to utilize the "PV Point" outlet to get power out of the battery. There's even an official accessory board named "PV Point Comfort", which can provide an automatically backup-switched single phase circuit for emergency situations.
+The Symo GEN24 3.0, 4.0 and 5.0 are **not** compatible with running full backup mode: Fronius offers it on the Symo GEN24 Plus from 6.0kW, and on the Primo GEN24 Plus from 3.0kW. On the smaller Symo inverters, your best bet is to utilize the **PV Point** outlet to get power out of the battery. There's even an official accessory board named **PV Point Comfort**, which can provide an automatically backup-switched single phase circuit for emergency situations.
 
 The other GEN24 models can power the house from the battery and PV without a grid, in **Full-Backup** mode. There are two ways to use it, and each has its own setting in Battery Emulator:
 
@@ -237,7 +237,7 @@ All normal earthing requirements when running off grid must still be followed. C
 
 ### Off-Grid Backup for temporary outages
 
-Follow the Full-Backup configuration design as documented by Fronius. It describes both automatic and manual switch-over to backup mode, using a combination of switches and/or relays. Both options can be commercially sourced, either by assembling a box with discrete components, or by commissioning a Fronius Backup Controller. The same design is needed when the GEN24 runs off-grid most of the time, but has the facility to connect to a grid (or generator) at some point. 
+Follow the Full-Backup configuration design as documented by Fronius. It describes both automatic and manual switch-over to backup mode, using a combination of switches and/or relays. Both options can be commercially sourced, either by assembling a box with discrete components, or by commissioning a **Fronius Backup Controller**. The same design is needed when the GEN24 runs off-grid most of the time, but has the facility to connect to a grid (or generator) at some point. 
 
 A SmartMeter is mandatory for battery use when connected to a grid (or generator). It goes at the feed-in point, on the grid side of the switch-over: this is how the GEN24 knows that the grid has failed, and that it is back and stable. With a manual switch-over, the switch can also interrupt the meter's data line while in the backup position, so that backup mode does not end by itself when the grid returns.
 
