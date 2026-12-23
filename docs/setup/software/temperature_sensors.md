@@ -127,7 +127,7 @@ Up to 24 sensors can be enabled, on one or more buses. After the upload, the Har
 !!! note "Home Assistant"
     If the [autodiscovery](mqtt.md#temperature-sensor-discovery) was published before the sensors were added, tick **Publish at next boot** in the [MQTT settings](mqtt.md#enabling-mqtt) and save, so that the next boot adds them.
 
-To replace a broken sensor, also by one of the other types, change the `address` and keep the `id`: Home Assistant then carries on with the same entity and its history. A sensor without an `address` in its port can even be swapped while the board is running, and is found at one of the next readings.
+To replace a broken sensor, also by one of the other types, change the `address` and keep the `id`: Home Assistant then carries on with the same entity and its history. A sensor without an `address` in its port can even be swapped while the board is running, and is found at one of the next readings. The old one going missing raises [DALLAS_TEMP_ERROR](events.md#dallas_temp_error), which you can clear afterwards.
 
 ## Troubleshooting
 
@@ -138,6 +138,7 @@ A reading that fails is repeated twice. After that the sensor shows **Unknown** 
 | `1-Wire bus ...: no devices found, check the wiring and the pull-up resistor`, `Temperature sensor ...: no device found on its bus` | No sensor on the bus answers. Check all three wires, the resistor, and that the data line is on the GPIO the port gives. |
 | `1-Wire bus ...: held low, check for a short or a sensor connected the wrong way round`, `Temperature sensor ...: its bus is held low, check for a short or a sensor connected the wrong way round` | Something pulls the data line to 0 V. A sensor with VDD and GND swapped can do that, and gets hot: disconnect it at once. |
 | `Temperature sensor ...: no answer, check its wiring and its address` | The sensor is not on the bus, or has another address than its port gives. Compare it with the ones listed at boot. |
+| `Temperature sensor ...: it stopped answering, check its wiring` | The sensor has worked since boot, so its address is right. Look for a broken wire or a loose contact, or replace the sensor. |
 | `Temperature sensor ...: several devices on its bus, so its port needs an address` | The port gives no `address`, but its sensor is not alone. Add the addresses that the log lists at boot. |
 | `Temperature sensor ...: the device on its bus is not a supported sensor` | Only the [DS18B20, DS18S20 and DS1822](#supported-sensor-types) are supported. The list of devices at boot says `not supported` for any other. |
 | `Temperature sensor ...: disturbed readings, check its wiring and the pull-up resistor` | The readings arrive with errors. Shorten the cable, keep it away from power cables, or use a lower resistor. |
@@ -146,7 +147,7 @@ A reading that fails is repeated twice. After that the sensor shows **Unknown** 
 Some of these also raise a warning on the [Events page](events.md), which a [Fronius](../../inverter/fronius.md#faults-in-the-inverter-event-log) inverter gets as `BYD2-47`:
 
 - [ONEWIRE_BUS_ERROR](events.md#onewire_bus_error) when the bus is held low
-- [DALLAS_TEMP_ERROR](events.md#dallas_temp_error) for disturbed readings, and when the sensor restarted while measuring
+- [DALLAS_TEMP_ERROR](events.md#dallas_temp_error) when a sensor that worked stops answering, for disturbed readings, and when the sensor restarted while measuring
 
 The warnings stay when the sensors work again, until you press **Clear all events** or reboot the board.
 
