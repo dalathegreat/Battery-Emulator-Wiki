@@ -219,7 +219,7 @@ A quick solution is to enable the "450V maxvoltage cap" setting. This fakes it s
 
 ## Off-Grid/Backup Configuration
 
-Symo/Primo GEN24 inverters that are smaller than 6.0kW are **not** compatible with running full backup mode (the Primo 5.0 is). On these smaller inverters, your best bet is to utilize the "PV Point" outlet to get power out of the battery. There's even an official accessory board named "PV Point Comfort", which can provide an automatically backup-switched single phase circuit for emergency situations.
+The Symo GEN24 3.0, 4.0 and 5.0 are **not** compatible with running full backup mode: [Fronius offers it](https://www.fronius.com/en/solar-energy/installers-partners/service-support/tech-support/how-to-install/content/installation-guide-gen24-plus) on the Symo GEN24 Plus from 6.0kW, and on the Primo GEN24 Plus from 3.0kW. On the smaller Symo inverters, your best bet is to utilize the "PV Point" outlet to get power out of the battery. There's even an official accessory board named "PV Point Comfort", which can provide an automatically backup-switched single phase circuit for emergency situations.
 
 The other GEN24 models can power the house from the battery and PV without a grid, in **Full-Backup** mode. There are two ways to use it, and each has its own setting in Battery Emulator:
 
@@ -280,7 +280,7 @@ This is all the setting does, so also keep in mind:
 - **Do not add an `inverter_off_grid` input.** It would report off-grid all the time, and **Keep battery available when inverter goes off grid** would then skip every periodic BMS reset.
 
 !!! warning "IMPORTANT"
-    Fronius officially supports a maximum of 2000h off-grid (full-backup) per year on the GEN24. Exceeding this hour count voids the warranty. There are no reports of any inverters shutting down after 2000hours. 
+    Fronius officially supports a maximum of 2000h off-grid (full-backup) on the GEN24. More is allowed only as long as it stays within 20% of the time the inverter has spent feeding into the grid, which a permanently off-grid GEN24 never does. The [manual](https://manuals.fronius.com/html/4204260492/en-US.html) does not say that the 2000h start over each year: running day and night, they are used up in 83 days. Exceeding this hour count voids the warranty. There are no reports of any inverters shutting down after 2000hours. 
 
     To get around this off-grid limitation, you can create a microgrid using a 48V battery that powers a small inverter, and then connect the GEN24 to this microgrid. Then it will be essentially offgrid, without incrementing the 2000h max counter. Example of this running successfully has been done with a Victron a 7.2kwh(LV) , and FroniusGEN24 with a 75Kwh battery(HV). A smart meter is required if running as a true micro-grid.
 
