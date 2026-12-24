@@ -82,14 +82,17 @@ In the inverter, select the battery type that matches the version. The main page
 
 **Version 1** makes the battery look like a BYD Battery-Box Premium HVS/HVM. It is the established way of connecting Battery Emulator to a Fronius inverter. Earlier releases offered it as the inverter protocol *BYD HVS/HVM over Modbus*: after updating, such a setup shows up as Fronius Generic Storage with Version 1, and nothing needs changing.
 
-**Version 2** uses the newer version of the same Fronius protocol. The battery appears under its own name, and the inverter decides when the contactors close and open.
+**Version 2** uses the newer version of the same Fronius protocol. The battery identifies itself as a *BYD HVM+*, and the inverter decides when the contactors close and open.
+
+!!! info "GEN24 firmware 1.43.7 and later"
+    From firmware 1.43.7 on, the inverter only accepts the batteries on its list of allowed devices, and shows each under a name of its own. Version 1 is on that list as a *BYD Battery-Box Premium HV*, shown as **BYD HVS/HVM**, and Version 2 as a *BYD HVM+*, shown as **BYD HVM+**.
 
 #### Comparison
 
 | | Version 1 | Version 2 |
 |---|---|---|
 | **Battery type in the inverter** | BYD HVS/HVM | BYD HVS+/HVM+/HVB, UL Battery |
-| **How the battery identifies itself** | BYD Battery-Box Premium HV, with the same serial number on every Battery Emulator | Manufacturer "Battery Emulator", the battery type selected in Battery Emulator as model (for example "Nissan LEAF battery"), the Battery Emulator version as firmware, and a serial number made from the board's MAC address |
+| **How the battery identifies itself** | BYD Battery-Box Premium HV, with the same serial number on every Battery Emulator | BYD HVM+, with the Battery Emulator version as firmware, and a serial number made from the board's MAC address |
 | **Lowest SOC the inverter discharges to** | 5%, fixed by the inverter | 1%, set by Battery Emulator |
 | **Contactors** | Closed by Battery Emulator shortly after it starts, then kept closed | Closed and opened as the inverter asks, see [Contactors follow the inverter](#contactors-follow-the-inverter) |
 | **Battery size** | Capacity reported to the inverter capped at about 58 kWh, power limits at 30 kW | No caps (not yet tested above 58 kWh) |
@@ -98,7 +101,7 @@ In the inverter, select the battery type that matches the version. The main page
 
 #### Which one to choose
 
-- Choose **Version 2** if you want to use the battery down to 1% instead of 5%, have a battery bigger than 58 kWh or 30 kW, show the real battery type in SolarWeb, or want the contactors to open while the inverter doesn't need the battery (if no backup power is configured in the inverter).
+- Choose **Version 2** if you want to use the battery down to 1% instead of 5%, have a battery bigger than 58 kWh or 30 kW, or want the contactors to open while the inverter doesn't need the battery (if no backup power is configured in the inverter).
 - Choose **Version 1** if you prefer the classic setup faking a *BYD Battery-Box Premium HV*, or if your inverter firmware doesn't offer **BYD HVS+/HVM+/HVB, UL Battery** in its list of batteries.
 
 !!! warning "WARNING"
@@ -128,7 +131,7 @@ The battery identifies itself as a *BYD Battery-Box Premium HV*. Battery Emulato
 
 In Battery Emulator, select **Fronius Generic Storage** under **Inverter protocol**, **Version 2** under **Storage protocol**, and **Modbus** as the **Inverter interface**. In the inverter, the battery type is **BYD HVS+/HVM+/HVB, UL Battery**.
 
-The battery identifies itself to the inverter with manufacturer "Battery Emulator", the battery type selected in Battery Emulator as model (for example "Nissan LEAF battery"), the Battery Emulator version as firmware, and a serial number made from the board's MAC address. Capacity and power limits are sent without the caps of Version 1, and the inverter can use the battery down to 1% SOC.
+The battery identifies itself to the inverter as a *BYD HVM+*, with the Battery Emulator version as firmware, and a serial number made from the board's MAC address. Capacity and power limits are sent without the caps of Version 1, and the inverter can use the battery down to 1% SOC.
 
 #### Contactors follow the inverter {#contactors-follow-the-inverter}
 
