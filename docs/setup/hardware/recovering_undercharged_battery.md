@@ -16,7 +16,7 @@ If user presses Start, they have to enter "1" to confirm going into the emergenc
 
 ![image](../../images/recovering-undercharged-battery-02.png)
 
-User gets notified also via Events that this mode started
+User gets notified also via [Events](../software/events.md#recovery_start) that this mode started
 
 ![image](../../images/recovering-undercharged-battery-03.png)
 
@@ -25,8 +25,10 @@ In this mode, charging up to 5.0A is allowed. Current can be lowered manually vi
 !!! info "IMPORTANT"
     If one cell is below 2000mV, the function disables instantly. It is not safe to recover such an undercharged cell.
 
+When the mode ends, the [RECOVERY_END](../software/events.md#recovery_end) event tells whether the 30 minutes have passed, or a cell below 2000mV stopped it.
+
 ## Notes on SOC
-Some inverters wont charge if SOC is 0.xx%. Use the Scaled SOC feature, and set minSOC to -10%. This will force SOC to appear higher towards t he inverter, and allow it to hopefully charge.
+Some inverters won't charge if SOC is 0.xx%. Use [Rescale SOC](../software/webserver_guide.md#rescale-soc) and set **SOC min percentage** to -10%. This makes the SOC appear higher towards the inverter, and hopefully allows it to charge.
 
 ![image](../../images/recovering-undercharged-battery-04.png){ width="309" height="191" }
 

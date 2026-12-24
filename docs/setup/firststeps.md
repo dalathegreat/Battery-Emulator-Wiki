@@ -20,11 +20,11 @@ For examples showing wiring, see each battery type's own Wiki page. For instance
 Start by watching this [quickstart video guide](https://www.youtube.com/watch?v=sR3t7j0R9Z0)
 
 1. Open the [webinstaller page](installer.md)
-2. Follow the instructions on that page to install the software
-3. After successful installation, connect to the wireless AP (`battery-emulator-....` , default password: `123456789`)
-4. In the settings, connect it to your local wireless network
+2. Follow the instructions on that page to install the software (more [details here](software/software_installation.md))
+3. After successful installation, connect to the temporary, wireless AP (`battery-emulator-....` , default password: `123456789`)
+4. In the settings, connect it to your local wireless network and disable the AP
 5. Configure your Inverter/Battery component selection
-7. Read on how to connect your battery and inverter to the board and you are done! 🔋⚡
+6. Read on carefully how to connect your battery and inverter to the board and you are done! 🔋⚡
 
 ## Dependencies 📖
 

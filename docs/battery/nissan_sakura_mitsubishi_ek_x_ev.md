@@ -13,7 +13,7 @@ This platform has a 20kWh battery.
 
 ### Special considerations
 
-- Requires external [GPIO contactor control](nissan_leaf_e_nv200.md/#automatic-control)
+- Requires external [GPIO contactor control](../setup/software/contactor_control_via_gpio_pins.md#automatic-control)
 
 ## Software configuration
 
@@ -21,7 +21,7 @@ For this battery type, use the option called [Nissan LEAF](nissan_leaf_e_nv200.m
 
 ## Part numbers 
 
-The LV connectors are [the same as on Nissan LEAF](nissan_leaf_e_nv200.md/#part-numbers-for-nissan-leaf-batteries).
+The LV connectors are [the same as on Nissan LEAF](nissan_leaf_e_nv200.md#part-numbers-for-nissan-leaf-batteries).
 
 ## Wiring, Low voltage connector
 

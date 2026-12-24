@@ -23,12 +23,12 @@ The hardware can be bought via sites like [AliExpress](https://www.aliexpress.co
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
 | 2 | SD card MISO (Configurable port = µSD Card, default) |
-| 4 | [Status LED](index.md#status-led-) (addressable) |
+| 4 | [Status LED](index.md#status-led) (addressable) |
 | 5 | MCP2515 MOSI / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SDI — or SMA inverter contactor enable input (SMA enable pin = Pin 5, default) |
 | 12 | MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) SCK |
 | 13 | SD card CS (Configurable port = µSD Card) |
-| 14 | SD card SCLK (µSD Card) — or I2C display SCL (Configurable port = I2C Display SSD1306) |
-| 15 | SD card MOSI (µSD Card) — or I2C display SDA (I2C Display SSD1306) — or [second battery](../setup/software/battery_2x.md) contactors output |
+| 14 | SD card SCLK (µSD Card) — or [I2C display](../setup/software/i2c_display.md) SCL (Configurable port = I2C Display SSD1306) |
+| 15 | SD card MOSI (µSD Card) — or [I2C display](../setup/software/i2c_display.md) SDA (I2C Display SSD1306) — or [second battery](../setup/software/battery_2x.md) contactors output |
 | 16 | 5 V boost regulator enable |
 | 17 | RS485 transceiver enable |
 | 18 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([BMS Power](../setup/hardware/periodic_bms_reset.md) pin = Pin 18, default) — or MCP2515 / [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) CS |
@@ -36,7 +36,7 @@ The hardware can be bought via sites like [AliExpress](https://www.aliexpress.co
 | 21 | RS485 RX |
 | 22 | RS485 TX |
 | 23 | Native CAN SE (transceiver silent/enable) |
-| 25 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([BMS Power](../setup/hardware/periodic_bms_reset.md) pin = Pin 25) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-b-hia4v1) — or battery wake-up 1 (WUP1); held at its driven level across a firmware-initiated reset/OTA reboot |
+| 25 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([BMS Power](../setup/hardware/periodic_bms_reset.md) pin = Pin 25) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1) — or battery wake-up 1 (WUP1); held at its driven level across a firmware-initiated reset/OTA reboot |
 | 26 | Native CAN RX |
 | 27 | Native CAN TX |
 | 32 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or battery wake-up 2 (WUP2) |

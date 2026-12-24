@@ -96,7 +96,7 @@ plugins:
           'battery/byd_dolphin_seal_seagull.md': 'battery/wip/byd_dolphin_seal_seagull.md'
           'battery/ccs_bidirectional_charging.md': 'battery/wip/ccs_bidirectional_charging.md'
           'battery/chademo_vehicle.md': 'battery/wip/chademo_vehicle.md'
-          'battery/fisker_ocean.md': 'battery/wip/fisker_ocean.md'
+          'battery/wip/fisker_ocean.md': 'battery/fisker_ocean.md'
           'battery/ford_f_150_lightning.md': 'battery/wip/ford_f_150_lightning.md'
           'battery/geely_gea_platform_galaxy_emas.md': 'battery/wip/geely_gea_platform_galaxy_emas.md'
           'battery/kia_soul.md': 'battery/wip/kia_soul.md'
@@ -112,5 +112,6 @@ plugins:
           'battery/stellantis_smp_platform.md': 'battery/wip/stellantis_smp_platform.md'
           'battery/taycan_e_tron.md': 'battery/wip/taycan_e_tron.md'
           'inverter/huawei_sun2000.md': 'inverter/wip/huawei_sun2000.md'
+          'inverter/wip/givenergy_lv.md': 'inverter/givenergy_lv.md'
           'inverter/vevor.md': 'inverter/wip/vevor.md'
 

@@ -3,16 +3,18 @@ title: "Deye"
 ---
 
 ## Compatible Deye inverters
+The following inverters work with the "BYD HVS/HVM over CAN" protocol option
 
-* Deye SUN 5-25K-SG01HP3-EU-AM2 ✅ 
+* Deye SUN 5-25K-SG01HP3-EU-AM2 ✅
 * Deye SUN 29.9-50K SG01HP3-EU-BM3 ✅
 * Deye SUN 29.9-50K SG02HP3-EU-AM3 ✅
 * Deye SUN 8/10/12/15K-SG01HP2-US-AM2 ✅️ 
-* Deye SUN 80K-SG02HP3 ✅️ 
+* Deye SUN 80K-SG02HP3 ✅️
+* Deye SUN-100/125K-SG02HP3-EU-GM10 100-125kW ✅️ (NOTE! Uses Deye BOS protocol)
 
-Most likely way more Deye inverters work, since they are all BYD / Pylon compatible!
+Most likely way more Deye inverters work, since they are all BYD / Pylon compatible! As of 2027, we now support the Deye BOS battery protocol, which is used by the largest Deye inverters
 
-## Notes on protocol violation :warning: 
+## Notes on BYD protocol violation :warning: 
 This inverter will skip any 0W requests, so incase we overvoltage cells, and request stop charge, **Deye will happily continue charging** This is due to poor programming on Deye side, they simply do not follow the CAN message 0x110 (Discharge current max byte 4-5) & (Charge current max byte 6&7)
 
 Deye only listens to two things when it comes to stopping charge.
@@ -53,12 +55,14 @@ The Deye inverter works via CAN. A board with a single CAN channel, such as the 
     Grounding is extremely important. Make sure the battery case is connected to protective earth, and the shield part of the twisted pair CAN is connected to PE also! Failing to do this will result in CAN errors.
 
 ## Which protocol to use
-For this inverter type, the recommended option is the "BYD HVS/HVM over CAN" m which is found under the "Inverter Protocol" setting. Also be sure to enable the "Deye avoid over/undercharge fix:" checkbox, otherwise the Deye inverter can over/undercharge the battery.
+For this inverter type, the recommended option is the "BYD HVS/HVM over CAN" which is found under the "Inverter Protocol" setting. Also be sure to enable the "Deye avoid over/undercharge fix:" checkbox, otherwise the Deye inverter can over/undercharge the battery.
 
 ![image](../images/deye-07.png)
 
 !!! warning "WARNING"
     Never use lead-acid battery mode to force a battery to operate. This means there is no communication between the EV battery and inverter, and battery has no way to stop the charge. Users have permanently degraded batteries by operating in this mode!
+
+Note that the larger 100-125kW Deye inverters use the "Deye BOS" protocol
 
 ### Manual charge voltage limits
 The Deye inverters can rely on charge voltage instead of only SOC%. Battery charge voltage defaults to the value set in the integration. This is the theoretical max the battery can take. This becomes the charge target for Deye. To make things safer, you can enable "Manual Charge Voltage Limits", and set the max voltage to your liking. Note that this will reduce the capacity you can extract from the battery, and on integrations that rely on getting fully charged in order to balance/calibrate, you will also disrupt it.

@@ -41,7 +41,7 @@ Once the address of the board has been determined, open a web browser on a devic
 
 By default, the board broadcasts a Wi-Fi access point (AP) with the SSID `battery-emulator-a1b2` (containing the last two bytes of its MAC address). If you set a custom **Hostname**, the access point takes that name instead. The default password is `123456789`. After connecting your laptop/phone to this network, open a web browser and browse to [192.168.4.1](http://192.168.4.1).
 
-You have to change the access point password in the [Network config](#network-config) to improve cyber-security: while the access point is running with the factory-default password, it is automatically switched off after 5 minutes, raising a corresponding event. It is not switched off while a device is connected to it, and it gets a new 5 minute window after every reboot. If a custom access point password has been set, it stays enabled indefinitely. The default-password access point being limited to a short provisioning window mitigates the attack vector while keeping first-time setup and recovery access fully functional.
+You have to change the access point password in the [Network config](#network-config) to improve cyber-security: while the access point is running with the factory-default password, it is automatically switched off after 5 minutes, raising a [corresponding event](events.md#wifi_ap_provision_timeout). It is not switched off while a device is connected to it, and it gets a new 5 minute window after every reboot. If a custom access point password has been set, it stays enabled indefinitely. The default-password access point being limited to a short provisioning window mitigates the attack vector while keeping first-time setup and recovery access fully functional.
 
 If a home network is configured but the board can’t join it after booting (wrong password, network out of range), the access point is brought up automatically as a rescue path, even if it’s disabled in the settings. This lasts for that boot only; the setting itself isn’t changed, and with the default password it will be up for 5 minutes as described above.
 
@@ -63,7 +63,7 @@ If you don't plan to use the access point on a regular basis, disable it with **
 | [Cellmonitor](#cellmonitor) | `/cellmonitor` | **Cellmonitor** on the More battery info page | Cell voltages and balancing |
 | [CAN tools](#can-tools) | `/canreplay` | **CAN tools** | CAN dump and CAN replay |
 | [Log](#log) | `/log` | **Log** (only when logging to the Webserver or to SD card is enabled) | General log |
-| [Events](#events) | `/events` | **Events**, or **Inspect reason** next to a FAULT | What happened since boot |
+| [Events](events.md) | `/events` | **Events**, or **Inspect reason** next to a FAULT | What happened since boot |
 | [OTA update](#ota-update) | `/update` | **Perform OTA update** | Firmware update |
 
 ## Main page
@@ -102,7 +102,7 @@ The colour of the card shows the state of the system:
 | 🟥 Red | An error event is active, operation is blocked |
 | 🟦 Blue | A reboot or firmware update is in progress |
 
-When there is a warning or an error, check the [Events](#events) page to see what went wrong. The [status LED](../../hardware/index.md#status-led) of the board follows the same colours.
+When there is a warning or an error, check the [Events](events.md) page to see what went wrong. The [status LED](../../hardware/index.md#status-led) of the board follows the same colours.
 
 With a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, a combined card on top shows the whole installation, which is what the inverter sees, and one card per battery pack below it shows that pack's own data, unscaled, with the power limits its own BMS asked for. The combined card's charge limit can be higher than any single pack's ([Parallel headroom tracking](battery_2x.md#parallel-headroom-tracking)). See [How the packs become one virtual battery](battery_2x.md#how-the-packs-become-one-virtual-battery) for details.
 
@@ -132,7 +132,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 
 ### System status
 
-- **System status**: OK, STANDBY, INACTIVE, UPDATING or FAULT. Next to a FAULT, an **Inspect reason** button opens the [Events](#events) page.
+- **System status**: OK, STANDBY, INACTIVE, UPDATING or FAULT. Next to a FAULT, an **Inspect reason** button opens the [Events](events.md) page.
 - **Power status**: RUNNING, or in red PAUSING, PAUSED or RESUMING (see [Pause charge/discharge](#buttons))
 - **Emulator allows contactor closing**: ✗ while there is a FAULT
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
@@ -150,7 +150,7 @@ If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows it
 - **More Battery/Cell Info**: opens the [More battery info](#more-battery-info) page.
 - **CAN tools**: opens the [CAN tools](#can-tools) page.
 - **Log**: opens the [Log](#log) page. Only shown when **General logging via Webserver** or **General logging to SD card** was enabled when the board booted.
-- **Events**: opens the [Events](#events) page.
+- **Events**: opens the [Events](events.md) page.
 - **Reboot Emulator**: restarts Battery Emulator, after a confirmation. See [Reboot](#reboot).
 - **Logout**: only shown when [password protection](#web-server-authentication) is enabled. Afterwards, cancel the browser's login prompt to finish logging out.
 - **Open Contactors** (red): after a confirmation, activates an [equipment stop](equipment_stop.md#what-is-equipment-stop), exactly as a physical equipment stop button would. It is stored, so it stays active after a reboot. While it is active the button changes to **Close Contactors** (green), which releases the stop and enables power transfer again.
@@ -180,7 +180,7 @@ The page recovers automatically as soon as the connection is reestablished. When
 The Settings page holds all the configuration of Battery Emulator. It is made of two parts:
 
 - **The settings form** (the cards from Network config to Debug options). Changes made here are stored by the **Save** button at the bottom of the page, and most of them take effect only after a reboot: after saving, the message **Settings saved. Reboot to take the new settings into use.** appears at the top and at the bottom of the page, with a **Reboot** button.
-- **The battery limits and actions** below the form (the green card, starting with Rescale SOC). These are changed one by one with their **Edit** or **Start** buttons, are stored right away and take effect immediately, without a reboot. See [Battery limits and actions](#battery-limits-and-actions).
+- **The battery limits and actions** below the form (the green card, starting with Rescale SOC). These are changed one by one with their **Edit**, **Enable**/**Disable** or **Start** buttons, are stored right away and take effect immediately, without a reboot. See [Battery limits and actions](#battery-limits-and-actions).
 
 Most fields only appear when they are relevant: options of a specific battery, inverter or component appear when that one is selected, and the details of an option appear once it is ticked. Below the form, a grey card shows the interfaces the running battery, inverter and measurement device use.
 
@@ -283,7 +283,7 @@ Depending on the protocol selected, more options appear right below:
 | **Accept reboot command from inverter**, **Fronius Primo, 450V maxvoltage cap**, **WatchDog Timeout** | Fronius Generic Storage | See [Fronius](../../inverter/fronius.md#other-settings). The last one only displays what the inverter has sent. |
 | **Include battery in insulation test**, **Inverter type**, **Requested operating mode** | Fronius Generic Storage, Version 2 | See [Settings for Version 2](../../inverter/fronius.md#settings-for-fronius-generic-storage). The last two only display what the inverter has sent. |
 | **Reported cell count**, **module count**, **cells per module**, **voltage level**, **Ah capacity** | Ferroamp, Pylon HV, Solxpow (module count also Solax) | Override what is reported to the inverter, 0 keeps the default |
-| **Reported battery type** | Solax | See [Solax battery type information](../../inverter/solax.md#battery-type-information-2026) |
+| **Reported battery type** | Solax | See [Solax battery type information](../../inverter/solax.md#battery-type-information) |
 | **FoxESS battery type**, **subtype**, **module count** | FoxESS | Override what is reported to the inverter, 0 keeps the default |
 | **Battery model** | Sungrow | See [Sungrow SBRXXX protocol](../../inverter/sungrow.md#sungrow-sbrxxx-protocol) |
 | **Inverter Contactor Workaround** | Kostal, Solax, Fronius Generic Storage Version 2 | See [Notes on CAN controlled contactors](../../inverter/solax.md#notes-on-can-controlled-contactors), and for Fronius [Settings for Version 2](../../inverter/fronius.md#settings-for-fronius-generic-storage) |
@@ -305,9 +305,9 @@ The log shows a line when tapering engages. Both options can be used on their ow
 !!! note "NOTE"
     For certain battery integrations tapering is mandatory: the checkbox is shown ticked and greyed out, and the start SOC is limited to 50-85%.
 
-**Allow longer CAN timeout**: an inverter communicating over CAN is reported missing after 60 seconds without messages from it. This option triples the timeout to 180 seconds, for inverters that are slow to start up.
+**Allow longer CAN timeout**: an inverter communicating over CAN is [reported missing](events.md#can_inverter_missing) after 60 seconds without messages from it (180 seconds with the SMA protocols). This option triples the timeout to 180 seconds (540 seconds), for inverters that are slow to start up.
 
-**Inverter run entirely offgrid**: when the inverter is missing, an error event is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid.
+**Inverter run entirely offgrid**: when the inverter is missing, an [error event](events.md#offgrid-installations) is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid.
 
 ### Optional components config
 
@@ -366,7 +366,7 @@ On the boards with a µSD slot ([LilyGo T-CAN485](../../hardware/lilygo_t_can485
 
 **General logging to syslog server** forwards each general log line as a UDP **syslog** datagram in **RFC 5424** format to a server of your choice — handy for aggregating logs from a permanently installed system into an existing logging/monitoring setup. Configure the **Syslog server** (IP address or hostname), the **Syslog UDP port** (default 514) and the **Syslog facility** (0–23, default 1 = user).
 
-Each line is tagged with a syslog **severity**: lines that originate from an event carry that event's level (error → *err*, warning → *warning*, firmware update → *notice*, info → *info*), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to *notice*, and all other lines are sent as *debug* unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. The timestamp field is left empty (NILVALUE `-`), so the receiving syslog server stamps each message on arrival.
+Each line is tagged with a syslog **severity**: lines that originate from an [event](events.md) carry that event's level (error → *err*, warning → *warning*, firmware update → *notice*, info → *info*), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to *notice*, and all other lines are sent as *debug* unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. The timestamp field is left empty (NILVALUE `-`), so the receiving syslog server stamps each message on arrival.
 
 Datagrams are sent while the board is connected to the home network, or while a device is connected to its access point. Lines logged before that, for example during boot or while the network connection briefly drops, are kept in a 4 KB backlog and sent in a batch once the connection is up, each prefixed with the uptime it was logged at (`[boot +12.345s]`). If the backlog fills up, the earliest lines are kept and a warning reports how many lines were dropped.
 
@@ -379,7 +379,7 @@ See the page about [CAN logging](../can_related/can_logging.md) for more informa
 
 ### Battery limits and actions
 
-![image](../../images/webserver-guide-04.png)
+![image](../../images/webserver-guide-09.png)
 
 These values are changed with their **Edit** button, which asks for the new value. They are stored and take effect immediately, no saving or reboot is needed. The ⓘ icons explain them on the page.
 
@@ -391,9 +391,13 @@ How much energy can your battery store? Some batteries autodetect this via CAN c
 
 If enabled, the system rescales the SOC% between the configured **SOC min percentage** (-10 to 50, default 20) and **SOC max percentage** (50 to 100, default 80): the inverter sees 0% when the real SOC reaches the minimum, and 100% when it reaches the maximum. By not using the entire battery, the amount of cycles the battery can last increases. Good practice is to use this feature, and restrict SOC% between 20-80%, however, scaling SOC max too low may cause oscillations when charge approaches the scaled 100%. If you run into this, enable [Ramp up charge limits gradually](#inverter-config) in **Inverter config** and raise SOC max percentage to 100%.
 
-![image](../../images/webserver-guide-18.png)
+Turn it on or off with the **Enable**/**Disable** button, which asks for confirmation first. **SOC min percentage** must stay below **SOC max percentage**, and both are taken in 0.1% steps: an edit that breaks either rule is refused with a message. At boot, a saved value outside these ranges, or a minimum not below the maximum, is replaced by its default.
+
+![image](../../images/webserver-guide-10.png)
 
 For [double](battery_2x.md) and [triple](battery_3x.md) setups SOC scaling is applied once, to the installation aggregated total, per-pack values remain unchanged. The scaling can also be changed through [MQTT](mqtt.md#set_scalesoc).
+
+While something else holds the window, the page shows the value in use with the saved one next to it: *(remote override, saved 80.0)* after an MQTT `SET_SCALESOC`, until the next reboot, or *(battery override, saved 80.0)* while a [BYD Atto 3 full charge](../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more.md#full-charge-with-soc-scaling) has raised the top of the window to 100%.
 
 !!! note "Chemistry"
     For some battery chemistries (LFP especially), rescaling SOC% prevents the battery from top-balancing properly. For these chemistries it is recommended to rescale only the bottom section with **SOC min percentage** (e.g. using 20-100%).
@@ -417,9 +421,9 @@ These settings cap the current that can go in/out of the battery (0-1000 A). Eve
 
 #### Manual charge voltage limits
 
-Disabled by default. This option can be enabled to manually limit the min/max voltage in the system, with **Target charge voltage** (default 450.0 V) and **Target discharge voltage** (default 300.0 V). Note that not all inverters are compatible with voltage based limits, the setting was primarily developed for BYD CAN (see for example [Deye](../../inverter/deye.md#manual-charge-voltage-limits)). If left disabled, the system will automatically use the entire voltage range of your battery (unless Rescale SOC is enabled).
+Disabled by default. This option can be enabled with its **Enable** button (the page asks for confirmation, and the button then reads **Disable**) to manually limit the min/max voltage in the system, with **Target charge voltage** (default 450.0 V) and **Target discharge voltage** (default 300.0 V). Note that not all inverters are compatible with voltage based limits, the setting was primarily developed for BYD CAN (see for example [Deye](../../inverter/deye.md#manual-charge-voltage-limits)). If left disabled, the system will automatically use the entire voltage range of your battery (unless Rescale SOC is enabled).
 
-![image](../../images/webserver-guide-07.png)
+![image](../../images/webserver-guide-11.png)
 
 #### Periodic BMS Power reset
 
@@ -431,7 +435,7 @@ See the dedicated page for [Recovering undercharged battery](../hardware/recover
 
 ### Manual LFP balancing
 
-Only shown for the Tesla Model 3/Y and Model S/X integrations: when enabled, forces a top charge for at most **Balancing max time**, at **Balancing float power**, with temporarily raised limits for the pack voltage, cell voltage and cell deviation, to help keep LFP batteries balanced. It is meant to be done about once a month, with the battery fully charged first. See [Periodic forced charge-balancing](../../battery/tesla_model_3_y.md#periodic-forced-charge-balancing-can-potentially-aid-to-balance-lfp).
+Only shown for the Tesla Model 3/Y and Model S/X integrations: when enabled, forces a top charge for at most **Balancing max time**, at **Balancing float power**, with temporarily raised limits for the pack voltage, cell voltage and cell deviation, to help keep LFP batteries balanced. It is meant to be done about once a month, with the battery fully charged first. See [Periodic forced charge-balancing](../../battery/tesla_model_3_y.md#periodic-forced-charge-balancing-use-regularly-and-if-soc-100-level-is-not-met).
 
 ### Charger settings
 
@@ -461,7 +465,7 @@ In general, the lower the voltage deviation in mV, the better. A battery with 10
 
 Deviations can also grow under heavy load. If you pull higher power out of the battery, the mV deviation usually increases. This is completely normal.
 
-The system will automatically go into a warning state in case a cell voltage goes too high or too low. The value is battery-specific. If this happens, an event will be raised (see the [Events](#events) page), and further charging/discharging will be halted.
+The system will automatically go into a warning state in case a cell voltage goes too high or too low. The value is battery-specific. If this happens, an event will be raised (see [cell voltage events](events.md#cell_over_voltage)), and further charging/discharging will be halted.
 
 ### Balancing status
 
@@ -488,24 +492,8 @@ When **General logging via Webserver** or **General logging to SD card** was ena
 
 ## Events
 
-At the bottom of the main page, clicking the **Events** button will show information about events that have occurred while the system has been running. Each event is shown with its name (**Event Type**), its **Severity**, the time it occurred last (**Last Event**, in your browser's local time), an occurrence counter (**Count**) so you know if many events of the same type have triggered, an additional value (**Data**, for example an error code or which battery it relates to), and a **Message** describing it. The list is ordered with the newest events on top, and refreshes itself every 5 seconds when something changes.
-
-![image](../../images/webserver-guide-16.png)
-
-The list shows every event that has occurred since the board booted, including the ones whose condition has passed in the meantime. The colour of the main page and of the status LED shows only the events that are still active. **Clear all events** empties the list: events whose condition is still present are raised again.
-
-The events are grouped into these severities:
-
-| Severity | Colour | Meaning |
-|---|---|---|
-| **INFO** | 🟩 Green | Useful information like when the battery has been charged full, completely discharged, reset reason etc. Having info events present does not warrant any user action. |
-| **WARNING** | 🟨 Orange | Information that users might want to act upon. The system will try to mitigate certain warnings, like in case the battery is reaching too high voltage, the system will raise a warning event and prevent further charging (only discharging will be possible). Warning events should be analyzed when spotted. The main page, plus the LED on the board, will also turn yellow while a warning event is active. |
-| **ERROR** | 🟥 Red | Information about why the system has stopped operation. In case it is no longer safe to continue using the battery, an error event will be generated and charging/discharging is set to 0 W allowed. Check the error event description for information on how to proceed or what to check. The main page, plus the LED on the board, will also turn red while an error event is active. |
-| **UPDATE** | No colour | A firmware update is in progress. The main page, plus the LED on the board, turns blue meanwhile. |
-| **DEBUG** | No colour | Information for developers |
-
-The events are also published through [MQTT](mqtt.md#event-discovery), and sent to [syslog](#remote-syslog) when it is enabled.
+The **Events** button of the main page, or **Inspect reason** next to a FAULT, opens the list of the events that have occurred since the board booted: what went wrong, what changed, and when. See [Events](events.md) for how to read the page and what each event means.
 
 ## OTA update
 
-The **Perform OTA update** button opens the page for updating the firmware over-the-air. It shows the hardware and the firmware version the board is running. Charging and discharging are paused during the update. If the upload makes no progress for 15 seconds, a timeout event is raised and charging and discharging resume. [See the page OTA Update for more info how](ota_update.md).
+The **Perform OTA update** button opens the page for updating the firmware over-the-air. It shows the hardware and the firmware version the board is running. Charging and discharging are paused during the update. If the upload makes no progress for 15 seconds, a [timeout event](events.md#ota_update_timeout) is raised and charging and discharging resume. [See the page OTA Update for more info how](ota_update.md).
