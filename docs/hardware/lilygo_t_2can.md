@@ -34,7 +34,7 @@ The pin assignments below are the defaults of this board's dedicated firmware. W
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
 | 1 | Battery wake-up 1 (Configurable port = WUP1 / WUP2, default) — or [I2C display](../setup/software/i2c_display.md) SDA (I2C Display SSD1306) — or [Equipment stop](../setup/software/equipment_stop.md) input ([E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)) — or [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor |
 | 2 | Battery wake-up 2 (WUP1 / WUP2, default) — or [I2C display](../setup/software/i2c_display.md) SCL (I2C Display SSD1306) — or [BMS Power](../setup/hardware/periodic_bms_reset.md) output ([E-stop](../setup/software/equipment_stop.md) / [BMS Power](../setup/hardware/periodic_bms_reset.md)); held across a reset/OTA reboot |
-| 3 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output (Configurable port = WUP1 / WUP2 or I2C Display); held across a reset/OTA reboot |
+| 3 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output (Configurable port = WUP1 / WUP2 or I2C Display); held across a reset/OTA reboot. On the T-2CAN FD, [DIP switch 2](#contactors) has to be on |
 | 4 | [Third battery](../setup/software/battery_3x.md) contactors output — or CHAdeMO pin 4 |
 | 5 | [Second battery](../setup/software/battery_2x.md) contactors output — or CHAdeMO current transducer input (ADC1_CH4) |
 | 6 | Native CAN RX (CAN B) |
@@ -166,7 +166,7 @@ You can attach a WS2812B LED to the board, connecting to `IO35`, `5V` and `GND`.
 The contactor outputs provide a 3.3V logic signal, which is insufficient to drive a contactor directly. You can drive relays via a transistor or optoisolator buffer, or use solid state relays (SSRs) which turn on fully at 3V (the voltage may sag below 3.3V).
 
 !!! note "NOTE"
-    The CAN-FD needs the DIP switches setting correctly. You need to enable DIP switch **2** like in this picture:<br>
+    On the T-2CAN FD, `IO3` (`BMS POWER`) reaches the expansion header only through DIP switch **2**. Turn it on and leave switch **1** off, like in this picture:<br>
     ![image](../images/lilygo-t-2can-19.png)
 
 !!! note "NOTE"
