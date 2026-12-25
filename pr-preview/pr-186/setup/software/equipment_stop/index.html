@@ -5791,15 +5791,16 @@
 <p>Example: <a href="https://vi.aliexpress.com/item/1005008119829541.html">IP67 1NO1NC Stop Switch</a></p>
 <p>Check out the pinout table for each board, to see which pin is defined for Equipment Stop (E-STOP) usage.</p>
 <h3 id="external-pull-resistors-for-equipment-stop-button">External Pull Resistors for Equipment Stop Button<a class="headerlink" href="#external-pull-resistors-for-equipment-stop-button" title="Permanent link">~</a></h3>
+<p>To ensure stable and reliable readings from the equipment stop button, it's highly recommended to use external pull resistors.</p>
 <p><img alt="Wiring an equipment stop button to a Battery-Emulator board" src="../../../images/equipment-stop-02.svg" /></p>
-<p>We need to use external pull resistors to ensure stable and reliable readings from the equipment stop button. Specifically, we use a 2kΩ resistor between the switch and VCC (3.3V) and a 10kΩ resistor between the GPIO pin and GND. This configuration creates a pull-down circuit, which stabilizes the signal and prevents floating values when the button is not pressed.</p>
+<p>Specifically, we use a 2.2kΩ resistor between the switch and VCC (3.3V) and a 10kΩ resistor between the GPIO pin and GND. This configuration creates a pull-down circuit, which stabilizes the signal and prevents floating values when the button is not pressed.</p>
 <ul>
-<li>The <strong>2kΩ resistor</strong> ensures that when the button is in its <strong>normal (released) state</strong> (NC circuit closed), the GPIO pin is pulled to a reliable high signal (3.3V) without excessive current flow.</li>
+<li>The <strong>2.2kΩ resistor</strong> ensures that when the button is in its <strong>normal (released) state</strong> (NC circuit closed), the GPIO pin is pulled to a reliable high signal (3.3V) without excessive current flow.</li>
 <li>The <strong>10kΩ pull-down resistor</strong> ensures that when the button is <strong>pressed</strong> (NC circuit open), the GPIO pin is pulled to ground, preventing it from floating and avoiding false triggers.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Important</p>
-<p>Users must add these external resistors to their setup to ensure proper functionality of the button. Without these resistors, the GPIO pin may experience unstable readings or false triggers.</p>
+<p>Please add these external resistors to the setup to ensure reliable functionality of the button. Without these resistors, the GPIO pin may experience unstable readings causing false triggers.</p>
 </div>
 <p>Get a <a href="https://vi.aliexpress.com/item/1005006699173023.html">Resistor kit</a> if you don't have them at hand.</p>
 <div class="admonition tip">
@@ -5809,7 +5810,7 @@ Connect 5VDC to one side of the NC E-stop and the other side of the E-stop to SI
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Unified firmware</p>
-<p>With the <a href="../unified_firmware/">Unified firmware</a> the chip's own pull resistor can replace the external ones on a short cable: for the wiring above, set <code>pull</code> to <code>down</code> on the <a href="../unified_firmware/#e_stop"><code>e_stop</code></a> port of the board configuration. An NC switch between the GPIO pin and GND works too, with the options listed there. On a long cable keep the external resistors, as the chip's own is weaker, about 45kΩ.</p>
+<p>With the <a href="../unified_firmware/">Unified firmware</a> you can invert the logic, by setting <code>active_low</code> to <code>false</code> in the <a href="../unified_firmware/#e_stop"><code>e_stop</code></a> port of the board configuration. This will allow wiring the NC switch between the GPIO pin and GND (in parallel with R1, and series with R2).</p>
 </div>
 <h2 id="software-setup">Software setup<a class="headerlink" href="#software-setup" title="Permanent link">~</a></h2>
 <h3 id="enable-equipment-stop">Enable equipment stop<a class="headerlink" href="#enable-equipment-stop" title="Permanent link">~</a></h3>
