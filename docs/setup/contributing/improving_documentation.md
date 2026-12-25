@@ -91,6 +91,15 @@ If you added images by pasting them into the markdown file, or linked them from 
 
 Once merged, your changes are published on the live site.
 
+### Documenting a software change
+
+An action keeps your pull request in step with the software pull request you named under **Pull request in Battery Emulator**, or that links to yours. It checks for changes about every 15 minutes:
+
+- as long as the software pull request is open, yours has the `has parent` label
+- when it's merged, the label changes to `next`: your changes will be merged at the next release
+- when it's closed without merging, the label changes to `outdated`
+- when it's converted to a draft or marked ready for review, yours is too
+
 ### Coming back to your pull request
 
 Your pull request lives in the documentation repository, not in your fork. To find it later, open the [Pull requests](https://github.com/dalathegreat/Battery-Emulator-Wiki/pulls?q=is%3Apr+author%3A%40me) tab of the documentation repository. This link lists only the pull requests you opened.
