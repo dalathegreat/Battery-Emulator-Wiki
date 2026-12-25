@@ -141,7 +141,7 @@ The `board` object:
 | Key | Required | Description |
 |---|---|---|
 | `type` | yes | What the port is; one of the types in the [port reference](#port-reference). |
-| `name` | no | Free text shown in the web interface. Defaults to the type. |
+| `name` | no | Free text shown in the web interface. Defaults to the type. Only [`dallas_temp`](#dallas_temp) requires one. |
 | `enabled` | yes | Whether the board uses this port. |
 | `notes` | no | Free text, up to 240 characters. JSON has no comments, so this is where remarks go. |
 | `gpio` | depends on type | The pins, as `"role": IO number`. IO0-21 and IO26-48 exist on the ESP32-S3. |
@@ -152,7 +152,7 @@ Plus the options of each type, listed in the [port reference](#port-reference).
 
 Every port type, with its pins - written as `gpio.<role>` below - and its options. `pull` and `active_low` are explained under [Inputs and outputs](#inputs-and-outputs), and the bus ids under [Buses](#buses).
 
-Each type ends with an example to paste into the `ports` list, with every key and the options at their defaults. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The display and DAC examples sit on the bus of the [`i2c`](#i2c) example, `i2c_1`, and the CAN controller examples on that of the [`spi`](#spi) example, `spi_1`. The SD card cannot share a bus with CAN controllers, so its example brings an `spi` port of its own, `spi_2`.
+Each type ends with an example to paste into the `ports` list, with every key and the options at their defaults. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency, the display address and the temperature sensor's address - so their examples leave them out, with a note on how to add them. The display and DAC examples sit on the bus of the [`i2c`](#i2c) example, `i2c_1`, the CAN controller examples on that of the [`spi`](#spi) example, `spi_1`, and the temperature sensor example on that of the [`one_wire`](#one_wire) example, `one_wire_1`. The SD card cannot share a bus with CAN controllers, so its example brings an `spi` port of its own, `spi_2`.
 
 !!! note "Pin numbers"
     The pin numbers in the examples are only examples, and examples of different types may use the same pins. Adjust them to the wiring of your board, and delete the optional pins it does not have. The configuration files of the [compatible boards](#compatible-boards) show the pins each of those boards uses.
@@ -616,6 +616,54 @@ The MCP4725 digital-to-analog converter that sets the vehicle-side precharge vol
 }
 ```
 
+### `one_wire`
+
+A 1-Wire bus, shared by the [`dallas_temp`](#dallas_temp) ports that name it. Its data line needs a pull-up resistor of 4.7 kΩ to 3.3 V, see [Temperature sensors](temperature_sensors.md#wiring). The addresses of the devices found on the bus are listed in the log at boot.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `id` | text | required | The name devices give in `one_wire_id`. |
+| `gpio.pin` | IO | required | Data line. |
+
+```json
+{
+  "type": "one_wire",
+  "id": "one_wire_1",
+  "name": "1-Wire bus",
+  "enabled": true,
+  "gpio": {
+    "pin": 4
+  }
+}
+```
+
+### `dallas_temp`
+
+DS18B20, DS18S20 or DS1822 temperature sensor on a 1-Wire bus. Its temperature is shown on the main page, and sent over MQTT and ESPNow. Up to 24 of them. See [Temperature sensors](temperature_sensors.md) for how to connect and set up one.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `id` | text | required | Identifies the sensor in the MQTT and ESPNow messages. Letters, digits, `_` and `-`, up to 32 characters, and different for each sensor. |
+| `name` | text | required | What the temperature is shown under, on the main page and in Home Assistant. Up to 32 characters. |
+| `one_wire_id` | bus id | required | The `one_wire` port it sits on. |
+| `address` | `0x` and 16 hexadecimal digits | the only device on the bus | The sensor's address, as [the log lists it at boot](temperature_sensors.md#finding-the-addresses). Required if there is more than one device on the bus. |
+| `resolution` | 9-12 | 12 | Bits in a reading, for steps of 0.5, 0.25, 0.125 or 0.0625 °C. |
+| `update_interval` | 5-300 | 60 | Seconds from one reading to the next. |
+
+```json
+{
+  "type": "dallas_temp",
+  "id": "rack_top",
+  "name": "Rack top",
+  "enabled": true,
+  "one_wire_id": "one_wire_1",
+  "resolution": 12,
+  "update_interval": 60
+}
+```
+
+`address` is left out, so the sensor has to be alone on its bus. To set it, add for example `"address": "0x2200000b5a41c728"`. A `resolution` or `update_interval` out of its range gives a [warning](#validation), and the nearest value in it is used.
+
 ### `chademo`
 
 Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) battery.
@@ -683,7 +731,7 @@ The first entry is the card's own bus, `spi_2`: the card cannot share `spi_1` wi
 
 ### Enabled and disabled ports
 
-A disabled port is still checked, but its pins are not claimed, so it may use the same pins as an enabled port. This is how one file describes several wirings: the T-2CAN files, for example, carry both an I2C port for a display and a battery wake-up port on IO1 and IO2, and you enable the one you have wired. At most one port of each type may be enabled - except `mcp2518fd`, which may be enabled once per `interface`, and the bus ports, which need a different `id` each. No enabled port of a type simply means the board does not have that feature.
+A disabled port is still checked, but its pins are not claimed, so it may use the same pins as an enabled port. This is how one file describes several wirings: the T-2CAN files, for example, carry both an I2C port for a display and a battery wake-up port on IO1 and IO2, and you enable the one you have wired. At most one port of each type may be enabled - except `mcp2518fd`, which may be enabled once per `interface`, and the bus and `dallas_temp` ports, which need a different `id` each. No enabled port of a type simply means the board does not have that feature.
 
 `enabled` describes what the board has, not what your installation uses. Whether a second battery is connected, which kind of switch is wired to the equipment stop, and which inverter protocol runs all stay settings in the web interface.
 
@@ -700,7 +748,7 @@ Two options appear on several ports:
 
 ### Buses
 
-SPI and I2C devices sit on a **bus port**. An [`spi`](#spi) port gives a bus its clock and data pins, an [`i2c`](#i2c) port its SDA and SCL pins, and each has an `id`. A device port names the bus it sits on by that id in `bus`, and lists only its own pins:
+SPI, I2C and 1-Wire devices sit on a **bus port**. An [`spi`](#spi) port gives a bus its clock and data pins, an [`i2c`](#i2c) port its SDA and SCL pins, a [`one_wire`](#one_wire) port its data pin, and each has an `id`. A device port names the bus it sits on by that id in `bus` - in `one_wire_id` for a 1-Wire bus - and lists only its own pins:
 
 ```json
 {
@@ -740,7 +788,7 @@ SPI and I2C devices sit on a **bus port**. An [`spi`](#spi) port gives a bus its
 
 - An `id` is made of letters, digits, `_` and `-`, up to 32 characters. It must be unique among the enabled ports, but disabled alternatives may share one, so the devices follow whichever wiring of the bus is enabled.
 - Enable a bus port together with the devices on it.
-- The ESP32-S3 has two SPI and two I2C controllers, so at most two enabled `spi` ports and two enabled `i2c` ports.
+- The ESP32-S3 has two SPI and two I2C controllers, so at most two enabled `spi` ports and two enabled `i2c` ports. A `one_wire` bus takes no controller, only its pin, so there may be more of them.
 - The firmware claims a bus's pins once for all the devices on it, and sets every SPI chip select high at boot, so no device takes another one's traffic for its own.
 - **What may share an SPI bus** depends on the drivers. The CAN controllers' driver takes its bus over completely, so a bus with an `mcp2515` or `mcp2518fd` on it carries CAN controllers only: one MCP2515 and both MCP2518FD interfaces at most. The SD card needs a bus without CAN controllers.
 - Devices can only share a bus they are wired to: a chip with its own clock and data traces, like the T-2CAN's onboard CAN controller next to its add-on header, needs a bus port of its own.
@@ -887,7 +935,7 @@ The board also falls back to minimal mode when a stored file no longer loads at 
 Open it with the **Hardware configuration** button on the [Settings page](webserver_guide.md#settings) - or on the main page in minimal mode - or at `/hardware` on the board's address. It shows:
 
 - **The board's name**, followed by its pin layout when the file gives one - for example *Waveshare ESP32-S3-RS485-CAN - Triple battery* - with the revision and notes from the file below it.
-- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as `sck: IO12`, or as just `IO5` for a port whose only pin is `pin`. A [bus](#buses) port shows its id after its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. The statuses are:
+- **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as `sck: IO12`, or as just `IO5` for a port whose only pin is `pin`. A [bus](#buses) port shows its id after its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. A temperature sensor shows both. The statuses are:
     - **active** - enabled and applied;
     - **not enabled** - described in the file but switched off, so its pins stay free for other ports;
     - **invalid** - enabled but rejected, so nothing of it was applied. The reason is listed under the table.
