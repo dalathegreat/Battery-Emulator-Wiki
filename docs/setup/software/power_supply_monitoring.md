@@ -143,7 +143,7 @@ The datasheet suggests connecting TB2-6 and TB2-8 to the output -V, and applying
     The GPIO inputs take 3.3 V at most. Never pull the alarm outputs up to the 13.8 V output!
 
 !!! note "Battery Low indication"
-    Battery Low on Mean Well DRC-40A can only trigger while running on battery. While AC is OK, the battery is being constantly under charge, this it can't detect a weak piece.
+    Battery Low on Mean Well DRC-40A can only trigger while running on battery. While AC is OK, the battery is being constantly under charge, thus it can't detect a weak or a disconnected one.
 
 The board's GND and the supply's -V are the same once the board runs from the supply, which is what lets TB2-6 and TB2-8 go to either.
 
