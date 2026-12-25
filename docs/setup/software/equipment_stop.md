@@ -29,10 +29,7 @@ Check out the pinout table for each board, to see which pin is defined for Equip
 
 ### External Pull Resistors for Equipment Stop Button
 
-Wiring:
-
-![img](../../images/equipment-stop-02.png)
-![img](../../images/stop_button.jpeg)
+![Wiring an equipment stop button to a Battery-Emulator board](../../images/equipment-stop-02.svg)
 
 We need to use external pull resistors to ensure stable and reliable readings from the equipment stop button. Specifically, we use a 2kΩ resistor between the switch and VCC (3.3V) and a 10kΩ resistor between the GPIO pin and GND. This configuration creates a pull-down circuit, which stabilizes the signal and prevents floating values when the button is not pressed.
 
@@ -42,14 +39,14 @@ We need to use external pull resistors to ensure stable and reliable readings fr
 !!! warning "Important"
     Users must add these external resistors to their setup to ensure proper functionality of the button. Without these resistors, the GPIO pin may experience unstable readings or false triggers.
 
+Get a [Resistor kit](https://vi.aliexpress.com/item/1005006699173023.html) if you don't have them at hand.
+
 !!! tip "Stark CMR"
     If you're using Stark CMR v2 you do not need resistors as it has an isolated signal input which can be used with 3.3VDC, 5VDC or 12VDC. 5VDC is preferred. 
     Connect 5VDC to one side of the NC E-stop and the other side of the E-stop to SIG IN. Then connect SIG GND to GND.
 
 !!! tip "Unified firmware"
     With the [Unified firmware](unified_firmware.md) the chip's own pull resistor can replace the external ones on a short cable: for the wiring above, set `pull` to `down` on the [`e_stop`](unified_firmware.md#e_stop) port of the board configuration. An NC switch between the GPIO pin and GND works too, with the options listed there. On a long cable keep the external resistors, as the chip's own is weaker, about 45kΩ.
-
-Get a [Resistor kit](https://vi.aliexpress.com/item/1005006699173023.html) if you don't have them at hand.
 
 ## Software setup
 
