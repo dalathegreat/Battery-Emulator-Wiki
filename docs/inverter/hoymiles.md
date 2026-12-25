@@ -25,6 +25,8 @@ Note that Hoymiles inverter talks classic CAN, not CAN-FD, which in the screensh
 
 ![image](../images/hoymiles-02.png){ width="788" height="473" }
 
+--8<-- "snippets/bms_temperature_source.md"
+
 TODO: Try with the default 'PYLONTECH' manufacturer name
 
 ## Automation
