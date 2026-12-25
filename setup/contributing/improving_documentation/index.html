@@ -5619,6 +5619,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#documenting-a-software-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documenting a software change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#coming-back-to-your-pull-request" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5811,6 +5822,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#documenting-a-software-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documenting a software change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#coming-back-to-your-pull-request" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5923,6 +5945,14 @@
 <p>The project team admins review the changes you suggested. They may merge them right away, or ask questions or request changes in the comments of the pull request. GitHub notifies you about these by e-mail and under the bell icon on GitHub.</p>
 <p>If you added images by pasting them into the markdown file, or linked them from third party sites, a dedicated action will take care of importing/converting them into the site's own <code>images\</code> subdir, and correct the links appropriately.</p>
 <p>Once merged, your changes are published on the live site.</p>
+<h3 id="documenting-a-software-change">Documenting a software change<a class="headerlink" href="#documenting-a-software-change" title="Permanent link">~</a></h3>
+<p>An action keeps your pull request in step with the software pull request you named under <strong>Pull request in Battery Emulator</strong>, or that links to yours. It checks for changes about every 15 minutes:</p>
+<ul>
+<li>as long as the software pull request is open, yours has the <code>has parent</code> label</li>
+<li>when it's merged, the label changes to <code>next</code>: your changes will be merged at the next release</li>
+<li>when it's closed without merging, the label changes to <code>outdated</code></li>
+<li>when it's converted to a draft or marked ready for review, yours is too</li>
+</ul>
 <h3 id="coming-back-to-your-pull-request">Coming back to your pull request<a class="headerlink" href="#coming-back-to-your-pull-request" title="Permanent link">~</a></h3>
 <p>Your pull request lives in the documentation repository, not in your fork. To find it later, open the <a href="https://github.com/dalathegreat/Battery-Emulator-Wiki/pulls?q=is%3Apr+author%3A%40me">Pull requests</a> tab of the documentation repository. This link lists only the pull requests you opened.</p>
 <p><img alt="Branch of the pull request in your fork" src="../../../images/improving-documentation-08.png" /></p>
