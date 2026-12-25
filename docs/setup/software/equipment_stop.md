@@ -46,6 +46,9 @@ We need to use external pull resistors to ensure stable and reliable readings fr
     If you're using Stark CMR v2 you do not need resistors as it has an isolated signal input which can be used with 3.3VDC, 5VDC or 12VDC. 5VDC is preferred. 
     Connect 5VDC to one side of the NC E-stop and the other side of the E-stop to SIG IN. Then connect SIG GND to GND.
 
+!!! tip "Unified firmware"
+    With the [Unified firmware](unified_firmware.md) the chip's own pull resistor can replace the external ones on a short cable: for the wiring above, set `pull` to `down` on the [`e_stop`](unified_firmware.md#e_stop) port of the board configuration. An NC switch between the GPIO pin and GND works too, with the options listed there. On a long cable keep the external resistors, as the chip's own is weaker, about 45kΩ.
+
 Get a [Resistor kit](https://vi.aliexpress.com/item/1005006699173023.html) if you don't have them at hand.
 
 ## Software setup
