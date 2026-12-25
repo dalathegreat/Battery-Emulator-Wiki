@@ -112,7 +112,7 @@ Next to the **Max discharge current** and **Max charge current** you can see wha
 
 - **(BMS)**: the limit requested by the battery
 - **(Manual)**: the [Max charge/discharge current](#battery-chargedischarge-limit) set on the Settings page, because it is lower than what the battery allows
-- **(Remote)**: a temporary limit set through [MQTT SET_LIMITS](mqtt.md#set_limits)
+- **(Remote)**: a temporary limit set through [MQTT SET_LIMITS](mqtt.md#set_limits). With the [Unified firmware](unified_firmware.md), a remote discharge limit is set aside while the inverter runs off grid, see [Inverter off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid).
 
 While an [equipment stop](equipment_stop.md) is active, the limits are shown in red.
 
@@ -133,7 +133,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 ### System status
 
 - **System status**: OK, STANDBY, INACTIVE, UPDATING or FAULT. Next to a FAULT, an **Inspect reason** button opens the [Events](events.md) page.
-- **Power status**: RUNNING, or in red PAUSING, PAUSED or RESUMING (see [Pause charge/discharge](#buttons))
+- **Power status**: RUNNING, or in red PAUSING, PAUSED or RESUMING (see [Pause charge/discharge](#buttons)). With the [Unified firmware](unified_firmware.md), followed by OFF GRID while the inverter reports [running off grid](inverter_offgrid.md)
 - **Emulator allows contactor closing**: ✗ while there is a FAULT
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
 - **2ⁿᵈ / 3ʳᵈ battery allowed to join**: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel
@@ -305,7 +305,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 
 **Allow longer CAN timeout**: an inverter communicating over CAN is [reported missing](events.md#can_inverter_missing) after 60 seconds without messages from it (180 seconds with the SMA protocols). This option triples the timeout to 180 seconds (540 seconds), for inverters that are slow to start up.
 
-**Inverter run entirely offgrid**: when the inverter is missing, an [error event](events.md#offgrid-installations) is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid.
+**Inverter run entirely offgrid**: when the inverter is missing, an [error event](events.md#offgrid-installations) is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid. With the [Unified firmware](unified_firmware.md), that event is also raised as a warning while the inverter reports running off grid with **Keep battery available when inverter goes off grid** on, whether this option is ticked or not, see [Inverter off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid).
 
 ### Optional components config
 
@@ -323,6 +323,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 | **2ⁿᵈ / 3ʳᵈ battery contactor control via GPIO** | See [Double battery](battery_2x.md#gpio-controlled-contactors) |
 | **PWM contactor control**, **PWM Frequency Hz**, **PWM Hold** | See [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw) |
 | **Periodic BMS Power reset**, **Every**, **Defer reset if SOC less than 15%**, **Skip reset for one period if balancing** | See [Periodic BMS Power reset](../hardware/periodic_bms_reset.md#timed-trigger) |
+| **Keep battery available when inverter goes off grid** | While the inverter reports running off grid, holds back what would take the battery away from the house: the periodic and MQTT BMS resets, restarts asked for over MQTT or by the inverter, and the BYD Atto 3 balancing cycle. Sets an MQTT discharge limit aside, and raises a missing inverter as a warning instead of an error, as [Inverter run entirely offgrid](#inverter-config) does. On by default. Only with the [Unified firmware](unified_firmware.md), and an [`inverter_off_grid`](unified_firmware.md#inverter_off_grid) port. See [Inverter off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid). |
 | **External precharge via HIA4V1** and its options | See [External precharge](../hardware/high_voltage_source.md#software-configuration) |
 | **Measure CPU temperature**, **CPU temperature calibration offset (°C)** | Shows the CPU temperature on the main page. The reading of the internal sensor can be corrected with an offset, measured with a separate thermometer. |
 | **Status LED pattern** | How the [status LED](../../hardware/index.md#status-led) animates: **Classic** pulses steadily, **Energy Flow** pulses differently while charging, discharging or idle, **Heartbeat** beats faster on a warning or an error. The LilyGo T-2CAN also offers GRB versions, for LEDs with a different colour order. |

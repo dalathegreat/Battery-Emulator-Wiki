@@ -282,7 +282,7 @@ The currently supported commands are:
 - `BMSRESET` - Triggers a hardware power-cycle of the BMS. **Only acted upon if remote BMS reset is enabled** (see [Remote trigger through MQTT](../hardware/periodic_bms_reset.md#remote-trigger-through-mqtt)); otherwise the message is ignored.
 - `PAUSE` - Triggers the pause feature
 - `RESUME` - Resumes from the paused state, and clears an equipment stop, allowing contactors to re-close (see [Opening and closing contactors](#opening-and-closing-contactors-stop-and-pause-vs-resume))
-- `RESTART` - Restarts the Battery-Emulator (pauses, then reboots the board after a short delay)
+- `RESTART` - Restarts the Battery-Emulator (pauses, then reboots the board after a short delay). With the [Unified firmware](unified_firmware.md), ignored while the inverter runs off grid, see [Inverter off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid)
 - `STOP` - Triggers the equipment stop (opens contactors); see [Opening and closing contactors](#opening-and-closing-contactors-stop-and-pause-vs-resume)
 - `TESLA_BMS_RESET` - Runs the software BMS Reset of a Tesla battery, the same as the **BMS Reset** button of the More Battery/Cell Info page; see [Tesla BMS Reset and SOC Reset](#tesla-bms-reset-and-soc-reset)
 - `TESLA_SOC_RESET` - Runs the software SOC Reset of a Tesla battery, the same as the **SOC Reset** button of the More Battery/Cell Info page; see [Tesla BMS Reset and SOC Reset](#tesla-bms-reset-and-soc-reset)
@@ -469,6 +469,7 @@ Example payload (max charge 30 A, max discharge 40 A, timeout 60 seconds), publi
 - **Not persisted.** The remote limit is never written to flash, so it is also cleared by a reboot. After power-on no remote limit is active until a new `SET_LIMITS` is received.
 - **Reverts to the manual/BMS limit, not to "unrestricted".** When the remote limit expires, the allowed current falls back to the manual (user-set) limit, or to the BMS/inverter-derived limit if no manual limit applies.
 - **Overrides rather than combines with the manual limit.** While a remote limit is active, the manual user limit is bypassed - the remote value is used instead. The remote limit can therefore sit *above* your manual limit during the active window. It still only ever *lowers* the BMS/inverter-derived allowed current (it caps, it cannot raise the battery's own limit).
+- **Set aside off grid.** With the [Unified firmware](unified_firmware.md) and an inverter that reports running off grid, the discharge limit is set aside during the outage, and the manual limit applies instead, so an automation cannot hold back the battery the house runs on. The charge limit still applies. See [Inverter off grid](inverter_offgrid.md#keep-battery-available-when-inverter-goes-off-grid).
 - **Applies to the installation, not to a single pack.** In a double or triple setup the limit caps the combined battery, which is what the inverter is given. It shows up as `max_charge_current` / `max_discharge_current` on `info_multi`, with `limiting_factor` reading `UserSetting`.
 
 To cancel a limit quickly, send a new message with a short timeout (for instance `1` second). 
