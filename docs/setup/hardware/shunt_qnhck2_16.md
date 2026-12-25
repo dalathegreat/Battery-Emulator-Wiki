@@ -60,20 +60,20 @@ The rated current and the rated output are both printed on the sensor, and each 
 
 The sensor takes its 3.3 V supply from the board, and its output goes to an ADC pin, which depends on the board:
 
-| Sensor wire | Function | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md): 4-pin SH1.0 connector behind the USB-C socket | [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md): configurable QWIIC port | [BECom](../../hardware/becom.md): expansion socket J5 |
+| Sensor wire | Function | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) and [ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md): 4-pin SH1.0 connector behind the USB-C socket | [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md): configurable QWIIC port | [BECom](../../hardware/becom.md): expansion socket J5 |
 | :-- | :-- | :-- | :-- | :-- |
 | Red | +3.3 V supply | 2 (3V3) | 3V3 | 29 (+3.3V) |
 | Black | GND | 1 (GND) | GND | 13 (GND) |
 | Yellow | Output | 4 (GPIO1) | IO01 | 23 (IO4) |
 | Blue/shield | NC or Vref | not connected, insulate its end | not connected | not connected |
 
-On the Waveshare and the T-2CAN, a pigtail with a 4-pin JST SH (1.0 mm pitch) plug makes the connection: Waveshare bundles it with the unit, LilyGo sells a [pre-made one](https://lilygo.cc/products/dupont-cable). The Waveshare's connector is the one the [status LED](../../hardware/waveshare_esp32_s3_rs485_can.md#status-led-neopixel-via-gpio2) uses, the T-2CAN's is the second one, labelled GND/3V3/IO01/IO02. J5 on the BECom is a 2×15 socket with 1.27 mm pitch.
+On the Waveshare boards and the T-2CAN, a pigtail with a 4-pin JST SH (1.0 mm pitch) plug makes the connection: Waveshare bundles it with the unit, LilyGo sells a [pre-made one](https://lilygo.cc/products/dupont-cable). The Waveshare boards' connector is the one the [status LED](../../hardware/waveshare_esp32_s3_rs485_can.md#status-led-neopixel-via-gpio2) uses, the T-2CAN's is the second one, labelled GND/3V3/IO01/IO02. J5 on the BECom is a 2×15 socket with 1.27 mm pitch.
 
 !!! warning "CAUTION"
     Supply the sensor with 3.3 V only, and check each wire before powering up: the datasheet warns that wrong wiring can damage the sensor. Its pin legend says "+5V" for the red wire, which is the 5 V version's; the 3.3 V version takes 3.3 V there.
 
 * Before connecting the yellow wire, measure it against black with no current through the sensor: it should read close to 1.65 V.
-* Waveshare: GPIO1 is also the I2C display's SDA pin, so the two cannot be used together: keep **GPIO 1/2 function** (Settings → Hardware config) at **Status LED (GPIO2)**. A status LED on GPIO2 can share the 3V3 and GND pins with the sensor.
+* Waveshare: on the RS485-CAN, GPIO1 is also the I2C display's SDA pin, so the two cannot be used together: keep **GPIO 1/2 function** (Settings → Hardware config) at **Status LED (GPIO2)**. The CAN-2CH's configuration file already has GPIO1 set up for the sensor. On both, a status LED on GPIO2 can share the 3V3 and GND pins with the sensor.
 * T-2CAN: IO01 belongs to the configurable port. Keep **Configurable port** (Settings → Hardware config) at **WUP1 / WUP2**, and use neither a battery that needs wake-up pin 1 (CMP Smart Car) nor the I2C display or E-Stop / BMS Power options.
 * BECom: IO4 is not used for anything else.
 * If the pin is taken by something else after all, the Events page reports a [GPIO conflict](../software/events.md#gpio_conflict) and the sensor is not used.
@@ -81,7 +81,7 @@ On the Waveshare and the T-2CAN, a pigtail with a 4-pin JST SH (1.0 mm pitch) pl
 * Do not load the output: the datasheet asks for at least 4.7 kΩ. The ADC pin needs nothing added, no divider or pull resistor.
 
 ??? quote "ADC pin on other boards"
-    The pin is fixed for each board in the firmware (`SHUNT_ADC_PIN()` in its HAL), and boards without one do not offer the sensor. A good pin for a new one:
+    The pin is fixed for each board in the firmware (`SHUNT_ADC_PIN()` in its HAL), or with the [Unified firmware](../software/unified_firmware.md) by the [`current_sensor_adc`](../software/unified_firmware.md#current_sensor_adc) port of its configuration file, and boards without one do not offer the sensor. A good pin for a new one:
 
     * is on ADC1 (ESP32-S3: GPIO1–10, ESP32: GPIO32–39), since ADC2 is shared with Wi-Fi and cannot be read reliably while Wi-Fi runs,
     * is not a strapping pin, and not used for anything else on that board.
@@ -104,7 +104,7 @@ On the Waveshare and the T-2CAN, a pigtail with a 4-pin JST SH (1.0 mm pitch) pl
 
 ## Configuration
 
-The sensor is supported on the [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md), the [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) and the [BECom](../../hardware/becom.md); other boards do not list it.
+The sensor is supported on the [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) and [ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md), the [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) and the [BECom](../../hardware/becom.md); other boards do not list it.
 
 --8<-- "snippets/small_flash.md"
 
@@ -185,7 +185,7 @@ The log (**Log** on the main page, with **General logging via Webserver** enable
 ![datasheet2](../../images/shunt-qnhck2-16-03.png)
 
 ## More info
-* [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md), [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) and [BECom](../../hardware/becom.md), the boards and their connectors
+* [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) and [ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md), [LilyGo T-2CAN](../../hardware/lilygo_t_2can.md) and [BECom](../../hardware/becom.md), the boards and their connectors
 * [Contactor control via GPIO](../software/contactor_control_via_gpio_pins.md), needed for the automatic calibration
 * [Double Battery](../software/battery_2x.md) and [Triple Battery](../software/battery_3x.md)
 * [Manufacturer's product page](https://njqineng.en.made-in-china.com/product/trFUNzKOAHkG/China-Qnhck2-16-Input-10A-20A-30A-50A-100A-Output-2-5-0-625V-2-5-2V-DC-Hall-Effect-Current-Transducer-Clamp-CT-Split-Core-Current-Sensor-Transformer.html) (Nanjing Qineng Electronic Technology)

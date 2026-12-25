@@ -20,14 +20,15 @@ Its configuration file sets up the default GPIO layout below, which can be chang
 | GPIO | Function |
 |---|---|
 | 0 | BOOT button — [long-press options available](../setup/software/boot_button_functions.md) |
-| 2 | [Status LED](index.md#status-led), disabled by default: the board has no LED of its own |
+| 1 | [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor, on the [SH1.0 connector](#sh10-connector) |
+| 2 | [Status LED](index.md#status-led), on the [SH1.0 connector](#sh10-connector): the board has no LED of its own |
 | 3 | Positive [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or inverter disconnect [contactor output](../setup/software/contactor_control_via_gpio_pins.md), disabled by default |
 | 4 | Negative [contactor output](../setup/software/contactor_control_via_gpio_pins.md) |
 | 5 | Precharge [contactor output](../setup/software/contactor_control_via_gpio_pins.md) — or [HIA4V1 precharge control](../setup/hardware/high_voltage_source.md#option-c-hia4v1), disabled by default |
 | 6 | [BMS Power](../setup/hardware/periodic_bms_reset.md) output; held at its driven level across a firmware-initiated reset/OTA reboot |
 | 7 | [Equipment stop](../setup/software/equipment_stop.md) input |
 | 8 | [Second battery](../setup/software/battery_2x.md) contactors output — or battery wake-up 1 (WUP1), disabled by default |
-| 9 | [QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md) current sensor, SMA inverter contactor enable input or battery wake-up 2 (WUP2), one at a time; all disabled by default |
+| 9 | SMA inverter contactor enable input — or battery wake-up 2 (WUP2), disabled by default |
 | 10 | RS485 TX, for an external transceiver; disabled by default |
 | 11 | RS485 RX, for an external transceiver; disabled by default |
 | 12 | RS485 direction control (DE and /RE of the external transceiver, HIGH = transmit); disabled by default |
@@ -58,6 +59,15 @@ And yet another (2x10P): [AliExpress](https://s.click.aliexpress.com/e/_c2xBwT9r
 Socket for own soldering: [AliExpress](https://s.click.aliexpress.com/e/_c40ysIWz).
 
 Choose the **2x10p** version!
+
+### SH1.0 connector
+
+The 4-pin SH1.0 connector behind the USB-C connector carries GND, 3V3, GPIO2 and GPIO1, in the order printed on the case, the same as on the [ESP32-S3-RS485-CAN](waveshare_esp32_s3_rs485_can.md). The cable for it comes with the board. It takes:
+
+- a **status LED** on GPIO2: an Adafruit NeoPixel or any other WS2812-compatible single LED, with GPIO2 going to its data input (DIN), 3V3 to V+ and GND to GND,
+- a **current sensor** on GPIO1: see the [LV wiring of the QNHCK2-16](../setup/hardware/shunt_qnhck2_16.md#lv-wiring).
+
+The two can share the 3V3 and GND pins. Please note that Waveshare outputs only 3.3V!
 
 ## Purchase link
 
