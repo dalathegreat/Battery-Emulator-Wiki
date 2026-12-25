@@ -189,7 +189,20 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `gpio.pin` | IO | required | Button input. |
-| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. |
+| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-down resistor. |
+| `active_low` | `true`, `false` | `true` | Which level means stop: low for `true`, high for `false`. |
+
+Both options follow from how the normally closed switch is wired:
+
+| Switch between the pin and | `pull` | `active_low` |
+|---|---|---|
+| 3.3 V, as on the [Equipment stop](equipment_stop.md#external-pull-resistors-for-equipment-stop-button) page | `none` with the external resistors, `down` without them | `true` |
+| GND | `none` with an external pull-up resistor, `up` without one | `false` |
+
+Wired and set this way, a latching switch also stops the system when its wire breaks.
+
+!!! warning "Try the button after changing these options"
+    With any other combination the button may do nothing, or work in reverse, so that pressing it resumes operation instead of stopping it.
 
 ```json
 {
@@ -197,6 +210,7 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
   "name": "Equipment stop",
   "enabled": true,
   "pull": "none",
+  "active_low": true,
   "gpio": {
     "pin": 40
   }
@@ -697,6 +711,7 @@ Two options appear on several ports:
 
 - **`pull`** on an input: which of the chip's own pull resistors to switch on, `up`, `down` or `none` - for a board that fits its own resistor. The default is what Battery-Emulator always did on that input.
 - **`active_low`** on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. `true` flips all the outputs of the port, a list such as `["en"]` only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors.
+- **`active_low`** on an input: which level is the signal the port is for, low for `true` and high for `false`. On [`sma_enable`](#sma_enable) that signal is the permission to close the contactors, on [`e_stop`](#e_stop) it is the stop.
 
 ### Buses
 
@@ -865,7 +880,7 @@ A configuration for an ESP32-S3 DevKitC with a CAN transceiver on the native CAN
       "type": "e_stop",
       "name": "Equipment stop",
       "enabled": false,
-      "pull": "up",
+      "pull": "down",
       "gpio": {
         "pin": 7
       }
