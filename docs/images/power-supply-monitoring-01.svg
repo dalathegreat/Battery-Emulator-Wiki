@@ -1,0 +1,971 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="947.36365"
+   height="606.375"
+   viewBox="0 0 947.36365 606.375"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg89"
+   sodipodi:docname="power-supply-monitoring-01.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs89" />
+  <sodipodi:namedview
+     id="namedview89"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="1.0114942"
+     inkscape:cx="571.92617"
+     inkscape:cy="297.08525"
+     inkscape:window-width="2572"
+     inkscape:window-height="1610"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg89" />
+  <title
+     id="title">Wiring a Mean Well DRC-40A to a Battery-Emulator board</title>
+  <desc
+     id="desc">Mains to TB1 of the DRC-40A, a fused 12 V lead-acid battery to TB2-3 and TB2-4, +V and -V to the board's 12 V input and GND and to the BMS and contactors, AC OK from TB2-5 to the powersupply_ac_ok input and Bat. Low from TB2-7 to the powersupply_bat_low input, with TB2-6 and TB2-8 to GND. The board's internal pull-ups to 3.3 V read the open collector outputs.</desc>
+  <style
+     id="style1">
+    text { font-family: Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; fill: #24292f; }
+    .t { font-size: 15px; font-weight: 700; }
+    .s { font-size: 11.5px; fill: #57606a; }
+    .p { font-size: 11.5px; }
+    .pin { font-size: 10.5px; fill: #57606a; }
+    .lbl { font-size: 12px; font-weight: 600; }
+    .box { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.8; }
+    .w { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .c { fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .term { fill: #ffffff; stroke: #24292f; stroke-width: 1.6; }
+    .dot { fill: #24292f; }
+  </style>
+  <rect
+     x="0.47913301"
+     y="0.47913301"
+     width="946.4054"
+     height="605.41675"
+     rx="13.547725"
+     fill="#ffffff"
+     stroke="#d0d7de"
+     id="rect1"
+     style="stroke-width:0.958266" />
+  <!-- Mains -->
+  <text
+     class="t"
+     x="65.863632"
+     y="262.875"
+     style="font-size:13px"
+     id="text1">Mains</text>
+  <text
+     class="s"
+     x="48.431019"
+     y="278.875"
+     id="text2">100-240 V AC</text>
+  <path
+     class="w"
+     stroke="#8a4b08"
+     d="M 37.863635,296.875 H 157.86364"
+     id="path2" />
+  <path
+     class="w"
+     stroke="#0969da"
+     d="M 37.863635,331.875 H 157.86364"
+     id="path3" />
+  <path
+     class="w"
+     stroke="#1a7f37"
+     d="M 37.863635,366.875 H 157.86364"
+     id="path4" />
+  <path
+     class="w"
+     stroke="#d4a72c"
+     stroke-dasharray="7, 7"
+     stroke-linecap="butt"
+     d="M 37.863635,366.875 H 157.86364"
+     id="path5" />
+  <text
+     class="p"
+     x="27.863636"
+     y="300.875"
+     text-anchor="end"
+     id="text5">L</text>
+  <text
+     class="p"
+     x="27.863636"
+     y="335.875"
+     text-anchor="end"
+     id="text6">N</text>
+  <text
+     class="p"
+     x="27.863636"
+     y="370.875"
+     text-anchor="end"
+     id="text7">PE</text>
+  <circle
+     class="term"
+     cx="37.863636"
+     cy="296.875"
+     r="4"
+     id="circle7" />
+  <circle
+     class="term"
+     cx="37.863636"
+     cy="331.875"
+     r="4"
+     id="circle8" />
+  <circle
+     class="term"
+     cx="37.863636"
+     cy="366.875"
+     r="4"
+     id="circle9" />
+  <!-- Mean Well DRC-40A -->
+  <rect
+     class="box"
+     x="157.86363"
+     y="26.874996"
+     width="250"
+     height="410"
+     rx="6"
+     id="rect9" />
+  <text
+     class="t"
+     x="282.86365"
+     y="52.874996"
+     text-anchor="middle"
+     id="text9">MEAN WELL DRC-40A</text>
+  <text
+     class="s"
+     x="282.86365"
+     y="69.874992"
+     text-anchor="middle"
+     id="text10">or similar 13.8 V supply with battery backup</text>
+  <rect
+     x="217.86363"
+     y="131.875"
+     width="85"
+     height="140"
+     rx="4"
+     fill="#ffffff"
+     stroke="#8c959f"
+     stroke-dasharray="5, 4"
+     id="rect10" />
+  <text
+     class="s"
+     x="260.36365"
+     y="197.875"
+     text-anchor="middle"
+     id="text11">Internal alarm</text>
+  <text
+     class="s"
+     x="260.36365"
+     y="212.875"
+     text-anchor="middle"
+     id="text12">circuit</text>
+  <!-- AC OK open collector, TB2-5 (collector) and TB2-6 -->
+  <path
+     class="c"
+     d="m 302.86364,156.875 h 60"
+     id="path12" />
+  <path
+     class="c"
+     stroke-width="2.6"
+     d="m 362.86364,143.875 v 26"
+     id="path13" />
+  <path
+     class="c"
+     d="m 362.86364,150.875 14,-10 v -4 h 31"
+     id="path14" />
+  <path
+     class="c"
+     d="m 362.86364,162.875 14,10 v 4 h 31"
+     id="path15" />
+  <polygon
+     class="dot"
+     points="405.2,199.3 409,206 401.4,204.5 "
+     id="polygon15"
+     transform="translate(-32.136365,-33.125004)" />
+  <text
+     class="pin"
+     x="331.86365"
+     y="150.875"
+     text-anchor="middle"
+     id="text15">on: AC OK</text>
+  <!-- Bat. Low open collector, TB2-7 (collector) and TB2-8 -->
+  <path
+     class="c"
+     d="m 302.86364,246.875 h 60"
+     id="path16" />
+  <path
+     class="c"
+     stroke-width="2.6"
+     d="m 362.86364,233.875 v 26"
+     id="path17" />
+  <path
+     class="c"
+     d="m 362.86364,240.875 14,-10 v -4 h 31"
+     id="path18" />
+  <path
+     class="c"
+     d="m 362.86364,252.875 14,10 v 4 h 31"
+     id="path19" />
+  <polygon
+     class="dot"
+     points="405.2,289.3 409,296 401.4,294.5 "
+     id="polygon19"
+     transform="translate(-32.136365,-33.125004)" />
+  <text
+     class="pin"
+     x="331.86365"
+     y="240.875"
+     text-anchor="middle"
+     id="text19">on: &lt; 11 V</text>
+  <text
+     class="p"
+     x="170.13499"
+     y="300.875"
+     id="text20">L</text>
+  <text
+     class="p"
+     x="169.45836"
+     y="335.875"
+     id="text21">N</text>
+  <text
+     class="p"
+     x="167.86363"
+     y="370.875"
+     id="text22">⏚</text>
+  <text
+     class="p"
+     x="397.86365"
+     y="330.875"
+     text-anchor="end"
+     id="text23"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan16">+V</tspan></text>
+  <text
+     class="p"
+     x="397.86365"
+     y="370.875"
+     text-anchor="end"
+     id="text24"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan17">−V</tspan></text>
+  <!-- Wires between the supply and the board -->
+  <path
+     class="w"
+     stroke="#bc4c00"
+     d="m 407.86364,136.875 h 240"
+     id="path26" />
+  <path
+     class="w"
+     stroke="#24292f"
+     d="m 407.86364,176.875 h 240"
+     id="path27" />
+  <path
+     class="w"
+     stroke="#8250df"
+     d="m 407.86364,226.875 h 240"
+     id="path28" />
+  <path
+     class="w"
+     stroke="#24292f"
+     d="m 407.86364,266.875 h 240"
+     id="path29" />
+  <path
+     class="w"
+     stroke="#cf222e"
+     d="m 407.86364,326.875 h 240"
+     id="path30" />
+  <path
+     class="w"
+     stroke="#24292f"
+     d="m 407.86364,366.875 h 240"
+     id="path31" />
+  <text
+     class="pin"
+     x="415.86365"
+     y="130.875"
+     id="text31">TB2-5</text>
+  <text
+     class="pin"
+     x="415.86365"
+     y="170.875"
+     id="text32">TB2-6</text>
+  <text
+     class="pin"
+     x="415.86365"
+     y="220.875"
+     id="text33">TB2-7</text>
+  <text
+     class="pin"
+     x="415.86365"
+     y="260.875"
+     id="text34">TB2-8</text>
+  <text
+     class="pin"
+     x="415.86365"
+     y="320.875"
+     id="text35">TB2-2</text>
+  <text
+     class="pin"
+     x="415.86365"
+     y="360.875"
+     id="text36">TB2-1</text>
+  <text
+     class="lbl"
+     x="499.80573"
+     y="160.98369"
+     text-anchor="middle"
+     style="fill:#bc4c00"
+     id="text37">AC OK</text>
+  <text
+     class="lbl"
+     x="499.80573"
+     y="250.98367"
+     text-anchor="middle"
+     style="fill:#8250df"
+     id="text38">Bat. Low</text>
+  <text
+     class="lbl"
+     x="497.86365"
+     y="319.875"
+     text-anchor="middle"
+     style="fill:#cf222e"
+     id="text39">+13.8 V</text>
+  <text
+     class="lbl"
+     x="497.86365"
+     y="359.875"
+     text-anchor="middle"
+     id="text40">−V / GND</text>
+  <!-- BMS, contactors and the other 12 V loads -->
+  <path
+     class="w"
+     stroke="#cf222e"
+     d="m 567.86364,326.875 v 34 a 6,6 0 0 1 0,12 v 76"
+     id="path40" />
+  <path
+     class="w"
+     stroke="#24292f"
+     d="m 607.86364,366.875 v 82"
+     id="path41" />
+  <circle
+     class="dot"
+     cx="567.86365"
+     cy="326.875"
+     r="4"
+     id="circle41" />
+  <circle
+     class="dot"
+     cx="607.86365"
+     cy="366.875"
+     r="4"
+     id="circle42" />
+  <rect
+     class="box"
+     x="517.59827"
+     y="448.86234"
+     width="139.83746"
+     height="83.823128"
+     rx="3.6479337"
+     id="rect42"
+     style="stroke-width:1.78104;stroke-dasharray:3.56207, 1.78104;stroke-dashoffset:0" />
+  <circle
+     class="term"
+     cx="567.86365"
+     cy="448.875"
+     r="4.5"
+     id="circle43" />
+  <circle
+     class="term"
+     cx="607.86365"
+     cy="448.875"
+     r="4.5"
+     id="circle44" />
+  <text
+     x="567.86365"
+     y="467.875"
+     text-anchor="middle"
+     style="font-weight:700;font-size:13px"
+     id="text44">+</text>
+  <text
+     x="607.86365"
+     y="467.875"
+     text-anchor="middle"
+     style="font-weight:700;font-size:13px"
+     id="text45">−</text>
+  <text
+     class="p"
+     x="587.86365"
+     y="490.875"
+     text-anchor="middle"
+     id="text46"><tspan
+       sodipodi:role="line"
+       id="tspan89"
+       x="587.86365"
+       y="490.875">BMS, SSR/contactors</tspan><tspan
+       sodipodi:role="line"
+       id="tspan90"
+       x="587.86365"
+       y="505.25">other 12 V loads</tspan></text>
+  <!-- Backup battery -->
+  <path
+     class="w"
+     stroke="#cf222e"
+     d="m 267.86364,436.875 v 30"
+     id="path46" />
+  <rect
+     x="260.86365"
+     y="466.875"
+     width="14"
+     height="30"
+     rx="2"
+     fill="#ffffff"
+     stroke="#24292f"
+     stroke-width="1.6"
+     id="rect46" />
+  <path
+     class="c"
+     d="m 267.86364,466.875 v 30"
+     id="path47" />
+  <path
+     class="w"
+     stroke="#cf222e"
+     d="m 267.86364,496.875 v 30"
+     id="path48" />
+  <path
+     class="w"
+     stroke="#24292f"
+     d="m 347.86364,436.875 v 90"
+     id="path49" />
+  <text
+     class="pin"
+     x="253.86363"
+     y="485.875"
+     text-anchor="end"
+     id="text49">Fuse</text>
+  <rect
+     x="259.86365"
+     y="526.875"
+     width="16"
+     height="8"
+     fill="#57606a"
+     id="rect49" />
+  <rect
+     x="339.86365"
+     y="526.875"
+     width="16"
+     height="8"
+     fill="#57606a"
+     id="rect50" />
+  <rect
+     class="box"
+     x="222.86363"
+     y="534.875"
+     width="170"
+     height="54"
+     rx="5"
+     id="rect51" />
+  <text
+     x="267.86365"
+     y="549.875"
+     text-anchor="middle"
+     style="font-weight:700;font-size:14px"
+     id="text51">+</text>
+  <text
+     x="347.86365"
+     y="549.875"
+     text-anchor="middle"
+     style="font-weight:700;font-size:14px"
+     id="text52">−</text>
+  <text
+     class="p"
+     x="307.86365"
+     y="571.875"
+     text-anchor="middle"
+     id="text53"
+     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'">12 V lead-acid battery</text>
+  <!-- Battery-Emulator board -->
+  <rect
+     class="box"
+     x="647.86365"
+     y="26.874996"
+     width="275"
+     height="410"
+     rx="6"
+     id="rect53" />
+  <text
+     class="t"
+     x="784.86365"
+     y="52.874996"
+     text-anchor="middle"
+     id="text54">Battery-Emulator board</text>
+  <text
+     class="s"
+     x="784.86365"
+     y="69.874992"
+     text-anchor="middle"
+     id="text55">Unified firmware</text>
+  <path
+     class="c"
+     d="m 647.86364,136.875 h 205"
+     id="path55" />
+  <path
+     class="c"
+     d="m 647.86364,226.875 h 205"
+     id="path56" />
+  <rect
+     x="852.86365"
+     y="116.87499"
+     width="60"
+     height="130"
+     rx="3"
+     fill="#ffffff"
+     stroke="#24292f"
+     stroke-width="1.6"
+     id="rect56" />
+  <text
+     x="882.86365"
+     y="185.875"
+     text-anchor="middle"
+     style="font-weight:600;font-size:11px"
+     id="text56">MCU</text>
+  <path
+     class="c"
+     d="m 827.86364,136.875 v -12"
+     id="path57" />
+  <rect
+     x="821.86365"
+     y="100.87499"
+     width="12"
+     height="24"
+     fill="#ffffff"
+     stroke="#24292f"
+     stroke-width="1.6"
+     id="rect57" />
+  <path
+     class="c"
+     d="m 827.86364,100.875 v -6.000004 m -8,0 h 16"
+     id="path58" />
+  <text
+     class="pin"
+     x="827.86365"
+     y="89.874992"
+     text-anchor="middle"
+     id="text58">3V3</text>
+  <text
+     class="pin"
+     x="819.86365"
+     y="106.87499"
+     text-anchor="end"
+     id="text59">internal pull-up</text>
+  <circle
+     class="dot"
+     cx="827.86365"
+     cy="136.875"
+     r="3"
+     id="circle59" />
+  <path
+     class="c"
+     d="m 827.86364,226.875 v -12"
+     id="path59" />
+  <rect
+     x="821.86365"
+     y="190.875"
+     width="12"
+     height="24"
+     fill="#ffffff"
+     stroke="#24292f"
+     stroke-width="1.6"
+     id="rect59" />
+  <path
+     class="c"
+     d="m 827.86364,190.875 v -6 m -8,0 h 16"
+     id="path60" />
+  <text
+     class="pin"
+     x="827.86365"
+     y="179.875"
+     text-anchor="middle"
+     id="text60">3V3</text>
+  <text
+     class="pin"
+     x="819.86365"
+     y="196.875"
+     text-anchor="end"
+     id="text61">internal pull-up</text>
+  <circle
+     class="dot"
+     cx="827.86365"
+     cy="226.875"
+     r="3"
+     id="circle61" />
+  <path
+     class="c"
+     d="m 647.86364,176.875 h 32 v 8 m -10,0 h 20 m -16.5,4 h 13 m -9.5,4 h 6"
+     id="path61" />
+  <path
+     class="c"
+     d="m 647.86364,266.875 h 32 v 8 m -10,0 h 20 m -16.5,4 h 13 m -9.5,4 h 6"
+     id="path62" />
+  <path
+     class="c"
+     d="m 647.86364,366.875 h 32 v 8 m -10,0 h 20 m -16.5,4 h 13 m -9.5,4 h 6"
+     id="path63" />
+  <path
+     class="c"
+     d="m 647.86364,326.875 h 53"
+     id="path64" />
+  <polygon
+     class="dot"
+     points="732,364.5 741,360 732,355.5 "
+     id="polygon64"
+     transform="translate(-32.136365,-33.125004)" />
+  <text
+     class="s"
+     x="715.86365"
+     y="330.875"
+     id="text64">...board supply</text>
+  <text
+     class="p"
+     x="657.86365"
+     y="130.875"
+     id="text65">IOxx (powersupply_ac_ok)</text>
+  <text
+     class="p"
+     x="657.86365"
+     y="170.875"
+     id="text66">GND</text>
+  <text
+     class="p"
+     x="657.86365"
+     y="220.875"
+     id="text67">IOyy (powersupply_bat_low)</text>
+  <text
+     class="p"
+     x="657.86365"
+     y="260.875"
+     id="text68">GND</text>
+  <text
+     class="p"
+     x="657.86365"
+     y="320.875"
+     id="text69">12 V IN</text>
+  <text
+     class="p"
+     x="657.86365"
+     y="360.875"
+     id="text70">GND</text>
+  <!-- Terminals on top of the wires -->
+  <circle
+     class="term"
+     cx="157.86363"
+     cy="296.875"
+     r="4.5"
+     id="circle70" />
+  <circle
+     class="term"
+     cx="157.86363"
+     cy="331.875"
+     r="4.5"
+     id="circle71" />
+  <circle
+     class="term"
+     cx="157.86363"
+     cy="366.875"
+     r="4.5"
+     id="circle72" />
+  <circle
+     class="term"
+     cx="407.86365"
+     cy="136.875"
+     r="4.5"
+     id="circle73" />
+  <circle
+     class="term"
+     cx="407.86365"
+     cy="176.875"
+     r="4.5"
+     id="circle74" />
+  <circle
+     class="term"
+     cx="407.86365"
+     cy="226.875"
+     r="4.5"
+     id="circle75" />
+  <circle
+     class="term"
+     cx="407.86365"
+     cy="266.875"
+     r="4.5"
+     id="circle76" />
+  <circle
+     class="term"
+     cx="407.86365"
+     cy="326.875"
+     r="4.5"
+     id="circle77" />
+  <circle
+     class="term"
+     cx="407.86365"
+     cy="366.875"
+     r="4.5"
+     id="circle78" />
+  <circle
+     class="term"
+     cx="267.86365"
+     cy="436.875"
+     r="4.5"
+     id="circle79" />
+  <circle
+     class="term"
+     cx="347.86365"
+     cy="436.875"
+     r="4.5"
+     id="circle80" />
+  <circle
+     class="term"
+     cx="647.86365"
+     cy="136.875"
+     r="4.5"
+     id="circle81" />
+  <circle
+     class="term"
+     cx="647.86365"
+     cy="176.875"
+     r="4.5"
+     id="circle82" />
+  <circle
+     class="term"
+     cx="647.86365"
+     cy="226.875"
+     r="4.5"
+     id="circle83" />
+  <circle
+     class="term"
+     cx="647.86365"
+     cy="266.875"
+     r="4.5"
+     id="circle84" />
+  <circle
+     class="term"
+     cx="647.86365"
+     cy="326.875"
+     r="4.5"
+     id="circle85" />
+  <circle
+     class="term"
+     cx="647.86365"
+     cy="366.875"
+     r="4.5"
+     id="circle86" />
+  <!-- Notes -->
+  <text
+     class="s"
+     x="719.86365"
+     y="466.875"
+     style="font-size:11px"
+     id="text86">IOxx and IOyy are examples: use</text>
+  <text
+     class="s"
+     x="719.86365"
+     y="482.875"
+     style="font-size:11px"
+     id="text87">the pins of your board config file.</text>
+  <text
+     class="s"
+     x="719.86365"
+     y="498.875"
+     style="font-size:11px"
+     id="text88">The inputs take 3.3 V at most:</text>
+  <text
+     class="s"
+     x="719.86365"
+     y="514.875"
+     style="font-size:11px"
+     id="text89">no external pull-up to 13.8 V !!!</text>
+  <text
+     class="p"
+     x="403.1123"
+     y="224.01431"
+     text-anchor="end"
+     id="text8"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan20">−</tspan></text>
+  <text
+     class="p"
+     x="403.10669"
+     y="278.01434"
+     text-anchor="end"
+     id="text13"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan18">+</tspan></text>
+  <text
+     class="p"
+     x="403.1123"
+     y="133.73682"
+     text-anchor="end"
+     id="text14"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan21">−</tspan></text>
+  <text
+     class="p"
+     x="403.10669"
+     y="187.73682"
+     text-anchor="end"
+     id="text16"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+       id="tspan19">+</tspan></text>
+  <g
+     id="g6"
+     transform="translate(-18.197054,-30.487919)">
+    <circle
+       class="term"
+       cx="419.91833"
+       cy="284.15979"
+       id="circle1"
+       r="2.594332"
+       style="stroke-width:0.65;stroke-dasharray:none" />
+    <circle
+       class="term"
+       cx="419.91833"
+       cy="270.56604"
+       id="circle2"
+       r="2.594332"
+       style="stroke-width:0.65;stroke-dasharray:none" />
+    <path
+       class="c"
+       stroke-width="2.6"
+       d="m 408.08225,274.09705 9.77369,11.64784"
+       id="path6"
+       style="stroke-width:0.65;stroke-dasharray:none" />
+  </g>
+  <g
+     id="g10"
+     transform="translate(-18.197054,-120.48792)">
+    <circle
+       class="term"
+       cx="419.91833"
+       cy="284.15979"
+       id="circle6"
+       r="2.594332"
+       style="stroke-width:0.65;stroke-dasharray:none" />
+    <circle
+       class="term"
+       cx="419.91833"
+       cy="270.56604"
+       id="circle10"
+       r="2.594332"
+       style="stroke-width:0.65;stroke-dasharray:none" />
+    <path
+       class="c"
+       stroke-width="2.6"
+       d="m 408.08225,274.09705 9.77369,11.64784"
+       id="path10"
+       style="stroke-width:0.65;stroke-dasharray:none" />
+  </g>
+  <text
+     class="pin"
+     x="288.13071"
+     y="450.74063"
+     text-anchor="middle"
+     id="text27"><tspan
+       sodipodi:role="line"
+       id="tspan23"
+       x="288.13071"
+       y="450.74063">TB2-3<tspan
+   style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+   id="tspan22" /></tspan><tspan
+       sodipodi:role="line"
+       id="tspan25"
+       x="288.13071"
+       y="450.74063"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+         id="tspan24" /></tspan></text>
+  <text
+     class="pin"
+     x="367.88354"
+     y="450.74063"
+     text-anchor="middle"
+     id="text30"><tspan
+       sodipodi:role="line"
+       id="tspan28"
+       x="367.88354"
+       y="450.74063">TB2-4<tspan
+   style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+   id="tspan27" /></tspan><tspan
+       sodipodi:role="line"
+       id="tspan30"
+       x="367.88354"
+       y="450.74063"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold'"
+         id="tspan29" /></tspan></text>
+  <text
+     class="pin"
+     x="307.88043"
+     y="427.10822"
+     text-anchor="middle"
+     id="text41"
+     style="font-size:11.4667px;fill:#1a1a1a"><tspan
+       sodipodi:role="line"
+       id="tspan31"
+       x="307.88043"
+       y="427.10822"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:11.4667px;font-family:Roboto, 'Helvetica Neue', Arial, sans-serif;-inkscape-font-specification:'Roboto, Helvetica Neue, Arial, sans-serif Bold';fill:#1a1a1a">Bat.</tspan></text>
+  <text
+     x="267.86365"
+     y="427.875"
+     text-anchor="middle"
+     style="font-weight:700;font-size:14px"
+     id="text42">+</text>
+  <text
+     x="347.86365"
+     y="427.875"
+     text-anchor="middle"
+     style="font-weight:700;font-size:14px"
+     id="text43">−</text>
+  <text
+     class="pin"
+     x="137.50641"
+     y="309.87772"
+     text-anchor="middle"
+     id="text47"><tspan
+       sodipodi:role="line"
+       id="tspan46"
+       x="137.50641"
+       y="309.87772">TB1-1</tspan></text>
+  <text
+     class="pin"
+     x="137.5141"
+     y="345.4978"
+     text-anchor="middle"
+     id="text48"><tspan
+       sodipodi:role="line"
+       id="tspan47"
+       x="137.5141"
+       y="345.4978">TB1-2</tspan></text>
+  <text
+     class="pin"
+     x="137.48077"
+     y="381.01276"
+     text-anchor="middle"
+     id="text50"><tspan
+       sodipodi:role="line"
+       id="tspan48"
+       x="137.48077"
+       y="381.01276">TB1-3</tspan></text>
+</svg>

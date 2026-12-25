@@ -138,6 +138,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
 - **2ⁿᵈ / 3ʳᵈ battery allowed to join**: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel
 - **Contactors control**: when Battery Emulator drives the contactors itself ([contactor control via GPIO](contactor_control_via_gpio_pins.md)), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or **Economized** with [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw)), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows **non-exclusive**: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.
+- **Power supply**: with the [Unified firmware](unified_firmware.md), the state of a monitored power supply with UPS function: **on AC** or **on Battery**, and **Battery OK** or **Battery Low**, the state colored green or red like the contactor state. See [Power supply monitoring](power_supply_monitoring.md#main-page).
 - The date and time, such as **2026-11-18 08:08:21 UTC**: Battery Emulator's clock, ticking. Shown only once the inverter has set it, which only [Fronius](../../inverter/fronius.md#battery-emulators-clock) does, over **BYD HVS/HVM over Modbus**.
 
 If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows its state and output values.
@@ -319,6 +320,7 @@ The log shows a line when tapering engages. Both options can be used on their ow
 | Setting | Description |
 |---|---|
 | **Equipment stop button** | The type of the optional equipment stop button. See [Equipment stop](equipment_stop.md#software-setup). |
+| **Pause operation when power supply battery is low** | Pauses charging and discharging while the backup battery of the power supply is low and mains is missing, and resumes when mains is back. Without a [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) port the backup battery decides alone: paused while it reads low, with or without mains. On by default. Only with the [Unified firmware](unified_firmware.md), and a [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low) port. See [When it pauses](power_supply_monitoring.md#when-it-pauses). |
 | **Contactor control via GPIO**, **Precharge time ms**, **Use Normally Closed logic** | See [Contactor control via GPIO](contactor_control_via_gpio_pins.md#software-setup) |
 | **2ⁿᵈ / 3ʳᵈ battery contactor control via GPIO** | See [Double battery](battery_2x.md#gpio-controlled-contactors) |
 | **PWM contactor control**, **PWM Frequency Hz**, **PWM Hold** | See [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw) |
