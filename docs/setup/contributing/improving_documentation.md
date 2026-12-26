@@ -66,6 +66,9 @@ The pull request form opens with a template you have to fill in. Complete it:
 - **Pull request in Battery Emulator**: if your change documents a software change, paste the link of that pull request here.
 - **Types of changes**: tick the boxes that apply, by replacing `[ ]` with `[x]`.
 
+!!! warning
+    If the template is missing or left blank, your pull request gets closed automatically. Edit its description to fill in the template, and it reopens by itself.
+
 Then click **Create pull request** to send it in:
 
 ![Create pull request go](../../images/improving-documentation-07.png)
