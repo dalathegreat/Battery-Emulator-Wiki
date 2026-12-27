@@ -278,7 +278,7 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
 |---|---|---|---|
 | `gpio.pin` | IO | required | BMS power output. |
 | `active_low` | `true`, `false` | `false` | `true` when driving the pin high removes power from the BMS. See the note below. |
-| `always_on` | `true`, `false` | `false` | Switches BMS power on at boot even when neither BMS reset is enabled. An enabled reset still cuts it. |
+| `always_on` | `true`, `false` | `false` | Switch BMS power on at boot even when neither BMS power reset is enabled in the web UI, for boards where the BMS has no power while the pin is undriven. An enabled reset still cuts it. Useful when you'd still feed the BMS power through this, but don't want to allow [periodic BMS reset](../hardware/periodic_bms_reset.md). |
 | `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21. |
 
 ```json
@@ -287,7 +287,6 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
   "name": "BMS power",
   "enabled": true,
   "active_low": false,
-  "always_on": false,
   "reset_hold": false,
   "gpio": {
     "pin": 14
