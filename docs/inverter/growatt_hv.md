@@ -34,6 +34,8 @@ For this inverter type, use the option called **Growatt HV over CAN** under the 
 
 ![image](../images/growatt-hv-01.png){ width="491" height="66" }
 
+With the [Unified firmware](../setup/software/unified_firmware.md), **Main control unit temperature source** in the [Inverter config](../setup/software/webserver_guide.md#inverter-config) selects what the inverter gets as the temperature of the battery's main control unit. Batteries don't report one, so by default it's the battery's highest temperature (**Battery reported max.**). You can pick one of your [temperature sensors](../setup/software/temperature_sensors.md#temperature-source) instead. If that sensor fails, for whatever reason, the inverter gets the battery's highest temperature again, until the sensor works.
+
 ## Growatt LV
 
 ### Communication wiring
@@ -62,5 +64,7 @@ Here is the inverter CAN definitions:
 For this inverter type, use the option called **Growatt WIT over CAN** under the "Inverter Protocol" setting.
 
 ![image](../images/growatt-wit-01.png){ width="490" height="63" }
+
+With the [Unified firmware](../setup/software/unified_firmware.md), **Environment temperature source** in the [Inverter config](../setup/software/webserver_guide.md#inverter-config) selects what the inverter gets as the temperature of the environment. Batteries don't report one, so by default it's the battery's lowest temperature (**Battery reported min.**). You can pick one of your [temperature sensors](../setup/software/temperature_sensors.md#temperature-source) instead. If that sensor fails, for whatever reason, the inverter gets the battery's lowest temperature again, until the sensor works.
 
 --8<-- "snippets/grounding_termination.md"

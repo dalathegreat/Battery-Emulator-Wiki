@@ -117,6 +117,7 @@ In **Settings → Optional components config**:
 * **Rated output:** as printed on the sensor, e.g. 1.65 ± 0.625 V
 * **Automatic calibration:** ticked by default, see below
 * **Zero point drift (mV/°C):** 0 (off) by default, see [Temperature compensation](#temperature-compensation)
+* **Ambient temperature source:** Battery reported average by default, see [below](#ambient-temperature-source). Shown with the [Unified firmware](../software/unified_firmware.md) once a [temperature sensor](../software/temperature_sensors.md) is set up
 
 Save and reboot. The main page then shows it as e.g. **Measurement: QNHCK2-16 (30A ±0.625V) ✓**. The ✓ means the sensor's current is the one in use. A red ✗ means the batteries' own is used instead, because the sensor has no reading yet, its zero point has not been measured yet, it reads more than 1.2 × its rated current, or its pin is not available (the Events page then reports a GPIO conflict).
 
@@ -139,7 +140,7 @@ A measurement further than 0.2 V from 1.65 V is not used, and the log names the 
 
 ### Temperature compensation
 
-The zero point drifts with temperature, and in a stationary system the contactors may stay closed for weeks, long enough for a season's worth of temperature change to build up. **Zero point drift (mV/°C)**, shown while **Automatic calibration** is ticked, makes up for it. As each zero point measurement ends, the emulator notes the reported temperature. From then on it moves the zero point by the set amount for every °C that temperature changes, until the contactors open again and the next measurement starts over from a new temperature.
+The zero point drifts with temperature, and in a stationary system the contactors may stay closed for weeks, long enough for a season's worth of temperature change to build up. **Zero point drift (mV/°C)**, shown while **Automatic calibration** is ticked, makes up for it. As each zero point measurement ends, the emulator notes the temperature reported by the batteries, or by [a sensor of your choice](#ambient-temperature-source). From then on it moves the zero point by the set amount for every °C that temperature changes, until the contactors open again and the next measurement starts over from a new temperature.
 
 Although the datasheet only limits the sensor's drift to ±1 mV/°C either way, each sensor's own figure has to be found. The setting accepts −5.00 to +5.00 mV/°C in 0.01 steps, since the figure found this way also takes in the ADC's drift. 0, the default, is off.
 
@@ -153,6 +154,18 @@ QNHCK2-16 zero point calibrated to 1653 mV at 19.0 °C     → afternoon values
 ```
 
 Divide the difference in mV by the difference in °C, keeping the sign: **(1653 − 1644) / (19.0 − 12.0) = 1.29 mV/°C**. A zero point that falls as it gets warmer gives a negative figure. Each reading is used as measured, without compensation, even with [manual calibration](#manual-calibration).
+
+#### Ambient temperature source { #ambient-temperature-source }
+
+By default, the zero point follows the average of the batteries' coldest and warmest temperature (**Battery reported average**). That only suits a current sensor that warms up and cools down with the batteries. With the [Unified firmware](../software/unified_firmware.md), you can fit a [temperature sensor](../software/temperature_sensors.md) next to the current sensor, and pick it here instead. Do this before finding the drift, as the figure belongs to the temperatures it was found with.
+
+The log line of a new zero point then ends with `ambient`, which tells that the temperature is the sensor's:
+
+```
+QNHCK2-16 zero point calibrated to 1644 mV at 12.0 °C ambient
+```
+
+If the temperature sensor fails, for whatever reason, the zero point follows the batteries' average again, by as much as that has changed since the zero point was measured, until the sensor works. If it has no reading just as the zero point is measured, the batteries' average is used until the next measurement, and the log line comes without `ambient`: don't use that one for finding the drift.
 
 ### Manual calibration
 
@@ -175,7 +188,7 @@ The log (**Log** on the main page, with **General logging via Webserver** enable
 | `QNHCK2-16: on GPIO1 30A ±0.625V, zero point measured while contactors are open` | Started, with automatic calibration |
 | `QNHCK2-16: zero point follows the temperature by 1.29 mV/°C` | Started, with [temperature compensation](#temperature-compensation) |
 | `QNHCK2-16: on GPIO1 30A ±0.625V, zero point 1648 mV` | Started, with the zero point stored by the manual calibration |
-| `QNHCK2-16 zero point calibrated to 1648 mV at 21.5 °C` | New zero point measured, at that battery temperature. Without the temperature while no battery reports one, and with the manual calibration |
+| `QNHCK2-16 zero point calibrated to 1648 mV at 21.5 °C` | New zero point measured, at that battery temperature, or at that of the [ambient temperature source](#ambient-temperature-source) if it ends with `ambient`. Without the temperature while neither reports one, and with the manual calibration |
 | `QNHCK2-16: automatic calibration needs contactor control via GPIO for every battery!` | See [Automatic calibration](#automatic-calibration) |
 | `QNHCK2-16: GPIO1 reads 93 mV with the contactors open, too far from 1.65 V to be its zero point.` | Check its supply and the pin, see [LV Wiring](#lv-wiring) |
 | `QNHCK2-16 reads 36500 mA, beyond its range. Using the current the batteries report.` | More than 1.2 × its rated current. `QNHCK2-16 reading back within range.` follows when it drops again |

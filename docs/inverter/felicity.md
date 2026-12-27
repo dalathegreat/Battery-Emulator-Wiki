@@ -11,3 +11,5 @@ Most likely way more Felicity inverters work, since they are all Pylon HV compat
 ## Settings to use
 
 Select the Pylon HV protocol.
+
+--8<-- "snippets/bms_temperature_source.md"
