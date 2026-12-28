@@ -98,8 +98,10 @@ Dump contains traffic for all the ports in the system, the packets are identifie
 - `TX1` and `RX0` — Native CAN port
 - `TX3` and `RX2` — Native CANFD port
 - `TX5` and `RX4` — Add-on CAN MCP2515
-- `TX5` and `RX4` — Add-on CAN-FD MCP2518
-- `TX7` and `RX6` — Add-on CAN-FD MCP2518 on shared bus
+- `TX7` and `RX6` — Add-on CAN-FD MCP2518
+- `TX9` and `RX8` — Add-on CAN-FD MCP2518 on shared bus
+- `TX11` and `RX10` — Third add-on CAN-FD MCP2518, [Unified firmware](../software/unified_firmware.md) only
+- `TX13` and `RX12` — Fourth add-on CAN-FD MCP2518, [Unified firmware](../software/unified_firmware.md) only
 
 Example format, CAN log:
 
