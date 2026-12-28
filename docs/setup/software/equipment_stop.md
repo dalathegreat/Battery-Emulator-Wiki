@@ -21,7 +21,7 @@ Overall, the development of the **Equipment Stop** functionality reflects our co
 
 ## Hardware setup
 
-Equipment stop should be added via a **Normally Closed (NC) latching switch**. This is how most equipment/emergency stop buttons work. The software also supports using a **Normally Closed (NC) momentary switch** but this is generally not recommended as it has to store the switch state in the memory, which is less safe. 
+Equipment stop should be added via a **Normally Closed (NC) latching switch**. This is how most equipment/emergency stop buttons work. The software also supports using a **Normally Closed (NC) momentary switch** or a **Normally Open (NO) momentary push button**, but these are generally not recommended as they have to store the switch state in the memory, which is less safe. 
 
 Example: [IP67 1NO1NC Stop Switch](https://vi.aliexpress.com/item/1005008119829541.html)
 
@@ -42,6 +42,15 @@ We need to use external pull resistors to ensure stable and reliable readings fr
 !!! warning "Important"
     Users must add these external resistors to their setup to ensure proper functionality of the button. Without these resistors, the GPIO pin may experience unstable readings or false triggers.
 
+### Normally Open (NO) push button
+
+A normally open push button uses the same wiring and resistors: put the NO contact where the NC switch would be. The GPIO pin then idles low through the 10kΩ pull-down and goes high while the button is pressed. Select **Momentary (NO)** as the Switch Behavior (see [Software setup](#software-setup)).
+
+!!! warning "No wire-break detection"
+    With an NC switch a broken wire triggers the equipment stop. With an NO button a broken wire goes unnoticed and the button simply stops working. Prefer an NC switch where you can.
+
+On the [Unified firmware](unified_firmware.md#e_stop), set the `e_stop` port's `pull` to `down` (or `none` with the external 10kΩ pull-down). With `up` the pin idles high and an NO button cannot be read.
+
 !!! tip "Stark CMR"
     If you're using Stark CMR v2 you do not need resistors as it has an isolated signal input which can be used with 3.3VDC, 5VDC or 12VDC. 5VDC is preferred. 
     Connect 5VDC to one side of the NC E-stop and the other side of the E-stop to SIG IN. Then connect SIG GND to GND.
@@ -56,11 +65,13 @@ To enable the Equipment Stop Button functionality, in the Webserver, Settings pa
 
 ![image](../../images/equipment-stop-03.png)
 
-Set the Switch Behavior to either latching or momentary, depending on the type of button you are using.
+Set the Switch Behavior to latching, momentary or momentary (NO), depending on the type of button you are using.
 
 **Latching**: A normally closed (NC) latching switch. When the switch is pressed, it activates the equipment stop and keeps the stop active as long as the physical switch remains in the pressed position. The stop will only deactivate when the switch is manually returned to its normal (closed) state.
 
 **Momentary**: A normally closed (NC) push switch. A short press activates the equipment stop. To deactivate, **press and hold the button for 15 seconds**. This mode keeps the stop state persistent between reboots.
+
+**Momentary (NO)**: A normally open (NO) push button, wired as described in [Normally Open (NO) push button](#normally-open-no-push-button). It works exactly like Momentary: a short press activates the equipment stop, **press and hold for 15 seconds** to deactivate, and the stop state is kept between reboots. The new setting takes effect after a reboot.
 
 The software implements an internal software debounce module for handling button inputs more reliably, preventing false triggers caused by mechanical noise. 
 

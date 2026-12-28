@@ -189,7 +189,7 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `gpio.pin` | IO | required | Button input. |
-| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. |
+| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. A normally open button (Switch Behavior "Momentary (NO)") needs `down` or `none`, see [Normally Open (NO) push button](equipment_stop.md#normally-open-no-push-button). |
 
 ```json
 {
