@@ -6260,6 +6260,10 @@
 <td style="text-align: center;">Inverter screen showing "Bat Mismatch IE102" error</td>
 <td style="text-align: center;">Configure "Reported battery type (in decimal):" to 81 in the webserver settings, OR update Battery-Emulator to latest version</td>
 </tr>
+<tr>
+<td style="text-align: center;">Inverter trips RCD/GFCI when charging/discharging battery</td>
+<td style="text-align: center;">Check that mA rating of RCD corresponds with inverter recommendations. Solax manual recommends 100/300mA for most of their inverters, which is significantly higher than the 30/40mA found in most homes. Note that when raising RCD mA tripping point, the human life protection aspect goes away. If you want RCDs for human safety then just put the consumer circuits behind their own RCD after the inverter (with a lower trip rating). <strong>Contact an electrician if unsure!</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="notes-on-offgrid-solax">Notes on Offgrid Solax<a class="headerlink" href="#notes-on-offgrid-solax" title="Permanent link">~</a></h2>
