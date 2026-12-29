@@ -5923,6 +5923,10 @@ Values above 134 tested as empty/no battery profiles.</p>
 <td style="text-align: center;">Inverter reports "Bat Volt Fault"</td>
 <td style="text-align: center;">Can happen when voltage sags under load. Common cause is miswired high voltage lines/precharge, pulling power thru precharge resistor instead of contactors. Especially likely wiring mistake to make on Renault setups.</td>
 </tr>
+<tr>
+<td style="text-align: center;">Inverter trips RCD/GFCI when charging/discharging battery</td>
+<td style="text-align: center;">Check that mA rating of RCD corresponds with inverter recommendations. Foxess manual recommends 100/300mA for most of their inverters, which is significantly higher than the 30/40mA found in most homes. Note that when raising RCD mA tripping point, the human life protection aspect goes away. If you want RCDs for human safety then just put the consumer circuits behind their own RCD after the inverter (with a lower trip rating). <strong>Contact an electrician if unsure!</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="installation-examples">Installation examples<a class="headerlink" href="#installation-examples" title="Permanent link">~</a></h2>
