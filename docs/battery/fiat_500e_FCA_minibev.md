@@ -26,6 +26,7 @@ Fiat 500e "400km battery"
 - Battery has several high voltage & low voltage interlock jumpers that need to be seated. Disconnecting any of these interlocks will de-energize the battery.
 - The batteries are equipped with coolant inlet/outlets. These are not required for stationary use. If you do want to use the coolant loop to keep battery warm during winter / cold during summer, use an automotive engine coolant, 50%water/50%ethylene glycol. VDA quick connector Ø16mm , 1,4-1,8L coolant capacity, max 1,4bar pressuire, 20l/min flowrate max
 - 10kOhm resistors needed on LV connector to satisfy Coolant temperature sensors vehicle would normally have (See low voltage connector section)
+- The battery may be crash-locked if it comes from a crashed vehicle, which prevents contactor closing. This is no real problem, since you can use the "Erase DTC" button under the "More Battery/Cell Info" page to clear the crash lock.
 
 ## Software configuration
 For this battery type, use the option called "Fiat 500e 2020+ 200/400km" under the "Battery Protocol" section.
