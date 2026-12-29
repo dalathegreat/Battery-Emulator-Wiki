@@ -1066,6 +1066,24 @@ The settings storage in flash could not be opened, either to save settings or to
 
 With [logging to SD card](webserver_guide.md#sd-card) enabled, the SD card could not be started at boot: no card, a faulty card, or one that could not be formatted. SD card logging is off until the next boot. Latched.
 
+#### ONEWIRE_BUS_ERROR
+
+🟨 **Warning**
+
+!!! quote ""
+    1-Wire bus held low. Check cabling and logs for more information. Data: IO pin of the bus.
+
+[Unified firmware](unified_firmware.md) only: something pulls the data line of a [1-Wire bus](temperature_sensors.md) to 0 V, such as a short or a sensor connected the wrong way round, so none of the temperature sensors on it can be read. Checked at boot, and whenever a reading fails. See [Troubleshooting](temperature_sensors.md#troubleshooting). Raised again at every failed reading, also after **Clear all events**. Latched, so it stays once the line is free again. Reported to a [Fronius](../../inverter/fronius.md#faults-in-the-inverter-event-log) inverter as `BYD2-47`. **Data**: the GPIO number of the bus.
+
+#### DALLAS_TEMP_ERROR
+
+🟨 **Warning**
+
+!!! quote ""
+    1-Wire temperature sensor could not be read. Check cabling and logs for more information. Data: sensor number.
+
+[Unified firmware](unified_firmware.md) only: a [temperature sensor](temperature_sensors.md) that had worked since boot stopped answering, or the readings of a sensor arrived with errors, or it restarted while measuring, and repeating the reading twice did not help. The log names the sensor and tells which of these it was, see [Troubleshooting](temperature_sensors.md#troubleshooting). Raised again at every reading that fails this way, also after **Clear all events**. Latched, so it stays once the sensor works again. A sensor that has not answered since boot raises no event. Reported to a [Fronius](../../inverter/fronius.md#faults-in-the-inverter-event-log) inverter as `BYD2-47`. **Data**: which sensor, counted from 1 in the order of the main page.
+
 #### GPIO_CONFLICT
 
 🟥 **Error**
