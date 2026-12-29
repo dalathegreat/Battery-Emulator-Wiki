@@ -138,7 +138,7 @@ If no current is flowing in or out of the battery, the text simply says **Batter
 - **Inverter allows contactor closing**: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)
 - **2ⁿᵈ / 3ʳᵈ battery allowed to join**: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel
 - **Contactors control**: when Battery Emulator drives the contactors itself ([contactor control via GPIO](contactor_control_via_gpio_pins.md)), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or **Economized** with [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw)), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows **non-exclusive**: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.
-- The date and time, such as **2026-11-18 08:08:21 UTC**: Battery Emulator's [clock](#clock), ticking. Shown only once NTP, or a [Fronius](../../inverter/fronius.md#battery-emulators-clock) inverter over **BYD HVS/HVM over Modbus**, has set it.
+- The date and time, such as **2026-11-18 08:08:21 UTC**: Battery Emulator's [clock](#clock), ticking. Shown only once NTP or the inverter has set it.
 
 If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows its state and output values.
 
@@ -220,7 +220,12 @@ The texts are fetched from GitHub by the browser and cached for an hour, so they
 Battery Emulator keeps a clock for the time on the [main page](#system-status), the timestamps of the [general log](#debug-options) and of [syslog](#remote-syslog), and the dates of the faults it reports to a [Fronius](../../inverter/fronius.md#battery-emulators-clock) inverter. Two sources can set it:
 
 - **NTP**: a few seconds after the board joins your home Wi-Fi, then once an hour. A sync that fails is retried within a few minutes. It only runs while the board is connected to your home network, never with just its access point up.
-- **The inverter**: a [Fronius](../../inverter/fronius.md#battery-emulators-clock) sends its time once an hour over **BYD HVS/HVM over Modbus**.
+- **The inverter**, from the time it sends to the battery:
+    - [Fronius](../../inverter/fronius.md#battery-emulators-clock) over **BYD HVS/HVM over Modbus**, once an hour
+    - [SMA](../../inverter/sma.md#battery-emulators-clock) over **BYD HVS over SMA CAN**, **BYD HVS over SMA-SBS CAN** or **BYD H over SMA CAN**, several times a second
+    - [Sungrow](../../inverter/sungrow.md#battery-emulators-clock) over **BYD HVS/HVM over CAN**, every 10 seconds, or over **Sungrow SBRXXX over CAN**, while it starts talking to the battery. Any other inverter that sends its time over **BYD HVS/HVM over CAN** sets the clock too.
+
+    When an inverter sends its time more often than hourly, Battery Emulator takes the first one, and after that one an hour.
 
 By default the NTP server is retrieved from DHCP, as many modern DHCP servers are able to hand out an NTP server address to the local devices, along with their IP address. The one handed out shows greyed in the **NTP server** field above. It can be overridden by typing another server in the field: pick one physically close to you, such as your country's zone of the [NTP pool](https://www.ntppool.org/zone/@), for example `de.pool.ntp.org`. As there is no DHCP with a static IP address, ticking **Use static IP address** fills in the server DHCP handed out, as it does with the addresses; unticking it again before saving empties the field, so it keeps following DHCP. With the field empty and no server handed out by DHCP, the clock is not synced.
 
