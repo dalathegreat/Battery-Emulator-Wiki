@@ -127,9 +127,9 @@ Important to note when shutting down is to not open any DC breakers/isolators un
    
        - Press Open contactors in the Webserver
        
-3. Once Fronius stops using battery after a few seconds (verify in app to make sure) it can be powered down
-4. Turn off the Fronius inverter via AC breaker
-5. Turn off the Fronius inverter via the DC switch on the Fronius itself
+3. Once the GEN24 stops using battery after a few seconds (verify in the web UI to make sure) it can be powered down: go to **Device Configuration** > **Inverter** and turn on **Enforce Standby** and let it stop
+4. Turn off the AC breaker of the inverter
+5. Turn off the DC switch on the inverter itself
 6. Turn off the Battery DC isolator switch
 7. Turn off the Solar DC isolator switch
 
