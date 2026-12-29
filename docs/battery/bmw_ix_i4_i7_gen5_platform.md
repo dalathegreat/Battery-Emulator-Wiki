@@ -47,6 +47,14 @@ The Gen5 BMW battery architecture uses CAN-FD, so if you plan on integrating thi
 
 Alternatively, if you want to make it even easier, get the [Stark CMR](../hardware/stark_cmr.md) hardware which has built in compatibility with CAN-FD. This is the recommended path!
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.00 V.
+- [BATTERY_VALUE_UNAVAILABLE](../setup/software/events.md#battery_value_unavailable) while the BMS reports the pack voltage as invalid.
+- [STALE_VALUE](../setup/software/events.md#stale_value) when the lowest and the highest cell voltage have not changed for 15 minutes, which stops the battery.
+
 # Connectors
 The battery pack has several connectors on the outside and inside of the pack that are relevant for connecting this pack to the inverter and the battery emulator.
 
@@ -145,6 +153,13 @@ Some packs (e.g. SE26, SE27) have a free-standing A332*1B connector, of which so
 #### Pinout of external SME connectors
 
 ![image](../images/bmw-ix-i4-i7-gen5-platform-02.png)
+
+#### Example tapping into internal pins
+Example of "Custom passthrough cabling"
+
+Purple is Precharge
+
+![image](../images/bmw-ix-i4-i7-gen5-platform-08.png)
 
 ## Note on Diagnostic trouble codes (DTC)
 You can read active DTCs via the More Battery Info page. Note that some code will always be active, plus if your battery has been crashed in the past there will be more codes.

@@ -20,15 +20,15 @@ title: "Sungrow"
 
 ### BYD CAN Protocol
 
-Use **"BYD Battery-Box Premium HVS over CAN Bus"** for inverters that are BYD compatible.
+Use **"BYD HVS/HVM over CAN"** for inverters that are BYD compatible.
 
-Remember to enable "Long inverter CAN timeout" to avoid false positive CAN_INVERTER_MISSING events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.
+Remember to enable **Allow longer CAN timeout** to avoid false positive [CAN_INVERTER_MISSING](../setup/software/events.md#can_inverter_missing) events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.
 
 ![image](../images/sungrow-03.png){ width="572" height="215" }
 
 ### Sungrow SBRXXX Protocol
 
-Use **"Sungrow SBRXXX battery over CAN bus"** for inverters that are not BYD compatible (e.g., Australian models).
+Use **"Sungrow SBRXXX over CAN"** for inverters that are not BYD compatible (e.g., Australian models).
 
 When using this protocol, select the battery model that best matches your actual battery voltage range best. Note that the capacity you can use is not impacted by this selection, you can use the full 100kWh from an EV battery even though you select a smaller SBR model.
 
@@ -167,7 +167,7 @@ To factory reset a Sungrow WiNet-S module, press and hold the small button on th
 
 If you experience these errors (common on SH10RT(AU)):
 
-1. Clear all faults, error codes, and battery emulator events
+1. Clear all faults, error codes, and [battery emulator events](../setup/software/events.md#clear-all-events)
 2. Wait for the system to complete automatic handshake
 3. Communication should restore automatically
 

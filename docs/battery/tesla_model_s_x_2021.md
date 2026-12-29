@@ -54,3 +54,7 @@ This is controlled by the PCS. It’s possible that certain CAN frames control t
 
 !!! warning "CAUTION"
     In any case, you must follow safety precautions, as you are working in a high-voltage environment, so proceed at your own risk. Be careful!
+
+## Events
+
+This pack uses the **Tesla Model S/X** integration, which raises the same [events](tesla_model_3_y.md#events) as the Model 3/Y.

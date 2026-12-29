@@ -4,13 +4,17 @@ title: "Deployment guidelines"
 
 This section will guide you towards making a safer installation of the battery. Please start by familiarizing yourself with your local regulations regarding solar inverters and stationary storage requirements. Make sure the inverter selection is approved by your grid operator before ordering parts. Finally, make sure the person installing the hardware has a valid electrical safety & installation training.
 
-!!! warning "CAUTION"
+!!! warning ""
     ***At the end of the day, you alone are responsible for the system.***
 
 ## Battery placement
 The most important decision to make is battery placement. Any used EV pack should always be operated in an area where a potential fire would not be of risk for human life. Almost all salvage batteries come from crashed vehicles, with an unknown history. While the Battery-Emulator and your solar inverter performs several safety checks, note that almost all checks rely on communication data, so a physical error (damaged cell casings, ruptured/leaking cells, corrosion etc.) wont be easily detectable via software.
 
-Due to all this, it is recommended to only install batteries in the following places:
+![image](../images/installation-guidelines-16.png)
+
+Example, EV battery (MG 40kWh) that caught fire. 3 meter high flames, and burning for over 4 hours.
+
+Due to this, it is recommended to only install batteries in the following places:
 
 * Outside
 * Detached garage
@@ -18,7 +22,11 @@ Due to all this, it is recommended to only install batteries in the following pl
 * Underground
 * Shipping container
 
-Regardless of placement, great care must be taken to avoid water getting into the battery. While most EV batteries are splash proof, they cannot cope with large amounts of water/rain. If you are installing a battery outside, construct a roof to keep the battery dry.
+**Water intrusion:** Regardless of placement, great care must be taken to avoid water getting into the battery. While most EV batteries are splash proof, they cannot cope with large amounts of water/rain. If you are installing a battery outside, construct a roof to keep the battery dry.
+
+**Ventilation and pressure relief:** In the rare event of a fire or thermal runaway, a battery can vent gas with considerable force. Whatever location you choose, the enclosure must never be airtight. Provide a permanent opening or pressure-relief path directed away from people and buildings. For sheds, containers and garages this typically means adequate vents at high level (and low-level air inlet), or a blow-out panel. Do not seal a battery inside a closed box.
+
+Note that this is general guidance, and that local fire codes and building regulations (and your insurer!) may have additional or stricter requirements.
 
 !!! tip "TIP"
     Batteries can often be tilted, and installed on the side of a wall to save space. To this date we have not encountered any packs that would not function in a wallmounted position!
@@ -30,9 +38,9 @@ Check out the dedicated [High Voltage](hardware/wiring_tips_hv.md) and [Low Volt
 ## Keeping the temperature in check
 Lithium batteries are like humans, they perform best at 20°C. Many installs will have the batteries outside or in basic sheds/shelters. This means the battery might be subject to extreme temperatures, which will affect the battery performance. Depending on your climate, this might mean -40°C, or +40°C, both being bad for battery performance/longevity.
 
-**Hot tips** :hot_face: Many lithium battery chemistries stop taking charge/discharge at >50°C. Having the battery in direct sunlight in a hot climate like Australia can cause high temperature shutdown. This can be avoided by placing the battery in a shaded area, and/or utilizing the coolant loops found on some battery packs like Tesla batteries. For [temperate climates](https://en.wikipedia.org/wiki/Temperate_climate) this is usually not required at all. In the event that temperature cannot be maintained below 50°C, the Battery Emulator will automatically stop power transfer and raise an overheated fault event.
+**Hot tips** :hot_face: Many lithium battery chemistries stop taking charge/discharge at >50°C. Having the battery in direct sunlight in a hot climate like Australia can cause high temperature shutdown. This can be avoided by placing the battery in a shaded area, and/or utilizing the coolant loops found on some battery packs like Tesla batteries. For [temperate climates](https://en.wikipedia.org/wiki/Temperate_climate) this is usually not required at all. In the event that temperature cannot be maintained below 50°C, the Battery Emulator will automatically stop power transfer and raise an [overheated fault event](software/events.md#battery_overheat).
 
-**Cold tips** :snowflake: The same is true for the other side of the thermometer, at low temperatures it is not possible to charge/discharge lithium batteries. This lower temperature limit depends on what chemistry is used. LFP batteries start to struggle already at <0°C, while other cells such LMO and NMC can still perform at -20°C. Simply using the battery by charging and discharging it will generate heat, and by putting the battery in an isolated space, this self-generated heat can be enough to keep the battery performing thru winter. Simply keeping the contactors engaged in a battery will consume between 10-20Watts, which is excellent for keeping some heat in it. Some batteries also contain heating elements, which will automatically turn on when it gets too cold. An example of this is the Nissan LEAF battery, which can have internal heating elements that turn on below -16°C (provided the battery is equipped with the cold climate add-on); Battery Emulator then shows a `Battery is cold` event. Other batteries like Tesla S/3/X/Y has coolant loops, which you can run a heated loop thru in order to keep the battery warm during the winter. A simple space heater can also be used to keep a battery shed heated during the winter. If the battery gets too cold, <-25°C ,the Battery Emulator will automatically stop power transfer and raise a battery frozen fault event.
+**Cold tips** :snowflake: The same is true for the other side of the thermometer, at low temperatures it is not possible to charge/discharge lithium batteries. This lower temperature limit depends on what chemistry is used. LFP batteries start to struggle already at <0°C, while other cells such LMO and NMC can still perform at -20°C. Simply using the battery by charging and discharging it will generate heat, and by putting the battery in an isolated space, this self-generated heat can be enough to keep the battery performing thru winter. Simply keeping the contactors engaged in a battery will consume between 10-20Watts, which is excellent for keeping some heat in it. Some batteries also contain heating elements, which will automatically turn on when it gets too cold. An example of this is the Nissan LEAF battery, which can have internal heating elements that turn on at < -17°C (provided the battery is equipped with the cold climate add-on). Other batteries like Tesla S/3/X/Y has coolant loops, which you can run a heated loop thru in order to keep the battery warm during the winter. A simple space heater can also be used to keep a battery shed heated during the winter. If the battery gets too cold, <-25°C, the Battery Emulator raises a [battery frozen](software/events.md#battery_frozen) info event, while the battery's own BMS limits the power it accepts.
 
 **SOC tips** If you're using the battery with a solar system, it's very likely that in summer it will charge up very early during the day. For batteries of NMC chemistries it's specifically advised against habitual full charging, which adds wear - thus, for longer lifetime, you should set **SOC max percentage** to around **80** during the summer, when the pack charges to full quickly and then stays full almost all day, with shorter night times. Raise it higher during the winter as it likely charges slower, plus longer nights need more energy than during summer.
 
@@ -73,6 +81,8 @@ Example: Underground concrete sarcophagus
 Example: Shipping container
 
 ![image](../images/installation-guidelines-06.png)
+
+While vertical orientation is the preferred installation method to save space, some manufacturers specify limitations on orientation. For instance Nissan LEAF batteries are not meant to be mounted upside down (why would you even?), but wallmounted orientation is OK. So far we have not experienced any issues even when going against manufacturer guidelines, but there are theories that some pouch-modules might "pool" electrolyte if you orient it the wrong way, which may in the very long term cause uneven degradation (no references to this are known). So the bottom line is, mount it however you want, but avoid upside down batteries.
 
 ## Optional stuff!
 

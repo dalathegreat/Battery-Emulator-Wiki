@@ -2,22 +2,15 @@
 title: "Nissan LEAF / e-NV200"
 ---
 
-## Software configuration
-For this battery type, use the option named **Nissan LEAF battery** under the **Battery Protocol** setting.
-
-![image](../images/nissan-leaf-e-nv200-09.png)
-
-- keep the **Automatic current offset correction** enabled, which will calibrate current measurement skew during open contactors (more info below).
-- On a ZE0 (2011-2012 24kWh) battery, you can enable **Interlock required** for extra safety. The system checks that the original high voltage connectors and SDS are properly seated in before you can start.
-       - If you enable this setting on an AZE0 or ZE1 (2013-2023) battery, both HV plugs need to be seated (80kW motor and 6kW heater). Thus, for these, it is recommended to **not** use **Interlock required** due to the inconvenience of having to source both HV connectors (and manually insulate one of them). Instead, just block off the unused HV port with a 3D-printed [cover](../setup/hardware/list_of_3d_printable_parts.md#heater-port-cover).
-- the **Balancing strategy** setting is **Aggressive** by default. Start with this value if this pack is newly deployed, or experiences high cell voltage deltas (> 150mV). You can start experimenting with the **Conservative** when you have gained some experience on how balancing and degradation perform over time (using some monitoring solution over [MQTT](../setup/software/mqtt.md), like for example [Home Assistant](../setup/software/home_assistant.md), to observe behavior is strongly recommended). Changing this setting requires a BMS reset.
-
-!!! tip "TIP"
-    **Balancing strategy** set to **Conservative** avoids overbalancing when your pack is in good shape (small cell voltage delta in your preferred SOC range). The **Aggressive** setting corresponds to the way the battery used to balance when in the car duing driving, **Conservative** is the way it used to balance during AC charging. **Off** corresponds to the balancing strategy that used to be applied during quick charge of the car.
-
-    The setting can be applied individually per pack in [double](../setup/software/battery_2x.md) or [triple](../setup/software/battery_3x.md) battery setups.
-
 ## Wiring diagrams 🔌
+
+Connectors on an AZE0, ZE1 pack:
+
+![connectors_aze0](../images/nissan-leaf-e-nv200-21.png)
+
+Connection principle of the Nissan Leaf battery (internal):
+
+![image](../images/nissan-leaf-e-nv200-26.png)
 
 The following pictures show an example of hooking up a LEAF battery to a [Fronius Gen24 inverter](../inverter/fronius.md). The same diagram can be useful for planning other inverter combinations.
 
@@ -37,7 +30,7 @@ The Positive (+) wire is near the data port, and the Negative (-) wire is near t
 
 ![HighVoltageWiring](../images/nissan-leaf-e-nv200-03.png)
 
-![423205153-0e4498c8-f8b8-41d3-bd6f-fa9e5d0640d2](../images/nissan-leaf-e-nv200-04.jpg)
+![hv-cable](../images/nissan-leaf-e-nv200-04.jpg)
 ![Zoe_harness](../images/nissan-leaf-e-nv200-05.jpg)
 
 !!! success "TIP"
@@ -45,7 +38,9 @@ The Positive (+) wire is near the data port, and the Negative (-) wire is near t
 
 ### Low Voltage connection (control and data)
 
-The example diagrams below show how to connect a [LilyGo T‐CAN485](../hardware/lilygo_t_can485.md) or a [Waveshare ESP32-S3-RS485-CAN](../hardware/waveshare_esp32_s3_rs485_can.md) to a Nissan LEAF AZE0/ZE1 pack (with a Yazaki 36-pin connector), using automatic contactor control via solid-state relays, also featuring [periodic BMS reset](../setup/hardware/periodic_bms_reset.md) and an optional [equipment stop](../setup/software/equipment_stop.md) circuit.
+This battery requires **Contactor control via GPIO** option enabled on the Settings page to [turn on/off the contactors/precharge resistor](../setup/software/contactor_control_via_gpio_pins.md). 
+
+The example diagrams below show how to connect a [LilyGo T‐CAN485](../hardware/lilygo_t_can485.md) or a [Waveshare ESP32-S3-RS485-CAN](../hardware/waveshare_esp32_s3_rs485_can.md) to a Nissan LEAF AZE0/ZE1 pack (with a Yazaki 36-pin connector), using automatic contactor control via solid-state relays, also featuring [periodic BMS Power reset](../setup/hardware/periodic_bms_reset.md) and an optional [equipment stop](../setup/software/equipment_stop.md) circuit.
 
 #### LilyGo T-CAN485
 
@@ -57,57 +52,101 @@ The example diagrams below show how to connect a [LilyGo T‐CAN485](../hardware
 
 The schematics can be found [**here**](../images/Fronius_Nissan_leaf.drawio) and can be edited via [draw.io](https://app.diagrams.net).
 
-Nissan's own documentation uses pin numbering on the 36-pin low-voltage connector, which does not match the molded connector on AZE0/ZE1. The connections on this diagram have been renumbered so that they do. Scroll further down for the pinout of the 22-pin connector for ZE0.
+#### Connector pinouts
+
+Nissan's own documentation uses pin numbering on the 36-pin low-voltage connector, which does not match the molded connector on AZE0/ZE1. The connections on the diagrams have been renumbered so that they do. 
+
+| PIN name | Yazaki 36 pin | Yazaki 22 pin |
+| :------ | :------: | :------: |
+| BAT | 1 | 1 |
+| IGN | 2 | 2 |
+| EV CAN L | 4 | 4 |
+| EV CAN H | 5 | 5 |
+| PRE CHARGE V | 7 | 6 |
+| PRE CHARGE GND | 8 | 7 |
+| GND | 10 | 9 |
+| GND | 11 | 10 |
+| GND | 12 | 11 |
+| RELAY POS V | 15 | 12 |
+| RELAY POS GND | 16 | 13 |
+| RELAY NEG V | 18 | 15 |
+| RELAY NEG GND | 19 | 16 |
+| CHG-IGN | 29 | 19 |
+
+- Yazaki **36 pin** for AZE0, ZE1 (2013-2023), e-NV200
+- Yazaki **22 pin** for ZE0 (2011-2012)
+
+![Yazaki_pinouts](../images/nissan-leaf-e-nv200-11.png)
+
+#### LV ratings
+
+Voltage levels: between 10.5-16V measured at the pin against GND.
+
+| PIN name | Rating | Function |
+| :-------- | :---------: | :---------: |
+| BAT | 200mA (dark: 1mA) | BMS power supply |
+| IGN | 0.5mA | starts/stops the BMS |
+| RELAY POS | 7W | Positive contactor |
+| RELAY NEG | 7W | Negative contactor |
+| PRE CHARGE | 7W | Pre-charge relay |
 
 !!! success "TIP"
     Check out our [Low Voltage wiring](../setup/hardware/wiring_tips_lv.md) page on how to make the connections in practice.
 
-#### Automatic control 🤖
+## Software configuration
 
-Battery Emulator hardware can act on its own and [turn on/off the contactors/precharge resistor](../setup/software/contactor_control_via_gpio_pins.md) when the battery says it is OK, and turn off when it is not OK to proceed. This is done via the 3.3V digital output header that is located on the supported boards.
+For this battery type, use the option named **Nissan LEAF battery** under the **Battery Protocol** setting.
 
-To enable the feature in the software, enable the **Contactor control via GPIO** option on the Settings page.
+![image](../images/nissan-leaf-e-nv200-09.png)
 
-![image](../images/nissan-leaf-e-nv200-22.png){ width="505" height="42" }
+- keep the **Automatic current offset correction** enabled, which will calibrate current measurement skew during open contactors (more info below).
+- On a ZE0 (2011-2012 24kWh) battery, you can enable **Interlock required** for extra safety. The system checks that the original high voltage connectors and SDS are properly seated in before you can start, and raises [HVIL_FAILURE](../setup/software/events.md#hvil_failure) if they are not.
+       - If you enable this setting on an AZE0 or ZE1 (2013-2023) battery, both HV plugs need to be seated (80kW motor and 6kW heater). Thus, for these, it is recommended to **not** use **Interlock required** due to the inconvenience of having to source both HV connectors (and manually insulate one of them). Instead, just block off the unused HV port with a 3D-printed [cover](../setup/hardware/list_of_3d_printable_parts.md#heater-port-cover).
+- the **Balancing strategy** setting is **Aggressive** by default. Start with this value if this pack is newly deployed, or experiences high cell voltage deltas (> 150mV). You can start experimenting with the **Conservative** when you have gained some experience on how balancing and degradation perform over time (using some monitoring solution over [MQTT](../setup/software/mqtt.md), like for example [Home Assistant](../setup/software/home_assistant.md), to observe behavior is strongly recommended). Changing this setting requires a BMS reset.
 
-To keep things simple and durable, it is recommended to use Solid-State Relays (SSRs). These can be activated directly with 3V from the Emulator GPIOs and control large DC currents. Follow the schematic above to complete the circuit. 
+### Balancing strategy
 
-The pin numbers in the picture are used on the LilyGo T-CAN485; check the pinout table for each board to see which pin is designated as the contactor output.
+The setting named **Balancing strategy** determines the way the battery is started up after a BMS Reset or after a cold boot. The options correspond to the way the battery was started when it was in the car:
+
+- **Aggressive** setting corresponds to the way the battery used to balance when in the car during driving. It's aggressive because it can't be predicted, discharging and regen charging were depending on how the car used to participate in the traffic.
+- **Conservative** is the way it used to balance during AC charging. It's conservative as the BMS could perfectly calculate the amount of balancing required over the entire, predictable charging process.
+- **Off** corresponds to the balancing strategy that used to be applied during quick charge of the car. It has been observed that during this mode no balancing occurs on the cells.
+
+Despite having **Balancing** in the name, it has been observed that this setting also influences the charge/discharge power limits reported by the BMS. The **Aggressive** setting imposes limits sooner, to protect the battery cells from high regen peaks that could occur at high SOC during driving. Since such peaks are unlikely to ever appear in stationary storage, the consequence is that charging in this strategy will become very slow above 95-97% SOC. 
 
 !!! tip "TIP"
-    If you use **fast-switching** SSR relays with the Battery-Emulator hardware, you can also enable PWM mode for reduced power consumption. Here are parameters confirmed working with the LEAF contactors+PWM:
+    Set to **Conservative** to avoid overbalancing when your pack is in good shape (small cell voltage delta in your preferred SOC range), and to get the charge limits higher near high SOC.  
 
-![image](../images/nissan-leaf-e-nv200-23.png)
+The setting can be applied individually per pack in [double](../setup/software/battery_2x.md) or [triple](../setup/software/battery_3x.md) battery setups.
 
-Before the contactors turn on, both the inverter and the battery need to give an OK ✅ signal. This can be verified via the web interface:
-
-![bild](../images/nissan-leaf-e-nv200-08.png)
-
-!!! warning "WARNING"
-    New hardware requirement for Fronius :warning: Battery voltage is reported to Fronius inverters only after contactors are engaged. **This means that legacy installs using manual A/B/C switches to turn on battery contactors will no longer function with Fronius inverters.** Only automatically controlled  contactors via GPIO will work. This is a new, stricter safety requirement to get the Fronius inverter to start up faster and with fewer errors. The bonus is that GPIO-controlled contactors are inherently safer than manual A/B/C triggering.
+There's also a fourth setting under the hood, *shutdown*, this is naturally unselectable from here, but it is used with the *Periodic restart of BMS* setting described below.
 
 ## Periodic restart of BMS
 
 The BMS in the Nissan LEAF packs was not originally designed to operate 24/7 under all conditions. Over time, the SOC% will become less accurate, and under certain conditions, even the GIDS (Wh remaining) becomes confused (see [Issue 86](https://github.com/dalathegreat/Battery-Emulator/issues/86)). The **BAT** pin can be under +12V continuously; the **IGN** pin should be the one turned off from time to time (as the wiring diagram above). 
 
 See the [Periodic Reset page](../setup/hardware/periodic_bms_reset.md) for details. 
-Set **Periodic BMS reset off time** to **120 seconds** for Nissan LEAF packs. Based on empirical observations, the 30kWh (2013–2017, AZE0) pack benefits most from the **24h** period, together with the **Skip reset for one period if balancing** option enabled. Changing **Balancing strategy** to **Conservative** may improve balancing on packs that are in good shape (small cell voltage delta over the entire SOC range you use).
+
+Set **Periodic BMS Power reset OFF time:** to **120 seconds** for Nissan LEAF packs. Based on empirical observations, the 30kWh (2013–2017, AZE0) pack benefits most from the **24h** period, together with the **Skip reset for one period if balancing** option enabled. Changing **Balancing strategy** to **Conservative** may improve balancing on packs that are in good shape (small cell voltage delta over the entire SOC range you use).
 
 !!! tip "TIP"
     The LEAF BMS uses *passive* balancing: each of the 96 cells has a small resistor (shunt) that can be switched on to dissipate a small amount of energy as heat, slowly bringing fuller cells down to the level of the lowest cells.
     At the start of a balancing cycle, it measures all cells and flags any cell that is more than a small tolerance above the lowest one.
     While draining, it keeps track of how much it has taken from each flagged cell and switches that cell's shunt off once the count indicates it is close enough to the lowest one.
-    So a small difference between cells is normal, and the flagged cells aren't always the ones with the highest voltage at that moment. The target cell delta is around 17mV.
+    So a small difference between cells is normal, and the flagged cells aren't always the ones with the highest voltage at that moment. The target cell delta is around **17mV**.
 
 The same cells may stay flagged for many hours (sometimes a day) before draining really starts: the [Cellmonitor](../setup/software/webserver_guide.md#cellmonitor) shows them as cyan bars marked **Pending**, then **Balancing** while the list keeps changing, until it's empty.
 
 A BMS reset discards the progress and restarts the whole process, waiting included — which is why the **Skip reset for one period if balancing** option helps.
 
+!!! note "NOTE"
+    In the past, we used to recommend wiring the battery pack's **IGN** and **BAT** inputs together, and doing the periodic BMS power reset would have cut the power to both of them. Since then, it turned out that this is incorrect. The proper method is to have only **IGN** getting cut, BMS sent a shutdown command and CAN stopped for at least about a minute (as when you turn off the car), and keep **BAT** always at +12V (as you don't normally remove your 12V battery from the car either when you get out): this lets the BMS save to persistent memory and do household tasks. If you have an older system running with **IGN** and **BAT** inputs wired together, it's *recommended* (but not mandatory) to correct the wiring and switch periodically only **IGN**.
+
 ## More Battery Info 📜
 
 The **More Battery Info** button at the bottom of the main page opens a window with additional information about the pack. A few notes about the most important ones:
 
-- **+12V BAT level**: the voltage level of the 12V source that you use to power up the pack (at **BAT** and **IGN** inputs). Should not go below 10 V!
+- **+12V BAT level**: the voltage level of the 12V source that you use to power up the pack (at **BAT** and **IGN** inputs). Should not go below 11 V, where [12V_LOW](../setup/software/events.md#12v_low) is raised!
 - **Insulation**: [insulation resistance](../setup/hardware/insulation_monitoring.md) measured by the BMS. When contactors are closed, this value averages around 100kΩ (may depend on the inverter). When contactors are open, this shows much higher values. Both are normal like this. This value should not be considered; it's the inverter that determines whether there's an insulation problem.
 - **Capacity as new**: is the estimated capacity in kWh when the pack was new out of the factory.
 - **Actual capacity**: is the degraded capacity in Ah (and multiplied by the pack's nominal voltage in kWh) corresponding to the BMS's health knowledge about the cells.
@@ -129,8 +168,26 @@ A certain discrepancy between total charges and the AC + QC counts is normal —
 ??? quote "Automatic current offset"
     Some Leaf battery packs report a small current even when none should flow; in some cases, it reaches a few amperes. This shows up as phantom charging or discharging, and skews the power and SOC figures passed to the inverter. With Automatic current offset correction, enabled by default under Battery config, Battery-Emulator measures this error itself. Whenever a pack's contactors are open, any current the BMS reports can only be sensor offset. After a short settling time, those readings are averaged over the last 10 seconds and subtracted from that pack's current thereafter. The offset is measured at every boot and again each time the contactors open. It is kept unchanged while they are closed, including during a periodic BMS reset. A second or third pack that stays disconnected, for example because its voltage differs too much from the other packs, keeps updating its offset. Battery Emulator can only tell that contactors are open when it drives them itself, so this needs **Contactor control via GPIO** enabled, plus **2ⁿᵈ / 3ʳᵈ battery contactor control via GPIO** in [double](../setup/software/battery_2x.md) or [triple](../setup/software/battery_3x.md) battery setups. Each pack is measured separately, using its own contactors. The value found for each pack is shown as **Automatic current offset** at the bottom of the Status panel on the More Battery Info page. "Unknown" means the pack has not yet been measured, for example, because its contactors are not controlled by Battery-Emulator. The setting takes effect after a reboot. Put simply, to recalibrate, just reboot Battery Emulator.
 
+When the BMS limits the pack's output power, the [log](../setup/software/webserver_guide.md#log) names the reason each time it changes, for example `Battery output power limit reason: 3, high temperature`. The reasons are 1 low cell voltage, 2 fault or other, 3 high temperature (hottest sensor at or above 51°C), 4 low temperature (coldest sensor below -10°C), and 0 when the limit is lifted. ZE1 (2018+) packs show the number only, as their codes are not decoded yet.
+
 !!! tip "TIP"
     The LEAF battery is fully charged at 92-96% SOC. Use the [Rescale SOC](../setup/software/webserver_guide.md#rescale-soc) function to get a nicer-looking 100% curve! However, Nissan specifically advises against habitually charging to 100%, which adds wear; thus, for a longer lifetime, you should set **SOC max percentage** to **80** long term (during the summer, when the pack would charge to 100% quickly and then stay full almost all day).
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md), for each pack separately in [double](../setup/software/battery_2x.md) or [triple](../setup/software/battery_3x.md) battery setups:
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the **+12V BAT level** drops below 11.0 V, cleared above 11.2 V. A pack that reports no level raises it when the BMS returns unreadable cell voltages.
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) with **Interlock required** enabled, when an HV connector or the service disconnect is open.
+- [BATTERY_CAUTION](../setup/software/events.md#battery_caution), [BATTERY_CHG_STOP_REQ](../setup/software/events.md#battery_chg_stop_req), [BATTERY_DISCHG_STOP_REQ](../setup/software/events.md#battery_dischg_stop_req) and [BATTERY_CHG_DISCHG_STOP_REQ](../setup/software/events.md#battery_chg_dischg_stop_req) from the failsafe status of the BMS, cleared when it reports normal operation again. The stop requests stop the system meanwhile.
+- [BATTERY_VALUE_UNAVAILABLE](../setup/software/events.md#battery_value_unavailable) while the BMS reports the pack voltage as unavailable.
+- [SOC_PLAUSIBILITY_ERROR](../setup/software/events.md#soc_plausibility_error) when the pack voltage is near its maximum, while the SOC is below 65%.
+- [BATTERY_COLD](../setup/software/events.md#battery_cold), [BATTERY_REQUESTS_HEAT](../setup/software/events.md#battery_requests_heat) and [BATTERY_TOO_LOW_TO_HEAT](../setup/software/events.md#battery_too_low_to_heat) from the heater requests of AZE0 (2013-2017) packs.
+- [BALANCING_START](../setup/software/events.md#balancing_start) and [BALANCING_END](../setup/software/events.md#balancing_end) when the [balancing status](../setup/software/webserver_guide.md#balancing-status) turns active, and back.
+- [BATTERY_FULL](../setup/software/events.md#battery_full) and [BATTERY_EMPTY](../setup/software/events.md#battery_empty) also when the BMS reports the pack full or empty, whatever the SOC reads.
+- [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
+
+While a [periodic BMS reset](#periodic-restart-of-bms) has the BMS powered off, the [CAN errors](../setup/software/events.md#can_buffer_full) of its interface are not reported, as nothing acknowledges the messages then.
 
 ## Part numbers for Nissan LEAF batteries
 
@@ -138,39 +195,37 @@ If your battery is missing any wires/disconnect switches, here are the OEM part 
 
 |  Product |  Purchase Link |
 | :--------: | :---------: |
-| Service disconnect switch (2011-2012) 2971C13NA0B |  [Ebay](https://www.ebay.com/sch/i.html?_nkw=fuse+2971C13NA0B)   |
-| Service disconnect switch (2013-2023) 297C1-3NF0A |  [Ebay](https://www.ebay.com/sch/i.html?_nkw=nissan+297C1-3NF0A&_sacat=0)   |
-| 22pin battery connector (2011-2012) Yazaki 7283-8750-30 |  [AliExpress](https://www.aliexpress.com/item/1005003344398420.html)   |
-| 36pin battery connector (2013-2023) Yazaki 7287-1065-30 |  [AliExpress](https://www.aliexpress.com/item/1005004180391674.html)   |
-| Precrimped 22/36 connectors | [AliExpress](https://www.aliexpress.com/item/1005005815234149.html)   |
 | High voltage connector 80kW 297A6-5SH1A |  [Ebay](https://www.ebay.com/sch/i.html?_from=R40&_nkw=297A65SH1A&_sacat=0)   |
 | High voltage connector 80kW 297A22581R ZOE, also works |  [Ebay](https://www.ebay.com/sch/i.html?_from=R40&_nkw=297A22581R&_sacat=0)   |
 | High voltage 80kW cable 297A21061R from ZOE41 (both ends have the good connector type) |  [Ebay](https://www.ebay.com/sch/i.html?_from=R40&_nkw=297A21061R&_sacat=0)   |
+| 36pin battery connector (2013-2023) Yazaki 7287-1065-30 |  [AliExpress](https://www.aliexpress.com/item/1005004180391674.html)   |
+| 22pin battery connector (2011-2012) Yazaki 7283-8750-30 |  [AliExpress](https://www.aliexpress.com/item/1005003344398420.html)   |
+| Precrimped 22/36 connectors | [AliExpress](https://www.aliexpress.com/item/1005005815234149.html)   |
+| Service disconnect switch (2013-2023) 297C1-3NF0A |  [Ebay](https://www.ebay.com/sch/i.html?_nkw=nissan+297C1-3NF0A&_sacat=0)   |
+| Service disconnect switch (2011-2012) 2971C13NA0B |  [Ebay](https://www.ebay.com/sch/i.html?_nkw=fuse+2971C13NA0B)   |
 | 4ch SSR on DIN rail. Make sure you get the DC-CN version! | [AliExpress](https://aliexpress.com/item/1005007825084745.html) |
 
 !!! tip "TIP"
-    All e-NV200 packs are technically AZE0 / ZE1, so 2013+ parts fit them!
+    All e-NV200 packs are technically similar to AZE0 so 2013+ parts fit them!
 
 A [**spreadsheet**](https://docs.google.com/spreadsheets/d/14ghFL5mUg0hlUOsraOJc9BExlsMp5ClRRITRSQVLfkA/edit?gid=0#gid=0) with parts and links for a Nissan 40kwh battery and 8kW inverter (30A fuses).
 
 !!! tip "TIP"
     The current sensor in the LEAF battery is not very precise, especially at low currents. For good measurements, especially in [double](../setup/software/battery_2x.md)/[triple](../setup/software/battery_3x.md) setups, or for accurate [charge power tapering](../setup/software/webserver_guide.md#inverter-config), you can use an external current sensor on the DC wire heading toward the inverter: [QNHCK2-16 DC clamp](../setup/hardware/shunt_qnhck2_16.md).
 
+### Alternative HV connectors 
+
+The original part number for the Nissan Leaf battery is 297A65SH1A, but a cheaper alternative for the battery HV connector can be found in scrapyards. Renault Zoe or Kangoo Batteries use the same connector as the Leaf battery.
+
+The connector used is an [Aptiv HV RCS 800](https://www.ttieurope.com/content/dam/tti-europe/manufacturers/aptiv/doc/aptiv-hv-rcs-800-automotive-connectors-datasheet-specifications.pdf).
+
 ### Incompatible cables
 
-When searching on eBay, you may come across other cables in the Zoe that use a connector that is similar in appearance but is much smaller:
+When searching on eBay, you may come across other cables in the Zoe that use a connector that is similar in appearance but is much smaller. These will *not* connect to the Leaf battery terminals:
 
 * Zoe HV Wiring Harness - PN: 240419193R
 * Zoe HV Engine Bay Wiring Harness - PN: 240413370R
 * 297A6 3NA0A does not fit; you have to cut a part of it to use the pins.
-
-These will *not* connect to the Leaf battery terminals.
-
-### Alternative HV connectors 
-
-The original part number for the Nissan Leaf battery is 297A65SH1A, but a cheaper alternative for the battery HV connector can be found in scrapyards. Renault Zoe or Kangoo Batteries use the same connector as the Leaf battery. 297A22581R is the part number for both cars.
-
-The connector used is an [Aptiv HV RCS 800](https://www.ttieurope.com/content/dam/tti-europe/manufacturers/aptiv/doc/aptiv-hv-rcs-800-automotive-connectors-datasheet-specifications.pdf).
 
 ## Control wiring specifics
 
@@ -186,10 +241,6 @@ BTW, it's not strictly necessary for a cable to be automotive-grade if it has a 
     Ensure the pins go all the way to the bottom and the pin is seated properly with a "tick". If they are inserted incorrectly (not far enough, "wonky") then you won't have a proper connection.
     
 Of course, if you install the battery indoors, you can omit the sealing rings and have a wider range of wire choices. You can use a 3D-printed [cover](../setup/hardware/list_of_3d_printable_parts.md#lv-connector-cover-and-fixation-ring) to protect the connector from falling debris.
-
-Pinout for the Yazaki 22-pin connector, to be used with ZE0 packs:
-
-![Yazaki_22pin](../images/nissan-leaf-e-nv200-11.png)
 
 Here is a nice example of a completed 22-pin 2011-2012 cable:
 
@@ -253,10 +304,10 @@ To perform a proper SOH% reset, [that sticks between reboots](https://github.com
 !!! note "NOTE"
     This can only be done remotely if only **IGN** is cut by BMS Reset and the battery is the only device on the CAN bus.
     
-- Set **Periodic BMS reset off time** to 180 s
+- Set **Periodic BMS Power reset OFF time** to 180 s
 - Open contactors
 - Reset battery degradation via the More Battery Info page
-- At **Perform a BMS reset now** press **Start** and wait for the 180s to pass (watch Battery Emulator main page)
+- At **Perform a BMS Power reset now** press **Start** and wait for the 180s to pass (watch Battery Emulator main page)
 - Close contactors
 - Reboot Battery Emulator
 
@@ -280,7 +331,7 @@ For example:
 ![image](../images/nissan-leaf-e-nv200-25.png){ width="2200" height="1000" }
 
 !!! tip "TIP"
-    The BMS will prevent damage to the cells during discharge to empty and charge to full. Battery Emulator will show these events as `Battery is completely discharged` and `Battery is fully charged`. You'll likely see `Large cell voltage deviation! Check balancing of cells` too. The goal is to find the thresholds you can manually set between which the battery can operate without regularly encountering these.
+    The BMS will prevent damage to the cells during discharge to empty and charge to full. Battery Emulator will show these events as [`Battery is completely discharged`](../setup/software/events.md#battery_empty) and [`Battery is fully charged`](../setup/software/events.md#battery_full). You'll likely see [`Large cell voltage deviation! Check balancing of cells`](../setup/software/events.md#cell_deviation_high) too. The goal is to find the thresholds you can manually set between which the battery can operate without regularly encountering these.
 
 Try to find the widest time window of **Cell Voltage Delta** where the value changes the least — that's the most comfortable and safest "zone" for the cells to operate. Look at the **SOH** graph over the same time period — that should give you the minimum and maximum percentage of SOC rescaling you can set in Battery Emulator to prevent the battery from entering the high cell voltage delta zone. Take into account the absolute minimum SOC value your inverter is willing to go until (eg. Fronius allows discharging to 5% only, doesn't go below), you can reduce min SOC rescale about by that amount. 
 
@@ -299,7 +350,9 @@ The Leaf battery packs (24/30/40kWh) are all the same physical size. The 62kWh b
 
 ![Leaf 24/30/40kWh pack](../images/nissan-leaf-e-nv200-01.png)
 
-The e-NV200 battery pack is 1578 (L) x 1102 (W) x 266 (H) mm and is packaged differently from the Leaf packs (active cooling and service disconnect at the front instead of the middle).
+The e-NV200 battery pack is 1578 (L) x 1102 (W) x 266 (H) mm and is packaged differently from the LEAF packs (active cooling and service disconnect at the front instead of the middle).
+
+Battery Emulator will detect an e-NV200 pack as LEAF AZE0.
 
 ![e-NV200 24/40kWh battery pack](../images/nissan-leaf-e-nv200-02.jpg)
 
@@ -309,7 +362,7 @@ You can test a Leaf pack on-site before you buy it by making a portable cable wi
 
 If you have a spare, compatible ESP32 board with a CAN connector, you can use the Battery Emulator **with no inverter configured** to start communicating with the pack; open **Cell monitor** or **More Battery Info** to check health and lifetime usage. 
 
-Worth making a rig with SSRs and enabling **Contactor control via GPIO** / **Periodic BMS reset** settings, so the contactors would close to verify with a multimeter that the pack properly outputs the voltage.
+Worth making a rig with SSRs and enabling **Contactor control via GPIO** / **Periodic BMS Power reset** settings, so the contactors would close to verify with a multimeter that the pack properly outputs the voltage.
 
 You can even connect [LeafSpy](https://leafspy.com) the same way if you get an OBD2 socket hooked to the Yazaki connector:
 

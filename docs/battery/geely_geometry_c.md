@@ -45,3 +45,7 @@ The battery contains a terminating resistor for HB-CAN
 | 10 |  Fast charging socket PT1000-  | ??? Not connected ??? |
 
 ![image](../images/geely-geometry-c-05.png)
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the BMS reports an HVIL fault, and [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.

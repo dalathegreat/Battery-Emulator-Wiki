@@ -25,29 +25,29 @@ This can be solved in a few ways:
 ## Compatible FoxESS inverters
 There are three different protocols available that are compatible with various FoxESS inverters.
 
-1. **FoxESS compatible HV2600/ECS4100**
-2. **SolaX Triple Power LFP over CAN bus**
-3. **FoxESS EP Series battery**
+1. **FoxESS HV2600/ECS4100 over CAN**
+2. **SolaX Triple Power LFP over CAN**
+3. **FoxESS EP over CAN**
 
 Follow the notes below to see which protocol should be used with your invertetr
 
 * FoxESS H1
-   * Use **FoxESS compatible HV2600/ECS4100** primarily.
-   * Can also use **SolaX Triple Power LFP over CAN bus** protocol, but some values will be wrong.
-   * The **FoxESS EP Series battery** protocol is also expected to be compatible. H1 manager firmware was used during development to help decode the EP protocol, but H1 compatibility has not yet been confirmed on real hardware.
+   * Use **FoxESS HV2600/ECS4100 over CAN** primarily.
+   * Can also use **SolaX Triple Power LFP over CAN** protocol, but some values will be wrong.
+   * The **FoxESS EP over CAN** protocol is also expected to be compatible. H1 manager firmware was used during development to help decode the EP protocol, but H1 compatibility has not yet been confirmed on real hardware.
 * FoxESS H3
-   * Uses **FoxESS compatible HV2600/ECS4100** protocol
+   * Uses **FoxESS HV2600/ECS4100 over CAN** protocol
 * FoxESS AC1
-   * Uses **SolaX Triple Power LFP over CAN bus** protocol
+   * Uses **SolaX Triple Power LFP over CAN** protocol
 * FoxESS KH
-   * Works with both **SolaX Triple Power LFP over CAN bus** and **FoxESS compatible HV2600/ECS4100** protocols
-   * Also works with the new **FoxESS EP Series battery** option (Confirmed with KH9)
+   * Works with both **SolaX Triple Power LFP over CAN** and **FoxESS HV2600/ECS4100 over CAN** protocols
+   * Also works with the new **FoxESS EP over CAN** option (Confirmed with KH9)
 * FoxESS KP
-   * Uses **FoxESS compatible HV2600/ECS4100** protocol
+   * Uses **FoxESS HV2600/ECS4100 over CAN** protocol
      
 ## FoxESS EP-Series battery protocol
 
-The **FoxESS EP Series battery** protocol emulates the FoxESS EP-Series battery CAN protocol and provides the additional battery information supported by compatible FoxESS inverters.
+The **FoxESS EP over CAN** protocol emulates the FoxESS EP-Series battery CAN protocol and provides the additional battery information supported by compatible FoxESS inverters.
 
 On a confirmed KH9 installation it enables the FoxESS Battery Details page to show:
 
@@ -74,7 +74,7 @@ Select the appropriate inverter protocol for your FoxESS inverter using the comp
 
 ![image](../images/foxess-h1-h3-ac1-kh-07.png)
 
-The default values allow for a 400V EV battery to be used. If you are using a low voltage battery, you can lower the "FoxESS module count", it works in steps of 1-8 , each step being 50V. So if you are using a 200V battery, set the module count to 4
+The default values allow for a 400V EV battery to be used. If you are using a low voltage battery, you can lower the "FoxESS module count", it works in steps of 1-8 , each step being 50V. So if you are using a 150V battery, set the module count to 3
 
 ![image](../images/foxess-h1-h3-ac1-kh-08.png)
 
@@ -116,11 +116,12 @@ Note in the CHINT DDSU666 (single phase) meters with the fox. _I bought a generi
 |  Problem |  Possible fix |
 | :--------: | :---------: |
 | Inverter stuck in "Waiting..." | Check that high voltage is present on inverter terminals, and that polarity is right way |
-| Event CAN_INVERTER_MISSING active | Check that can_config is set properly for .inverter . It also might be a good idea to restart the inverter itself. It sometimes does not recover the startup routine if you have disconnected wires on the fly |
+| Event [CAN_INVERTER_MISSING](../setup/software/events.md#can_inverter_missing) active | Check that the **Inverter interface** is set properly in the Settings. It also might be a good idea to restart the inverter itself. It sometimes does not recover the startup routine if you have disconnected wires on the fly |
 | Inverter switched off ("Switch off" on screen) / Inverter not using battery | ‘long press to activate’ on the inverter screen. Countdown will begin and inverter will start once it finishes |
 | Inverter keeps losing internet/wifi connection | If you have early firmware running on an H1-G2 inverter (e.g. after a factory reset), some users have reported issues with flaky connections when using the official WiFi adaptor (also known as the datalogger). The symptom (as well as it dropping off the network) is the status light on the datalogger going from a slow blink (connected) back to rapid flashing (connecting). The solution is to use Fox ESS cloud platform to update your inverter and datalogger to newer firmware, however this cannot be achieved while Battery Emulator is connected. First disconnect the BMS port, then use the cloud platform as an installer to push firmware updates to the inverter. There are not currently any known issues running the latest Fox ESS firmware. Once you have updated you can reconnect the BMS port to Battery Emulator and your WiFi should be stable |
 | Unable to force charge after inverter firmware update | Remote control has been disabled as part of an update. On the inverter, go in to Settings -> Feature -> Remote Control and select **Enable** |
 | Inverter reports "Bat Volt Fault" | Can happen when voltage sags under load. Common cause is miswired high voltage lines/precharge, pulling power thru precharge resistor instead of contactors. Especially likely wiring mistake to make on Renault setups. |
+| Inverter trips RCD/GFCI when charging/discharging battery | Check that mA rating of RCD corresponds with inverter recommendations. Foxess manual recommends 100/300mA for most of their inverters, which is significantly higher than the 30/40mA found in most homes. Note that when raising RCD mA tripping point, the human life protection aspect goes away. If you want RCDs for human safety then just put the consumer circuits behind their own RCD after the inverter (with a lower trip rating). **Contact an electrician if unsure!** |
 
 ## Installation examples
 ![alt](../images/foxess-h1-h3-ac1-kh-04.jpg)

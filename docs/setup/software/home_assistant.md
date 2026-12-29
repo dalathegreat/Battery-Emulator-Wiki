@@ -2,7 +2,7 @@
 title: "Home Assistant quick start"
 ---
 
-This page walks through setting up [Home Assistant](https://www.home-assistant.io/) with an MQTT broker so that the Battery Emulator shows up as a device with all of its sensors, buttons and events - without any manual YAML. This will give you the possibility to do longer term monitoring and analysis of how your battery pack performs in your specific environment.
+This page walks through setting up [Home Assistant](https://www.home-assistant.io/) with an MQTT broker so that the Battery Emulator shows up as a device with all of its sensors, buttons and [events](events.md) - without any manual YAML. This will give you the possibility to do longer term monitoring and analysis of how your battery pack performs in your specific environment.
 
 Home Assistant supports integrations for many other components that you may already use along Battery Emulator, like inverters, smart meters, EV chargers, etc. You can not only organize and display data together from all these sources of information, but also automate them together so your system can become more efficient.
 
@@ -29,14 +29,14 @@ Once you're done with the install and the [onboarding steps](https://www.home-as
 
 ## 2. Give Home Assistant a fixed IP address
 
-**Strongly recommended.** The Battery Emulator stores the broker address as a fixed string in its settings, and does not rediscover the broker on its own. If Home Assistant gets a new address from your DHCP server (after a reboot, a lease expiry, or a router restart), the emulator keeps knocking on the old address, all Home Assistant entities go unavailable, and the only fix is to edit the **MQTT server** field on the emulator by hand and rebooting it.
+**Strongly recommended.** The Battery Emulator stores the broker address as a fixed string in its settings, and does not rediscover the broker on its own. If Home Assistant gets a new address from your DHCP server (after a reboot, a lease expiry, or a router restart), the emulator keeps knocking on the old address, all Home Assistant entities go unavailable, and the only fix is to edit the **Server** field on the emulator by hand and rebooting it.
 
 Two ways to do this, either is fine:
 
 - **DHCP reservation in your router** - reserve an address for the Home Assistant machine's MAC address. Works with every installation type and keeps all address management in one place. This is the simpler option for most users who use the same network device as router and access point.
 - **Static IP in Home Assistant** - on Home Assistant OS, go to **Settings** → **System** → **Network**, expand **IPv4** and switch from DHCP to Static. Just make sure you choose an address which falls outside your router's DHCP range.
 
-Use that address in the emulator's **MQTT server** field in step 6. A plain IP address is preferred over a hostname: `homeassistant.local` and other mDNS names may not reliably be resolvable if your local network runs into other issues.
+Use that address in the emulator's **Server** field in step 6. A plain IP address is preferred over a hostname: `homeassistant.local` and other mDNS names may not reliably be resolvable if your local network runs into other issues.
 
 !!! warning "WARNING"
     Make sure your LAN is **not** on `192.168.4.x`. That range conflicts with the Battery Emulator's built-in Wi-Fi access point, and MQTT will not work whenever you'd decice to turn it on.
@@ -94,9 +94,9 @@ Open the emulator's Webserver, go to **Settings**, and tick **Enable MQTT** unde
 
 | Battery Emulator setting | Value |
 | ------------------------ | ----- |
-| **MQTT server** | The fixed IP address of Home Assistant from step 2 |
-| **MQTT port** | `1883` |
-| **MQTT user** / **MQTT password** | The login created in step 4 |
+| **Server** | The fixed IP address of Home Assistant from step 2 |
+| **Port** | `1883` |
+| **Username** / **Password** | The login created in step 4 |
 | **Home Assistant autodiscovery** | Enabled |
 | **Autodiscovery topic** | `homeassistant` (must match the prefix used in step 5) |
 | **Publish at firmware updates** | Tick it, so the discovery configs are updated in case of changes coming in firmware updates |
@@ -110,7 +110,7 @@ The full list of settings, published topics, payloads and commands is documented
 
 ## 7. Result
 
-- On the emulator: the event log shows that MQTT is connected.
+- On the emulator: the [event log](events.md) shows that MQTT is connected ([MQTT_CONNECT](events.md#mqtt_connect)).
 - In Home Assistant: go to **Settings** → **Devices & services** → **MQTT** → **devices**. A device named after the emulator's hostname (for example `battery-emulator-a1b2`) should be listed, with its sensors, its buttons and its event entity. Emulator-level entities such as *BMS Status* or *Emulator Uptime* live under the device's **Diagnostic** section. Wait a couple of minutes for all the entities to start getting values.
 
 ![image](../../images/home-assistant-07.png)
@@ -479,8 +479,10 @@ mqtt:
       icon: mdi:battery-arrow-down
 ```
 
-> [!NOTE]
-> The emulator doesn't publish the current scaling limits, so these entities are `optimistic`: they show the last value sent from Home Assistant. Changes aren't saved to the emulator's settings. After an emulator reboot it goes back to its saved values, but Home Assistant keeps showing the last value it sent. To apply the values again after a reboot, trigger an automation on the emulator's availability topic going `online`.
+!!! note "NOTE"
+    The emulator doesn't publish the current scaling limits, so these entities are `optimistic`: they show the last value sent from Home Assistant. Changes aren't saved to the emulator's settings. After an emulator reboot it goes back to its saved values, but Home Assistant keeps showing the last value it sent. To apply the values again after a reboot, trigger an automation on the emulator's availability topic going `online`.
+
+    Leave `retain` off on these entities (the default): the emulator ignores retained `SET_SCALESOC` messages. It also refuses a min that isn't below the current max, and a max that isn't above the current min, so with both set to 50 the later one has no effect.
 
 ### User interface for [SET_LIMITS](mqtt.md#set_limits)
 

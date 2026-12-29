@@ -10,6 +10,10 @@ For this battery type, use the option called "Kia/Hyundai Hybrid" under the "Bat
 
 ![image](../images/battery-kia-niro-hybrid-06.png){ width="588" height="72" }
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the BMS reports the interlock missing.
+
 ## Specifications
 There are two variants of the hybrid battery, HEV and PHEV. Currently only HEV batteries have been tested, but PHEV might also work.
 

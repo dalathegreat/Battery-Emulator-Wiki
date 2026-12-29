@@ -1,12 +1,12 @@
 ---
-title: "ESPNow"
+title: "ESPNow Display"
 ---
 
 ## **ESPNow in Battery Emulator**
 
-Any ESP32 device nearby can display Battery Emulator data without any physical connection to the hardware. The emulator broadcasts (or unicasts) its full telemetry set: emulator-wide state, per-battery values for all three batteries, cell voltages and balancing bits, and the recent event log.
+Any ESP32 device nearby can display Battery Emulator data without any physical connection to the hardware. The emulator broadcasts (or unicasts) its full telemetry set: emulator-wide state, per-battery values for all three batteries, cell voltages and balancing bits, and the recent event log. This data can be used for various purposes, however the most popular is to implement displays based on it.
 
-Battery Emulator implements ESPNow v2 in the **ESPNow** integration.
+Battery Emulator implements ESPNow v2 in the **ESPNow** integration. 
 
 ### Compatible ESPNow projects
 
@@ -289,7 +289,7 @@ Link state (`BATTERY_DETECTED`, `CAN_ALIVE`, `CAN_ERROR_COUNTER`, `REAL_BMS_STAT
 
 Sent with `battery_id = 0` once per second, **only when more than one battery is configured**. With a single pack it would repeat the `BATTERY` frame verbatim, so it is omitted.
 
-This frame is what the inverter is actually given. How each value is combined is documented on the [Double Battery](battery_2x.md) page — in short, capacities, current, power and lifetime energy add up; SOC follows the emptiest pack, blending towards the fullest above 90 %; state of health follows the weakest; cell voltages and temperatures are the extremes across the packs; and the power limits are the **lowest** any pack allows, not the sum.
+This frame is what the inverter is actually given. How each value is combined is documented on the [Double Battery](battery_2x.md) page — in short, capacities, current, power and lifetime energy add up; SOC follows the emptiest pack, blending towards the fullest above 90 %; state of health follows the weakest; cell voltages and temperatures are the extremes across the packs; and the power limits start from the **lowest** any pack allows, the charge limit then raised to what the packs take together ([Parallel headroom tracking](battery_2x.md#parallel-headroom-tracking)).
 
 These are deliberately their own keys rather than a reuse of `0x50..0x74`, so a receiver that dispatches on key alone cannot mistake one pack's reading for the installation's.
 
@@ -331,13 +331,15 @@ There are no cell arrays, balancing, insulation or battery-specific keys here. T
 
 ### Events (`EVENT`)
 
+Each `EVENT` frame carries one entry of the emulator's [event list](events.md).
+
 | Key | Name | Type | Meaning |
 | --- | --- | --- | --- |
 | 0xA0 | `EVENT_ID` | UINT16 | `EVENTS_ENUM_TYPE` ordinal |
-| 0xA1 | `EVENT_NAME` | STR | symbolic name, e.g. `EVENT_CAN_RX_FAILURE` |
-| 0xA2 | `EVENT_SEVERITY` | UINT8 | `EVENTS_LEVEL_TYPE` |
+| 0xA1 | `EVENT_NAME` | STR | symbolic name, as listed on the [Events](events.md#event-reference) page, e.g. `CAN_BATTERY_MISSING` |
+| 0xA2 | `EVENT_SEVERITY` | UINT8 | `EVENTS_LEVEL_TYPE`, as the [offgrid option](events.md#offgrid-installations) leaves it |
 | 0xA3 | `EVENT_STATE` | UINT8 | `EVENTS_STATE_TYPE` |
-| 0xA4 | `EVENT_COUNT` | UINT8 | occurrences since boot |
+| 0xA4 | `EVENT_COUNT` | UINT8 | occurrences since boot, up to 255 |
 | 0xA6 | `EVENT_MILLIS` | UINT64 | `millis64()` at the last occurrence |
 | 0xA7 | `EVENT_MESSAGE` | STR | human readable description |
 | 0xA8 | `EVENT_INDEX` | UINT8 | position in the replay batch, 0 = most recent |
@@ -346,6 +348,9 @@ There are no cell arrays, balancing, insulation or battery-specific keys here. T
 
 !!! note "0xA5 is retired"
     `0xA5 EVENT_DATA` carried the payload as an unsigned byte. The payload is signed and wider than a byte, so under the compatibility rules below the key was **retired rather than redefined**, and `0xAA EVENT_DATA_I16` allocated in its place. A receiver written against the old key will simply stop seeing event data; it will not misread it.
+
+!!! warning "Identify events by name"
+    `EVENT_ID` is the event's position in the firmware's list of events. It shifts whenever a firmware version adds or removes events before it, so the same ID can mean a different event after an update. Match events on `EVENT_NAME` instead, which only changes when an event is renamed, and treat `EVENT_ID` as valid within one firmware version only.
 
 ### Enumerated values
 
@@ -1481,8 +1486,8 @@ Cells (96):
     9:3876   10:3875   11:3877*  12:3875   13:3876   14:3875   15:3874   16:3875
   ...
 ======== EVENTS ========
-[Info/Active] EVENT_BATTERY_CHEMISTRY (#1, data 2, 4103 ms): Battery chemistry detected
-[Info/Inactive] EVENT_CAN_RX_FAILURE (#3, data 0, 118440 ms): No CAN communication detected for 60s
+[Info/Active] CAN_BATTERY_DETECTED (#1, data 1, 4103 ms): Successfully communicating with battery. Battery detected!
+[Info/Active] RESET_POWERON (#1, data 1, 412 ms): The board was reset from a power-on event. Normal operation
 ========================
 ```
 

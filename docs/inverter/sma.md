@@ -10,6 +10,8 @@ title: "SMA"
 * Sunny Boy Storage 3.7 (SBS3.7-10) ✅
 * Sunny Boy Storage 5.0 (SBS5.0-10) ✅
 * Sunny Boy Storage 6.0 (SBS6.0-10) ✅
+* Sunny Boy Storage 8.0 (SBS8.0-10) ✅
+* Sunny Boy Storage 9.9 (SBS9.9-10) ✅
 
 !!! note "NOTE"
       The inverter contains a 120 Ohm terminating resistor on CAN-L/H pins. The SBS2.5-1VL-10 inverter has a slightly different protocol than the other SBS inverters.
@@ -33,6 +35,10 @@ title: "SMA"
 * Sunny Tripower Smart Energy 6.0 (STP6.0-3SE-40) ✅
 * Sunny Tripower Smart Energy 8.0 (STP8.0-3SE-40) ✅
 * Sunny Tripower Smart Energy 10.0 (STP10.0-3SE-40) ✅
+
+### Sunny Tripower Hybrid X 
+
+* Sunny Tripower Hybrid X 12 (STPH12-60) ✅
 
 ### Sunny Island
 
@@ -150,10 +156,10 @@ A known working solution to restart the inverter is:
 
 Choose the appropriate option as **Inverter Protocol** setting:
 
-- Sunny Boy Storage: **SMA SBS compatible BYD Battery-Box HVS**
-- Sunny Boy Smart Energy: **SMA compatible BYD Battery-Box HVS**
-- Sunny Tripower Smart Energy: **SMA compatible BYD Battery-Box HVS**
-- Sunny Island: **SMA Low Voltage (48V) protocol via CAN**
+- Sunny Boy Storage: **BYD HVS over SMA-SBS CAN**
+- Sunny Boy Smart Energy: **BYD HVS over SMA CAN**
+- Sunny Tripower Smart Energy: **BYD HVS over SMA CAN**
+- Sunny Island: **SMA LV (48V) via CAN**
 
 ## Inverter setup
 
@@ -208,6 +214,14 @@ Steps:
 13. The battery should be recognised as a **BYD Battery-Box Premium HVS battery**.
 14. Battery functional test: charge/discharge the battery using the buttons in the installation assistant.
 15. Proceed with the next pages of the installation assistant to finalize the SMA configuration process.
+
+## Events
+
+With the SMA protocols, Battery Emulator raises a few [events](../setup/software/events.md) of its own:
+
+- [SMA_PAIRING](../setup/software/events.md#sma_pairing) at every pairing request of the inverter. This is normal while the battery is set up in the installation assistant.
+- [NO_ENABLE_DETECTED](../setup/software/events.md#no_enable_detected) when the [enable line](#connecting-the-enable-pin-from-inverter-to-battery-emulator) has not allowed the contactors to close for 20 minutes.
+- [CAN_INVERTER_MISSING](../setup/software/events.md#can_inverter_missing) after 180 seconds without a CAN message from the inverter, 540 seconds with **Allow longer CAN timeout**. With the HVS and BYD H protocols, it is not raised in the first 5 minutes after power-on, while the inverter boots.
 
 ## Battery emulator software update
 

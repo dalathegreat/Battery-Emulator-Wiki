@@ -23,13 +23,15 @@ Note that for some models the battery feature is optional, and needs to be activ
 ![image](../images/kostal-01.png)
 
 ## Which protocol to use
-For this inverter type, use the option called "BYD battery via Kostal RS485" under the "Inverter Protocol" setting. Also set the "Inverter Interface" to the "RS485" option.
+For this inverter type, use the option called "BYD HVS/HVM via Kostal RS485" under the "Inverter Protocol" setting. Also set the "Inverter Interface" to the "RS485" option.
 
 ![image](../images/kostal-02.png){ width="488" height="66" }
 
 ## Communication wiring
 
 The Kostal inverter works via RS485. Connect pins A, B and GND from the Kostal connector X601 to the corresponding points of the RS485 connector on the Battery-Emulator hardware. Setup the Kostal inverter to use the BYD battery option.
+
+Battery Emulator reports the inverter [detected](../setup/software/events.md#modbus_inverter_detected) at its first valid message, and [missing](../setup/software/events.md#modbus_inverter_missing) after 12 seconds without one.
 
 --8<-- "snippets/grounding_termination.md"
 
