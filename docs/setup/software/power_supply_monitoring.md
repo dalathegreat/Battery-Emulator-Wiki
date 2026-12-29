@@ -2,19 +2,19 @@
 title: "Power supply monitoring"
 ---
 
-The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with UPS function - one that keeps a backup battery charged, and switches over to it when mains fails - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs, one for mains and one for a low backup battery, called **AC OK** and **Bat. Low** on this page. Wired to two inputs of the board, they let Battery-Emulator:
+The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with UPS function - one that keeps a backup battery charged, and switches over to it when mains fails - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs, one for mains and one for a low backup battery, usually called like **AC OK** and **Bat. Low**. Wired to two inputs of the board, they let Battery-Emulator:
 
 - raise a warning when mains fails, and another when the backup battery runs low
 - pause charging and discharging when the backup battery runs low during a mains outage, before it gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back
 - show the state of the supply on the main page, and publish it over MQTT, to Home Assistant and to ESP-NOW receivers
 
-This is recommended to **prevent running into welded contactors**.
+This is needed to **prevent running into welded contactors**, which could occur opening them under load, due to the 12V battery giving up.
 
 !!! note "Unified firmware only"
     The two inputs are ports of the board configuration file, [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) and [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low), so this works with the [Unified firmware](unified_firmware.md) only.
 
 !!! tip "Much more compatible power supplies"
-    The [example wiring](#example-wiring-mean-well-drc-40a) on this page shows one particular model. [Scroll down](#other-compatible-power-supplies) for suggestions of other power supplies that can be used with this functionality.
+    The [wiring](#example-wiring-mean-well-drc-40a) on this page shows example for one particular model. [Scroll down](#other-compatible-power-supplies) for suggestions of other power supplies that can be used with this functionality.
 
 ## How it works
 
