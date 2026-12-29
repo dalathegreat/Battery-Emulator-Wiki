@@ -1,0 +1,45 @@
+name: PR parent sync
+
+# Labels wiki PRs by the state of their parent, the Battery-Emulator PR they
+# document, and turns them draft or ready together with it. GitHub does not
+# send events from one repository to another, so the parents are checked
+# periodically.
+
+on:
+  schedule:
+    - cron: '7-59/15 * * * *'
+  # The parent may already be named in the description
+  pull_request_target:
+    types: [opened, reopened, edited]
+  workflow_dispatch:
+
+permissions:
+  # Changing the draft state needs both, even though nothing is pushed
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pr-parents
+
+jobs:
+  sync:
+    # In a fork it only runs when started by hand
+    if: github.repository_owner == 'dalathegreat' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out the script (never from the PR)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Sync the wiki PRs with their parents
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PARENT_REPO: ${{ github.repository_owner }}/Battery-Emulator
+        run: python3 .github/scripts/pr_parents.py
