@@ -878,7 +878,7 @@ A close was requested while something still holds the contactors open. The bits 
 !!! quote ""
     The emulator is trying to pause the battery.
 
-Charging and discharging are being paused: by **Pause charge/discharge** on the main page, by [MQTT](mqtt.md#subscriptions) `PAUSE`, by an [equipment stop](#equipment_stop), a [BMS power reset](../hardware/periodic_bms_reset.md), a reboot or a firmware update. Active, so the main page is yellow, while the pause lasts. **Data**: 1.
+Charging and discharging are being paused: by **Pause charge/discharge** on the main page, by [MQTT](mqtt.md#subscriptions) `PAUSE`, by an [equipment stop](#equipment_stop), a [BMS power reset](../hardware/periodic_bms_reset.md), a low backup battery of the [power supply](power_supply_monitoring.md#when-it-pauses), a reboot or a firmware update. Active, so the main page is yellow, while the pause lasts. **Data**: 1.
 
 #### PAUSE_END
 
@@ -1083,6 +1083,28 @@ Two enabled functions need the same pin, so the one starting later is not starte
     Missing GPIO Assignment: The component '*component*' requires a GPIO pin this board does not assign to it. Check the board's pin options in the settings, or its board configuration.
 
 An enabled function needs a pin that the board, or with the [unified firmware](unified_firmware.md) its board configuration, does not have. Most pins are fixed for each board, and only a few can be chosen among the [board specific pin options](webserver_guide.md#hardware-config), so the fix is usually disabling the function, or using a board that supports it. If several functions are concerned, the message names the last one. Never cleared. **Data**: -1.
+
+### Power supply
+
+Only with the [Unified firmware](unified_firmware.md), from the alarm inputs of a [power supply with UPS function](power_supply_monitoring.md) that runs the board, the BMS and the contactors. Both are raised once when the supply reports the condition, not again every second, so **Count** tells how many times it occurred since boot.
+
+#### SUPPLY_AC_FAULT
+
+🟨 **Warning**
+
+!!! quote ""
+    Power supply reports AC mains failure. The emulator is running from the supply's backup battery.
+
+The power supply has reported a mains failure on the [`powersupply_ac_ok`](unified_firmware.md#powersupply_ac_ok) port for a second: the board, the BMS and the contactors are running from its backup battery. Cleared by itself when mains is back.
+
+#### SUPPLY_BATTERY_LOW
+
+🟨 **Warning**
+
+!!! quote ""
+    Power supply reports its backup battery low. Without AC mains the emulator will soon lose power!
+
+The power supply has reported its backup battery low on the [`powersupply_bat_low`](unified_firmware.md#powersupply_bat_low) port for a second. Without mains, the board, the BMS and the contactors are about to lose their power: with **Pause operation when power supply battery is low** on, charging and discharging are paused, see [When it pauses](power_supply_monitoring.md#when-it-pauses). With mains present, check the backup battery: some supplies report a missing or worn battery this way too. Cleared by itself when the supply no longer reports it. Reported to a [Fronius](../../inverter/fronius.md#faults-in-the-inverter-event-log) inverter as `BYD2-47`.
 
 ### Network
 
