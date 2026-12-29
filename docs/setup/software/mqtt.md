@@ -61,8 +61,8 @@ With more than one battery configured, a further topic `.../info_multi` carries 
 
 Two publish cadences are used:
 
-- The **main interval** is the configurable **Publish interval** (default **5 s**) and covers `events` and all `info` topics. On each cycle the order is: `events` → `info` → `info_multi` → `info_2` → `info_3`.
-- **Cell data** (`spec_data*`) is published on a fixed **60-second** cadence, independent of the main interval. Cell voltages change slowly, and these are by far the largest payloads.
+- The **main interval** is the configurable **Publish interval** (default **5 s**) and covers `events` and all `info` topics. On each cycle the order is: `events` → `info` → `info_multi` → `info_2` → `info_3`. The first cycle after a boot also comes one interval after the MQTT client has started.
+- **Cell data** (`spec_data*`) is published every **60 seconds**, along with the main cycle that is due by then. With a main interval longer than that, it goes out with every cycle. Cell voltages change slowly, and these are by far the largest payloads.
 
 Publishing is skipped entirely while an **OTA update** is in progress, so a firmware upload is not competing with MQTT traffic.
 
