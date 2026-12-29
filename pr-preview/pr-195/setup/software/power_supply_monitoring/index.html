@@ -5991,20 +5991,20 @@
 
   <h1>Power supply monitoring</h1>
 
-<p>The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with UPS function - one that keeps a backup battery charged, and switches over to it when mains fails - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs, one for mains and one for a low backup battery, called <strong>AC OK</strong> and <strong>Bat. Low</strong> on this page. Wired to two inputs of the board, they let Battery-Emulator:</p>
+<p>The Battery-Emulator board, the battery's BMS and the contactors all run from a 12 V supply. Fed from a power supply with UPS function - one that keeps a backup battery charged, and switches over to it when mains fails - they keep running through a mains outage, for as long as the backup battery lasts. Such supplies report their state on two alarm outputs, one for mains and one for a low backup battery, usually called like <strong>AC OK</strong> and <strong>Bat. Low</strong>. Wired to two inputs of the board, they let Battery-Emulator:</p>
 <ul>
 <li>raise a warning when mains fails, and another when the backup battery runs low</li>
 <li>pause charging and discharging when the backup battery runs low during a mains outage, before it gives out, so the battery carries no current when the emulator, the BMS and the contactors lose their power - and resume when mains is back</li>
 <li>show the state of the supply on the main page, and publish it over MQTT, to Home Assistant and to ESP-NOW receivers</li>
 </ul>
-<p>This is recommended to <strong>prevent running into welded contactors</strong>.</p>
+<p>This is needed to <strong>prevent running into welded contactors</strong>, which could occur opening them under load, due to the 12V battery giving up.</p>
 <div class="admonition note">
 <p class="admonition-title">Unified firmware only</p>
 <p>The two inputs are ports of the board configuration file, <a href="../unified_firmware/#powersupply_ac_ok"><code>powersupply_ac_ok</code></a> and <a href="../unified_firmware/#powersupply_bat_low"><code>powersupply_bat_low</code></a>, so this works with the <a href="../unified_firmware/">Unified firmware</a> only.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Much more compatible power supplies</p>
-<p>The <a href="#example-wiring-mean-well-drc-40a">example wiring</a> on this page shows one particular model. <a href="#other-compatible-power-supplies">Scroll down</a> for suggestions of other power supplies that can be used with this functionality.</p>
+<p>The <a href="#example-wiring-mean-well-drc-40a">wiring</a> on this page shows example for one particular model. <a href="#other-compatible-power-supplies">Scroll down</a> for suggestions of other power supplies that can be used with this functionality.</p>
 </div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">~</a></h2>
 <h3 id="the-inputs">The inputs<a class="headerlink" href="#the-inputs" title="Permanent link">~</a></h3>
