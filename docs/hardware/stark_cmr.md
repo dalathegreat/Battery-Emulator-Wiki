@@ -129,7 +129,6 @@ The interfaces correspond to the following options in the Battery-Emulator softw
 - CAN-2 -> **Native CAN FD**
       - CAN 2L (CAN-LOW)
       - CAN 2H (CAN-HIGH)
-      - Note, this channel can be used as classic CAN by enabling "Use CanFD as classic CAN" option
 
 - RS485 -> **RS485 / Modbus**
       - RS485 A
@@ -137,7 +136,7 @@ The interfaces correspond to the following options in the Battery-Emulator softw
 
 ### Adding a third CAN channel
 
-For integrations that need double/triple battery compatibility via CAN, or an additional CAN-FD chanel, you can add an MCP251**8FD** add-on board via the GPIO expansion header. Connect the wires as following:
+For integrations that need double/triple battery compatibility via CAN, or an additional CAN-FD chanel, you can add an [MCP2518FD](../setup/can_related/can_fd_add_on_mcp2518fd.md) add-on board via the GPIO expansion header. Connect the wires as described in the table:
 
 - IMT to 14
 - CS to 12
