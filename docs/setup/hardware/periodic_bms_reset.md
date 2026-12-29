@@ -24,7 +24,7 @@ The **BMS power** pin is only configured as an output and driven **HIGH** at boo
 
 - *Periodic BMS Power reset* is enabled, **or**
 - *Allow remote BMS Power reset* is enabled, **or**
-- the board forces it on (only the Stark CMR board does this).
+- the board forces it on: the Stark CMR does, and with the [Unified firmware](../software/unified_firmware.md#bms_power) the `always_on` option of the configuration file.
 
 If none of these apply, the initialization block is skipped entirely — the pin is never set as an output and therefore stays low/floating. This is why the pin is not driven high unless one of these options is enabled, and this is why when you don't use this feature, you will have to power your BMS directly.
 
@@ -39,6 +39,11 @@ The configured pin will remain **HIGH** during regular reboots and OTA in case B
 - Stark CMR: GPIO23 (by hardware) and GPIO25
 
 In other cases there may be a brief window during startup, before this init runs, where the pin is not yet driven; expect a short low/indeterminate period at power-on before it goes HIGH.
+
+!!! note "Unified firmware"
+    HIGH and LOW on this page are for an output that powers the BMS when driven HIGH. With the [Unified firmware](../software/unified_firmware.md#bms_power), the `bms_power` port of the configuration file sets the pin and its level: with `active_low` set, HIGH and LOW are the other way round. Its `reset_hold` option decides whether the pin keeps its level during reboots and OTA.
+
+    At power-on the Unified firmware leaves the pin undriven for at least 100 ms, then drives it to power the BMS. A BMS that the wiring already powers by default stays powered meanwhile.
     
 ### Reset sequence
 
