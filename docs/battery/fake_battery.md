@@ -24,7 +24,7 @@ It is meant for:
 4. Optionally tick **Double battery** and/or **Triple battery** (both are supported, see below) and select their interfaces.
 5. Press **Save**, then **Reboot**.
 
-After the reboot the status page shows the protocol name `Fake battery for testing purposes`, the emulator raises the normal "battery detected" event, and the system goes to ACTIVE just as with a real pack.
+After the reboot the status page shows the protocol name `Fake battery for testing purposes`, the emulator raises the normal ["battery detected"](../setup/software/events.md#can_battery_detected) event, and the system goes to ACTIVE just as with a real pack.
 
 ### Its own settings: Voltage and SOH
 
@@ -142,7 +142,7 @@ Giving one pack a different voltage is the quickest way to walk the parallel saf
 | Voltage difference towards battery 1 | What happens |
 |:---|:---|
 | Up to 1.5 V | Packs count as in sync, the extra battery is allowed to close its contactor |
-| More than 1.5 V, over 3 seconds | `Voltage difference between batteries` event is raised |
+| More than 1.5 V, over 3 seconds | [VOLTAGE_DIFFERENCE_BAT2](../setup/software/events.md#voltage_difference_bat2) or [_BAT3](../setup/software/events.md#voltage_difference_bat3) event is raised |
 | More than 1.5 V, over 10 seconds | The extra battery is no longer allowed to close its contactor, and an already closed contactor opens |
 
 Bringing the voltages back within 1.5 V clears the event and lets the pack rejoin.
@@ -152,21 +152,21 @@ Bringing the voltages back within 1.5 V clears the event and lets the pack rejoi
 
 ### Events you can provoke on purpose
 
-Because the pack voltage and SOH are free inputs, the Fake battery is a convenient way to walk the safety layer through its states:
+Because the pack voltage and SOH are free inputs, the Fake battery is a convenient way to walk the safety layer through its states and [events](../setup/software/events.md):
 
 | Setting | What happens |
 |:---|:---|
-| Voltage below 245.0 V | Battery undervoltage event, then cell undervoltage below about 242 V |
-| Voltage exactly 245.0 V or lower | SOC 0.00 %, battery empty event, discharge power forced to 0 W |
-| Voltage 404.0 V | SOC 100.00 %, battery full event, charge power forced to 0 W |
-| Voltage above 404.0 V | Battery overvoltage event, followed by cell overvoltage and critical cell overvoltage |
+| Voltage below 245.0 V | [Battery undervoltage](../setup/software/events.md#battery_undervoltage) event, then [cell undervoltage](../setup/software/events.md#cell_under_voltage) below about 242 V |
+| Voltage exactly 245.0 V or lower | SOC 0.00 %, [battery empty](../setup/software/events.md#battery_empty) event, discharge power forced to 0 W |
+| Voltage 404.0 V | SOC 100.00 %, [battery full](../setup/software/events.md#battery_full) event, charge power forced to 0 W |
+| Voltage above 404.0 V | [Battery overvoltage](../setup/software/events.md#battery_overvoltage) event, followed by [cell overvoltage](../setup/software/events.md#cell_over_voltage) and [critical cell overvoltage](../setup/software/events.md#cell_critical_over_voltage) |
 | Voltage around 380 V and up | Balancing goes Active in the UI, MQTT and ESP-NOW |
-| Voltage of one pack moved away from battery 1 | Voltage difference event and, after 10 seconds, that pack is dropped from the DC link |
-| SOH of battery 1 below 25.00 % | Battery state of health low event |
-| SOH of two packs more than 25.00 % apart | SOH difference event |
+| Voltage of one pack moved away from battery 1 | [Voltage difference](../setup/software/events.md#voltage_difference_bat2) event and, after 10 seconds, that pack is dropped from the DC link |
+| SOH of any pack below 25.00 % | [State of health low](../setup/software/events.md#soh_low) event |
+| SOH of two packs more than 25.00 % apart | [SOH difference](../setup/software/events.md#soh_difference) event |
 
 !!! note "NOTE"
-    The SOH difference check ignores any pack that reads exactly 99.00 %, because that is the value integrations leave behind when they have no SOH to report. Since 99.00 % is also the Fake battery's default, both packs have to be moved off it before the event can fire. The state of health low event only looks at battery 1.
+    The SOH difference check ignores any pack that reads exactly 99.00 %, because that is the value integrations leave behind when they have no SOH to report. Since 99.00 % is also the Fake battery's default, both packs have to be moved off it before the event can fire. The state of health low event looks at the lowest SOH of the packs, which is the one sent to the inverter.
 
 ### Quirks
 

@@ -39,3 +39,7 @@ A332*1B is the external low voltage connection.
 | 22  | --   | not used                               |                                                 |
 | 23  | E    | High-voltage interlock loop signal      | High-voltage safety connector                   |
 | 24  | --   | not used                               |      
+
+# Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [STALE_VALUE](../setup/software/events.md#stale_value) when the lowest and the highest cell voltage have not changed for 60 minutes while current flows, which stops the battery.

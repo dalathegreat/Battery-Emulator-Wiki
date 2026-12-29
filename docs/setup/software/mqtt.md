@@ -55,14 +55,14 @@ Out of the box, the implementation publishes the following topics. All topics ar
 | `battery-emulator-a1b2/spec_data_3` | Battery #3 cell voltages and per-cell balancing status (when enabled) | No |
 | `battery-emulator-a1b2/events` | Battery-Emulator events | No |
 
-When a **second battery** is configured, its values are published to its **own topic** `.../info_2`, using the **same key names** as battery #1 (`SOC`, `battery_voltage`, …, without any suffix), and its cell data goes to `.../spec_data_2`. A **third battery**, on compatible integrations, follows the same pattern with `.../info_3` and `.../spec_data_3`. The global emulator values (`bms_status`, `pause_status`, `event_level`, `emulator_status`, `hardware`, `software_version`, `cpu_temp`, `emulator_uptime`, `heap_*`) are only present on `.../info`.
+When a **second battery** is configured, its values are published to its **own topic** `.../info_2`, using the **same key names** as battery #1 (`SOC`, `battery_voltage`, …, without any suffix), and its cell data goes to `.../spec_data_2`. A **third battery**, on compatible integrations, follows the same pattern with `.../info_3` and `.../spec_data_3`. The global emulator values (`bms_status`, `pause_status`, `event_level`, `emulator_status`, `hardware`, `software_version`, `cpu_temp`, `emulator_uptime`, `heap_*`, `powersupply_*`) are only present on `.../info`.
 
 With more than one battery configured, a further topic `.../info_multi` carries the **combined battery** - what the inverter is actually given. See [The combined battery](#the-combined-battery) below. It uses the same key names again, so a template written against `.../info` reads the combined topic unchanged.
 
 Two publish cadences are used:
 
-- The **main interval** is the configurable **Publish interval** (default **5 s**) and covers `events` and all `info` topics. On each cycle the order is: `events` → `info` → `info_multi` → `info_2` → `info_3`.
-- **Cell data** (`spec_data*`) is published on a fixed **60-second** cadence, independent of the main interval. Cell voltages change slowly, and these are by far the largest payloads.
+- The **main interval** is the configurable **Publish interval** (default **5 s**) and covers `events` and all `info` topics. On each cycle the order is: `events` → `info` → `info_multi` → `info_2` → `info_3`. The first cycle after a boot also comes one interval after the MQTT client has started.
+- **Cell data** (`spec_data*`) is published every **60 seconds**, along with the main cycle that is due by then. With a main interval longer than that, it goes out with every cycle. Cell voltages change slowly, and these are by far the largest payloads.
 
 Publishing is skipped entirely while an **OTA update** is in progress, so a firmware upload is not competing with MQTT traffic.
 
@@ -80,6 +80,7 @@ Values are only published once **valid data** exists. Battery values appear only
 - Temperatures are in °C. `cpu_temp` is published as a float (display precision is suggested to HA as 1 decimal).
 - Heap values are in **bytes**, `heap_fragmentation` in percent.
 - ESPNow running status in `espnow_running`, `1` = running, `0` = not running.
+- The [power supply's alarm inputs](power_supply_monitoring.md#mqtt-home-assistant-and-esp-now) in `powersupply_ac_ok`, `ON` = AC mains present, `OFF` = no mains, and `powersupply_bat_low`, `ON` = backup battery low, `OFF` = not low.
 
 Example payload (single battery), published to `battery-emulator-a1b2/info`:
 
@@ -108,7 +109,7 @@ Example payload (single battery), published to `battery-emulator-a1b2/info`:
   "charging_state": "Discharging",
   "limiting_factor": "Battery",
   "event_level": "INFO",
-  "emulator_status": "RUNNING",
+  "emulator_status": "OK",
   "hardware": "Waveshare ESP32-S3 RS485 CAN",
   "software_version": "11.2.dev",
   "cpu_temp": 41.3,
@@ -126,6 +127,7 @@ Keys appear conditionally:
 - `insulation_resistance` - only on batteries that report insulation resistance, and only once a valid sample has been decoded.
 - `cpu_temp` - only when **Measure CPU temperature** is enabled in the settings.
 - `heap_free`, `heap_max_block`, `heap_min_free`, `heap_fragmentation` - only when **Publish heap metric diagnostics** is enabled.
+- `powersupply_ac_ok` / `powersupply_bat_low` - only with the [Unified firmware](unified_firmware.md), and each only when the board configuration enables its port, see [Power supply monitoring](power_supply_monitoring.md).
 - `dc_dc_current` / `dc_dc_voltage` - only for Tesla Model 3/Y and Model S/X.
 - `autocal_taper`, `autocal_dwell_s`, `autocal_cooldown_ready`, `autocal_soc_drift`, `min_cell_number`, `max_cell_number` - only for the BYD Atto 3.
 - `leaf_hx` - only for the Nissan Leaf, and only once a battery-group reply with a known layout has been decoded.
@@ -139,6 +141,8 @@ Keys appear conditionally:
 `charging_state` is one of: `Idle`, `Charging`, `Discharging` (derived from the sign of the battery current).
 
 `limiting_factor` tells you what is currently capping the allowed power in the active direction: `Inverter`, `UserSetting`, `Battery`, or `Idle` when the battery is neither charging nor discharging.
+
+`event_level` is the highest [severity](events.md#severities) among the active events: `INFO`, `DEBUG`, `WARNING`, `UPDATE` or `ERROR`. `emulator_status` is the matching status: `OK` (info or debug), `WARNING`, `UPDATING` or `ERROR`.
 
 **Heap metric diagnostics**
 
@@ -238,7 +242,7 @@ The whole message must fit the 4 KB MQTT message buffer. If a pack has so many c
 
 **`<hostname>/events`**
 
-One message is published per new, not-yet-published event, in ascending timestamp order. All values are strings.
+One message is published per new, not-yet-published [event](events.md), in ascending timestamp order: an event is published when it becomes active, not every time it is raised again while active. All values are strings. `count`, `data` and `message` are the **Count**, **Data** and **Message** of the [Events page](events.md#the-events-page), `millis` the uptime in milliseconds when the event was last raised.
 
 ```json
 {
@@ -246,7 +250,7 @@ One message is published per new, not-yet-published event, in ascending timestam
   "severity": "INFO",
   "count": "1",
   "data": "3",
-  "message": "Info: The board was reset via software, webserver or OTA. Normal operation",
+  "message": "The board was reset via software, webserver or OTA. Normal operation",
   "millis": "10001"
 }
 ```
@@ -328,8 +332,8 @@ How they behave:
 
 - **The payload is ignored.** Any message published to the command topic runs the command, for example `battery-emulator-a1b2/command/TESLA_BMS_RESET`.
 - **They are not the BMS Power reset.** `BMSRESET` (the **BMS Power reset** button) power-cycles the BMS through a GPIO pin and has to be enabled in the settings. The Tesla commands restart the BMS controller, or run its SOC reset routine, over CAN. They need no extra wiring and no setting.
-- **The battery decides whether to run them.** The commands only raise the same request as the web page buttons. The battery then checks its own conditions: for the BMS Reset the contactors have to be open and the BMS must allow the reset; for the SOC Reset the contactors have to be open and the real SOC below 15% or above 90%. If they are not met, nothing is sent to the BMS and an info event is raised instead (*BMS reset request failed - check contactors are open.* or *SOC reset routine failed - check SOC is < 15 or > 90, and contactors are open.*). Open the contactors first, for example with `PAUSE` and `STOP`. This describes the Model 3/Y and Model S/X integrations; the Model S/X 2012-2020 runs its own BMS reset sequence, which writes its progress to the log instead of raising these events.
-- **The result is reported as an event** (Model 3/Y and Model S/X). On success the event is *BMS reset request completed successfully.* or *SOC reset routine was successful.* Events are published on the `events` topic and show up in the **Event** entity, so an automation can follow the outcome and log it. After a successful SOC reset the emulator also resets the BMS controller by itself.
+- **The battery decides whether to run them.** The commands only raise the same request as the web page buttons. The battery then checks its own conditions: for the BMS Reset the contactors have to be open and the BMS must allow the reset; for the SOC Reset the contactors have to be open and the real SOC below 15% or above 90%. If they are not met, nothing is sent to the BMS and an info event is raised instead ([*BMS reset request failed - check contactors are open.*](events.md#bms_reset_req_fail) or [*SOC reset routine failed - check SOC is < 15 or > 90, and contactors are open.*](events.md#battery_soc_reset_fail)). Open the contactors first, for example with `PAUSE` and `STOP`. This describes the Model 3/Y and Model S/X integrations; the Model S/X 2012-2020 runs its own BMS reset sequence, which writes its progress to the log instead of raising these events.
+- **The result is reported as an event** (Model 3/Y and Model S/X). On success the event is [*BMS reset request completed successfully.*](events.md#bms_reset_req_success) or [*SOC reset routine was successful.*](events.md#battery_soc_reset_success) Events are published on the `events` topic and show up in the **Event** entity, so an automation can follow the outcome and log it. After a successful SOC reset the emulator also resets the BMS controller by itself.
 - **All Tesla packs are reset.** With a [double](battery_2x.md) Tesla setup one command reaches both packs, and each pack applies the conditions above on its own. The web page resets one pack at a time, selected by the tabs at the top.
 - **Other batteries ignore them.** The buttons are only auto-discovered when a Tesla battery is selected, and with any other battery the commands do nothing.
 
@@ -527,7 +531,7 @@ The full set of auto-discovered sensors is generated from the battery, combined-
 
 **Combined battery (double/triple setups only):** `SoC (scaled)`, `SoC (real)`, `State of Health`, `Battery Voltage`, `Battery Current`, `Battery Power`, `Total Capacity (real)` and `(scaled)`, `Remaining Capacity (real)` and `(scaled)`, `Max Charge/Discharge Power`, `Max Charge/Discharge Current`, `Cell Max/Min Voltage`, `Temperature Min/Max`, `Charging State`, `Limiting Factor`, and `Battery Charged/Discharged Energy` where at least one pack tracks them.
 
-**Emulator-level (diagnostic):** `BMS Status`, `Pause Status`, `Event Level`, `Emulator Status`, `Emulator Uptime`, `Emulator Version`, `CPU Temperature`, `Event`, and - when enabled - `Heap Free`, `Heap Max Block`, `Heap Min Free`, `Heap Fragmentation`. These are published with `"entity_category": "diagnostic"`, so Home Assistant files them under the device's Diagnostic section instead of the main sensor list. The **Reboot Emulator** button is a diagnostic entity too.
+**Emulator-level (diagnostic):** `BMS Status`, `Pause Status`, `Event Level`, `Emulator Status`, `Emulator Uptime`, `Emulator Version`, `CPU Temperature`, `Event`, - when enabled - `Heap Free`, `Heap Max Block`, `Heap Min Free`, `Heap Fragmentation`, and - when their ports are configured - the `Power Supply AC` and `Power Supply Battery` [binary sensors](#binary-sensor-discovery). These are published with `"entity_category": "diagnostic"`, so Home Assistant files them under the device's Diagnostic section instead of the main sensor list. The **Reboot Emulator** button is a diagnostic entity too.
 
 With a second (or third) battery, each battery sensor is duplicated with a ` 2` (or ` 3`) name suffix and a `_2` (`_3`) suffix on its `unique_id` and object ID; its `state_topic` points at `.../info_2` (`.../info_3`), and its `value_template` uses the plain, un-suffixed key.
 
@@ -620,6 +624,8 @@ There are no combined-battery cell-voltage entities. Cells belong to a physical 
 
 ### Event discovery
 
+The **Event** sensor shows the last event published on the `events` topic, with all its fields as attributes. See [Events](events.md) for what each event means.
+
 Topic: `<discovery topic>/sensor/<hostname>/event/config`
 
 ```json
@@ -640,6 +646,41 @@ Topic: `<discovery topic>/sensor/<hostname>/event/config`
   "enabled_by_default": true
 }
 ```
+
+### Binary sensor discovery
+
+With the [Unified firmware](unified_firmware.md), the alarm inputs of a [power supply with UPS function](power_supply_monitoring.md) are discovered as binary sensors, each only when the board configuration enables its port:
+
+| Binary sensor | Port and key | `device_class` | Home Assistant shows |
+| ------------- | ------------ | -------------- | -------------------- |
+| Power Supply AC | `powersupply_ac_ok` | `power` | **On** while AC mains is present, **Off** without it |
+| Power Supply Battery | `powersupply_bat_low` | `battery` | **Low** while the backup battery is low, **Normal** otherwise |
+
+Topic: `<discovery topic>/binary_sensor/<hostname>/<key>/config`
+
+Example (`homeassistant/binary_sensor/battery-emulator-a1b2/powersupply_ac_ok/config`):
+
+```json
+{
+  "name": "Power Supply AC",
+  "state_topic": "battery-emulator-a1b2/info",
+  "unique_id": "battery-emulator-a1b2_powersupply_ac_ok",
+  "default_entity_id": "binary_sensor.battery-emulator-a1b2_powersupply_ac_ok",
+  "value_template": "{{ value_json.powersupply_ac_ok | default(none) }}",
+  "device_class": "power",
+  "entity_category": "diagnostic",
+  "device": { "identifiers": ["battery-emulator-a1b2"], "model": "Battery Emulator", "manufacturer": "FOSS", "name": "battery-emulator-a1b2", "hw_version": "Waveshare ESP32-S3 RS485 CAN", "sw_version": "11.2.dev", "configuration_url": "http://192.168.1.50" },
+  "availability": [{ "topic": "battery-emulator-a1b2/status" }],
+  "payload_available": "online",
+  "payload_not_available": "offline",
+  "enabled_by_default": true
+}
+```
+
+The state is the `ON` or `OFF` of the same key on `.../info`, which are the default payloads of a binary sensor.
+
+!!! note "NOTE"
+    A port only gets its binary sensor if it is configured when the discovery is published. If the ports are added after that, tick **Publish at next boot** under [Enabling MQTT](#enabling-mqtt), so the next boot publishes the discovery again. A port removed later leaves its binary sensor *unknown*: to delete it, clear its retained config, for example with `mosquitto_pub -r -n -t homeassistant/binary_sensor/battery-emulator-a1b2/powersupply_ac_ok/config`.
 
 ### Button (command) discovery
 

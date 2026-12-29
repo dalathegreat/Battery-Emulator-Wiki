@@ -34,7 +34,7 @@ These boards have ready-made configuration files in the main repository, under [
 A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see [Migrating from dedicated firmware](#migrating-from-dedicated-firmware).
 
 !!! note "T-2CAN and T-2CAN FD"
-    The T-2CAN and T-2CAN FD files describe different hardware: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](webserver_guide.md#events) reports a CAN-MCP add-on or CAN-FD initialization failure. Upload the other one to the board in such a case.
+    The T-2CAN and T-2CAN FD files describe different hardware: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](events.md) reports a [CAN-MCP add-on](events.md#canmcp2515_init_failure) or [CAN-FD](events.md#canmcp2518fd_init_failure) initialization failure. Upload the other one to the board in such a case.
 
 For any other ESP32-S3 board, start from the file closest to it and change the pins - the [configuration file](#the-configuration-file) section below describes every option - then [flash it with the firmware](software_installation.md#flashing-over-usb-with-the-web-installer) as a custom file, or upload it to a running board. Boards built around the original ESP32 (the Stark CMR, DFRobot Edge101, LilyGo T-CAN485 and ESP32 DevKit) keep their own firmware builds.
 
@@ -65,7 +65,7 @@ Steps to do:
 2. **Update over the air** with the Unified image, and wait for the board to come back in minimal mode.
 3. **Upload the file**: press **Hardware configuration** on the main page, choose the file under **Upload a configuration** and press **Upload and reboot**.
 
-The board reboots, the main page names it instead of *Unconfigured hardware*, and it resumes working with its settings. If the [Events page](webserver_guide.md#events) then reports a CAN-MCP add-on or CAN-FD initialization failure on a T-2CAN, the file is for the other version: upload that one instead.
+The board reboots, the main page names it instead of *Unconfigured hardware*, and it resumes working with its settings. If the [Events page](events.md) then reports a [CAN-MCP add-on](events.md#canmcp2515_init_failure) or [CAN-FD](events.md#canmcp2518fd_init_failure) initialization failure on a T-2CAN, the file is for the other version: upload that one instead.
 
 !!! warning "Safety first"
     It’s recommended to pause battery and open your safety DC switch between the battery and the inverter, while you do the steps above. While in minimal mode Battery Emulator can’t communicate with either battery or inverter, as it has no ports set up.
@@ -189,7 +189,20 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `gpio.pin` | IO | required | Button input. |
-| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-up resistor. |
+| `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). The board-specific builds rely on an external pull-down resistor. |
+| `active_low` | `true`, `false` | `true` | Which level means stop: low for `true`, high for `false`. |
+
+Both options follow from how the normally closed switch is wired:
+
+| Switch between the pin and | `pull` | `active_low` |
+|---|---|---|
+| 3.3 V, as on the [Equipment stop](equipment_stop.md#external-pull-resistors-for-equipment-stop-button) page | `none` with the external resistors, `down` without them | `true` |
+| GND | `none` with an external pull-up resistor, `up` without one | `false` |
+
+Wired and set this way, a latching switch also stops the system when its wire breaks.
+
+!!! warning "Try the button after changing these options"
+    With any other combination the button may do nothing, or work in reverse, so that pressing it resumes operation instead of stopping it.
 
 ```json
 {
@@ -197,6 +210,7 @@ Addressable RGB [status LED](../../hardware/index.md#status-led) (WS2812 and com
   "name": "Equipment stop",
   "enabled": true,
   "pull": "none",
+  "active_low": true,
   "gpio": {
     "pin": 40
   }
@@ -277,8 +291,8 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `gpio.pin` | IO | required | BMS power output. |
-| `active_low` | `true`, `false` | `false` | `true` when driving the pin high removes power from the BMS. |
-| `always_on` | `true`, `false` | `false` | Switches BMS power on at boot even when neither BMS reset is enabled. An enabled reset still cuts it. |
+| `active_low` | `true`, `false` | `false` | `true` when driving the pin high removes power from the BMS. See the note below. |
+| `always_on` | `true`, `false` | `false` | Switch BMS power on at boot even when neither BMS power reset is enabled in the web UI, for boards where the BMS has no power while the pin is undriven. An enabled reset still cuts it. Useful when you'd still feed the BMS power through this, but don't want to allow [periodic BMS reset](../hardware/periodic_bms_reset.md). |
 | `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21. |
 
 ```json
@@ -287,13 +301,17 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
   "name": "BMS power",
   "enabled": true,
   "active_low": false,
-  "always_on": false,
   "reset_hold": false,
   "gpio": {
     "pin": 14
   }
 }
 ```
+
+!!! note "Which way round `active_low` goes"
+    It goes by the BMS supply, not by the input of the relay in between. An active-low relay module needs `true` when it feeds the BMS through its NO contact, and `false` through its NC contact.
+
+    The pin is only driven while **Periodic BMS Power reset** or **Allow remote BMS Power reset** is enabled, or with `always_on`. Otherwise the wiring alone decides whether the BMS has power. If the BMS has power like that, and loses it once one of these is enabled, `active_low` is the wrong way round.
 
 ### `nativecan`
 
@@ -679,6 +697,52 @@ SD card on an SPI bus, for the SD card logging options. The bus may carry no CAN
 
 The first entry is the card's own bus, `spi_2`: the card cannot share `spi_1` with the CAN controllers.
 
+### `powersupply_ac_ok`
+
+The "AC OK" alarm output of a power supply with UPS function. Raises a warning when mains fails, and shows on the main page. With [`powersupply_bat_low`](#powersupply_bat_low) as well, charging and discharging only pause on a low backup battery while mains is missing. See [Power supply monitoring](power_supply_monitoring.md#when-it-pauses).
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `gpio.pin` | IO | required | From the supply's AC OK output. |
+| `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). The supply's open collector or relay contact pulls the input low. |
+| `active_low` | `true`, `false` | `true` | `true` when the supply signals AC OK by pulling the input low, as the Mean Well DRC series does. `false` for a supply that pulls it low on a mains failure instead. |
+
+```json
+{
+  "type": "powersupply_ac_ok",
+  "name": "Power supply AC OK",
+  "enabled": true,
+  "pull": "up",
+  "active_low": true,
+  "gpio": {
+    "pin": 39
+  }
+}
+```
+
+### `powersupply_bat_low`
+
+The "Bat. Low" alarm output of a power supply with UPS function. Raises a warning when the backup battery runs low, shows on the main page, and lets charging and discharging pause before the backup battery gives out: the Settings page offers **Pause operation when power supply battery is low** only with this port. Without [`powersupply_ac_ok`](#powersupply_ac_ok), the pause follows the backup battery alone, with or without mains. See [Power supply monitoring](power_supply_monitoring.md#when-it-pauses).
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `gpio.pin` | IO | required | From the supply's Bat. Low output. |
+| `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). The supply's open collector or relay contact pulls the input low. |
+| `active_low` | `true`, `false` | `true` | `true` when the supply signals a low battery by pulling the input low, as the Mean Well DRC series does. `false` for a supply that holds it low while the battery is OK instead. |
+
+```json
+{
+  "type": "powersupply_bat_low",
+  "name": "Power supply Bat. Low",
+  "enabled": true,
+  "pull": "up",
+  "active_low": true,
+  "gpio": {
+    "pin": 40
+  }
+}
+```
+
 ## Working with ports
 
 ### Enabled and disabled ports
@@ -696,7 +760,8 @@ For the ports that carry a communication interface - `nativecan`, `mcp2515`, `mc
 Two options appear on several ports:
 
 - **`pull`** on an input: which of the chip's own pull resistors to switch on, `up`, `down` or `none` - for a board that fits its own resistor. The default is what Battery-Emulator always did on that input.
-- **`active_low`** on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. `true` flips all the outputs of the port, a list such as `["en"]` only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors.
+- **`active_low`** on an input: which level is the signal the port is for, low for `true` and high for `false`. On [`sma_enable`](#sma_enable) that signal is the permission to close the contactors, on [`e_stop`](#e_stop) it is the stop.
+- **`active_low`** on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. `true` flips all the outputs of the port, a list such as `["en"]` only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors. On the inputs that have it - [`sma_enable`](#sma_enable), [`powersupply_ac_ok`](#powersupply_ac_ok) and [`powersupply_bat_low`](#powersupply_bat_low) - it says that the equipment signals by pulling the input low, see each of them.
 
 ### Buses
 
@@ -764,7 +829,8 @@ Some rules depend on whether the firmware drives a pin or reads a pin that somet
 |---|---|---|
 | 22-25 | Do not exist on the ESP32-S3 | error |
 | 26-32 | Used by the flash memory | error |
-| 19, 20 | Used by the USB port | error |
+| 19, 20 | The USB port's data lines. USB is [switched off](#using-the-usb-pins-io19-and-io20) while an active port uses either | warning |
+| 20 as an output | [Held high by USB](#using-the-usb-pins-io19-and-io20) from reset until the firmware starts | warning |
 | A pin used by two enabled ports | Conflict | error |
 | 0 as an input, other than `longpress_reset` | Held low at reset, it starts the bootloader, so the board would not boot | error |
 | 0 as an output | A status LED here is fine. A file without `longpress_reset` then has no long-press button | none |
@@ -777,6 +843,19 @@ Some rules depend on whether the firmware drives a pin or reads a pin that somet
 | 33-37 | Usable only because the Unified firmware leaves PSRAM unused | none |
 
 Strapping pin misuse warns rather than refuses, because shipping hardware does it: the BECom drives its precharge contactor from IO45, which works because of how its module is set up, but the firmware cannot check that. IO0 is the exception, because a board that cannot leave the bootloader cannot be recovered through the web interface.
+
+#### Using the USB pins, IO19 and IO20
+
+IO19 (D-) and IO20 (D+) are the ESP32-S3's USB port. They can be used like other pins, but [not together with USB](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html): when an active port uses either of them, the firmware switches the USB port off at boot, both lines at once. As long as such a configuration is loaded:
+
+- the board does not show up on a computer, and [logging via USB serial](webserver_guide.md#usb-serial) **does nothing**. The web interface, OTA updates and the other logging options work as before;
+- to flash over USB, first disconnect what is wired to the two pins, then hold the BOOT button while you reset the board or plug it in.
+
+USB is back after you upload a configuration that leaves both pins free.
+
+!!! warning "Before you wire anything to them"
+    - **Keep the USB connector empty** if your board's connector goes to these pins, and power the board another way: a computer drives both lines, and many chargers connect them to each other.
+    - **Do not put a contactor or precharge output on IO20**, unless the output is [`active_low`](#inputs-and-outputs). USB holds IO20 high from reset until the firmware starts, so the contactor would close at every reset. IO19 is not held high.
 
 ## Example
 
@@ -865,7 +944,7 @@ A configuration for an ESP32-S3 DevKitC with a CAN transceiver on the native CAN
       "type": "e_stop",
       "name": "Equipment stop",
       "enabled": false,
-      "pull": "up",
+      "pull": "down",
       "gpio": {
         "pin": 7
       }
@@ -924,6 +1003,7 @@ The Unified firmware works like the board-specific builds, with these difference
     | QNHCK2-16 current measurement | [`current_sensor_adc`](#current_sensor_adc) |
     | Custom Clamp current measurement | The `ct` pin of [`chademo`](#chademo) |
     | Double battery, with the *BMW i3* | The `wup2` pin of [`battery_wakeup`](#battery_wakeup) |
+    | Pause operation when power supply battery is low | [`powersupply_bat_low`](#powersupply_bat_low) |
 
 - **A note for a battery or inverter that needs a port.** The battery and inverter lists offer every integration, but some cannot run without a port. While one of them is selected, a note under the list names the ports the file does not enable, with a link to the Hardware configuration page. The choice can still be saved, but the integration cannot run until the file enables those ports:
 

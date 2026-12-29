@@ -142,6 +142,8 @@ It can be configured to either:
 
 This will make Battery Emulator ignore requests from the inverter to open contactors, and always report to the inverter that the contactors are closed (regardless of their actual state), preventing the inverter from waiting for the contactors to open.
 
+Each request of the inverter to open the contactors that Battery Emulator obeys raises the [INVERTER_OPEN_CONTACTOR](../setup/software/events.md#inverter_open_contactor) info event.
+
 ### Dual-battery inverters
 
 Some Solax inverters support two independent batteries. These only work reliably with batteries that are happy to open and reclose contactors, due to the special closing sequence that Solax use on these inverters. To make sure that the user has connected the CAN inputs the right way round, the battery will demand that both batteries open contactors, and wait for the voltage on both inputs to drop. It will then command the contactors to be closed one at a time, checking that the right bus is energized each time.
@@ -162,6 +164,7 @@ BMS port pin 4 is CAN-H pin 5 CAN-L (for Solax X3 G4). Connect only these two wi
 | Inverter stuck in "Waiting..." | Check that high voltage is present on inverter terminals, and that polarity is right way. Also check that the precharge/positive-contactor control has not been accidentally swapped around. A telltale of this accidental swap is that the voltage reading on the inverter side will be jump +-50VDC all the time. |
 | Contactors close, then after a few seconds they open. With the battery on its own, without inverter connected, contactors stay on. | Solax controls contactor opening, this is not working good on CAN controlled packs. See the [Notes on CAN controlled contactors](solax.md#notes-on-can-controlled-contactors) |
 | Inverter screen showing "Bat Mismatch IE102" error | Configure "Reported battery type (in decimal):" to 81 in the webserver settings, OR update Battery-Emulator to latest version |
+| Inverter trips RCD/GFCI when charging/discharging battery | Check that mA rating of RCD corresponds with inverter recommendations. Solax manual recommends 100/300mA for most of their inverters, which is significantly higher than the 30/40mA found in most homes. Note that when raising RCD mA tripping point, the human life protection aspect goes away. If you want RCDs for human safety then just put the consumer circuits behind their own RCD after the inverter (with a lower trip rating). **Contact an electrician if unsure!** |
 
 ## Notes on Offgrid Solax
 Using any inverter in offgrid mode can result in overdischarging of the battery. Make sure you have a way for the Battery to open the contactors incase the battery gets overdischarged. Either use GPIO controller contactors, or make sure that the Battery-Emulator is able to open the contactors on demand. A good test is to use the "Open Contactors" button in the Battery-Emulator Webserver, and observe if the system is able to shut itself down. If the system does not shut down, it is not safe for offgrid use.

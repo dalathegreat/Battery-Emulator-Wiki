@@ -66,13 +66,21 @@ After uploading the code to the Battery-Emulator, you can check cellvoltages, SO
 
     ![image](../../images/rjxzs-bms-04.png)
 
-    All events which are stored inside RJXZS BMS are marked very well in battery emulator Event List:
+    All events which are stored inside RJXZS BMS are marked very well in battery emulator [Event List](../../setup/software/events.md#rjxzs_log):
 
     ![image](../../images/rjxzs-bms-05.png)
 
 Example of value monitoring, and cellvoltage monitoring of a 70S battery
 
 ![image](../../images/rjxzs-bms-06.png)
+
+## Events
+
+Besides the [checks done on every battery](../../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../../setup/software/events.md):
+
+- [RJXZS_LOG](../../setup/software/events.md#rjxzs_log) while the BMS holds a protection record, with the record as its data, and for some records an event of their own, see the table there. Clear the record in the RJXZS app.
+- [SOC_UNAVAILABLE](../../setup/software/events.md#soc_unavailable) when the BMS has reported 0% SOC for 60 seconds. Calibrate the SOC in the RJXZS app.
+- [BALANCING_START](../../setup/software/events.md#balancing_start) and [BALANCING_END](../../setup/software/events.md#balancing_end) as the BMS reports its balancing.
 
 ## Example integrations
 Feel free to add your own pictures here!

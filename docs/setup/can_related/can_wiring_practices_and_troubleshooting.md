@@ -16,22 +16,25 @@ Every CAN bus must be terminated with a 120 Ohm resistor at each end of the bus.
 
 ## CAN error messages
 
-Battery Emulator raises several CAN-related events:
+Battery Emulator raises several CAN-related [events](../software/events.md). The most common ones:
 
-### BATTERY_MISSING, INVERTER_MISSING
-There has been no CAN communication on the battery or inverter interface for a long time (60s+).
+### CAN_BATTERY_MISSING, CAN_INVERTER_MISSING
+There has been no CAN communication on the battery or inverter interface for a long time (60 s or more, depending on the inverter protocol). See [CAN_BATTERY_MISSING](../software/events.md#can_battery_missing) and [CAN_INVERTER_MISSING](../software/events.md#can_inverter_missing).
 
-### CAN_..._BUFFER_FULL
-Battery Emulator is sending a CAN message to the battery or inverter, but it is not being acknowledged by the other end, so it keeps trying to send it over and over again. So many unsent messages have now queued up that the buffer is full. This can sometimes be a software issue, caused by trying to send too many messages in one go. It can also be a hardware issue, for instance missing INT pin on an add-on board.
+### CAN_..._BUFFER_FULL { #can_buffer_full }
+Battery Emulator is sending a CAN message to the battery or inverter, but it is not being acknowledged by the other end, so it keeps trying to send it over and over again. So many unsent messages have now queued up that the buffer is full. This can sometimes be a software issue, caused by trying to send too many messages in one go. It can also be a hardware issue, for instance missing INT pin on an add-on board. See [CAN_..._BUFFER_FULL](../software/events.md#can_buffer_full).
 
-### CAN_..._BUS_ERROR
-The number of transmit or receive errors has crossed the warning threshold. This threshold is roughly 15 failed or corrupted transmits, or 96 corrupted receives (or a combination of both), with the error counters slowly decrementing after successful communications. This can indicate wiring quality issues.
+### CAN_..._BUS_ERROR { #can_bus_error }
+The number of transmit or receive errors has crossed the warning threshold. This threshold is roughly 15 failed or corrupted transmits, or 96 corrupted receives (or a combination of both), with the error counters slowly decrementing after successful communications. This can indicate wiring quality issues. See [CAN_..._BUS_ERROR](../software/events.md#can_bus_error).
+
+### CAN_CORRUPTED_WARNING
+More than 50 messages from the battery failed their checksum or counter check within a minute, a sign of noise on the bus. See [CAN_CORRUPTED_WARNING](../software/events.md#can_corrupted_warning).
 
 ## CAN troubleshooting
 
-If you get events like `BATTERY_MISSING` or `INVERTER_MISSING`, you need to check the CAN wiring. Here are some basic tips:
+If you get events like `CAN_BATTERY_MISSING` or `CAN_INVERTER_MISSING`, you need to check the CAN wiring. Here are some basic tips:
 
-* Make sure the Webserver settings is configured correctly, with the right CAN configuration. Example, make sure the Battery is configured to use the correct CAN interface if you see BATTERY_MISSING, for instance if you use LilyGo T-2CAN and connect the battery to CAN-A, configure that port under the Battery Interface.
+* Make sure the Webserver settings is configured correctly, with the right CAN configuration. Example, make sure the Battery is configured to use the correct CAN interface if you see CAN_BATTERY_MISSING, for instance if you use LilyGo T-2CAN and connect the battery to CAN-A, configure that port under the Battery Interface.
 * Make sure you have flashed the correct software onto your Battery-Emulator board (T-CAN485 instead of T-2CAN is a classic mistake)
 * Make sure all CAN devices are turned ON. Verify that the device you are troubleshooting is getting 12V, and that the device is consuming power (typically a few 100mA)
 * Verify that the 12V source provides enough voltage. 13.5V is good, 11V will cause issues

@@ -6,7 +6,7 @@ title: "BYD Vehicle Batteries"
 
 The code is compatible with a variety of BYD vehicle batteries. Check the product code sticker, and verify that the battery has already been tested with the Battery-Emulator, indicated by the ✅-mark that contactor closing works and the pack has been confirmed working.
 
-Make sure no FAULT events are active when trying to start, this will prevent contactor operation.
+Make sure no FAULT [events](../setup/software/events.md#severities) are active when trying to start, this will prevent contactor operation.
 
 |  Product Type |  Byd Model  | Energy | Capacity | Nominal voltage | Approx. weight | Status |
 | :-----------: | :---------: | :----: | :------: | :-------------: | :------------: | :----: |
@@ -212,6 +212,10 @@ It is recommended to check your handiwork, by performing an insulation test on t
 
 ![image](../images/byd-vehicle-atto-3-seal-tang-dolphin-song-and-more-21.png)
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [events](../setup/software/events.md#byd-atto-3-contactors-and-soc-calibration) of its own, about the [contactor control](#contactor-control-over-can-software-no-teardown) and the [SOC calibration](#charging-and-soc-calibration). It also raises [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
+
 ## Reading fault codes (DTCs)
 
 **More Battery Info** has **Read DTC** and **Erase DTC** buttons. Read DTC lists the fault codes stored in the BMS, with a description of each.
@@ -221,7 +225,7 @@ Codes that come up often:
 | Code | Meaning |
 | :--- | :--- |
 | P1A0000 | Serious electric leakage (insulation) fault. See [Insulation monitor and native charging](#insulation-monitor-and-native-charging). |
-| P1A3400 | Pre-charge failure. |
+| P1A3400 | Pre-charge failure. Too large capacitance, or HV shorted to ground. Check cable |
 | P1AC000 | Collision alarm from the airbag ECU: the pack is crash-locked. See [How do I unlock a crashed battery?](#how-do-i-unlock-a-crashed-battery) |
 | P1A5100 | Collision signal fault. Seen on DM packs with the collision input left floating; it does not stop the contactors closing. |
 | P1AC400 | Serious cell imbalance. |

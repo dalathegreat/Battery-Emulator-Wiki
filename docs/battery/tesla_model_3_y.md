@@ -295,9 +295,22 @@ With the "Tesla Model 3/Y" or "Tesla Model S/X" battery protocol selected, the *
 - **BMS Reset** restarts the BMS controller. It has been seen to recover a BMS that ends up in a FAULT state after an equipment stop, where closing the contactors then fails. The reset is refused if the BMS reports that it is blocked.
 - **SOC Reset** asks the BMS to run its SOC reset routine, which recalibrates the state of charge. It is only accepted when the real SOC is below 15% or above 90%, so it can be used at the top or at the bottom of the range to recalibrate right away, instead of waiting for the BMS to do it on its own. After a successful SOC reset the emulator also resets the BMS controller.
 
-When a request is refused or fails, an info event tells why: *BMS reset request failed - check contactors are open.* or *SOC reset routine failed - check SOC is < 15 or > 90, and contactors are open.* A successful reset is reported as *BMS reset request completed successfully.* or *SOC reset routine was successful.* With a [double battery](../setup/software/battery_2x.md) setup the page resets one pack at a time, selected by the tabs at the top.
+When a request is refused or fails, an info event tells why: [*BMS reset request failed - check contactors are open.*](../setup/software/events.md#bms_reset_req_fail) or [*SOC reset routine failed - check SOC is < 15 or > 90, and contactors are open.*](../setup/software/events.md#battery_soc_reset_fail) A successful reset is reported as [*BMS reset request completed successfully.*](../setup/software/events.md#bms_reset_req_success) or [*SOC reset routine was successful.*](../setup/software/events.md#battery_soc_reset_success) With a [double battery](../setup/software/battery_2x.md) setup the page resets one pack at a time, selected by the tabs at the top.
 
 Both resets can also be started over MQTT, for instance from a Home Assistant automation that recovers the BMS after an equipment stop, see [Tesla BMS Reset and SOC Reset](../setup/software/mqtt.md#tesla-bms-reset-and-soc-reset).
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), the **Tesla Model 3/Y** and **Tesla Model S/X** integrations raise these [events](../setup/software/events.md):
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.7 V, measured while the contactors are open.
+- [INTERNAL_OPEN_FAULT](../setup/software/events.md#internal_open_fault) when the BMS reports a high voltage connection opened while the pack was live, see [HVIL Troubleshooting](#hvil-troubleshooting).
+- [BATTERY_FUSE](../setup/software/events.md#battery_fuse) when the pack voltage reads between 0.5 and 5.0 V, see [Replace the Pyrofuse](#replace-the-pyrofuse).
+- [CONTACTOR_WELDED](../setup/software/events.md#contactor_welded) when the BMS reports welded contactors.
+- [SOC_UNAVAILABLE](../setup/software/events.md#soc_unavailable) when the BMS has sent no valid SOC for 30 seconds.
+- [BATTERY_SOC_RECALIBRATION](../setup/software/events.md#battery_soc_recalibration) when the BMS corrects its SOC by more than 3%.
+- The results of the [BMS Reset and SOC Reset](#bms-reset-and-soc-reset) commands.
+- [BALANCING_START](../setup/software/events.md#balancing_start) and [BALANCING_END](../setup/software/events.md#balancing_end) around [Manual LFP balancing](../setup/software/webserver_guide.md#manual-lfp-balancing).
 
 ## Example integration
 

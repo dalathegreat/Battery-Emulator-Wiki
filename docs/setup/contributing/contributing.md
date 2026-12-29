@@ -46,7 +46,7 @@ Since Battery-Emulator has either explicit contactor control via GPIO, or a CAN 
 * Open contactors if a cell goes under the designed cell min voltage
 * Open contactors if the battery temperature goes above the designed max temperature
 * Open contactors if the battery temperature goes below the designed min temperature
-* Open contactors if a FAULT event triggers (Component communication down, HVIL broken, etc.)
+* Open contactors if a FAULT event triggers (Component communication down, HVIL broken, etc., see [Events](../software/events.md#event-reference))
 * Only allow contactor closing if no FAULTs are active
 * If a fault latches for more than 120s, latch permanently OFF
 * Stop allowing power in/out if battery says 0A allowed

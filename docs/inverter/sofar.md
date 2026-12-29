@@ -67,6 +67,9 @@ On the battery emulator side, have one battery configured as 0, and the next 1, 
 
 ( remember the inverter itself has also an address on the CAN bus , default 01. )
 
+!!! note "NOTE"
+    The Sofar inverter sends only now and then on CAN, so this protocol keeps the communication watchdog fed by itself. As a result Battery Emulator reports the inverter [detected](../setup/software/events.md#can_inverter_detected) right after boot, and never [missing](../setup/software/events.md#can_inverter_missing), whether it is connected or not.
+
 ![image](../images/sofar-03.png)
 
 ![image](../images/sofar-08.png){ width="933" height="697" }

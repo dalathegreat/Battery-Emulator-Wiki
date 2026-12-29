@@ -140,6 +140,14 @@ Another thing to test if issue with comm is to leave pin 24 (+12V) disconnected 
 
 ![image](../images/volvo-xc40-polestar-2-10.png)
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply of the BMS drops below 11.8 V.
+- [BATTERY_CHG_DISCHG_STOP_REQ](../setup/software/events.md#battery_chg_dischg_stop_req) when it drops below 11.0 V. Battery Emulator then stops the battery until the next reboot, to keep the contactors from chattering.
+- [KWH_PLAUSIBILITY_ERROR](../setup/software/events.md#kwh_plausibility_error) when the BMS marks the energy it reports as invalid.
+
 ## Reading DTCs
 To read Diagnostic Trouble Codes, go to the More Battery Info page and press Read DTC.
 

@@ -69,7 +69,7 @@ For this battery type, use the option called "Stellantis ECMP battery" under the
 
     Depending on which battery you get, there will be multiple pins to jumper.
 
-    If you fail to jumper all HVIL pins, an event will be raised, and under the More Batter info page you will see a low IN reading.
+    If you fail to jumper all HVIL pins, an [HVIL_FAILURE](../setup/software/events.md#hvil_failure) event will be raised, and under the More Batter info page you will see a low IN reading.
 
     HVIL circuit open (bad)<br>
     HVIL IN Voltage: 2mV<br>
@@ -223,6 +223,14 @@ Also you might have stored errors in BMS. When trying to clear the codes you MUS
 ### Reverse engineering info
 
 Can Logs can be found here: [google](https://drive.google.com/drive/folders/1S-Nf0dN5nZi71HhXIoM3GTydEk_VHHuM?usp=drive_link)
+
+### Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), these integrations raise these [events](../setup/software/events.md):
+
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the interlock is open. With **Stellantis ECMPv2 102S & STLA 96S**, its data tells whether the interlock line (5) or the e-Service plug (6) is open.
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V.
+- [CONTACTOR_OPEN](../setup/software/events.md#contactor_open) when the BMS gives "invalid status" as the reason for opening the contactors, with **Stellantis ECMP battery** only.
 
 ### Troubleshooting tips
 

@@ -24,7 +24,7 @@ The **BMS power** pin is only configured as an output and driven **HIGH** at boo
 
 - *Periodic BMS Power reset* is enabled, **or**
 - *Allow remote BMS Power reset* is enabled, **or**
-- the board forces it on (only the Stark CMR board does this).
+- the board forces it on: the Stark CMR does, and with the [Unified firmware](../software/unified_firmware.md#bms_power) the `always_on` option of the configuration file.
 
 If none of these apply, the initialization block is skipped entirely — the pin is never set as an output and therefore stays low/floating. This is why the pin is not driven high unless one of these options is enabled, and this is why when you don't use this feature, you will have to power your BMS directly.
 
@@ -39,17 +39,22 @@ The configured pin will remain **HIGH** during regular reboots and OTA in case B
 - Stark CMR: GPIO23 (by hardware) and GPIO25
 
 In other cases there may be a brief window during startup, before this init runs, where the pin is not yet driven; expect a short low/indeterminate period at power-on before it goes HIGH.
+
+!!! note "Unified firmware"
+    HIGH and LOW on this page are for an output that powers the BMS when driven HIGH. With the [Unified firmware](../software/unified_firmware.md#bms_power), the `bms_power` port of the configuration file sets the pin and its level: with `active_low` set, HIGH and LOW are the other way round. Its `reset_hold` option decides whether the pin keeps its level during reboots and OTA.
+
+    At power-on the Unified firmware leaves the pin undriven for at least 100 ms, then drives it to power the BMS. A BMS that the wiring already powers by default stays powered meanwhile.
     
 ### Reset sequence
 
 When a reset runs (via MQTT, the HA button, or the 24h timer), the pin goes **LOW** for the configured duration, then HIGH again:
 
 1. **Pause** the emulator so it stops requesting charge/discharge.
-2. **Wait for safe current** — proceeds when current is 0 A, or below 1.0 A after 5 s. If current is still flowing after 10 s the reset **aborts** (to avoid damaging contactors under load) and raises `EVENT_PERIODIC_BMS_RESET_FAILURE`. Exception: if the emulator drives the contactors directly, it cuts power immediately since it can hold the contactors closed.
+2. **Wait for safe current** — proceeds when current is 0 A, or below 1.0 A after 5 s. If current is still flowing after 10 s the reset **aborts** (to avoid damaging contactors under load) and raises [PERIODIC_BMS_RESET_FAILURE](../software/events.md#periodic_bms_reset_failure). Its pause is lifted then, so charging and discharging go on as before. Exception: if the emulator drives the contactors directly, it cuts power immediately since it can hold the contactors closed.
 3. **Cut BMS power** — drive `BMS_POWER` LOW.
 4. **Hold** for the *Periodic BMS Power reset OFF time* (`BMSRESETDUR`, default **30 s**, configurable in the webserver).
 5. **Power back on** — drive `BMS_POWER` HIGH, then wait a fixed **3 s** warmup.
-6. **Unpause**. Done.
+6. **Unpause**. Done: the [PERIODIC_BMS_RESET](../software/events.md#periodic_bms_reset) event is raised.
 
 By default the system will power off for 30 seconds during the daily reboots. This time can be tweaked in the Webserver settings if you want the reset to be shorter or longer (you can set values between 1 and 600 seconds). Some batteries are OK with as short resets as 2 seconds, some others require several minutes to save their settings. Here is the **Periodic BMS Power reset OFF time** setting:
 
