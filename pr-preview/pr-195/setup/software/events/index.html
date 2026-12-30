@@ -4998,6 +4998,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#inverter_off_grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INVERTER_OFF_GRID
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6436,6 +6447,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../mqtt/" class="md-nav__link">
         
   
@@ -7335,6 +7374,17 @@
     <span class="md-ellipsis">
       
         INVERTER_REBOOT_DECLINED
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inverter_off_grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INVERTER_OFF_GRID
       
     </span>
   </a>
@@ -8671,6 +8721,7 @@
 <p>The events that describe the whole installation, such as <a href="#battery_full">BATTERY_FULL</a> or <a href="#soh_low">SOH_LOW</a>, exist only once and name no pack.</p>
 <h3 id="offgrid-installations">Offgrid installations<a class="headerlink" href="#offgrid-installations" title="Permanent link">~</a></h3>
 <p>With <strong>Inverter run entirely offgrid</strong> enabled in the <a href="../webserver_guide/#inverter-config">Inverter config</a>, <a href="#can_inverter_missing">CAN_INVERTER_MISSING</a> and <a href="#modbus_inverter_missing">MODBUS_INVERTER_MISSING</a> are raised as warnings instead of errors, so a missing inverter does not stop the battery. The Events page, MQTT, ESPNow and syslog show the warning level then.</p>
+<p>With the <a href="../unified_firmware/">Unified firmware</a>, the same goes while <a href="#inverter_off_grid">INVERTER_OFF_GRID</a> is active with <strong>Keep battery available when inverter goes off grid</strong> on, see <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</p>
 <h2 id="where-else-events-show-up">Where else events show up<a class="headerlink" href="#where-else-events-show-up" title="Permanent link">~</a></h2>
 <ul>
 <li><strong>Main page and status LED</strong>: the colour of the <a href="../webserver_guide/#battery-cards">battery cards</a> and of the <a href="../../../hardware/#status-led">status LED</a> follows the highest severity among the active events.</li>
@@ -8791,7 +8842,13 @@
 <div class="admonition quote">
 <p>Inverter asked the emulator to restart, but the request was declined. Enable 'Accept reboot command from inverter' in the settings if you want to allow it next time.</p>
 </div>
-<p>The inverter asked Battery Emulator to restart, but <strong>Accept reboot command from inverter</strong> is disabled in the <a href="../webserver_guide/#inverter-config">Inverter config</a>: with <strong>BYD HVS/HVM over Modbus</strong> (<a href="../../../inverter/fronius/#other-settings">Fronius</a>) a non-zero value was written to register 407, with <a href="../../../inverter/givenergy_lv/">GivEnergy</a> a restart request arrived (once per burst of requests). With the option enabled, Battery Emulator restarts instead, see <a href="#restarting">RESTARTING</a>. Stays active until the next reboot or <strong>Clear all events</strong>. <strong>Data</strong>: the value written to register 407 (BYD HVS/HVM over Modbus), or the battery number the request was addressed to (GivEnergy).</p>
+<p>The inverter asked Battery Emulator to restart, but <strong>Accept reboot command from inverter</strong> is disabled in the <a href="../webserver_guide/#inverter-config">Inverter config</a>: with <strong>BYD HVS/HVM over Modbus</strong> (<a href="../../../inverter/fronius/#other-settings">Fronius</a>) a non-zero value was written to register 407, with <a href="../../../inverter/givenergy_lv/">GivEnergy</a> a restart request arrived (once per burst of requests). With the option enabled, Battery Emulator restarts instead, see <a href="#restarting">RESTARTING</a> - except while <a href="#inverter_off_grid">INVERTER_OFF_GRID</a> is active with <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid</a> on, which declines the request all the same. The <a href="../unified_firmware/">Unified firmware</a> adds a sentence about that to the message. Stays active until the next reboot or <strong>Clear all events</strong>. <strong>Data</strong>: the value written to register 407 (BYD HVS/HVM over Modbus), or the battery number the request was addressed to (GivEnergy).</p>
+<h4 id="inverter_off_grid">INVERTER_OFF_GRID<a class="headerlink" href="#inverter_off_grid" title="Permanent link">~</a></h4>
+<p>🟩 <strong>Info</strong></p>
+<div class="admonition quote">
+<p>Inverter is running off grid. Battery maintenance skipped until back on grid.</p>
+</div>
+<p><a href="../unified_firmware/">Unified firmware</a> only: the <a href="../unified_firmware/#inverter_off_grid"><code>inverter_off_grid</code></a> input reports that the inverter runs off grid. With <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid</a> disabled, the message is only its first sentence, and nothing is held back. <strong>Power status</strong> on the main page shows OFF GRID meanwhile. Cleared when the inverter is back on grid. See <a href="../inverter_offgrid/">Inverter off grid</a>.</p>
 <h3 id="charger">Charger<a class="headerlink" href="#charger" title="Permanent link">~</a></h3>
 <p>Only with a <a href="../../chargers/">charger</a> configured. Chargers are not available on the <a href="../../../hardware/#small-flash-boards">small flash boards</a>.</p>
 <h4 id="can_charger_detected">CAN_CHARGER_DETECTED<a class="headerlink" href="#can_charger_detected" title="Permanent link">~</a></h4>
