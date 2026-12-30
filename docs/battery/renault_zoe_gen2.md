@@ -91,7 +91,7 @@ The battery has two HVIL circuits that need to be shorted together to get the ba
 - Service disconnect needs to be fitted (Note, get the correct one!)
 - High voltage connector needs to be fitted
 
-If one of these are missing, the Event HVIL Failure (EVENT_HVIL_FAILURE) will be triggered. To recover from this mode, power everything down, fit both connectors, and power back up. Note that there are multiple versions of the service disconnect switch for Renault batteries, so get the one specifically for the Zoe Gen2.
+If one of these are missing, the [HVIL_FAILURE](../setup/software/events.md#hvil_failure) event will be triggered. To recover from this mode, power everything down, fit both connectors, and power back up. Note that there are multiple versions of the service disconnect switch for Renault batteries, so get the one specifically for the Zoe Gen2.
 
 ## NVROL reset
 
@@ -129,6 +129,15 @@ Wallmounted Zoe 41kWh battery:
 ![image](../images/renault-zoe-gen2-13.png)
 
 ![image](../images/renault-zoe-gen2-14.png)
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the interlock is not closed, see [High Voltage Interlock (HVIL)](#high-voltage-interlock-hvil).
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V.
+- [BALANCING_START](../setup/software/events.md#balancing_start) when a cell is balancing. The end of balancing is not reported.
+- [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
 
 ## Troubleshooting
 The Zoe2 pack has fuses that can be blown. Telltale sign of this being blown is that the voltage was dropping below what was read by BE, so the voltage was read via CAN as 358 but actual voltage measuring was 310-320v.

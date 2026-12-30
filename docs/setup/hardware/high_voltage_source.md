@@ -13,6 +13,11 @@ The MEB battery, but also CCS charge ports require an external high (precharge) 
 
 You can use the MEB DC/DC converter (Safest OEM option), or a cheap HIA4V1 chinese PCB (cheap and unsafe) to perform the HV precharge
 
+## Option 0: Inverter that can wake battery up
+This is the best option since you don't have to purchase any parts. Some selected inverters can provide HV to wake up a battery, skipping the need for an external high voltage providing circuit. One example of this is the Solis S6 inverter, which can provide between 120-600V towards the DC battery port. This can be tuned in the smartphone app for the Solis. 
+
+![image](../../images/high-voltage-source-13.png)
+
 ## Option A: DC/DC converter
 
 This is the recommended option if you can source the DC/DC converter from a Volkswagen MEB vehicle.

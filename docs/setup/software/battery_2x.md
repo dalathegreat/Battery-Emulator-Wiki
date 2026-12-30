@@ -101,7 +101,7 @@ State of charge waits for the pack to be on the bus. A pack can be perfectly hea
 
 #### SOC window
 
-If you use [SOC scaling](webserver_guide.md/#rescale-soc) in the Settings page, the window is applied once, to the combined battery. It is not applied to each pack separately, because a scaled percentage only means something for the installation as a whole. The individual pack cards therefore always show real, unscaled figures.
+If you use [SOC scaling](webserver_guide.md#rescale-soc) in the Settings page, the window is applied once, to the combined battery. It is not applied to each pack separately, because a scaled percentage only means something for the installation as a whole. The individual pack cards therefore always show real, unscaled figures.
 
 #### Where the combined values appear
 
@@ -113,6 +113,8 @@ If you use [SOC scaling](webserver_guide.md/#rescale-soc) in the Settings page, 
 | [ESPNow](espnow.md) | One battery frame per pack | A dedicated aggregate frame |
 
 Some values only exist for the installation and are not published per pack, because they describe the whole system: the limiting factor, and the SOC-scaled figures.
+
+[Events](events.md) follow the same split. The events about a single pack exist once for each pack, named after it, `BATTERY2_OVERHEAT` or `CELL_OVER_VOLTAGE_BAT2` for example, and their message ends with *(Battery 2)*. Events about the whole installation, such as a full or an empty battery, name no pack. See [Events of the 2ⁿᵈ and 3ʳᵈ battery](events.md#events-of-the-2nd-and-3rd-battery).
 
 !!! note "NOTE"
     If you had enabled MQTT **before** enabling **Double Battery** and you use [Home Assistant](home_assistant.md), make sure you enable once the **Publish at next boot:** setting, so that Autodiscovery publishes the appropriate configuration changes to Home Assistant about the entities related to Double Battery setup.
@@ -186,7 +188,7 @@ Enable **2ⁿᵈ battery contactor control via GPIO:** in the Settings page. Whe
 Check out the pinout table for each board, to see which pin is defined to actuate the extra contactor.
 
 !!! tip "TIP"
-    If you enable **PWM contactor control** and you observe *after a longer time* that the second battery disconnects raising the event `Too large voltage diff between the batteries. Second battery cannot join the DC-link`, increase the **PWM Hold** value relatively to **PWM Frequency Hz**, to ensure the contactors remain held steadily.
+    If you enable **PWM contactor control** and you observe *after a longer time* that the second battery disconnects raising the event [VOLTAGE_DIFFERENCE_BAT2](events.md#voltage_difference_bat2) (*Too large voltage diff between battery packs. Battery 2 join to DC bus deferred.*), increase the **PWM Hold** value relatively to **PWM Frequency Hz**, to ensure the contactors remain held steadily.
 
 #### CAN-controlled contactors
 
@@ -195,6 +197,9 @@ To control the second battery if it only has CAN activated contactors, you **nee
 When using batteries with CAN controlled contactors (Tesla/Kia/Hyundai etc.), since CAN control acts on its own by the BMS, it can be very hard to troubleshoot these systems, and figure out why a specific pack is not closing contactors properly, or why it is opening them. The behavior varies: either they have reliable contactor control (MG?), last-resort-opening (Kia?), or no real control (they just close and stay closed). There's the question of whether the battery is happy to close contactors with a live bus - some would see this as a welded contactor and potentially permanently lock out (Volvo?). The safest definitely is to have the extra contactor, unless it is known 100% that that type is happy without it (It seems MG Gen1 is happy without it).
 
 If your setup has batteries with CAN-controlled contactors, it's enough to add a single-pole contactor to the **2ⁿᵈ battery contactor control via GPIO** control, and intrerrupt only the positive or negative link. The internal contactors will still act on both + and - when it's time to do so.
+
+!!! warning
+    CAN controlled packs in double operation are way trickier than GPIO controlled ones. Be very careful so the packs **are not engaged at the same time**, you will blow fuses or at worst damage the batteries if they dump massive amounts of energy inbetween them.
 
 ### Taking Double Battery into use.
 

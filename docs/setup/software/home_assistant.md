@@ -2,7 +2,7 @@
 title: "Home Assistant quick start"
 ---
 
-This page walks through setting up [Home Assistant](https://www.home-assistant.io/) with an MQTT broker so that the Battery Emulator shows up as a device with all of its sensors, buttons and events - without any manual YAML. This will give you the possibility to do longer term monitoring and analysis of how your battery pack performs in your specific environment.
+This page walks through setting up [Home Assistant](https://www.home-assistant.io/) with an MQTT broker so that the Battery Emulator shows up as a device with all of its sensors, buttons and [events](events.md) - without any manual YAML. This will give you the possibility to do longer term monitoring and analysis of how your battery pack performs in your specific environment.
 
 Home Assistant supports integrations for many other components that you may already use along Battery Emulator, like inverters, smart meters, EV chargers, etc. You can not only organize and display data together from all these sources of information, but also automate them together so your system can become more efficient.
 
@@ -110,7 +110,7 @@ The full list of settings, published topics, payloads and commands is documented
 
 ## 7. Result
 
-- On the emulator: the event log shows that MQTT is connected.
+- On the emulator: the [event log](events.md) shows that MQTT is connected ([MQTT_CONNECT](events.md#mqtt_connect)).
 - In Home Assistant: go to **Settings** → **Devices & services** → **MQTT** → **devices**. A device named after the emulator's hostname (for example `battery-emulator-a1b2`) should be listed, with its sensors, its buttons and its event entity. Emulator-level entities such as *BMS Status* or *Emulator Uptime* live under the device's **Diagnostic** section. Wait a couple of minutes for all the entities to start getting values.
 
 ![image](../../images/home-assistant-07.png)
@@ -481,6 +481,8 @@ mqtt:
 
 !!! note "NOTE"
     The emulator doesn't publish the current scaling limits, so these entities are `optimistic`: they show the last value sent from Home Assistant. Changes aren't saved to the emulator's settings. After an emulator reboot it goes back to its saved values, but Home Assistant keeps showing the last value it sent. To apply the values again after a reboot, trigger an automation on the emulator's availability topic going `online`.
+
+    Leave `retain` off on these entities (the default): the emulator ignores retained `SET_SCALESOC` messages. It also refuses a min that isn't below the current max, and a max that isn't above the current min, so with both set to 50 the later one has no effect.
 
 ### User interface for [SET_LIMITS](mqtt.md#set_limits)
 

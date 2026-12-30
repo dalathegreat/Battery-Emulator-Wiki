@@ -15,6 +15,8 @@ The **Equipment Stop** feature was developed to enhance the overall safety and c
 
 This feature is essential for maintaining operational integrity, as it opens the battery contactors controlled by the emulator, interrupting high-voltage connections and mitigating potential hazards. Additionally, it signals a pause in power usage by setting both the maximum and minimum charge values to zero, thereby preventing any unintended operation of the equipment.
 
+While the stop is active, the [EQUIPMENT_STOP](events.md#equipment_stop) error event is raised, which keeps the system in FAULT. With [contactor control via GPIO](contactor_control_via_gpio_pins.md), the contactors close again once the stop is released, however long it lasted, unless another error is still active then. The stop can also be activated with the **Open Contactors** button on the [main page](webserver_guide.md#buttons), or through [MQTT](mqtt.md#opening-and-closing-contactors-stop-and-pause-vs-resume).
+
 Overall, the development of the **Equipment Stop** functionality reflects our commitment to providing users with a comprehensive safety mechanism that promotes responsible equipment management and ensures the reliability of the system.
 
 ## Hardware setup
@@ -27,24 +29,26 @@ Check out the pinout table for each board, to see which pin is defined for Equip
 
 ### External Pull Resistors for Equipment Stop Button
 
-Wiring:
+To ensure stable and reliable readings from the equipment stop button, it's highly recommended to use external pull resistors.
 
-![img](../../images/equipment-stop-02.png)
-![img](../../images/stop_button.jpeg)
+![Wiring an equipment stop button to a Battery-Emulator board](../../images/equipment-stop-02.svg)
 
-We need to use external pull resistors to ensure stable and reliable readings from the equipment stop button. Specifically, we use a 2kΩ resistor between the switch and VCC (3.3V) and a 10kΩ resistor between the GPIO pin and GND. This configuration creates a pull-down circuit, which stabilizes the signal and prevents floating values when the button is not pressed.
+Specifically, we use a 2.2kΩ resistor between the switch and VCC (3.3V) and a 10kΩ resistor between the GPIO pin and GND. This configuration creates a pull-down circuit, which stabilizes the signal and prevents floating values when the button is not pressed.
 
-- The **2kΩ resistor** ensures that when the button is in its **normal (released) state** (NC circuit closed), the GPIO pin is pulled to a reliable high signal (3.3V) without excessive current flow.
+- The **2.2kΩ resistor** ensures that when the button is in its **normal (released) state** (NC circuit closed), the GPIO pin is pulled to a reliable high signal (3.3V) without excessive current flow.
 - The **10kΩ pull-down resistor** ensures that when the button is **pressed** (NC circuit open), the GPIO pin is pulled to ground, preventing it from floating and avoiding false triggers.
 
 !!! warning "Important"
-    Users must add these external resistors to their setup to ensure proper functionality of the button. Without these resistors, the GPIO pin may experience unstable readings or false triggers.
+    Please add these external resistors to the setup to ensure reliable functionality of the button. Without these resistors, the GPIO pin may experience unstable readings causing false triggers.
+
+Get a [Resistor kit](https://vi.aliexpress.com/item/1005006699173023.html) if you don't have them at hand.
 
 !!! tip "Stark CMR"
     If you're using Stark CMR v2 you do not need resistors as it has an isolated signal input which can be used with 3.3VDC, 5VDC or 12VDC. 5VDC is preferred. 
     Connect 5VDC to one side of the NC E-stop and the other side of the E-stop to SIG IN. Then connect SIG GND to GND.
 
-Get a [Resistor kit](https://vi.aliexpress.com/item/1005006699173023.html) if you don't have them at hand.
+!!! tip "Unified firmware"
+    With the [Unified firmware](unified_firmware.md) you can invert the logic, by setting `active_low` to `false` in the [`e_stop`](unified_firmware.md#e_stop) port of the board configuration. This will allow wiring the NC switch between the GPIO pin and GND (in parallel with R1, and series with R2).
 
 ## Software setup
 

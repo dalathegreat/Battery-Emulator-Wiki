@@ -50,7 +50,7 @@ Renault ZOE Gen 1 fuse has to have **continuity** between the two external sides
 ![image](../images/Zoe_fuse_gen1_1.jpg)
 
 
-Two other fuses are also inside the pack. One fuse is under the contactor cover, and another is at the joint between the two halves of the pack at the end opposite the connectors. If the middle fuse blows, this shows as a cell imbalance, with cell 48 around 0V. Replacing the fuse restores operation.
+Two other fuses are also inside the pack. One fuse is under the contactor cover, and another is at the joint between the two halves of the pack at the end opposite the connectors. If the middle fuse blows, this shows as a cell imbalance, with cell 48 around 0V, and raises the [BATTERY_FUSE](../setup/software/events.md#battery_fuse) event. Replacing the fuse restores operation.
 
 ## Part numbers for Renault Zoe 23/41kWh batteries
 
@@ -81,6 +81,10 @@ Alternate version with one power supply and 2 SSR DD NO relays using StarkCMR v2
 The Zoe Gen1 batteries appear to start top-balancing at around 93% SOC. Because of this, we recommend fully charging the battery from time to time to allow it to balance the cells.
 
 You can observe cell-mV-delta at high SOC to confirm when balancing is active; unfortunately, the Zoe Gen1 battery does not indicate which specific cells are being balanced, so there is no visualization on the Cellmonitor page.
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [BATTERY_FUSE](../setup/software/events.md#battery_fuse) when the measurement between the two halves of the pack shows the [middle fuse](#safety-fuseswitch) open, and [CAN_CORRUPTED_WARNING](../setup/software/events.md#can_corrupted_warning) when many of its messages fail their checks.
 
 ## Troubleshooting
 

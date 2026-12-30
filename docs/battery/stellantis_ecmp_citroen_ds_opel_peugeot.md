@@ -69,7 +69,7 @@ For this battery type, use the option called "Stellantis ECMP battery" under the
 
     Depending on which battery you get, there will be multiple pins to jumper.
 
-    If you fail to jumper all HVIL pins, an event will be raised, and under the More Batter info page you will see a low IN reading.
+    If you fail to jumper all HVIL pins, an [HVIL_FAILURE](../setup/software/events.md#hvil_failure) event will be raised, and under the More Batter info page you will see a low IN reading.
 
     HVIL circuit open (bad)<br>
     HVIL IN Voltage: 2mV<br>
@@ -173,6 +173,8 @@ On this PCB inside the battery, place 2x Y capacitors 10nF between:
 - BAT+ and GND
 - BAT- and GND
 
+NOTE: Some Inverters (GoodWe for instance), requires DOUBLING capacitance to get it to work reliably. So place 2x 20nF capacitors, or put 4x 10nF capacitors with two of them in parallel.
+
 ![image](../images/stellantis-ecmp-citroen-ds-opel-peugeot-09.png)
 
 ![image](../images/stellantis-ecmp-citroen-ds-opel-peugeot-10.png)
@@ -203,6 +205,9 @@ Alternatively, the same capacitors can be installed on the OUTSIDE of the batter
 #### Step 3, Insulate CAN bus from inverter
 CAN needs to be on separate GND plane compared to inverter. Use a CAN opto isolator, or a board that has isolation between CAN chips like for instance the LilyGo T-2CAN. You can also add a CAN Bus isolator, links in the [Lightning strike wiki page](../setup/hardware/lightning_strike.md)
 
+#### Step 4 Insulate RS485 bus from inverter
+If you have a RS485 inverter, it is equally important to isolate the RS485 channel. For instance, The Waveshare ESP32‐S3‐RS485‐CAN has no separation between RS485 and CAN which will cause isolation fault and contactor opening. Use a proper galvanic isolated RS485 module to achieve proper isolator. For instance the "XY-S485 Industrial Isolated TTL to RS485 Converter Module 3.0-5.5V Auto Flow Control For MCU Long-distance Serial Communication" often found on sites like Aliexpress.
+
 ### Unlocking the battery
 Under the "More Battery Info" page you can run collision unlock, contactor stuck unlock, and isolation error unlocking procedures. Remember to press the "Open contactors" button via the main page before running these requests, otherwise they wont work.
 
@@ -218,6 +223,14 @@ Also you might have stored errors in BMS. When trying to clear the codes you MUS
 ### Reverse engineering info
 
 Can Logs can be found here: [google](https://drive.google.com/drive/folders/1S-Nf0dN5nZi71HhXIoM3GTydEk_VHHuM?usp=drive_link)
+
+### Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), these integrations raise these [events](../setup/software/events.md):
+
+- [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the interlock is open. With **Stellantis ECMPv2 102S & STLA 96S**, its data tells whether the interlock line (5) or the e-Service plug (6) is open.
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V.
+- [CONTACTOR_OPEN](../setup/software/events.md#contactor_open) when the BMS gives "invalid status" as the reason for opening the contactors, with **Stellantis ECMP battery** only.
 
 ### Troubleshooting tips
 

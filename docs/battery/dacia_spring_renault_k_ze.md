@@ -63,7 +63,7 @@ The battery contains a terminating resistor.
 
 ### Waveshare ESP32-S3-RS485-CAN
 
-[Waveshare ESP32-S3-RS485-CAN](/docs/hardware/waveshare_esp32_s3_rs485_can.md) is the new recommended hardware.
+[Waveshare ESP32-S3-RS485-CAN](../hardware/waveshare_esp32_s3_rs485_can.md) is the new recommended hardware.
 
 ![Fronius Dacia Spring Waveshare ESP32-S3-RS485-CAN](../images/Fronius_Dacia_Spring_Waveshare.jpg)
 
@@ -174,6 +174,13 @@ If you don't see all 72 cells on the cell monitor page, the fuses on the cell ta
 A telltale sign is that some values become corrupted and the charge current drops to 0. You can fix this by opening the battery and repairing the damaged traces.
 
 ![image](../images/dacia-spring-renault-k-ze-17.png)
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V.
+- [BATTERY_FUSE](../setup/software/events.md#battery_fuse) when a cell voltage reads 0 mV, see [Note on missing cell voltages](#note-on-missing-cell-voltages). The cell monitor shows such a cell at 10 mV.
 
 ## Inside the battery:
 

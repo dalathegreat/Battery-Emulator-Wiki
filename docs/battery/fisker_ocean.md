@@ -2,44 +2,138 @@
 title: "Fisker Ocean"
 ---
 
-# Fisker Ocean
+## Compatible batteries
 
-!!! warning "Work in progress"
-    This battery is not yet supported by Battery-Emulator, it can't be selected in the Settings. This page collects what is known so far for a future integration, so it may be incomplete or untested. Can you help? See [data needed for a new battery integration](../../setup/contributing/data_needed_for_new_battery_integration.md).
+The Fisker Ocean was produced between 2022-2024 and came with three battery variants. A checkbox indicates that the variant has been tested and confirmed working.
 
-The Fisker Ocean was produced between 2022-2024, and came with three battery variants.
+- 113 kWh NMC ✅
+- 106 kWh NMC (same protocol, not yet confirmed by users)
+- 73 kWh LFP (not currently supported)
 
-- 73kWH  LFP
-- 113kWh NMC
-- 106kWh NMC
+The type label on the battery specifies the capacity. Development and long-run bench testing have been carried out on the 113 kWh NMC pack.
 
-The type label on the battery specifies the capacity
+![image](../images/fisker-ocean-01.png)
 
-![image](../../images/fisker-ocean-01.png)
+![image](../images/fisker-ocean-02.png)
 
-## Battery overview
+### Physical Dimensions
 
-![image](../../images/fisker-ocean-02.png)
+| Parameter | Value |
+|----------|-------|
+| Pack Size (L × W × H) | To be recorded |
+| Weight | To be recorded |
+| Nominal voltage | 379.4 V (type plate) |
+| Cells in series | 102 |
 
-The front connectors has coolant ports, HV and LV connectors. On the back of the battery there is another HV connection.
+> **Battery holder frame design:** To be recorded
 
-![image](../../images/fisker-ocean-03.png)
+### Special considerations
 
-## Low voltage connector
+- The BMS communicates over **CAN-FD**. Standard (classic) CAN hardware on its own is not sufficient. The integration has been developed and tested on **Stark CMR** hardware.
+- The original BMS controls the internal high-voltage contactors. Battery Emulator keeps the pack awake and requests contactor closure over CAN.
+- An additional CAN message puts the BMS into the operating mode in which it manages cell balancing. Balancing support is implemented, but successful balancing has **not yet been independently confirmed**.
+- The 106 kWh NMC pack shares the protocol but has not yet been confirmed by users. The 73 kWh LFP pack is not currently supported.
+- Parallel (double/triple) battery operation has not been validated.
+- The BMS and some inverters each run their own high-voltage isolation monitoring, which can conflict. See below.
+
+#### High voltage isolation monitoring
+
+Depending on the inverter, the inverter and the Fisker BMS may each run their own high-voltage isolation monitoring. These can interfere with each other, so one makes the other report an isolation fault that neither would report on its own. In the tested installation this caused the BMS to open the contactors a short time after start-up.
+
+The arrangement under test isolates the BMS from the battery enclosure: the BMS is accessed beneath the upper battery cover, and insulating stand-offs prevent electrical contact between the BMS mounting and the enclosure. The battery enclosure's protective earth must remain connected.
+
+You will also need to use an isolated 12V power supply (a 2-pin power supply with no earth pin) to power the BMS as well as the Battery Emulator hardware (unless you are using isolated CAN). Otherwise there is a current path between the battery casing earth and the negative of the 12V system.
+
+For further information about how insulation measurement values should be interpreted, check out the [Insulation monitoring](../setup/hardware/insulation_monitoring.md) page.
+
+!!! warning "WARNING"
+    This is an experimental stationary-storage modification. It affects the BMS's ability to detect an insulation breakdown between the high-voltage system and the enclosure, which can conceal a potentially lethal shock hazard. Do not return a modified battery to a vehicle or pass it on as an unmodified pack.
+
+**Obligatory warning - taking the cover off a high voltage battery is dangerous, even where the high-voltage parts inside are covered. Take care: wear insulating gloves and check the voltage on all terminals before touching them.**
+
+## Software configuration
+
+For this battery type, use the option called **"Fisker Ocean 106/113kWh battery"** under the "Battery Protocol" section, and configure the CAN interface for CAN-FD.
+
+Charge and discharge current limits are currently set manually in the Battery settings, appropriate for your installation and inverter. Work is ongoing to confirm the charge/discharge limits reported by the original BMS. With sensible manual limits, operation remains well within safe limits and Battery Emulator's built-in protections still apply; following the BMS-reported limits, once confirmed, will add a further layer of protection.
+
+## Part numbers
+
+The mating connectors are best purchased together with the battery. Part numbers are to be recorded.
+
+| Component | Part Number | Purchase Link |
+|-----------|-------------|---------------|
+| LV connector | To be recorded | Purchase with battery |
+| HV connector | To be recorded | Purchase with battery |
+
+## Wiring, Low voltage connector
 
 The low voltage connector has three CAN channels. The following pins are required:
 
-- KL30: Brown/Red wire (permanent 12V)
-- KL15: Brown/Blue wire (246mA draw)
-- GND: Black/White (chassis)
-- CAN H: Blue wire → CANHB
-- CAN L: Violet wire → CANLB
+| Connection | Wire colour | Function |
+|---|---|---|
+| KL30 | Brown/Red | Permanent 12 V |
+| KL15 | Brown/Blue | Ignition supply (246 mA draw) |
+| GND | Black/White | Chassis ground |
+| CAN H | Blue | CAN High → CANHB |
+| CAN L | Violet | CAN Low → CANLB |
 
-![battery pinout1 ](../../images/fisker-ocean-04.jpeg)
+![battery pinout1 ](../images/fisker-ocean-04.jpeg)
 
-![image](../../images/fisker-ocean-05.png)
+![image](../images/fisker-ocean-05.png)
 
-#### DTCs
+![Fisker Ocean low voltage connector on the battery](../images/fisker-ocean-08.jpg){ width="600" }
+
+The battery has a built-in CAN terminating resistor.
+
+| Parameter | Value |
+|----------|-------|
+| 12V Consumption — Peak Start | Under 10 A |
+| 12V Consumption — Continuous | To be recorded (KL15 draws 246 mA) |
+| CAN type | CAN-FD |
+| Contactor Control | CAN-controlled |
+
+## Wiring, High voltage connector
+
+The front of the battery has the coolant ports, the low voltage connector, two separate HV connectors and a smaller auxiliary HV connector for the vehicle's solar panel. The back of the battery has a single combined HV connector (the rear motor output).
+
+The HV output can be used at either end: the two front HV connectors or the rear combined connector. The solar panel connector cannot be used as the HV output. Whichever is used, all HV interlock (HVIL) circuits must still be completed.
+
+![image](../images/fisker-ocean-03.png)
+
+**Front, two separate HV connectors:**
+
+![Fisker Ocean front HV connectors](../images/fisker-ocean-06.jpg){ width="700" }
+
+**Front, auxiliary HV connector (solar panel, not usable as HV output):**
+
+![Fisker Ocean front solar panel HV connector](../images/fisker-ocean-07.jpg){ width="600" }
+
+**Back, combined HV connector (rear motor output):**
+
+![Fisker Ocean rear combined HV connector](../images/fisker-ocean-09.png){ width="700" }
+
+Make sure to jumper the HVIL loop in the unused high-voltage connectors, including the solar panel connector, and block access to them, as they can carry full pack voltage. A waterproof cover is highly recommended.
+
+| Parameter | Value |
+|----------|-------|
+| Interlock Required | Yes |
+| Number of Interlocks | 6 (one in each HV connector, plus two on the low voltage connector: an interlock and the service disconnect) |
+
+### 3D-printable parts
+
+You can print your own covers for the unused battery connectors, check out the [3D‐printable parts page](../setup/hardware/list_of_3d_printable_parts.md). No Fisker Ocean covers are listed there yet. If you design a waterproof cover for the unused HV connectors, please share the files so they can be added.
+
+## Troubleshooting tips
+
+Battery Emulator supports diagnostic communication with the Fisker BMS over UDS. Diagnostic trouble codes can be **read and cleared** from the More Battery Info page.
+
+The More Battery Info page also shows a decoded table of the BMS UDS `0x22` ReadDataByIdentifier signals (pack voltage and current, per-cell SOC, module and chip temperatures, individual channel/cell voltages, isolation resistance, contactor-ageing counters, VIN and more), presented in engineering units to assist with troubleshooting and development.
+
+The isolation resistance and related measurements reported by the BMS can also be read there and are useful when assessing the isolation arrangement above. For general guidance on interpreting insulation-measurement values, see the [Insulation monitoring](../setup/hardware/insulation_monitoring.md) page.
+
+### Diagnostic trouble codes
+The BMS exposes the following DTCs over UDS (code; name - description; raw ID):
 
 * U120088;ACANBusOffFlt - Bus off;0xd20088 
 * U025582;ACANComFlt - Alive / Sequence Incorrect / Not Updated;0xc25582
@@ -221,3 +315,6 @@ The low voltage connector has three CAN channels. The following pins are require
 * P160301;NTCImPlausMinorFlt;0x160301
 * P160303;NTCImPlausSeriousFlt;0x160303
 
+## Example picture from completed install
+
+To be recorded.

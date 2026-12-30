@@ -6,6 +6,17 @@ title: "Jaguar I‐PACE"
 
 This battery is currently being reverse engineered by [@obbardc](https://github.com/obbardc) and [Cory Mac - ØY Electrical](https://www.youtube.com/@corymac) (along with lots of help from [@dalathegreat](https://github.com/dalathegreat) and other community members).
 
+!!! danger "WARNING: Check for recalls before you buy"
+    Some I-PACE batteries built from 2019 to 2021 come from vehicles that are under an **active safety recall** for cell or module defects. Cells or modules that are out of specification can **overheat and catch fire**, and the risk is highest when the battery is charged above 90 %.
+
+    In the car, Jaguar limits charging to 90 % permanently. **This limit does not apply when you run the battery standalone**, so a battery from a recalled vehicle carries a greater risk of fire when you operate it, especially when fully charged.
+
+    Before buying a battery:
+
+    - Get the **VIN** of the donor car and check it against the recall
+    - Ask whether the recall work ( recall (H570 and H571)) has actually been done on that car.
+    - If the donor car is affected and the recall was not completed, treat the battery as higher risk. Either avoid it, or limit charging to 90 % or less, keep it away from anything flammable, and use fire detection and protection around the installation.
+
 ### Battery specifications
 90kWh battery, Model years 2018–2024
 
@@ -68,3 +79,7 @@ For this battery type, use the option called "Jaguar I-PACE" under the "Battery 
 ![image](../images/jaguar-i-pace-01.png){ width="591" height="73" }
 
 Also remember to enable "Contactor control via GPIO" to control the contactors manually.
+
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises [HVIL_FAILURE](../setup/software/events.md#hvil_failure) when the BMS reports an HVIL error, and [BATTERY_ISOLATION](../setup/software/events.md#battery_isolation) when it reports an isolation error.

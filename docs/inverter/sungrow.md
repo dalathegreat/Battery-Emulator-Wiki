@@ -22,7 +22,7 @@ title: "Sungrow"
 
 Use **"BYD HVS/HVM over CAN"** for inverters that are BYD compatible.
 
-Remember to enable "Long inverter CAN timeout" to avoid false positive CAN_INVERTER_MISSING events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.
+Remember to enable **Allow longer CAN timeout** to avoid false positive [CAN_INVERTER_MISSING](../setup/software/events.md#can_inverter_missing) events. The Sungrow is very slow to communicate via CAN, and we incorrectly detect it as missing without this fix.
 
 ![image](../images/sungrow-03.png){ width="572" height="215" }
 
@@ -80,6 +80,8 @@ When a board with a single CAN channel, such as the LilyGo T-CAN485, connects to
 
 ### Dedicated CAN Channel (Recommended)
 
+--8<-- "snippets/separate_can_batteries.md"
+
 !!! warning "CAUTION"
     **Safety Warning:** If using a single CAN channel and the Battery-Emulator hardware disconnects while the system is running (wire break or hardware failure), the inverter will continue charging/discharging the battery. The Sungrow inverter interprets automotive CAN messages as the system being alive, which can lead to dangerous over/under-charge conditions.
 
@@ -121,6 +123,17 @@ The Sungrow inverter is sensitive to startup timing. If the inverter shows "batt
 3. Repeat 2-3 times until inverter and emulator sync up
 
 Once synchronized, they will communicate reliably.
+
+### Battery Emulator's clock {#battery-emulators-clock}
+
+The Sungrow sends its time to the battery, and Battery Emulator sets its [clock](../setup/software/webserver_guide.md#clock) from it unless NTP keeps the clock:
+
+- Over **BYD HVS/HVM over CAN** the inverter sends its time every 10 seconds.
+- Over **Sungrow SBRXXX over CAN** it sends its time while it starts talking to the battery.
+
+Battery Emulator takes the first time it receives, and after that at most one an hour, even though the inverter sends it more often. NTP wins: the inverter's time is only taken when NTP has not set the clock for 2 hours, such as without Internet access or without an NTP server. Once set, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status).
+
+The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle, or a restart more than 2 hours after the clock was last set, the time is lost: NTP sets it again a few seconds after the board joins Wi-Fi, and without NTP the clock waits for the inverter's next time. The main page shows no time until the clock is set.
 
 ### Example Battery Procedure with Nissan Leaf
 
@@ -167,7 +180,7 @@ To factory reset a Sungrow WiNet-S module, press and hold the small button on th
 
 If you experience these errors (common on SH10RT(AU)):
 
-1. Clear all faults, error codes, and battery emulator events
+1. Clear all faults, error codes, and [battery emulator events](../setup/software/events.md#clear-all-events)
 2. Wait for the system to complete automatic handshake
 3. Communication should restore automatically
 

@@ -14,7 +14,9 @@ title: "Sofar"
 The inverters started out development with using "Pylontech HV over CAN", but you can also use the new [SOFAR_CAN](sofar.md#sofar-can) if you have multiple batteries. At the moment it is recommended to use Sofar CAN!
 
 ## Communication wiring
-The Sofar inverter works via CAN. You can have both a CAN battery and a CAN inverter connected on the same pins (when using Pylon protoocl). When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in [CAN-troubleshooting](../setup/can_related/can_wiring_practices_and_troubleshooting.md)
+The Sofar inverter works via CAN. With most batteries, you can have both a CAN battery and a CAN inverter connected on the same pins (when using Pylon protoocl). When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in [CAN-troubleshooting](../setup/can_related/can_wiring_practices_and_troubleshooting.md)
+
+--8<-- "snippets/separate_can_batteries.md"
 
 Note, if you use Sofar CAN protocol instead, the inverter will need to be on a dedicated CAN channel!
 
@@ -66,6 +68,9 @@ To run two separate batteries on two different DC terminals first you have to en
 On the battery emulator side, have one battery configured as 0, and the next 1, etc. **You will need multiple Battery-Emulator hardwares with 2 CAN ports** to use this feature, one per battery.
 
 ( remember the inverter itself has also an address on the CAN bus , default 01. )
+
+!!! note "NOTE"
+    The Sofar inverter sends only now and then on CAN, so this protocol keeps the communication watchdog fed by itself. As a result Battery Emulator reports the inverter [detected](../setup/software/events.md#can_inverter_detected) right after boot, and never [missing](../setup/software/events.md#can_inverter_missing), whether it is connected or not.
 
 ![image](../images/sofar-03.png)
 

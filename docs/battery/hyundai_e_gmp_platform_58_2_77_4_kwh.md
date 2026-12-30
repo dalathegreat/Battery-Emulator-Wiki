@@ -89,6 +89,14 @@ Before sending the template messages needed for closing, the driver checks that 
 
 Contactor control has been tested, but the cell-voltage interlock has not yet been validated on hardware. GPIO contactor control may be used as an alternative if it is appropriate for your installation; this requires wiring changes.
 
+## Events
+
+Besides the [checks done on every battery](../setup/software/events.md#checks-on-every-battery), this integration raises these [events](../setup/software/events.md):
+
+- [CONTACTOR_OPEN](../setup/software/events.md#contactor_open) when the pack reports its contactors open, while Battery Emulator allows them closed.
+- [12V_LOW](../setup/software/events.md#12v_low) when the 12 V supply drops below 11.0 V.
+- [WATER_INGRESS](../setup/software/events.md#water_ingress) when the water sensor inside the pack reads a short.
+
 ## Wiring diagram
 See [KIA EV6 Battery](kia_ev6.md)
 

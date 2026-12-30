@@ -10,6 +10,8 @@ title: "SMA"
 * Sunny Boy Storage 3.7 (SBS3.7-10) ✅
 * Sunny Boy Storage 5.0 (SBS5.0-10) ✅
 * Sunny Boy Storage 6.0 (SBS6.0-10) ✅
+* Sunny Boy Storage 8.0 (SBS8.0-10) ✅
+* Sunny Boy Storage 9.9 (SBS9.9-10) ✅
 
 !!! note "NOTE"
       The inverter contains a 120 Ohm terminating resistor on CAN-L/H pins. The SBS2.5-1VL-10 inverter has a slightly different protocol than the other SBS inverters.
@@ -33,6 +35,10 @@ title: "SMA"
 * Sunny Tripower Smart Energy 6.0 (STP6.0-3SE-40) ✅
 * Sunny Tripower Smart Energy 8.0 (STP8.0-3SE-40) ✅
 * Sunny Tripower Smart Energy 10.0 (STP10.0-3SE-40) ✅
+
+### Sunny Tripower Hybrid X 
+
+* Sunny Tripower Hybrid X 12 (STPH12-60) ✅
 
 ### Sunny Island
 
@@ -155,6 +161,12 @@ Choose the appropriate option as **Inverter Protocol** setting:
 - Sunny Tripower Smart Energy: **BYD HVS over SMA CAN**
 - Sunny Island: **SMA LV (48V) via CAN**
 
+## Battery Emulator's clock {#battery-emulators-clock}
+
+Over **BYD HVS over SMA CAN**, **BYD HVS over SMA-SBS CAN** and **BYD H over SMA CAN** (not over **SMA LV (48V) via CAN**) the inverter sends its time several times a second, and Battery Emulator sets its [clock](../setup/software/webserver_guide.md#clock) from it unless NTP keeps the clock: it takes the first time it receives, and after that at most one an hour. NTP wins: the inverter's time is only taken when NTP has not set the clock for 2 hours, such as without Internet access or without an NTP server. Once set, the time (UTC) is shown at the bottom of the main page's [status card](../setup/software/webserver_guide.md#system-status).
+
+The clock keeps running through a restart of Battery Emulator, such as rebooted from the web UI, a crash or an OTA, if it was set in the 2 hours before. After a power cycle the time is lost: NTP sets it again a few seconds after the board joins Wi-Fi, and without NTP the inverter's time sets it as soon as the inverter talks to Battery Emulator.
+
 ## Inverter setup
 
 The SMA inverter is sensitive when you try to install the battery. Pairing the battery in the installation assistant is sometimes tricky.
@@ -208,6 +220,14 @@ Steps:
 13. The battery should be recognised as a **BYD Battery-Box Premium HVS battery**.
 14. Battery functional test: charge/discharge the battery using the buttons in the installation assistant.
 15. Proceed with the next pages of the installation assistant to finalize the SMA configuration process.
+
+## Events
+
+With the SMA protocols, Battery Emulator raises a few [events](../setup/software/events.md) of its own:
+
+- [SMA_PAIRING](../setup/software/events.md#sma_pairing) at every pairing request of the inverter. This is normal while the battery is set up in the installation assistant.
+- [NO_ENABLE_DETECTED](../setup/software/events.md#no_enable_detected) when the [enable line](#connecting-the-enable-pin-from-inverter-to-battery-emulator) has not allowed the contactors to close for 20 minutes.
+- [CAN_INVERTER_MISSING](../setup/software/events.md#can_inverter_missing) after 180 seconds without a CAN message from the inverter, 540 seconds with **Allow longer CAN timeout**. With the HVS and BYD H protocols, it is not raised in the first 5 minutes after power-on, while the inverter boots.
 
 ## Battery emulator software update
 
