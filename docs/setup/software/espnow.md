@@ -217,6 +217,8 @@ Keys are globally unique across all frame types, so a receiver can use a single 
 | 0x10 | `IP_ADDRESS` | BYTES | 4 octets in display order, **omitted** when not associated |
 | 0x11 | `SSID` | STR | SSID the station is joined to, **omitted** when not associated |
 | 0x12 | `AP_ACTIVE` | BOOL | the emulator's own AP is up *right now* — reflects the live Wi-Fi mode, so it goes false once the AP is torn down on provisioning timeout even though the setting stays enabled |
+| 0x13 | `POWERSUPPLY_AC_OK` | BOOL | the [power supply](power_supply_monitoring.md) reports AC mains present. Unified firmware only, **omitted** unless the board configuration enables the `powersupply_ac_ok` port |
+| 0x14 | `POWERSUPPLY_BAT_LOW` | BOOL | the [power supply](power_supply_monitoring.md) reports its backup battery low. Unified firmware only, **omitted** unless the board configuration enables the `powersupply_bat_low` port |
 
 ### Battery nameplate (`BATTERY`)
 
@@ -460,6 +462,8 @@ enum be_key {
   BE_KEY_IP_ADDRESS = 0x10,
   BE_KEY_SSID = 0x11,
   BE_KEY_AP_ACTIVE = 0x12,
+  BE_KEY_POWERSUPPLY_AC_OK = 0x13,
+  BE_KEY_POWERSUPPLY_BAT_LOW = 0x14,
   /* battery nameplate */
   BE_KEY_NUMBER_OF_CELLS = 0x30,
   BE_KEY_CHEMISTRY = 0x31,
@@ -584,6 +588,8 @@ typedef struct {
   bool dc_bus_live;
   bool equipment_stop;
   bool ap_active;
+  bool powersupply_ac_ok;   /* check seen: only sent when the port is configured */
+  bool powersupply_bat_low; /* check seen: only sent when the port is configured */
   uint8_t ip[4];
   char ssid[33];
 } be_system_t;
@@ -787,6 +793,12 @@ static void be_apply_system(be_state_t* s, uint8_t key, const uint8_t* v, uint16
       break;
     case BE_KEY_AP_ACTIVE:
       y->ap_active = be_u(v, n) != 0;
+      break;
+    case BE_KEY_POWERSUPPLY_AC_OK:
+      y->powersupply_ac_ok = be_u(v, n) != 0;
+      break;
+    case BE_KEY_POWERSUPPLY_BAT_LOW:
+      y->powersupply_bat_low = be_u(v, n) != 0;
       break;
     case BE_KEY_IP_ADDRESS:
       if (n == 4) {
@@ -1320,6 +1332,12 @@ static void print_system() {
     Serial.println("Wi-Fi                = not associated");
   }
   Serial.printf("Access point         = %s\n", y->ap_active ? "up" : "down");
+  if (be_has(&y->seen, BE_KEY_POWERSUPPLY_AC_OK)) {
+    Serial.printf("Power supply AC      = %s\n", y->powersupply_ac_ok ? "present" : "MISSING");
+  }
+  if (be_has(&y->seen, BE_KEY_POWERSUPPLY_BAT_LOW)) {
+    Serial.printf("Power supply battery = %s\n", y->powersupply_bat_low ? "LOW" : "OK");
+  }
 }
 
 static void print_battery(uint8_t n) {
@@ -1463,6 +1481,8 @@ Free heap            = 157320 B
 CPU temperature      = 52.3 C
 Wi-Fi                = HomeNet, 192.168.1.42, -63 dBm
 Access point         = down
+Power supply AC      = present
+Power supply battery = OK
 ======== BATTERY 1 ========
 Link                 = detected, CAN alive 60, CAN errors 0
 BMS status           = Active
