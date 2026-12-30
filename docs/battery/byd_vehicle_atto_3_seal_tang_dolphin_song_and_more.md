@@ -15,6 +15,7 @@ Make sure no FAULT [events](../setup/software/events.md#severities) are active w
 | P48 | Atto 3 | 60.48kWh | 150Ah | 403.2V | 402 kg | ✅ 
 | P4S | ? | 74.8kWh | 150Ah | 499.2V | 520 kg | ✅ 
 | VD6 | Seal U DM-i | 18,32kWh | 54Ah | 339.2V | 175-181 kg | ✅ ([DM pack](#dm-phev-packs), Type B LV connector)
+| VF4 | ? | 26.59 kWh | 78.4Ah | 339.2V | ? | ? |
 | PA4 | Tang | 86.4kWh  | 135Ah | 640V | 600 kg | ? (Type B LV connector, not yet tested on firmware 13.3.0 or later)
 | PE2 | Han | 85.4kWh  | 150Ah | 569.6V | 600 kg | :x: (Type B LV connector)
 | PE4 | Seal | 61.44kWh | 150Ah | 409.6V | 437kg | ✅
