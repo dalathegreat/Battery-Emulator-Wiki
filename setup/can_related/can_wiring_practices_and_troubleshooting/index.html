@@ -5399,6 +5399,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#can-shielding-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAN shielding practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-error-messages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5784,6 +5795,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#can-shielding-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAN shielding practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-error-messages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5922,6 +5944,14 @@
 <p class="admonition-title">IMPORTANT</p>
 <p>To save yourself a lot of trouble, always terminate the CAN bus properly.</p>
 </div>
+<h2 id="can-shielding-practices">CAN shielding practices<a class="headerlink" href="#can-shielding-practices" title="Permanent link">~</a></h2>
+<p>All CAN wiring needs to be shielded from high voltage to prevent electrical interference from corrupting the data. This is achieved by using shielded cables, and connecting the shield to ground (protective earth).</p>
+<p><img alt="image" src="../../../images/can-wiring-practices-and-troubleshooting-09.png" /></p>
+<div class="admonition info">
+<p class="admonition-title">IMPORTANT</p>
+<p>The shield should only be connected in one end of the cable. If you accidentally connect both ends together, you will have created a ground-loop, which can cause damage to equipment and may also disrupt signal integrity</p>
+</div>
+<p>Some hardware boards have specific shield ground pins, for example the <a href="../../../hardware/lilygo_t_2can/">LilyGo T-2CAN SGND</a>. If your board does not have a shield ground pin, connect the shield to protective earth instead.</p>
 <h2 id="can-error-messages">CAN error messages<a class="headerlink" href="#can-error-messages" title="Permanent link">~</a></h2>
 <p>Battery Emulator raises several CAN-related <a href="../../software/events/">events</a>. The most common ones:</p>
 <h3 id="can_battery_missing-can_inverter_missing">CAN_BATTERY_MISSING, CAN_INVERTER_MISSING<a class="headerlink" href="#can_battery_missing-can_inverter_missing" title="Permanent link">~</a></h3>
