@@ -263,6 +263,9 @@ Testing so far shows that the BMS selects the highest-voltage cells at the momen
 
 If the battery will not close again, Battery-Emulator makes a limited number of retries, then leaves it open and reports a contactor mismatch for you to investigate.
 
+!!! note "Off grid"
+    With the [Unified firmware](../setup/software/unified_firmware.md) and an inverter that reports running off grid on an [off grid input](../setup/software/inverter_offgrid.md), the battery is all the house has during an outage. With **Keep battery available when inverter goes off grid** on, the default, a full charge during the outage skips the cycle, and the next full charge after it gets one. A hold that is under way when the inverter goes off grid ends at once, and the battery closes again.
+
 ### Cell spread at full charge
 
 The panel and the balance timers page show the cell spread (**Delta at Full**) at the moment charging ended. A spread of 300 mV or more here is normal for LFP cells: in the last few percent of a charge, small differences between cells turn into large voltage differences. The same pack measured 7-10 mV mid-charge.
