@@ -1102,7 +1102,7 @@ An enabled function needs a pin that the board, or with the [unified firmware](u
 !!! quote ""
     GPIO expander *id* does not respond. Check its power supply, its wiring and its address!
 
-[Unified firmware](unified_firmware.md) only: a [GPIO expander](unified_firmware.md#gpio-expanders) that ports use has not responded for half a second. Check its supply and its I2C wires, and whether the `address` in the board configuration is the one its A0, A1 and A2 pins are wired for. Until it responds, its inputs read as they last did, and its outputs cannot be switched: contactors on it stay as they are. Cleared when it responds again, but contactors that were opened by then because of the FAULT stay open until the next reboot, see [ERROR_OPEN_CONTACTOR](#error_open_contactor). **Data**: which of the enabled expanders it is, counted from 0 in the order of the file.
+[Unified firmware](unified_firmware.md) only: a [GPIO expander](unified_firmware.md#gpio-expanders) that ports use has not responded for half a second. Check its supply and its I2C wires, that its RESET input is high, and whether the `address` in the board configuration is the one its A0, A1 and A2 pins are wired for. Until it responds, its inputs read as they last did, and its outputs cannot be switched: contactors on it stay as they are. Cleared when it responds again, but contactors that were opened by then because of the FAULT stay open until the next reboot, see [ERROR_OPEN_CONTACTOR](#error_open_contactor). **Data**: which of the enabled expanders it is, counted from 0 in the order of the file.
 
 #### GPIO_EXPANDER_RESET
 

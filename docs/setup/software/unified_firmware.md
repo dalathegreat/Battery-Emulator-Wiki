@@ -654,6 +654,7 @@ MCP23017 GPIO expander on an I2C bus. It adds 16 pins to the board, `A0`-`A7` an
 | `address` | 0x20-0x27 | required | I2C address, as a number or a string such as `"0x20"`, set by the chip's A0, A1 and A2 pins. Several expanders can share a bus, each at an address of its own. |
 | `gpio.interrupt_pin` | IO | optional | The ESP32-S3 pin wired to the chip's INTA or INTB output, which reports every change of an input, rising and falling. Several expanders can share one pin. Without it, the firmware polls the inputs 20 times a second. |
 | `open_drain_interrupt` | `true`, `false` | `false` | Makes INTA and INTB open-drain outputs, for an MCP23017 powered from more than 3.3 V. This takes a pull-up resistor from the interrupt pin to 3.3 V. Expanders that share an `interrupt_pin` always run it this way. |
+| `gpio.reset_pin` | IO | optional | The ESP32-S3 pin wired to the chip's RESET input. The firmware sets it high right after boot, before it uses the expander, and leaves it high. Several expanders can share one pin. Without it, wire RESET to the chip's supply. |
 
 ```json
 {
@@ -665,13 +666,17 @@ MCP23017 GPIO expander on an I2C bus. It adds 16 pins to the board, `A0`-`A7` an
   "address": "0x20",
   "open_drain_interrupt": false,
   "gpio": {
-    "interrupt_pin": 5
+    "interrupt_pin": 5,
+    "reset_pin": 6
   }
 }
 ```
 
+!!! tip "Pull-down resistor on the reset pin"
+    With 10 kΩ from `reset_pin` to GND, the expander stays in reset, with all its outputs off, whenever the firmware is not running: while the board boots, for example, or after a crash. Do not use IO0 then, as the resistor would keep the board from booting. If [`bms_power`](#bms_power) is on the expander with `reset_hold`, use one of IO0-21, which the firmware can keep high across a restart.
+
 !!! note "Power the chip from 3.3 V"
-    At 5 V it no longer reads the ESP32-S3's 3.3 V signals reliably, so the I2C lines need a level shifter then. The interrupt line needs `open_drain_interrupt`, and a resistor of 1 kΩ in series, as the chip drives it to 5 V until the firmware has set it up.
+    At 5 V it no longer reads the ESP32-S3's 3.3 V signals reliably, so the I2C lines and the reset need a level shifter then. The interrupt line needs `open_drain_interrupt`, and a resistor of 1 kΩ in series, as the chip drives it to 5 V until the firmware has set it up.
 
 ### `display_ssd1306`
 
@@ -964,7 +969,7 @@ On an expander some things are different:
 - **A CAN controller with its `int` on an expander is polled.** The expander is too slow to pass on that line. An MCP2518FD stores enough frames for this to make no difference. An MCP2515 stores a single one, so polling it takes more CPU time, and frames can get lost on a busy bus: keep its `int` on the ESP32-S3 where you can.
 
 !!! warning "Contactors and equipment stop on an expander"
-    An expander keeps its outputs as they are while the ESP32-S3 cannot reach it. If an I2C wire breaks, **the contactors on it stay closed**, and a button on it is not noticed. The firmware raises [GPIO_EXPANDER_MISSING](events.md#gpio_expander_missing) after half a second, which stops charging and discharging, and opens the contactors on the ESP32-S3's own pins after 10 more seconds. Have a way to cut the supply of the contactors by hand, keep the I2C wires short and away from the contactors' wiring, and power the expander from the board's own 3.3 V, so that it does not hold the contactors closed while the board is off.
+    An expander keeps its outputs as they are while the ESP32-S3 cannot reach it. If an I2C wire breaks, **the contactors on it stay closed**, and a button on it is not noticed. The firmware raises [GPIO_EXPANDER_MISSING](events.md#gpio_expander_missing) after half a second, which stops charging and discharging, and opens the contactors on the ESP32-S3's own pins after 10 more seconds. Have a way to cut the supply of the contactors by hand, keep the I2C wires short and away from the contactors' wiring, and power the expander from the board's own 3.3 V, so that it does not hold the contactors closed while the board is off. A [`reset_pin`](#mcp23017) with a pull-down resistor also opens them when the firmware crashes.
 
     If the expander itself loses its power or is reset, the contactors on it open. The firmware then opens the others too, and all of them stay open until the next reboot, see [GPIO_EXPANDER_RESET](events.md#gpio_expander_reset).
 
@@ -1074,6 +1079,7 @@ USB is back after you upload a configuration that leaves both pins free.
 | `pull` at `down`, including the default of `inverter_off_grid` | error |
 | Two expanders with the same `id`, or at the same `address` on one bus, or more than eight in total | error |
 | Expanders that share an `interrupt_pin` without `open_drain_interrupt`: it is used on them all the same | warning |
+| `reset_hold` of a `bms_power` on an expander whose `reset_pin` is above IO21: the hold is dropped and the port used | warning |
 | `int` of an `mcp2515` on an expander | warning |
 
 ## Example
