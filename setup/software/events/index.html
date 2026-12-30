@@ -4990,6 +4990,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#inverter_off_grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INVERTER_OFF_GRID
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6051,6 +6062,45 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power supply
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Power supply">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supply_ac_fault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SUPPLY_AC_FAULT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supply_battery_low" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SUPPLY_BATTERY_LOW
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#network" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6389,6 +6439,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../mqtt/" class="md-nav__link">
         
   
@@ -6397,6 +6475,34 @@
     
   
     MQTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
   
 
     
@@ -7266,6 +7372,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#inverter_off_grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        INVERTER_OFF_GRID
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -8327,6 +8444,45 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power supply
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Power supply">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supply_ac_fault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SUPPLY_AC_FAULT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supply_battery_low" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SUPPLY_BATTERY_LOW
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#network" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8557,6 +8713,7 @@
 <p>The events that describe the whole installation, such as <a href="#battery_full">BATTERY_FULL</a> or <a href="#soh_low">SOH_LOW</a>, exist only once and name no pack.</p>
 <h3 id="offgrid-installations">Offgrid installations<a class="headerlink" href="#offgrid-installations" title="Permanent link">~</a></h3>
 <p>With <strong>Inverter run entirely offgrid</strong> enabled in the <a href="../webserver_guide/#inverter-config">Inverter config</a>, <a href="#can_inverter_missing">CAN_INVERTER_MISSING</a> and <a href="#modbus_inverter_missing">MODBUS_INVERTER_MISSING</a> are raised as warnings instead of errors, so a missing inverter does not stop the battery. The Events page, MQTT, ESPNow and syslog show the warning level then.</p>
+<p>With the <a href="../unified_firmware/">Unified firmware</a>, the same goes while <a href="#inverter_off_grid">INVERTER_OFF_GRID</a> is active with <strong>Keep battery available when inverter goes off grid</strong> on, see <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</p>
 <h2 id="where-else-events-show-up">Where else events show up<a class="headerlink" href="#where-else-events-show-up" title="Permanent link">~</a></h2>
 <ul>
 <li><strong>Main page and status LED</strong>: the colour of the <a href="../webserver_guide/#battery-cards">battery cards</a> and of the <a href="../../../hardware/#status-led">status LED</a> follows the highest severity among the active events.</li>
@@ -8677,7 +8834,13 @@
 <div class="admonition quote">
 <p>Inverter asked the emulator to restart, but the request was declined. Enable 'Accept reboot command from inverter' in the settings if you want to allow it next time.</p>
 </div>
-<p>The inverter asked Battery Emulator to restart, but <strong>Accept reboot command from inverter</strong> is disabled in the <a href="../webserver_guide/#inverter-config">Inverter config</a>: with <strong>BYD HVS/HVM over Modbus</strong> (<a href="../../../inverter/fronius/#other-settings">Fronius</a>) a non-zero value was written to register 407, with <a href="../../../inverter/givenergy_lv/">GivEnergy</a> a restart request arrived (once per burst of requests). With the option enabled, Battery Emulator restarts instead, see <a href="#restarting">RESTARTING</a>. Stays active until the next reboot or <strong>Clear all events</strong>. <strong>Data</strong>: the value written to register 407 (BYD HVS/HVM over Modbus), or the battery number the request was addressed to (GivEnergy).</p>
+<p>The inverter asked Battery Emulator to restart, but <strong>Accept reboot command from inverter</strong> is disabled in the <a href="../webserver_guide/#inverter-config">Inverter config</a>: with <strong>BYD HVS/HVM over Modbus</strong> (<a href="../../../inverter/fronius/#other-settings">Fronius</a>) a non-zero value was written to register 407, with <a href="../../../inverter/givenergy_lv/">GivEnergy</a> a restart request arrived (once per burst of requests). With the option enabled, Battery Emulator restarts instead, see <a href="#restarting">RESTARTING</a> - except while <a href="#inverter_off_grid">INVERTER_OFF_GRID</a> is active with <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid</a> on, which declines the request all the same. The <a href="../unified_firmware/">Unified firmware</a> adds a sentence about that to the message. Stays active until the next reboot or <strong>Clear all events</strong>. <strong>Data</strong>: the value written to register 407 (BYD HVS/HVM over Modbus), or the battery number the request was addressed to (GivEnergy).</p>
+<h4 id="inverter_off_grid">INVERTER_OFF_GRID<a class="headerlink" href="#inverter_off_grid" title="Permanent link">~</a></h4>
+<p>🟩 <strong>Info</strong></p>
+<div class="admonition quote">
+<p>Inverter is running off grid. Battery maintenance skipped until back on grid.</p>
+</div>
+<p><a href="../unified_firmware/">Unified firmware</a> only: the <a href="../unified_firmware/#inverter_off_grid"><code>inverter_off_grid</code></a> input reports that the inverter runs off grid. With <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid</a> disabled, the message is only its first sentence, and nothing is held back. <strong>Power status</strong> on the main page shows OFF GRID meanwhile. Cleared when the inverter is back on grid. See <a href="../inverter_offgrid/">Inverter off grid</a>.</p>
 <h3 id="charger">Charger<a class="headerlink" href="#charger" title="Permanent link">~</a></h3>
 <p>Only with a <a href="../../chargers/">charger</a> configured. Chargers are not available on the <a href="../../../hardware/#small-flash-boards">small flash boards</a>.</p>
 <h4 id="can_charger_detected">CAN_CHARGER_DETECTED<a class="headerlink" href="#can_charger_detected" title="Permanent link">~</a></h4>
@@ -9340,7 +9503,7 @@
 <div class="admonition quote">
 <p>The emulator is trying to pause the battery.</p>
 </div>
-<p>Charging and discharging are being paused: by <strong>Pause charge/discharge</strong> on the main page, by <a href="../mqtt/#subscriptions">MQTT</a> <code>PAUSE</code>, by an <a href="#equipment_stop">equipment stop</a>, a <a href="../../hardware/periodic_bms_reset/">BMS power reset</a>, a reboot or a firmware update. Active, so the main page is yellow, while the pause lasts. <strong>Data</strong>: 1.</p>
+<p>Charging and discharging are being paused: by <strong>Pause charge/discharge</strong> on the main page, by <a href="../mqtt/#subscriptions">MQTT</a> <code>PAUSE</code>, by an <a href="#equipment_stop">equipment stop</a>, a <a href="../../hardware/periodic_bms_reset/">BMS power reset</a>, a low backup battery of the <a href="../power_supply_monitoring/#when-it-pauses">power supply</a>, a reboot or a firmware update. Active, so the main page is yellow, while the pause lasts. <strong>Data</strong>: 1.</p>
 <h4 id="pause_end">PAUSE_END<a class="headerlink" href="#pause_end" title="Permanent link">~</a></h4>
 <p>🟩 <strong>Info</strong></p>
 <div class="admonition quote">
@@ -9574,6 +9737,20 @@
 <p>Missing GPIO Assignment: The component '<em>component</em>' requires a GPIO pin this board does not assign to it. Check the board's pin options in the settings, or its board configuration.</p>
 </div>
 <p>An enabled function needs a pin that the board, or with the <a href="../unified_firmware/">unified firmware</a> its board configuration, does not have. Most pins are fixed for each board, and only a few can be chosen among the <a href="../webserver_guide/#hardware-config">board specific pin options</a>, so the fix is usually disabling the function, or using a board that supports it. If several functions are concerned, the message names the last one. Never cleared. <strong>Data</strong>: -1.</p>
+<h3 id="power-supply">Power supply<a class="headerlink" href="#power-supply" title="Permanent link">~</a></h3>
+<p>Only with the <a href="../unified_firmware/">Unified firmware</a>, from the alarm inputs of a <a href="../power_supply_monitoring/">power supply with UPS function</a> that runs the board, the BMS and the contactors. Both are raised once when the supply reports the condition, not again every second, so <strong>Count</strong> tells how many times it occurred since boot.</p>
+<h4 id="supply_ac_fault">SUPPLY_AC_FAULT<a class="headerlink" href="#supply_ac_fault" title="Permanent link">~</a></h4>
+<p>🟨 <strong>Warning</strong></p>
+<div class="admonition quote">
+<p>Power supply reports AC mains failure. The emulator is running from the supply's backup battery.</p>
+</div>
+<p>The power supply has reported a mains failure on the <a href="../unified_firmware/#powersupply_ac_ok"><code>powersupply_ac_ok</code></a> port for a second: the board, the BMS and the contactors are running from its backup battery. Cleared by itself when mains is back.</p>
+<h4 id="supply_battery_low">SUPPLY_BATTERY_LOW<a class="headerlink" href="#supply_battery_low" title="Permanent link">~</a></h4>
+<p>🟨 <strong>Warning</strong></p>
+<div class="admonition quote">
+<p>Power supply reports its backup battery low. Without AC mains the emulator will soon lose power!</p>
+</div>
+<p>The power supply has reported its backup battery low on the <a href="../unified_firmware/#powersupply_bat_low"><code>powersupply_bat_low</code></a> port for a second. Without mains, the board, the BMS and the contactors are about to lose their power: with <strong>Pause operation when power supply battery is low</strong> on, charging and discharging are paused, see <a href="../power_supply_monitoring/#when-it-pauses">When it pauses</a>. With mains present, check the backup battery: some supplies report a missing or worn battery this way too. Cleared by itself when the supply no longer reports it. Reported to a <a href="../../../inverter/fronius/#faults-in-the-inverter-event-log">Fronius</a> inverter as <code>BYD2-47</code>.</p>
 <h3 id="network">Network<a class="headerlink" href="#network" title="Permanent link">~</a></h3>
 <h4 id="wifi_connect">WIFI_CONNECT<a class="headerlink" href="#wifi_connect" title="Permanent link">~</a></h4>
 <p>🟩 <strong>Info</strong></p>

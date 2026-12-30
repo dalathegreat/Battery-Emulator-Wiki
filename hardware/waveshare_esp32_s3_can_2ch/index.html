@@ -4074,6 +4074,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sh10-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SH1.0 connector
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5044,6 +5055,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/mqtt/" class="md-nav__link">
         
   
@@ -5052,6 +5091,34 @@
     
   
     MQTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
   
 
     
@@ -5704,6 +5771,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sh10-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SH1.0 connector
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5788,8 +5866,12 @@
 <td>BOOT button — <a href="../../setup/software/boot_button_functions/">long-press options available</a></td>
 </tr>
 <tr>
+<td>1</td>
+<td><a href="../../setup/hardware/shunt_qnhck2_16/">QNHCK2-16</a> current sensor, on the <a href="#sh10-connector">SH1.0 connector</a></td>
+</tr>
+<tr>
 <td>2</td>
-<td><a href="../#status-led">Status LED</a>, disabled by default: the board has no LED of its own</td>
+<td><a href="../#status-led">Status LED</a>, on the <a href="#sh10-connector">SH1.0 connector</a>: the board has no LED of its own</td>
 </tr>
 <tr>
 <td>3</td>
@@ -5817,7 +5899,7 @@
 </tr>
 <tr>
 <td>9</td>
-<td><a href="../../setup/hardware/shunt_qnhck2_16/">QNHCK2-16</a> current sensor, SMA inverter contactor enable input or battery wake-up 2 (WUP2), one at a time; all disabled by default</td>
+<td>SMA inverter contactor enable input — or battery wake-up 2 (WUP2), disabled by default</td>
 </tr>
 <tr>
 <td>10</td>
@@ -5871,6 +5953,13 @@
 <p>2.0 to 2.54mm Dupont wires: <a href="https://s.click.aliexpress.com/e/_c3MjvIsZ">AliExpress</a></p>
 <p>Socket for own soldering: <a href="https://s.click.aliexpress.com/e/_c40ysIWz">AliExpress</a>.</p>
 <p>Choose the <strong>2x10p</strong> version!</p>
+<h3 id="sh10-connector">SH1.0 connector<a class="headerlink" href="#sh10-connector" title="Permanent link">~</a></h3>
+<p>The 4-pin SH1.0 connector behind the USB-C connector carries GND, 3V3, GPIO2 and GPIO1, in the order printed on the case, the same as on the <a href="../waveshare_esp32_s3_rs485_can/">ESP32-S3-RS485-CAN</a>. The cable for it comes with the board. It takes:</p>
+<ul>
+<li>a <strong>status LED</strong> on GPIO2: an Adafruit NeoPixel or any other WS2812-compatible single LED, with GPIO2 going to its data input (DIN), 3V3 to V+ and GND to GND,</li>
+<li>a <strong>current sensor</strong> on GPIO1: see the <a href="../../setup/hardware/shunt_qnhck2_16/#lv-wiring">LV wiring of the QNHCK2-16</a>.</li>
+</ul>
+<p>The two can share the 3V3 and GND pins. Please note that Waveshare outputs only 3.3V!</p>
 <h2 id="purchase-link">Purchase link<a class="headerlink" href="#purchase-link" title="Permanent link">~</a></h2>
 <p>You can buy the hardware from the official <a href="https://www.waveshare.com/esp32-s3-can-2ch.htm">Waveshare</a> shop, in either version: with the internal or the external Wi-Fi antenna (-U).</p>
 <h3 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">~</a></h3>

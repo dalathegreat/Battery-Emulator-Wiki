@@ -4820,6 +4820,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Network config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5522,6 +5539,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../mqtt/" class="md-nav__link">
         
   
@@ -5530,6 +5575,34 @@
     
   
     MQTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
   
 
     
@@ -6341,6 +6414,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Network config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clock
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -6897,7 +6987,7 @@
 <ul>
 <li><strong>(BMS)</strong>: the limit requested by the battery</li>
 <li><strong>(Manual)</strong>: the <a href="#battery-chargedischarge-limit">Max charge/discharge current</a> set on the Settings page, because it is lower than what the battery allows</li>
-<li><strong>(Remote)</strong>: a temporary limit set through <a href="../mqtt/#set_limits">MQTT SET_LIMITS</a></li>
+<li><strong>(Remote)</strong>: a temporary limit set through <a href="../mqtt/#set_limits">MQTT SET_LIMITS</a>. With the <a href="../unified_firmware/">Unified firmware</a>, a remote discharge limit is set aside while the inverter runs off grid, see <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</li>
 </ul>
 <p>While an <a href="../equipment_stop/">equipment stop</a> is active, the limits are shown in red.</p>
 <h4 id="limiting-factor-display">Limiting factor display<a class="headerlink" href="#limiting-factor-display" title="Permanent link">~</a></h4>
@@ -6913,12 +7003,12 @@
 <h3 id="system-status">System status<a class="headerlink" href="#system-status" title="Permanent link">~</a></h3>
 <ul>
 <li><strong>System status</strong>: OK, STANDBY, INACTIVE, UPDATING or FAULT. Next to a FAULT, an <strong>Inspect reason</strong> button opens the <a href="../events/">Events</a> page.</li>
-<li><strong>Power status</strong>: RUNNING, or in red PAUSING, PAUSED or RESUMING (see <a href="#buttons">Pause charge/discharge</a>)</li>
+<li><strong>Power status</strong>: RUNNING, or in red PAUSING, PAUSED or RESUMING (see <a href="#buttons">Pause charge/discharge</a>). With the <a href="../unified_firmware/">Unified firmware</a>, followed by OFF GRID while the inverter reports <a href="../inverter_offgrid/">running off grid</a></li>
 <li><strong>Emulator allows contactor closing</strong>: ✗ while there is a FAULT</li>
 <li><strong>Inverter allows contactor closing</strong>: whether the inverter permits closing the contactors (for inverter protocols that control the battery contactors)</li>
 <li><strong>2ⁿᵈ / 3ʳᵈ battery allowed to join</strong>: ✗ (voltage mismatch) while the voltage of the extra pack differs too much from the main battery to connect it in parallel</li>
 <li><strong>Contactors control</strong>: when Battery Emulator drives the contactors itself (<a href="../contactor_control_via_gpio_pins/">contactor control via GPIO</a>), the state of the contactors: OFF (DISCONNECTED), PRECHARGE, ON (or <strong>Economized</strong> with <a href="../contactor_control_via_gpio_pins/#pwm-control-for-lower-power-draw">PWM control</a>), or OFF (FAULT), which needs a reboot to recover from. Otherwise it shows <strong>non-exclusive</strong>: the contactors are controlled via CAN or other methods, and Battery Emulator has only limited influence over them.</li>
-<li>The date and time, such as <strong>2026-11-18 08:08:21 UTC</strong>: Battery Emulator's clock, ticking. Shown only once the inverter has set it, which only <a href="../../../inverter/fronius/#battery-emulators-clock">Fronius</a> does, over <strong>BYD HVS/HVM over Modbus</strong>.</li>
+<li>The date and time, such as <strong>2026-11-18 08:08:21 UTC</strong>: Battery Emulator's <a href="#clock">clock</a>, ticking. Shown only once NTP or the inverter has set it.</li>
 </ul>
 <p>If a <a href="../../chargers/">charger</a> is configured, an 🟧 orange card shows its state and output values.</p>
 <h3 id="buttons">Buttons<a class="headerlink" href="#buttons" title="Permanent link">~</a></h3>
@@ -6993,7 +7083,11 @@
 </tr>
 <tr>
 <td><strong>Use static IP address</strong></td>
-<td>Use fixed addresses instead of the ones given by your router's DHCP server. Ticking it while the board is connected fills in the addresses currently in use, so making the current address permanent is just a matter of saving. Fill in <strong>Local IP</strong>, <strong>Gateway</strong> and <strong>Subnet mask</strong>; leave <strong>DNS server</strong> blank to use the gateway, which is correct on most home networks. If the addresses are invalid, the board falls back to DHCP.</td>
+<td>Use fixed addresses instead of the ones given by your router's DHCP server. Ticking it while the board is connected fills in the addresses currently in use, and the <strong>NTP server</strong> handed out by DHCP if there is one, so making the current address permanent is just a matter of saving. Fill in <strong>Local IP</strong>, <strong>Gateway</strong> and <strong>Subnet mask</strong>; leave <strong>DNS server</strong> blank to use the gateway, which is correct on most home networks. If the addresses are invalid, the board falls back to DHCP.</td>
+</tr>
+<tr>
+<td><strong>NTP server</strong></td>
+<td>The time server Battery Emulator's clock is synced from, as a hostname or an IP address. See <a href="#clock">Clock</a> for where it comes from by default, and which one to choose.</td>
 </tr>
 <tr>
 <td><strong>Broadcast Wi-Fi Access Point</strong></td>
@@ -7009,6 +7103,27 @@
 </tr>
 </tbody>
 </table>
+<h4 id="clock">Clock<a class="headerlink" href="#clock" title="Permanent link">~</a></h4>
+<p>Battery Emulator keeps a clock for the time on the <a href="#system-status">main page</a>, the timestamps of the <a href="#debug-options">general log</a> and of <a href="#remote-syslog">syslog</a>, and the dates of the faults it reports to a <a href="../../../inverter/fronius/#battery-emulators-clock">Fronius</a> inverter. Two sources can set it:</p>
+<ul>
+<li><strong>NTP</strong>: a few seconds after the board joins your home Wi-Fi, then once an hour. A sync that fails is retried within a few minutes. It only runs while the board is connected to your home network, never with just its access point up.</li>
+<li>
+<p><strong>The inverter</strong>, from the time it sends to the battery:</p>
+<ul>
+<li><a href="../../../inverter/fronius/#battery-emulators-clock">Fronius</a> over <strong>BYD HVS/HVM over Modbus</strong>, once an hour</li>
+<li><a href="../../../inverter/sma/#battery-emulators-clock">SMA</a> over <strong>BYD HVS over SMA CAN</strong>, <strong>BYD HVS over SMA-SBS CAN</strong> or <strong>BYD H over SMA CAN</strong>, several times a second</li>
+<li><a href="../../../inverter/sungrow/#battery-emulators-clock">Sungrow</a> over <strong>BYD HVS/HVM over CAN</strong>, every 10 seconds, or over <strong>Sungrow SBRXXX over CAN</strong>, while it starts talking to the battery. Any other inverter that sends its time over <strong>BYD HVS/HVM over CAN</strong> sets the clock too.</li>
+</ul>
+<p>When an inverter sends its time more often than hourly, Battery Emulator takes the first one, and after that one an hour.</p>
+</li>
+</ul>
+<p>By default the NTP server is retrieved from DHCP, as many modern DHCP servers are able to hand out an NTP server address to the local devices, along with their IP address. The one handed out shows greyed in the <strong>NTP server</strong> field above. It can be overridden by typing another server in the field: pick one physically close to you, such as your country's zone of the <a href="https://www.ntppool.org/zone/@">NTP pool</a>, for example <code>de.pool.ntp.org</code>. As there is no DHCP with a static IP address, ticking <strong>Use static IP address</strong> fills in the server DHCP handed out, as it does with the addresses; unticking it again before saving empties the field, so it keeps following DHCP. With the field empty and no server handed out by DHCP, the clock is not synced.</p>
+<p>NTP wins: while it works, the inverter's time is ignored. The inverter's time only sets the clock once NTP has not done so for 2 hours, for example without Internet access. The general log shows <strong>Clock set from NTP server ...</strong> with the first sync after a boot and each time NTP takes over again, and <strong>Clock set from the inverter's time</strong> when the inverter sets the clock first or takes over from NTP.</p>
+<p>The clock keeps running through a restart of Battery Emulator, such as a reboot from the web UI, a crash or an OTA update, if it was set in the 2 hours before. After a power cycle the time is lost until NTP or the inverter sets it again: until then the main page shows no time, and the log lines carry the uptime.</p>
+<div class="admonition note">
+<p class="admonition-title">Always UTC</p>
+<p>Battery Emulator's time is always UTC: it has no time zone or daylight saving time setting, and the web interface shows UTC too. Converting to local time is left to the user interface: a potential new web interface, part of the plans for future development, may support it.</p>
+</div>
 <h3 id="web-server-authentication">Web interface access<a class="headerlink" href="#web-server-authentication" title="Permanent link">~</a></h3>
 <p>Tick <strong>Enable password protection</strong> and set a <strong>Username</strong> (<code>admin</code> by default, up to 32 characters) and a <strong>Web interface password</strong> (up to 63 characters, entered twice) to require a login for all the pages, including the OTA update page. Saving is refused if the username or the password is missing. The protection takes effect after a reboot, and a <strong>Logout</strong> button appears on the main page.</p>
 <p>The login uses HTTP Basic authentication. This protection level is not particularly robust: the username and the password are only encoded, not encrypted, and they are sent with every request over plain HTTP, so anyone able to watch your network traffic can read them. It is sufficient to prevent non-malicious usage within the internal network on which it operates, but it is no replacement for keeping the device off the internet.</p>
@@ -7190,7 +7305,7 @@
 <p>For certain battery integrations tapering is mandatory: the checkbox is shown ticked and greyed out, and the start SOC is limited to 50-85%.</p>
 </div>
 <p><strong>Allow longer CAN timeout</strong>: an inverter communicating over CAN is <a href="../events/#can_inverter_missing">reported missing</a> after 60 seconds without messages from it (180 seconds with the SMA protocols). This option triples the timeout to 180 seconds (540 seconds), for inverters that are slow to start up.</p>
-<p><strong>Inverter run entirely offgrid</strong>: when the inverter is missing, an <a href="../events/#offgrid-installations">error event</a> is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid.</p>
+<p><strong>Inverter run entirely offgrid</strong>: when the inverter is missing, an <a href="../events/#offgrid-installations">error event</a> is normally raised, which stops the battery from starting. With this option enabled, that event is raised as a warning instead, for installations where the inverter is not connected to the grid. With the <a href="../unified_firmware/">Unified firmware</a>, that event is also raised as a warning while the inverter reports running off grid with <strong>Keep battery available when inverter goes off grid</strong> on, whether this option is ticked or not, see <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</p>
 <h3 id="optional-components-config">Optional components config<a class="headerlink" href="#optional-components-config" title="Permanent link">~</a></h3>
 <table>
 <thead>
@@ -7224,6 +7339,10 @@
 <td>The type of the optional equipment stop button. See <a href="../equipment_stop/#software-setup">Equipment stop</a>.</td>
 </tr>
 <tr>
+<td><strong>Pause operation when power supply battery is low</strong></td>
+<td>Pauses charging and discharging while the backup battery of the power supply is low and mains is missing, and resumes when mains is back. Without a <a href="../unified_firmware/#powersupply_ac_ok"><code>powersupply_ac_ok</code></a> port the backup battery decides alone: paused while it reads low, with or without mains. On by default. Only with the <a href="../unified_firmware/">Unified firmware</a>, and a <a href="../unified_firmware/#powersupply_bat_low"><code>powersupply_bat_low</code></a> port. See <a href="../power_supply_monitoring/#when-it-pauses">When it pauses</a>.</td>
+</tr>
+<tr>
 <td><strong>Contactor control via GPIO</strong>, <strong>Precharge time ms</strong>, <strong>Use Normally Closed logic</strong></td>
 <td>See <a href="../contactor_control_via_gpio_pins/#software-setup">Contactor control via GPIO</a></td>
 </tr>
@@ -7238,6 +7357,10 @@
 <tr>
 <td><strong>Periodic BMS Power reset</strong>, <strong>Every</strong>, <strong>Defer reset if SOC less than 15%</strong>, <strong>Skip reset for one period if balancing</strong></td>
 <td>See <a href="../../hardware/periodic_bms_reset/#timed-trigger">Periodic BMS Power reset</a></td>
+</tr>
+<tr>
+<td><strong>Keep battery available when inverter goes off grid</strong></td>
+<td>While the inverter reports running off grid, holds back what would take the battery away from the house: the periodic and MQTT BMS resets, restarts asked for over MQTT or by the inverter, and the BYD Atto 3 balancing cycle. Sets an MQTT discharge limit aside, and raises a missing inverter as a warning instead of an error, as <a href="#inverter-config">Inverter run entirely offgrid</a> does. On by default. Only with the <a href="../unified_firmware/">Unified firmware</a>, and an <a href="../unified_firmware/#inverter_off_grid"><code>inverter_off_grid</code></a> port. See <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</td>
 </tr>
 <tr>
 <td><strong>External precharge via HIA4V1</strong> and its options</td>
@@ -7286,7 +7409,7 @@
 </table>
 <h3 id="debug-options">Debug options<a class="headerlink" href="#debug-options" title="Permanent link">~</a></h3>
 <p><strong>Performance profiling on main page</strong> shows detailed performance metrics on the <a href="#system-information">main page</a>. Only needed when asked by developers.</p>
-<p>The other options control where the logs go. Battery Emulator keeps two independent log streams: <strong>general logging</strong> (human-readable status/debug text) and <strong>CAN message logging</strong> (the raw bus traffic, see <a href="../../can_related/can_logging/">CAN logging</a>). General logging can be sent to the webserver <a href="#log">Log</a> page, to USB serial, to an SD card and to a remote syslog server, while CAN message logging can be written to USB serial or to an SD card. The webserver and USB serial general logging exclude each other: ticking one unticks the other. Every general log line sent to the webserver, USB or SD card is prefixed with the uptime (<code>seconds.milliseconds</code>).</p>
+<p>The other options control where the logs go. Battery Emulator keeps two independent log streams: <strong>general logging</strong> (human-readable status/debug text) and <strong>CAN message logging</strong> (the raw bus traffic, see <a href="../../can_related/can_logging/">CAN logging</a>). General logging can be sent to the webserver <a href="#log">Log</a> page, to USB serial, to an SD card and to a remote syslog server, while CAN message logging can be written to USB serial or to an SD card. The webserver and USB serial general logging exclude each other: ticking one unticks the other. Every general log line sent to the webserver, USB or SD card is prefixed with the uptime (<code>seconds.milliseconds</code>), and once the <a href="#clock">clock</a> is set, with the UTC time instead, without the year: <code>11.29 21:20:00.123</code> (month.day).</p>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
 <p>Logging is entirely optional and off by default. Enable only the destinations you actually need — each one adds processing overhead, and USB serial in particular is best left off during normal operation. Like the other settings, they take effect after a reboot.</p>
@@ -7305,8 +7428,8 @@
 </div>
 <h4 id="remote-syslog">Remote syslog<a class="headerlink" href="#remote-syslog" title="Permanent link">~</a></h4>
 <p><strong>General logging to syslog server</strong> forwards each general log line as a UDP <strong>syslog</strong> datagram in <strong>RFC 5424</strong> format to a server of your choice — handy for aggregating logs from a permanently installed system into an existing logging/monitoring setup. Configure the <strong>Syslog server</strong> (IP address or hostname), the <strong>Syslog UDP port</strong> (default 514) and the <strong>Syslog facility</strong> (0–23, default 1 = user).</p>
-<p>Each line is tagged with a syslog <strong>severity</strong>: lines that originate from an <a href="../events/">event</a> carry that event's level (error → <em>err</em>, warning → <em>warning</em>, firmware update → <em>notice</em>, info → <em>info</em>), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to <em>notice</em>, and all other lines are sent as <em>debug</em> unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. The timestamp field is left empty (NILVALUE <code>-</code>), so the receiving syslog server stamps each message on arrival.</p>
-<p>Datagrams are sent while the board is connected to the home network, or while a device is connected to its access point. Lines logged before that, for example during boot or while the network connection briefly drops, are kept in a 4 KB backlog and sent in a batch once the connection is up, each prefixed with the uptime it was logged at (<code>[boot +12.345s]</code>). If the backlog fills up, the earliest lines are kept and a warning reports how many lines were dropped.</p>
+<p>Each line is tagged with a syslog <strong>severity</strong>: lines that originate from an <a href="../events/">event</a> carry that event's level (error → <em>err</em>, warning → <em>warning</em>, firmware update → <em>notice</em>, info → <em>info</em>), milestones such as detecting the battery or the inverter, MQTT connecting or disconnecting, Wi-Fi getting an IP address or disconnecting, BMS resets and the reason of the last reset are raised to <em>notice</em>, and all other lines are sent as <em>debug</em> unless the firmware marks them otherwise. The datagram carries the board's hostname, and as APP-NAME the task of the firmware that produced the line. Once the <a href="#clock">clock</a> is set, the timestamp field carries the UTC time the line was logged at, such as <code>2026-11-29T21:20:00.123Z</code>. Before that, it is left empty (NILVALUE <code>-</code>), so the receiving syslog server stamps the message on arrival.</p>
+<p>Datagrams are sent while the board is connected to the home network, or while a device is connected to its access point. Lines logged before that, for example during boot or while the network connection briefly drops, are kept in a 4 KB backlog and sent in a batch once the connection is up, each with the time it was logged at: in the timestamp field once the clock is set, otherwise as an uptime prefix (<code>[boot +12.345s]</code>). If the backlog fills up, the earliest lines are kept and a warning reports how many lines were dropped.</p>
 <div class="admonition tip">
 <p class="admonition-title">TIP</p>
 <p>If you own a Synology NAS, in the Log Center set up a Log Receiving entry in <strong>IETF</strong> format.</p>

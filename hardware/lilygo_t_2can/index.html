@@ -5154,6 +5154,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/mqtt/" class="md-nav__link">
         
   
@@ -5162,6 +5190,34 @@
     
   
     MQTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
   
 
     
@@ -6028,7 +6084,7 @@
 </tr>
 <tr>
 <td>3</td>
-<td><a href="../../setup/hardware/periodic_bms_reset/">BMS Power</a> output (Configurable port = WUP1 / WUP2 or I2C Display); held across a reset/OTA reboot</td>
+<td><a href="../../setup/hardware/periodic_bms_reset/">BMS Power</a> output (Configurable port = WUP1 / WUP2 or I2C Display); held across a reset/OTA reboot. On the T-2CAN FD, <a href="#contactors">DIP switch 2</a> has to be on</td>
 </tr>
 <tr>
 <td>4</td>
@@ -6215,7 +6271,7 @@ The <a href="../../setup/software/unified_firmware/">Unified firmware</a> needs 
 <p>The contactor outputs provide a 3.3V logic signal, which is insufficient to drive a contactor directly. You can drive relays via a transistor or optoisolator buffer, or use solid state relays (SSRs) which turn on fully at 3V (the voltage may sag below 3.3V).</p>
 <div class="admonition note">
 <p class="admonition-title">NOTE</p>
-<p>The CAN-FD needs the DIP switches setting correctly. You need to enable DIP switch <strong>2</strong> like in this picture:<br>
+<p>On the T-2CAN FD, <code>IO3</code> (<code>BMS POWER</code>) reaches the expansion header only through DIP switch <strong>2</strong>. Turn it on and leave switch <strong>1</strong> off, like in this picture:<br>
 <img alt="image" src="../../images/lilygo-t-2can-19.png" /></p>
 </div>
 <div class="admonition note">

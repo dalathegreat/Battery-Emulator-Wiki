@@ -4939,6 +4939,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../setup/software/inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../setup/software/mqtt/" class="md-nav__link">
         
   
@@ -4947,6 +4975,34 @@
     
   
     MQTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../setup/software/power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
   
 
     
@@ -5594,6 +5650,33 @@
 <p>This is left out of the firmware for the <a href="../../../hardware/lilygo_t_can485/">LilyGo T-CAN485</a> and the <a href="../../../hardware/esp32_devkit_v1/">ESP32 DevKit</a> to save flash memory, it only works on the other boards. See <a href="../../../hardware/#small-flash-boards">what else is left out</a>.</p>
 </div>
 <p>TODO fill this wiki page with a step by step guide in order to build a bidi CCS charging station.</p>
+<p>The integration switches these outputs itself. In the <a href="../../../setup/software/unified_firmware/">Unified firmware</a>, the <code>active_low</code> option of the two ports applies to them:</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Port</th>
+<th>Switches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive contactor</td>
+<td><a href="../../../setup/software/unified_firmware/#contactor_control"><code>contactor_control</code></a></td>
+<td>Precharge contactor</td>
+</tr>
+<tr>
+<td>Negative contactor</td>
+<td><a href="../../../setup/software/unified_firmware/#contactor_control"><code>contactor_control</code></a></td>
+<td>Main contactor</td>
+</tr>
+<tr>
+<td>BMS power</td>
+<td><a href="../../../setup/software/unified_firmware/#bms_power"><code>bms_power</code></a></td>
+<td>Disconnects CP and PP for 2 s, one minute after charging stopped</td>
+</tr>
+</tbody>
+</table>
 <p>Initial PR for software compatibility:
 <a href="https://github.com/dalathegreat/Battery-Emulator/pull/2460">Battery-Emulator</a></p>
 <p>Pictures from initial prototype tests at a german university:

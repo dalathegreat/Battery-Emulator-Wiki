@@ -5248,6 +5248,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../setup/software/inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/software/mqtt/" class="md-nav__link">
         
   
@@ -5256,6 +5284,34 @@
     
   
     MQTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/software/power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
   
 
     
@@ -6328,7 +6384,7 @@
 <tr>
 <td>Accept reboot command from inverter</td>
 <td>off, unless you want it</td>
-<td>With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later. With it off, the request raises the <a href="../../setup/software/events/#inverter_reboot_declined">INVERTER_REBOOT_DECLINED</a> warning</td>
+<td>With it on, a battery restart request from the inverter restarts Battery-Emulator 20 seconds later. With it off, the request raises the <a href="../../setup/software/events/#inverter_reboot_declined">INVERTER_REBOOT_DECLINED</a> warning. With the <a href="../../setup/software/unified_firmware/">Unified firmware</a> and an <a href="../../setup/software/inverter_offgrid/">off grid input</a>, a request that comes while the inverter runs off grid is declined the same way, even with it on</td>
 </tr>
 </tbody>
 </table>

@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://dalathegreat.github.io/Battery-Emulator-Wiki/setup/software/mqtt/">
       
       
-        <link rel="prev" href="../i2c_display/">
+        <link rel="prev" href="../inverter_offgrid/">
       
       
-        <link rel="next" href="../../chargers/chevrolet_volt_gen1/">
+        <link rel="next" href="../power_supply_monitoring/">
       
       
         
@@ -4933,6 +4933,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../inverter_offgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverter off grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -5282,6 +5310,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#binary-sensor-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary sensor discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#button-command-discovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5351,6 +5390,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../power_supply_monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power supply monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -6252,6 +6319,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#binary-sensor-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary sensor discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#button-command-discovery" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6495,12 +6573,12 @@
 </tr>
 </tbody>
 </table>
-<p>When a <strong>second battery</strong> is configured, its values are published to its <strong>own topic</strong> <code>.../info_2</code>, using the <strong>same key names</strong> as battery #1 (<code>SOC</code>, <code>battery_voltage</code>, …, without any suffix), and its cell data goes to <code>.../spec_data_2</code>. A <strong>third battery</strong>, on compatible integrations, follows the same pattern with <code>.../info_3</code> and <code>.../spec_data_3</code>. The global emulator values (<code>bms_status</code>, <code>pause_status</code>, <code>event_level</code>, <code>emulator_status</code>, <code>hardware</code>, <code>software_version</code>, <code>cpu_temp</code>, <code>emulator_uptime</code>, <code>heap_*</code>) are only present on <code>.../info</code>.</p>
+<p>When a <strong>second battery</strong> is configured, its values are published to its <strong>own topic</strong> <code>.../info_2</code>, using the <strong>same key names</strong> as battery #1 (<code>SOC</code>, <code>battery_voltage</code>, …, without any suffix), and its cell data goes to <code>.../spec_data_2</code>. A <strong>third battery</strong>, on compatible integrations, follows the same pattern with <code>.../info_3</code> and <code>.../spec_data_3</code>. The global emulator values (<code>bms_status</code>, <code>pause_status</code>, <code>event_level</code>, <code>emulator_status</code>, <code>hardware</code>, <code>software_version</code>, <code>cpu_temp</code>, <code>emulator_uptime</code>, <code>heap_*</code>, <code>powersupply_*</code>) are only present on <code>.../info</code>.</p>
 <p>With more than one battery configured, a further topic <code>.../info_multi</code> carries the <strong>combined battery</strong> - what the inverter is actually given. See <a href="#the-combined-battery">The combined battery</a> below. It uses the same key names again, so a template written against <code>.../info</code> reads the combined topic unchanged.</p>
 <p>Two publish cadences are used:</p>
 <ul>
-<li>The <strong>main interval</strong> is the configurable <strong>Publish interval</strong> (default <strong>5 s</strong>) and covers <code>events</code> and all <code>info</code> topics. On each cycle the order is: <code>events</code> → <code>info</code> → <code>info_multi</code> → <code>info_2</code> → <code>info_3</code>.</li>
-<li><strong>Cell data</strong> (<code>spec_data*</code>) is published on a fixed <strong>60-second</strong> cadence, independent of the main interval. Cell voltages change slowly, and these are by far the largest payloads.</li>
+<li>The <strong>main interval</strong> is the configurable <strong>Publish interval</strong> (default <strong>5 s</strong>) and covers <code>events</code> and all <code>info</code> topics. On each cycle the order is: <code>events</code> → <code>info</code> → <code>info_multi</code> → <code>info_2</code> → <code>info_3</code>. The first cycle after a boot also comes one interval after the MQTT client has started.</li>
+<li><strong>Cell data</strong> (<code>spec_data*</code>) is published every <strong>60 seconds</strong>, along with the main cycle that is due by then. With a main interval longer than that, it goes out with every cycle. Cell voltages change slowly, and these are by far the largest payloads.</li>
 </ul>
 <p>Publishing is skipped entirely while an <strong>OTA update</strong> is in progress, so a firmware upload is not competing with MQTT traffic.</p>
 <p>Values are only published once <strong>valid data</strong> exists. Battery values appear only after the battery has actually been seen on CAN (not merely expected), CAN sending is allowed, and the post-boot startup delay has passed. Individual values that arrive later - such as <code>total_capacity</code> on batteries that derive it from received data, <code>insulation_resistance</code>, or <code>charged_energy</code>/<code>discharged_energy</code> - are omitted from the JSON until they are known. In Home Assistant this shows as <strong>"unknown"</strong> rather than a false <code>0</code> (or a false default like <code>370.0 V</code>) during boot.</p>
@@ -6515,6 +6593,7 @@
 <li>Temperatures are in °C. <code>cpu_temp</code> is published as a float (display precision is suggested to HA as 1 decimal).</li>
 <li>Heap values are in <strong>bytes</strong>, <code>heap_fragmentation</code> in percent.</li>
 <li>ESPNow running status in <code>espnow_running</code>, <code>1</code> = running, <code>0</code> = not running.</li>
+<li>The <a href="../power_supply_monitoring/#mqtt-home-assistant-and-esp-now">power supply's alarm inputs</a> in <code>powersupply_ac_ok</code>, <code>ON</code> = AC mains present, <code>OFF</code> = no mains, and <code>powersupply_bat_low</code>, <code>ON</code> = backup battery low, <code>OFF</code> = not low.</li>
 </ul>
 <p>Example payload (single battery), published to <code>battery-emulator-a1b2/info</code>:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
@@ -6558,6 +6637,7 @@
 <li><code>insulation_resistance</code> - only on batteries that report insulation resistance, and only once a valid sample has been decoded.</li>
 <li><code>cpu_temp</code> - only when <strong>Measure CPU temperature</strong> is enabled in the settings.</li>
 <li><code>heap_free</code>, <code>heap_max_block</code>, <code>heap_min_free</code>, <code>heap_fragmentation</code> - only when <strong>Publish heap metric diagnostics</strong> is enabled.</li>
+<li><code>powersupply_ac_ok</code> / <code>powersupply_bat_low</code> - only with the <a href="../unified_firmware/">Unified firmware</a>, and each only when the board configuration enables its port, see <a href="../power_supply_monitoring/">Power supply monitoring</a>.</li>
 <li><code>dc_dc_current</code> / <code>dc_dc_voltage</code> - only for Tesla Model 3/Y and Model S/X.</li>
 <li><code>autocal_taper</code>, <code>autocal_dwell_s</code>, <code>autocal_cooldown_ready</code>, <code>autocal_soc_drift</code>, <code>min_cell_number</code>, <code>max_cell_number</code> - only for the BYD Atto 3.</li>
 <li><code>leaf_hx</code> - only for the Nissan Leaf, and only once a battery-group reply with a known layout has been decoded.</li>
@@ -6720,7 +6800,7 @@
 <li><code>BMSRESET</code> - Triggers a hardware power-cycle of the BMS. <strong>Only acted upon if remote BMS reset is enabled</strong> (see <a href="../../hardware/periodic_bms_reset/#remote-trigger-through-mqtt">Remote trigger through MQTT</a>); otherwise the message is ignored.</li>
 <li><code>PAUSE</code> - Triggers the pause feature</li>
 <li><code>RESUME</code> - Resumes from the paused state, and clears an equipment stop, allowing contactors to re-close (see <a href="#opening-and-closing-contactors-stop-and-pause-vs-resume">Opening and closing contactors</a>)</li>
-<li><code>RESTART</code> - Restarts the Battery-Emulator (pauses, then reboots the board after a short delay)</li>
+<li><code>RESTART</code> - Restarts the Battery-Emulator (pauses, then reboots the board after a short delay). With the <a href="../unified_firmware/">Unified firmware</a>, ignored while the inverter runs off grid, see <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a></li>
 <li><code>STOP</code> - Triggers the equipment stop (opens contactors); see <a href="#opening-and-closing-contactors-stop-and-pause-vs-resume">Opening and closing contactors</a></li>
 <li><code>TESLA_BMS_RESET</code> - Runs the software BMS Reset of a Tesla battery, the same as the <strong>BMS Reset</strong> button of the More Battery/Cell Info page; see <a href="#tesla-bms-reset-and-soc-reset">Tesla BMS Reset and SOC Reset</a></li>
 <li><code>TESLA_SOC_RESET</code> - Runs the software SOC Reset of a Tesla battery, the same as the <strong>SOC Reset</strong> button of the More Battery/Cell Info page; see <a href="#tesla-bms-reset-and-soc-reset">Tesla BMS Reset and SOC Reset</a></li>
@@ -6983,6 +7063,7 @@
 <li><strong>Not persisted.</strong> The remote limit is never written to flash, so it is also cleared by a reboot. After power-on no remote limit is active until a new <code>SET_LIMITS</code> is received.</li>
 <li><strong>Reverts to the manual/BMS limit, not to "unrestricted".</strong> When the remote limit expires, the allowed current falls back to the manual (user-set) limit, or to the BMS/inverter-derived limit if no manual limit applies.</li>
 <li><strong>Overrides rather than combines with the manual limit.</strong> While a remote limit is active, the manual user limit is bypassed - the remote value is used instead. The remote limit can therefore sit <em>above</em> your manual limit during the active window. It still only ever <em>lowers</em> the BMS/inverter-derived allowed current (it caps, it cannot raise the battery's own limit).</li>
+<li><strong>Set aside off grid.</strong> With the <a href="../unified_firmware/">Unified firmware</a> and an inverter that reports running off grid, the discharge limit is set aside during the outage, and the manual limit applies instead, so an automation cannot hold back the battery the house runs on. The charge limit still applies. See <a href="../inverter_offgrid/#keep-battery-available-when-inverter-goes-off-grid">Inverter off grid</a>.</li>
 <li><strong>Applies to the installation, not to a single pack.</strong> In a double or triple setup the limit caps the combined battery, which is what the inverter is given. It shows up as <code>max_charge_current</code> / <code>max_discharge_current</code> on <code>info_multi</code>, with <code>limiting_factor</code> reading <code>UserSetting</code>.</li>
 </ul>
 <p>To cancel a limit quickly, send a new message with a short timeout (for instance <code>1</code> second). </p>
@@ -7040,7 +7121,7 @@
 <p>The full set of auto-discovered sensors is generated from the battery, combined-battery and global templates.</p>
 <p><strong>Per battery:</strong> <code>SoC (scaled)</code>, <code>SoC (real)</code>, <code>State of Health</code>, <code>Temperature Min/Max</code>, <code>Battery Power</code>, <code>Battery Current</code>, <code>Cell Max/Min Voltage</code>, <code>Cell Voltage Delta</code>, <code>Battery Voltage</code>, <code>Total Capacity</code>, <code>Remaining Capacity (scaled)</code> and <code>(real)</code>, <code>Max Charge/Discharge Power</code>, <code>Battery Charged/Discharged Energy</code>, <code>Insulation Resistance</code>, <code>Balancing Cells</code>, <code>Balancing Status</code>, <code>Charging State</code>, <code>Limiting Factor</code>, plus the battery-specific <code>DC-DC Current/Voltage</code> (Tesla), the <code>BYD Auto-cal</code> set and <code>Min/Max Cell Number</code> (BYD Atto 3), and <code>Hx</code> (Nissan Leaf).</p>
 <p><strong>Combined battery (double/triple setups only):</strong> <code>SoC (scaled)</code>, <code>SoC (real)</code>, <code>State of Health</code>, <code>Battery Voltage</code>, <code>Battery Current</code>, <code>Battery Power</code>, <code>Total Capacity (real)</code> and <code>(scaled)</code>, <code>Remaining Capacity (real)</code> and <code>(scaled)</code>, <code>Max Charge/Discharge Power</code>, <code>Max Charge/Discharge Current</code>, <code>Cell Max/Min Voltage</code>, <code>Temperature Min/Max</code>, <code>Charging State</code>, <code>Limiting Factor</code>, and <code>Battery Charged/Discharged Energy</code> where at least one pack tracks them.</p>
-<p><strong>Emulator-level (diagnostic):</strong> <code>BMS Status</code>, <code>Pause Status</code>, <code>Event Level</code>, <code>Emulator Status</code>, <code>Emulator Uptime</code>, <code>Emulator Version</code>, <code>CPU Temperature</code>, <code>Event</code>, and - when enabled - <code>Heap Free</code>, <code>Heap Max Block</code>, <code>Heap Min Free</code>, <code>Heap Fragmentation</code>. These are published with <code>"entity_category": "diagnostic"</code>, so Home Assistant files them under the device's Diagnostic section instead of the main sensor list. The <strong>Reboot Emulator</strong> button is a diagnostic entity too.</p>
+<p><strong>Emulator-level (diagnostic):</strong> <code>BMS Status</code>, <code>Pause Status</code>, <code>Event Level</code>, <code>Emulator Status</code>, <code>Emulator Uptime</code>, <code>Emulator Version</code>, <code>CPU Temperature</code>, <code>Event</code>, - when enabled - <code>Heap Free</code>, <code>Heap Max Block</code>, <code>Heap Min Free</code>, <code>Heap Fragmentation</code>, and - when their ports are configured - the <code>Power Supply AC</code> and <code>Power Supply Battery</code> <a href="#binary-sensor-discovery">binary sensors</a>. These are published with <code>"entity_category": "diagnostic"</code>, so Home Assistant files them under the device's Diagnostic section instead of the main sensor list. The <strong>Reboot Emulator</strong> button is a diagnostic entity too.</p>
 <p>With a second (or third) battery, each battery sensor is duplicated with a <code>2</code> (or <code>3</code>) name suffix and a <code>_2</code> (<code>_3</code>) suffix on its <code>unique_id</code> and object ID; its <code>state_topic</code> points at <code>.../info_2</code> (<code>.../info_3</code>), and its <code>value_template</code> uses the plain, un-suffixed key.</p>
 <h3 id="naming-in-multi-battery-setups">Naming in multi-battery setups<a class="headerlink" href="#naming-in-multi-battery-setups" title="Permanent link">~</a></h3>
 <p>Once more than one battery is configured the naming shifts, so that the unqualified name always means the installation:</p>
@@ -7163,6 +7244,54 @@
 </span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 </span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="p">}</span>
 </span></code></pre></div>
+<h3 id="binary-sensor-discovery">Binary sensor discovery<a class="headerlink" href="#binary-sensor-discovery" title="Permanent link">~</a></h3>
+<p>With the <a href="../unified_firmware/">Unified firmware</a>, the alarm inputs of a <a href="../power_supply_monitoring/">power supply with UPS function</a> are discovered as binary sensors, each only when the board configuration enables its port:</p>
+<table>
+<thead>
+<tr>
+<th>Binary sensor</th>
+<th>Port and key</th>
+<th><code>device_class</code></th>
+<th>Home Assistant shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Supply AC</td>
+<td><code>powersupply_ac_ok</code></td>
+<td><code>power</code></td>
+<td><strong>On</strong> while AC mains is present, <strong>Off</strong> without it</td>
+</tr>
+<tr>
+<td>Power Supply Battery</td>
+<td><code>powersupply_bat_low</code></td>
+<td><code>battery</code></td>
+<td><strong>Low</strong> while the backup battery is low, <strong>Normal</strong> otherwise</td>
+</tr>
+</tbody>
+</table>
+<p>Topic: <code>&lt;discovery topic&gt;/binary_sensor/&lt;hostname&gt;/&lt;key&gt;/config</code></p>
+<p>Example (<code>homeassistant/binary_sensor/battery-emulator-a1b2/powersupply_ac_ok/config</code>):</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">{</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Power Supply AC"</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="nt">"state_topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/info"</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="nt">"unique_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2_powersupply_ac_ok"</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="nt">"default_entity_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"binary_sensor.battery-emulator-a1b2_powersupply_ac_ok"</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="nt">"value_template"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ value_json.powersupply_ac_ok | default(none) }}"</span><span class="p">,</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">  </span><span class="nt">"device_class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"power"</span><span class="p">,</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">  </span><span class="nt">"entity_category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"diagnostic"</span><span class="p">,</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"battery-emulator-a1b2"</span><span class="p">],</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Battery Emulator"</span><span class="p">,</span><span class="w"> </span><span class="nt">"manufacturer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FOSS"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Waveshare ESP32-S3 RS485 CAN"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sw_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"11.2.dev"</span><span class="p">,</span><span class="w"> </span><span class="nt">"configuration_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.1.50"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">  </span><span class="nt">"availability"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"battery-emulator-a1b2/status"</span><span class="w"> </span><span class="p">}],</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">  </span><span class="nt">"payload_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"online"</span><span class="p">,</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">  </span><span class="nt">"payload_not_available"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">  </span><span class="nt">"enabled_by_default"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The state is the <code>ON</code> or <code>OFF</code> of the same key on <code>.../info</code>, which are the default payloads of a binary sensor.</p>
+<div class="admonition note">
+<p class="admonition-title">NOTE</p>
+<p>A port only gets its binary sensor if it is configured when the discovery is published. If the ports are added after that, tick <strong>Publish at next boot</strong> under <a href="#enabling-mqtt">Enabling MQTT</a>, so the next boot publishes the discovery again. A port removed later leaves its binary sensor <em>unknown</em>: to delete it, clear its retained config, for example with <code>mosquitto_pub -r -n -t homeassistant/binary_sensor/battery-emulator-a1b2/powersupply_ac_ok/config</code>.</p>
+</div>
 <h3 id="button-command-discovery">Button (command) discovery<a class="headerlink" href="#button-command-discovery" title="Permanent link">~</a></h3>
 <p>In addition to sensors, Home Assistant <strong>Button</strong> entities are auto-discovered for the supported commands, so they can be triggered from the HA dashboard. These are published once on MQTT connect, and only marked as done once <em>all</em> of them went out - a mid-list failure is retried on the next connect rather than leaving the remaining buttons undiscovered.</p>
 <p>Topic: <code>&lt;discovery topic&gt;/button/&lt;hostname&gt;/&lt;command&gt;/config</code></p>
