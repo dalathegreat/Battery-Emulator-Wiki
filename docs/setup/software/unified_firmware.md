@@ -148,6 +148,8 @@ The `board` object:
 
 Plus the options of each type, listed in the [port reference](#port-reference).
 
+GPIO expanders are a special type of port. An expander, such as the [`mcp23017`](#mcp23017), does nothing by itself: it adds inputs and outputs to the board, and other ports take pins from it instead of from the ESP32-S3. See [GPIO expanders](#gpio-expanders).
+
 ## Port reference
 
 Every port type, with its pins - written as `gpio.<role>` below - and its options. `pull` and `active_low` are explained under [Inputs and outputs](#inputs-and-outputs), and the bus ids under [Buses](#buses).
@@ -204,6 +206,8 @@ Wired and set this way, a latching switch also stops the system when its wire br
 !!! warning "Try the button after changing these options"
     With any other combination the button may do nothing, or work in reverse, so that pressing it resumes operation instead of stopping it.
 
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
+
 ```json
 {
   "type": "e_stop",
@@ -228,6 +232,8 @@ Wired and set this way, a latching switch also stops the system when its wire br
 | `gpio.precharge` | IO | required | Precharge contactor. |
 | `active_low` | `true`, `false`, or a list of `positive`, `negative`, `precharge` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
 
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
+
 ```json
 {
   "type": "contactor_control",
@@ -251,6 +257,8 @@ Contactor output for the [second battery](battery_2x.md).
 | `gpio.pin` | IO | required | Contactor output. |
 | `active_low` | `true`, `false` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
 
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
+
 ```json
 {
   "type": "contactor_second_battery",
@@ -271,6 +279,8 @@ Contactor output for the [third battery](battery_3x.md).
 |---|---|---|---|
 | `gpio.pin` | IO | required | Contactor output. |
 | `active_low` | `true`, `false` | `false` | See [Inputs and outputs](#inputs-and-outputs). |
+
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
 
 ```json
 {
@@ -293,7 +303,9 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
 | `gpio.pin` | IO | required | BMS power output. |
 | `active_low` | `true`, `false` | `false` | `true` when driving the pin high removes power from the BMS. See the note below. |
 | `always_on` | `true`, `false` | `false` | Switch BMS power on at boot even when neither BMS power reset is enabled in the web UI, for boards where the BMS has no power while the pin is undriven. An enabled reset still cuts it. Useful when you'd still feed the BMS power through this, but don't want to allow [periodic BMS reset](../hardware/periodic_bms_reset.md). |
-| `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21. |
+| `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21, or a pin on a [GPIO expander](#gpio-expanders). |
+
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
 
 ```json
 {
@@ -323,6 +335,8 @@ The ESP32-S3's own CAN controller, with an external transceiver.
 | `gpio.rx` | IO | required | From the transceiver's RX output. |
 | `gpio.se` | IO | optional | Transceiver silent/standby control, driven low for normal operation. |
 | `active_low` | `true`, `false`, or `["se"]` | `false` | Drives `se` high instead, see [Inputs and outputs](#inputs-and-outputs). |
+
+This port can handle its `se` output through GPIO expanders like [`mcp23017`](#mcp23017).
 
 ```json
 {
@@ -378,6 +392,8 @@ MCP2515 CAN controller (or a compatible one, such as the XL2515) on an SPI bus.
 | `gpio.rst` | IO | optional | Reset. |
 | `freq_hz` | 8000000, 16000000, 20000000 | detected | The controller's crystal frequency, in Hz. |
 
+This port can handle its `int` input through GPIO expanders like [`mcp23017`](#mcp23017).
+
 ```json
 {
   "type": "mcp2515",
@@ -406,6 +422,8 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 | `gpio.int` | IO | required | Interrupt. |
 | `freq_hz` | 4000000, 20000000, 40000000 | detected | The controller's crystal or oscillator frequency, in Hz. |
 | `clkodiv` | 0-3 | 3 | Divider of the controller's clock output pin: 0 = 1, 1 = 2, 2 = 4, 3 = 10. |
+
+This port can handle its `int` input through GPIO expanders like [`mcp23017`](#mcp23017).
 
 ```json
 {
@@ -442,6 +460,8 @@ RS485 transceiver, for Modbus and RS485 batteries and inverters.
 | `gpio.pin_5v_en` | IO | optional | Enables a 5 V supply the transceiver depends on. Driven high. |
 | `de_active_high` | `true`, `false` | `true` | Whether driving `de_re` high transmits. |
 | `active_low` | `true`, `false`, or a list of `en`, `se`, `pin_5v_en` | `false` | Drives those pins low instead, see [Inputs and outputs](#inputs-and-outputs). `de_re` keeps `de_active_high`. |
+
+This port can handle its `en`, `se` and `pin_5v_en` outputs through GPIO expanders like [`mcp23017`](#mcp23017).
 
 ```json
 {
@@ -490,6 +510,8 @@ Wake-up outputs for the batteries whose BMS has to be woken by a signal.
 |---|---|---|---|
 | `gpio.wup1` | IO | required | First wake-up output. |
 | `gpio.wup2` | IO | optional | Second wake-up output. |
+
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
 
 ```json
 {
@@ -554,6 +576,8 @@ The contactor enable signal from an [SMA](../../inverter/sma.md) inverter.
 | `pull` | `up`, `down`, `none` | `none` | See [Inputs and outputs](#inputs-and-outputs). |
 | `active_low` | `true`, `false` | `false` | `true` when the inverter allows the contactors to close by pulling the input low, for example through an inverting optocoupler. |
 
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
+
 ```json
 {
   "type": "sma_enable",
@@ -579,6 +603,8 @@ The off grid signal of an inverter with a full backup function, such as the 12 V
 | `active_low` | `true`, `false` | `false` | `false` when the input reads high while the inverter is off grid, as with the optocoupler wired between 3.3 V and the input. `true` when it reads low instead, as with one pulling the input to GND. |
 | `return_delay` | 0-300 | `0` | Seconds the input has to read on grid before the inverter counts as back on grid, when longer than the usual second. For a signal that comes back before the inverter reconnects, such as the grid's own voltage: see [Sensing the grid instead](inverter_offgrid.md#sensing-the-grid-instead). Going off grid is not delayed. |
 
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
+
 ```json
 {
   "type": "inverter_off_grid",
@@ -594,14 +620,14 @@ The off grid signal of an inverter with a full backup function, such as the 12 V
 
 ### `i2c`
 
-An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_dac`](#precharge_dac) ports that name it. See [Buses](#buses).
+An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306), [`precharge_dac`](#precharge_dac) and [`mcp23017`](#mcp23017) ports that name it. See [Buses](#buses).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `id` | text | required | The name devices give in `bus`. |
 | `gpio.sda` | IO | required | Data line. |
 | `gpio.scl` | IO | required | Clock line. |
-| `freq_hz` | 1000-800000 | 400000 | Bus clock in Hz, for every device on the bus. Lower it for long wires, or for a bus that relies on the chip's internal pull-up resistors, which are weak (about 45 kΩ). Above 400 kHz a warning is shown: the display and the DAC are not specified for more. |
+| `freq_hz` | 1000-800000 | 400000 | Bus clock in Hz, for every device on the bus. Lower it for long wires, or for a bus that relies on the chip's internal pull-up resistors, which are weak (about 45 kΩ). Above 400 kHz a warning is shown: the display, the DAC and an MCP23017 at 3.3 V are not specified for more. |
 
 ```json
 {
@@ -616,6 +642,36 @@ An I2C bus, shared by the [`display_ssd1306`](#display_ssd1306) and [`precharge_
   }
 }
 ```
+
+### `mcp23017`
+
+MCP23017 GPIO expander on an I2C bus. It adds 16 pins to the board, `A0`-`A7` and `B0`-`B7`, for other ports to use as inputs or outputs. See [GPIO expanders](#gpio-expanders) for how they do that, and which ports can.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `id` | text | required | The name other ports give in `mcp23017_id`. |
+| `bus` | bus id | required | The `i2c` port it sits on. |
+| `address` | 0x20-0x27 | required | I2C address, as a number or a string such as `"0x20"`, set by the chip's A0, A1 and A2 pins. Several expanders can share a bus, each at an address of its own. |
+| `gpio.interrupt_pin` | IO | optional | The ESP32-S3 pin wired to the chip's INTA or INTB output, which reports every change of an input, rising and falling. Several expanders can share one pin. Without it, the firmware polls the inputs 20 times a second. |
+| `open_drain_interrupt` | `true`, `false` | `false` | Makes INTA and INTB open-drain outputs, for an MCP23017 powered from more than 3.3 V. This takes a pull-up resistor from the interrupt pin to 3.3 V. Expanders that share an `interrupt_pin` always run it this way. |
+
+```json
+{
+  "type": "mcp23017",
+  "id": "expander_1",
+  "name": "MCP23017 I/O expander",
+  "enabled": true,
+  "bus": "i2c_1",
+  "address": "0x20",
+  "open_drain_interrupt": false,
+  "gpio": {
+    "interrupt_pin": 5
+  }
+}
+```
+
+!!! note "Power the chip from 3.3 V"
+    At 5 V it no longer reads the ESP32-S3's 3.3 V signals reliably, so the I2C lines need a level shifter then. The interrupt line needs `open_drain_interrupt`, and a resistor of 1 kΩ in series, as the chip drives it to 5 V until the firmware has set it up.
 
 ### `display_ssd1306`
 
@@ -731,6 +787,8 @@ The "AC OK" alarm output of a power supply with UPS function. Raises a warning w
 | `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). The supply's open collector or relay contact pulls the input low. |
 | `active_low` | `true`, `false` | `true` | `true` when the supply signals AC OK by pulling the input low, as the Mean Well DRC series does. `false` for a supply that pulls it low on a mains failure instead. |
 
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
+
 ```json
 {
   "type": "powersupply_ac_ok",
@@ -753,6 +811,8 @@ The "Bat. Low" alarm output of a power supply with UPS function. Raises a warnin
 | `gpio.pin` | IO | required | From the supply's Bat. Low output. |
 | `pull` | `up`, `down`, `none` | `up` | See [Inputs and outputs](#inputs-and-outputs). The supply's open collector or relay contact pulls the input low. |
 | `active_low` | `true`, `false` | `true` | `true` when the supply signals a low battery by pulling the input low, as the Mean Well DRC series does. `false` for a supply that holds it low while the battery is OK instead. |
+
+This port can handle inputs and outputs through GPIO expanders like [`mcp23017`](#mcp23017).
 
 ```json
 {
@@ -786,6 +846,127 @@ Two options appear on several ports:
 - **`pull`** on an input: which of the chip's own pull resistors to switch on, `up`, `down` or `none` - for a board that fits its own resistor. The default is what Battery-Emulator always did on that input.
 - **`active_low`** on an input: which level is the signal the port is for, low for `true` and high for `false`. On [`sma_enable`](#sma_enable) that signal is the permission to close the contactors, on [`e_stop`](#e_stop) it is the stop.
 - **`active_low`** on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. `true` flips all the outputs of the port, a list such as `["en"]` only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors. On the inputs that have it - [`sma_enable`](#sma_enable), [`powersupply_ac_ok`](#powersupply_ac_ok) and [`powersupply_bat_low`](#powersupply_bat_low) - it says that the equipment signals by pulling the input low, see each of them.
+
+### GPIO expanders
+
+When a board runs out of pins, a GPIO expander adds more. It is a port of its own, on an [`i2c`](#i2c) bus, with an `id` for others to name it by. A port that uses its pins lists them under `mcp23017_io` instead of in `gpio`: the expander's id in `mcp23017_id`, then each pin under the same name it has in `gpio`, from `"A0"` to `"A7"` and from `"B0"` to `"B7"`. Whether a pin becomes an input or an output depends on what the port uses it for. Up to eight expanders can be enabled, each with an `id` of its own.
+
+Here the contactors and the equipment stop button are on an MCP23017 instead of on the ESP32-S3:
+
+```json
+{
+  "type": "i2c",
+  "id": "i2c_1",
+  "name": "I2C",
+  "enabled": true,
+  "gpio": {
+    "sda": 1,
+    "scl": 2
+  }
+},
+{
+  "type": "mcp23017",
+  "id": "expander_1",
+  "name": "MCP23017 I/O expander",
+  "enabled": true,
+  "bus": "i2c_1",
+  "address": "0x20",
+  "gpio": {
+    "interrupt_pin": 5
+  }
+},
+{
+  "type": "contactor_control",
+  "name": "Primary battery contactors",
+  "enabled": true,
+  "mcp23017_io": {
+    "mcp23017_id": "expander_1",
+    "positive": "A0",
+    "negative": "A1",
+    "precharge": "A2"
+  }
+},
+{
+  "type": "e_stop",
+  "name": "Equipment stop",
+  "enabled": true,
+  "pull": "up",
+  "active_low": false,
+  "mcp23017_io": {
+    "mcp23017_id": "expander_1",
+    "pin": "B0"
+  }
+}
+```
+
+The options of the equipment stop are those for a normally closed switch between `B0` and GND, see [`e_stop`](#e_stop). The MCP23017 has no pull-down for one to 3.3 V.
+
+A port can have some of its pins on the ESP32-S3 and others on an expander. With this, only the precharge contactor is on the expander:
+
+```json
+{
+  "type": "contactor_control",
+  "name": "Primary battery contactors",
+  "enabled": true,
+  "gpio": {
+    "positive": 15,
+    "negative": 16
+  },
+  "mcp23017_io": {
+    "mcp23017_id": "expander_1",
+    "precharge": "B1"
+  }
+}
+```
+
+It can also gather its pins from several expanders. `mcp23017_io` is a list then:
+
+```json
+{
+  "type": "contactor_control",
+  "name": "Primary battery contactors",
+  "enabled": true,
+  "mcp23017_io": [
+    {
+      "mcp23017_id": "expander_1",
+      "positive": "A0",
+      "negative": "A1"
+    },
+    {
+      "mcp23017_id": "expander_2",
+      "precharge": "A0"
+    }
+  ]
+}
+```
+
+The [Hardware configuration page](#the-hardware-configuration-page) shows such a pin as `precharge: expander_1 B1`.
+
+These pins can be on an expander:
+
+| Port | Pins |
+|---|---|
+| [`e_stop`](#e_stop), [`contactor_second_battery`](#contactor_second_battery), [`contactor_third_battery`](#contactor_third_battery), [`bms_power`](#bms_power), [`inverter_off_grid`](#inverter_off_grid), [`powersupply_ac_ok`](#powersupply_ac_ok), [`powersupply_bat_low`](#powersupply_bat_low) | `pin` |
+| [`contactor_control`](#contactor_control) | `positive`, `negative`, `precharge` |
+| [`sma_enable`](#sma_enable) | `pin`, `led` |
+| [`battery_wakeup`](#battery_wakeup) | `wup1`, `wup2` |
+| [`nativecan`](#nativecan) | `se` |
+| [`rs485`](#rs485) | `en`, `se`, `pin_5v_en` |
+| [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) | `int` |
+
+The others stay on the ESP32-S3, because they need its speed or its hardware: bus and serial lines, PWM outputs and analog inputs, for example.
+
+On an expander some things are different:
+
+- **Inputs have a pull-up, but no pull-down**, so `pull` can only be `up` or `none`. The default of [`inverter_off_grid`](#inverter_off_grid) is `down`, so set it there.
+- **`A7` and `B7` can only be outputs.** The MCP23017's datasheet has it so since 2022, because reading them as inputs can disturb the I2C bus.
+- **Contactors are not economized.** [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw) needs a pin of the ESP32-S3, and a contactor on an expander stays fully on instead.
+- **A CAN controller with its `int` on an expander is polled.** The expander is too slow to pass on that line. An MCP2518FD stores enough frames for this to make no difference. An MCP2515 stores a single one, so polling it takes more CPU time, and frames can get lost on a busy bus: keep its `int` on the ESP32-S3 where you can.
+
+!!! warning "Contactors and equipment stop on an expander"
+    An expander keeps its outputs as they are while the ESP32-S3 cannot reach it. If an I2C wire breaks, **the contactors on it stay closed**, and a button on it is not noticed. The firmware raises [GPIO_EXPANDER_MISSING](events.md#gpio_expander_missing) after half a second, which stops charging and discharging, and opens the contactors on the ESP32-S3's own pins after 10 more seconds. Have a way to cut the supply of the contactors by hand, keep the I2C wires short and away from the contactors' wiring, and power the expander from the board's own 3.3 V, so that it does not hold the contactors closed while the board is off.
+
+    If the expander itself loses its power or is reset, the contactors on it open. The firmware then opens the others too, and all of them stay open until the next reboot, see [GPIO_EXPANDER_RESET](events.md#gpio_expander_reset).
 
 ### Buses
 
@@ -880,6 +1061,20 @@ USB is back after you upload a configuration that leaves both pins free.
 !!! warning "Before you wire anything to them"
     - **Keep the USB connector empty** if your board's connector goes to these pins, and power the board another way: a computer drives both lines, and many chargers connect them to each other.
     - **Do not put a contactor or precharge output on IO20**, unless the output is [`active_low`](#inputs-and-outputs). USB holds IO20 high from reset until the firmware starts, so the contactor would close at every reset. IO19 is not held high.
+
+### GPIO expander rules
+
+| Rule | Finding |
+|---|---|
+| `mcp23017_io` needs an `mcp23017_id` and at least one pin, and `mcp23017_id` is not allowed anywhere else | error |
+| The id must be that of an enabled `mcp23017` port, which has no error itself | error |
+| Only the pins [listed above](#gpio-expanders) can be on an expander, each given once: in `gpio` or in `mcp23017_io` | error |
+| A pin of the expander used twice | error |
+| `A7` or `B7` as an input | error |
+| `pull` at `down`, including the default of `inverter_off_grid` | error |
+| Two expanders with the same `id`, or at the same `address` on one bus, or more than eight in total | error |
+| Expanders that share an `interrupt_pin` without `open_drain_interrupt`: it is used on them all the same | warning |
+| `int` of an `mcp2515` on an expander | warning |
 
 ## Example
 
@@ -1019,7 +1214,7 @@ The Unified firmware works like the board-specific builds, with these difference
     | Contactor control via GPIO, with its precharge time and Normally Closed logic | [`contactor_control`](#contactor_control) |
     | 2ⁿᵈ battery contactor control via GPIO | [`contactor_second_battery`](#contactor_second_battery) |
     | 3ʳᵈ battery contactor control via GPIO | [`contactor_third_battery`](#contactor_third_battery) |
-    | PWM contactor control | One of the three contactor ports, with its setting on |
+    | PWM contactor control | One of the three contactor ports, with its setting on, and with a contactor on a pin of the ESP32-S3 |
     | Periodic BMS Power reset, Allow remote BMS Power reset, and the BMS reset rows below the settings | [`bms_power`](#bms_power) |
     | Keep battery available when inverter goes off grid | [`inverter_off_grid`](#inverter_off_grid) |
     | External precharge via HIA4V1 | [`precharge_control`](#precharge_control) |
