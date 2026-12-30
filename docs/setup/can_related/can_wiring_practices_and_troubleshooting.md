@@ -14,6 +14,16 @@ Every CAN bus must be terminated with a 120 Ohm resistor at each end of the bus.
 !!! info "IMPORTANT"
     To save yourself a lot of trouble, always terminate the CAN bus properly.
 
+## CAN shielding practices
+All CAN wiring needs to be shielded from high voltage to prevent electrical interference from corrupting the data. This is achieved by using shielded cables, and connecting the shield to ground (protective earth).
+
+![image](../../images/can-wiring-practices-and-troubleshooting-09.png)
+
+!!! info "IMPORTANT"
+    The shield should only be connected in one end of the cable. If you accidentally connect both ends together, you will have created a ground-loop, which can cause damage to equipment and may also disrupt signal integrity
+
+Some hardware boards have specific shield ground pins, for example the [LilyGo T-2CAN SGND](../../hardware/lilygo_t_2can.md). If your board does not have a shield ground pin, connect the shield to protective earth instead.
+
 ## CAN error messages
 
 Battery Emulator raises several CAN-related [events](../software/events.md). The most common ones:
