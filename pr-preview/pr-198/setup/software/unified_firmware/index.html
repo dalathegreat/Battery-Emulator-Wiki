@@ -8493,7 +8493,7 @@
 <p>On an expander some things are different:</p>
 <ul>
 <li><strong>Inputs have a pull-up, but no pull-down</strong>, so <code>pull</code> can only be <code>up</code> or <code>none</code>. The default of <a href="#inverter_off_grid"><code>inverter_off_grid</code></a> is <code>down</code>, so set it there.</li>
-<li><strong><code>A7</code> and <code>B7</code> can only be outputs.</strong> The MCP23017's datasheet has it so since 2022, because reading them as inputs can disturb the I2C bus.</li>
+<li><strong><code>A7</code> and <code>B7</code> can only be outputs.</strong> The MCP23017's <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-MCP23S17-16-Bit-IO-Expander-with-Serial-Interface-DS20001952.pdf">datasheet</a> has it so since 2022, because reading them as inputs can disturb the I2C bus.</li>
 <li><strong>Contactors are not economized.</strong> <a href="../contactor_control_via_gpio_pins/#pwm-control-for-lower-power-draw">PWM control</a> needs a pin of the ESP32-S3, and a contactor on an expander stays fully on instead.</li>
 <li><strong>A CAN controller with its <code>int</code> on an expander is polled.</strong> The expander is too slow to pass on that line. An MCP2518FD stores enough frames for this to make no difference. An MCP2515 stores a single one, so polling it takes more CPU time, and frames can get lost on a busy bus: keep its <code>int</code> on the ESP32-S3 where you can.</li>
 </ul>
