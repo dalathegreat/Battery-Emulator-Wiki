@@ -5969,7 +5969,16 @@
 <li>Growatt MIN TL-XH (This inverter does not have the DC-DC converter between internal DC-bus and battery connectors, also the RS485 protocol is not modbus and Growatt support does not release the internal protocol.)</li>
 </ul>
 <h3 id="communication-wiring">Communication wiring<a class="headerlink" href="#communication-wiring" title="Permanent link">~</a></h3>
-<p>The Growatt HV inverter works via CAN. A board with a single CAN channel, such as the LilyGo T-CAN485, can have both a CAN battery and a CAN inverter connected on the same pins. When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in <a href="../../setup/can_related/can_wiring_practices_and_troubleshooting/">CAN-troubleshooting</a></p>
+<p>The Growatt HV inverter works via CAN. With most batteries, a board with a single CAN channel, such as the LilyGo T-CAN485, can have both a CAN battery and a CAN inverter connected on the same pins. When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in <a href="../../setup/can_related/can_wiring_practices_and_troubleshooting/">CAN-troubleshooting</a></p>
+<div class="admonition warning">
+<p class="admonition-title">Batteries that need their own CAN channel</p>
+<p>These batteries cannot share a CAN channel with the inverter:</p>
+<ul>
+<li><strong>BYD vehicle batteries</strong> (Atto 3, Seal, Dolphin etc.), see the <a href="../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/#software-setup">BYD battery page</a>.</li>
+<li><strong>BMW i3</strong>, if the inverter uses the <strong>BYD HVS/HVM over CAN</strong> protocol. Both use the same CAN IDs, so they collide.</li>
+</ul>
+<p>Use a board with two CAN channels, such as the <a href="../../hardware/lilygo_t_2can/">LilyGo T-2CAN</a>, or add an <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">MCP2518 CAN channel</a>.</p>
+</div>
 <h3 id="which-protocol-to-use">Which protocol to use<a class="headerlink" href="#which-protocol-to-use" title="Permanent link">~</a></h3>
 <p>For this inverter type, use the option called <strong>Growatt HV over CAN</strong> under the "Inverter Protocol" setting.</p>
 <p><img alt="image" height="66" src="../../images/growatt-hv-01.png" width="491" /></p>

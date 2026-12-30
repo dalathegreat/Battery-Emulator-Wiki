@@ -6131,7 +6131,16 @@
 <p>Some Goodwe inverters have dual battery ports. You can connect two independent Battery-Emulator systems to the same inverter this way. Check the operating manual of your Goodwe inverter for more info.</p>
 <p><img alt="image" src="../../images/goodwe-01.png" /></p>
 <h2 id="communication-wiring">Communication wiring<a class="headerlink" href="#communication-wiring" title="Permanent link">~</a></h2>
-<p>The GoodWe inverter works via CAN. The Battery-Emulator board can have both a CAN battery and a CAN inverter connected on the same pins.</p>
+<p>The GoodWe inverter works via CAN. With most batteries, a board with a single CAN channel, such as the LilyGo T-CAN485, can have both a CAN battery and a CAN inverter connected on the same pins.</p>
+<div class="admonition warning">
+<p class="admonition-title">Batteries that need their own CAN channel</p>
+<p>These batteries cannot share a CAN channel with the inverter:</p>
+<ul>
+<li><strong>BYD vehicle batteries</strong> (Atto 3, Seal, Dolphin etc.), see the <a href="../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/#software-setup">BYD battery page</a>.</li>
+<li><strong>BMW i3</strong>, if the inverter uses the <strong>BYD HVS/HVM over CAN</strong> protocol. Both use the same CAN IDs, so they collide.</li>
+</ul>
+<p>Use a board with two CAN channels, such as the <a href="../../hardware/lilygo_t_2can/">LilyGo T-2CAN</a>, or add an <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">MCP2518 CAN channel</a>.</p>
+</div>
 <div class="admonition danger">
 <p class="admonition-title">Attention</p>
 <p>Always check the termination resistance of the system! That way you know if resistor needs to be removed or not.</p>
@@ -6142,7 +6151,7 @@
 <ol>
 <li>Follow the GoodWe inverter installation manual up to the point when you plug the comms and battery connector terminals in</li>
 <li>Unsolder (If needed!) the canbus terminating resistor on the board (as per above)</li>
-<li>Connect both the inverter canbus and battery canbus to the board</li>
+<li>Connect both the inverter canbus and battery canbus to the board (on separate CAN channels if your battery needs it, see <a href="#communication-wiring">Communication wiring</a>)</li>
 <li>Double check your code to make sure the contactors will isolate under the required fault conditions</li>
 <li>Plug in the battery connector (make sure the terminals are not live)</li>
 <li>Double check all your wiring.</li>

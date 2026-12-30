@@ -5864,7 +5864,16 @@
 </ul>
 <p>The inverters started out development with using "Pylontech HV over CAN", but you can also use the new <a href="./#sofar-can">SOFAR_CAN</a> if you have multiple batteries. At the moment it is recommended to use Sofar CAN!</p>
 <h2 id="communication-wiring">Communication wiring<a class="headerlink" href="#communication-wiring" title="Permanent link">~</a></h2>
-<p>The Sofar inverter works via CAN. You can have both a CAN battery and a CAN inverter connected on the same pins (when using Pylon protoocl). When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in <a href="../../setup/can_related/can_wiring_practices_and_troubleshooting/">CAN-troubleshooting</a></p>
+<p>The Sofar inverter works via CAN. With most batteries, you can have both a CAN battery and a CAN inverter connected on the same pins (when using Pylon protoocl). When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in <a href="../../setup/can_related/can_wiring_practices_and_troubleshooting/">CAN-troubleshooting</a></p>
+<div class="admonition warning">
+<p class="admonition-title">Batteries that need their own CAN channel</p>
+<p>These batteries cannot share a CAN channel with the inverter:</p>
+<ul>
+<li><strong>BYD vehicle batteries</strong> (Atto 3, Seal, Dolphin etc.), see the <a href="../../battery/byd_vehicle_atto_3_seal_tang_dolphin_song_and_more/#software-setup">BYD battery page</a>.</li>
+<li><strong>BMW i3</strong>, if the inverter uses the <strong>BYD HVS/HVM over CAN</strong> protocol. Both use the same CAN IDs, so they collide.</li>
+</ul>
+<p>Use a board with two CAN channels, such as the <a href="../../hardware/lilygo_t_2can/">LilyGo T-2CAN</a>, or add an <a href="../../setup/can_related/can_fd_add_on_mcp2518fd/">MCP2518 CAN channel</a>.</p>
+</div>
 <p>Note, if you use Sofar CAN protocol instead, the inverter will need to be on a dedicated CAN channel!</p>
 <div class="admonition danger">
 <p class="admonition-title">Attention</p>
