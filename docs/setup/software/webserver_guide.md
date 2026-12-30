@@ -113,6 +113,7 @@ Next to the **Max discharge current** and **Max charge current** you can see wha
 - **(BMS)**: the limit requested by the battery
 - **(Manual)**: the [Max charge/discharge current](#battery-chargedischarge-limit) set on the Settings page, because it is lower than what the battery allows
 - **(Remote)**: a temporary limit set through [MQTT SET_LIMITS](mqtt.md#set_limits)
+- **(SOC taper)**: the charge limit lowered by [Charge power tapering based on SOC](#inverter-config), shown only on Max charge current
 
 While an [equipment stop](equipment_stop.md) is active, the limits are shown in red.
 
@@ -295,7 +296,7 @@ The following options apply to all inverters:
 - **Start tapering at SOC, percent** (50-99, default 95): the (scaled) SOC where charge power tapering begins.
 - **Float charge power, W** (0-2000, default 400): the minimum charge power held during tapering until 100% SOC is reached. Recommended to set it to 5-10% of the inverter's max power for a single battery (for double and triple, you can increase the value accordingly). 0 disables this, tapering will go linearly to 0 W. It is never applied when the battery or the safety layer itself allows no charging.
 
-The log shows a line when tapering engages. Both options can be used on their own or together. With a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, both work on the combined limits of all packs, after [parallel headroom tracking](battery_2x.md#parallel-headroom-tracking) has raised the charge limit.
+The log shows a line when tapering engages, and while it lowers the limit the main page shows [(SOC taper)](#battery-cards) next to the Max charge current. Both options can be used on their own or together. With a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, both work on the combined limits of all packs, after [parallel headroom tracking](battery_2x.md#parallel-headroom-tracking) has raised the charge limit.
 
 !!! info "IMPORTANT"
     Remember to set [Max charge current and Max discharge current](#battery-chargedischarge-limit) correctly to match your setup for these options to work properly! Both options start from the power these limits allow.
