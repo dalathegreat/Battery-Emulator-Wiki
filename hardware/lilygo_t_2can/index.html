@@ -6226,8 +6226,8 @@ The <a href="../../setup/software/unified_firmware/">Unified firmware</a> needs 
 <p>The interfaces correspond to the following options in the Battery-Emulator software</p>
 <p>CAN-A -&gt; <strong>CAN MCP 2518 Add-on</strong>
    - CANLA (CAN-LOW)
-   - CANHA (CAN-HIGH)
-CAN-B -&gt; <strong>Native CAN</strong>
+   - CANHA (CAN-HIGH)</p>
+<p>CAN-B -&gt; <strong>Native CAN</strong>
    - CANLB (CAN-LOW)
    - CANHB (CAN-HIGH)</p>
 <p><strong>DGND</strong> (protection ground)- It's the return node for the protection parts on the CANH/CANL lines at the transceiver: TVS diode arrays, varistors, and small (~100 pF) filter caps. It ties to the board's main GND through a ~120 Ω resistor (RZ1/RZ2). That's a loose but real connection, not an isolated one. Its job is to give surges and noise spikes on the bus somewhere to go before they reach the transceiver. <strong>You normally connect nothing external to it.</strong></p>
