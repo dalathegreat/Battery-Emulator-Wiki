@@ -28,7 +28,9 @@ Some Goodwe inverters have dual battery ports. You can connect two independent B
 ![image](../images/goodwe-01.png)
 
 ## Communication wiring
-The GoodWe inverter works via CAN. The Battery-Emulator board can have both a CAN battery and a CAN inverter connected on the same pins.
+The GoodWe inverter works via CAN. With most batteries, a board with a single CAN channel, such as the LilyGo T-CAN485, can have both a CAN battery and a CAN inverter connected on the same pins.
+
+--8<-- "snippets/separate_can_batteries.md"
 
 --8<-- "snippets/grounding_termination.md"
 
@@ -37,7 +39,7 @@ Good idea to watch the installation video from GoodWe's training services, on ho
 
 1. Follow the GoodWe inverter installation manual up to the point when you plug the comms and battery connector terminals in
 2. Unsolder (If needed!) the canbus terminating resistor on the board (as per above)
-3. Connect both the inverter canbus and battery canbus to the board
+3. Connect both the inverter canbus and battery canbus to the board (on separate CAN channels if your battery needs it, see [Communication wiring](#communication-wiring))
 4. Double check your code to make sure the contactors will isolate under the required fault conditions
 5. Plug in the battery connector (make sure the terminals are not live)
 6. Double check all your wiring.

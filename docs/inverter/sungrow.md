@@ -80,6 +80,8 @@ When a board with a single CAN channel, such as the LilyGo T-CAN485, connects to
 
 ### Dedicated CAN Channel (Recommended)
 
+--8<-- "snippets/separate_can_batteries.md"
+
 !!! warning "CAUTION"
     **Safety Warning:** If using a single CAN channel and the Battery-Emulator hardware disconnects while the system is running (wire break or hardware failure), the inverter will continue charging/discharging the battery. The Sungrow inverter interprets automotive CAN messages as the system being alive, which can lead to dangerous over/under-charge conditions.
 

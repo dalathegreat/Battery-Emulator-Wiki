@@ -8,7 +8,9 @@ title: "Ingeteam"
 
 ## Communication wiring
 
-The Ingeteam inverter works via CAN. A board with a single CAN channel, such as the LilyGo T-CAN485, can have both a CAN battery and a CAN inverter connected on the same pins. When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in [CAN-troubleshooting](../setup/can_related/can_wiring_practices_and_troubleshooting.md)
+The Ingeteam inverter works via CAN. With most batteries, a board with a single CAN channel, such as the LilyGo T-CAN485, can have both a CAN battery and a CAN inverter connected on the same pins. When the board is used with two CAN devices at the same time that have termination resistors in all ends, the terminating resistor needs to be removed from the board. Please measure CAN termination if you have issues. This is explained in [CAN-troubleshooting](../setup/can_related/can_wiring_practices_and_troubleshooting.md)
+
+--8<-- "snippets/separate_can_batteries.md"
 
 !!! danger "Attention" 
     Always check the termination resistance of the system! That way you know if resistor needs to be removed or not.
