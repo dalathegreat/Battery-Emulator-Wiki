@@ -93,12 +93,18 @@ The board comes with 2 CAN channels. One is labelled CAN-A , and the other one i
 
 The interfaces correspond to the following options in the Battery-Emulator software
 
-- CAN-A -> **CAN MCP 2518 Add-on**
+CAN-A -> **CAN MCP 2518 Add-on**
    - CANLA (CAN-LOW)
    - CANHA (CAN-HIGH)
-- CAN-B -> **Native CAN**
+CAN-B -> **Native CAN**
    - CANLB (CAN-LOW)
    - CANHB (CAN-HIGH)
+
+**DGND** (protection ground)- It's the return node for the protection parts on the CANH/CANL lines at the transceiver: TVS diode arrays, varistors, and small (~100 pF) filter caps. It ties to the board's main GND through a ~120 Ω resistor (RZ1/RZ2). That's a loose but real connection, not an isolated one. Its job is to give surges and noise spikes on the bus somewhere to go before they reach the transceiver. **You normally connect nothing external to it.**
+
+**SGND** (shield ground)- It's the terminal for the cable's shield (braid or drain wire). It connects to DGND only through a 1 nF / 2 kV capacitor (CY3/CY6) in parallel with a 1 MΩ resistor (RY1/RY2). The capacitor lets fast transients and RF noise on the shield bleed to the board. The 1 MΩ resistor lets static charge leak off slowly. Neither passes meaningful steady current. The result is that the shield is grounded for noise and ESD purposes, but there's no DC ground loop between the board and whatever is at the other end of the cable (a battery pack, chassis, or inverter).
+
+Accidentally connecting a shield on DGND ties it almost directly to board ground. If the shield is also touching something else at the far end, you've built a ground loop. Switching noise from an inverter can then flow through the shield instead of being drained by it. **So use the SGND for the shielding on the T-2CAN side only and let the other side float.**
 
 Example configuration, Nissan LEAF battery connected to CAN-B , and a Deye inverter connected to CAN-A
 
