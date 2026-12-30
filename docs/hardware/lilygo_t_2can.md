@@ -96,6 +96,7 @@ The interfaces correspond to the following options in the Battery-Emulator softw
 CAN-A -> **CAN MCP 2518 Add-on**
    - CANLA (CAN-LOW)
    - CANHA (CAN-HIGH)
+
 CAN-B -> **Native CAN**
    - CANLB (CAN-LOW)
    - CANHB (CAN-HIGH)
