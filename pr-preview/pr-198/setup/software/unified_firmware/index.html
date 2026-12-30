@@ -8050,6 +8050,12 @@
 <td><code>false</code></td>
 <td>Makes INTA and INTB open-drain outputs, for an MCP23017 powered from more than 3.3 V. This takes a pull-up resistor from the interrupt pin to 3.3 V. Expanders that share an <code>interrupt_pin</code> always run it this way.</td>
 </tr>
+<tr>
+<td><code>gpio.reset_pin</code></td>
+<td>IO</td>
+<td>optional</td>
+<td>The ESP32-S3 pin wired to the chip's RESET input. The firmware sets it high right after boot, before it uses the expander, and leaves it high. Several expanders can share one pin. Without it, wire RESET to the chip's supply.</td>
+</tr>
 </tbody>
 </table>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="p">{</span>
@@ -8061,13 +8067,18 @@
 </span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span><span class="nt">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x20"</span><span class="p">,</span>
 </span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">  </span><span class="nt">"open_drain_interrupt"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 </span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">  </span><span class="nt">"gpio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">    </span><span class="nt">"interrupt_pin"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span>
-</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="p">}</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">    </span><span class="nt">"interrupt_pin"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">    </span><span class="nt">"reset_pin"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="p">}</span>
 </span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Pull-down resistor on the reset pin</p>
+<p>With 10 kΩ from <code>reset_pin</code> to GND, the expander stays in reset, with all its outputs off, whenever the firmware is not running: while the board boots, for example, or after a crash. Do not use IO0 then, as the resistor would keep the board from booting. If <a href="#bms_power"><code>bms_power</code></a> is on the expander with <code>reset_hold</code>, use one of IO0-21, which the firmware can keep high across a restart.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Power the chip from 3.3 V</p>
-<p>At 5 V it no longer reads the ESP32-S3's 3.3 V signals reliably, so the I2C lines need a level shifter then. The interrupt line needs <code>open_drain_interrupt</code>, and a resistor of 1 kΩ in series, as the chip drives it to 5 V until the firmware has set it up.</p>
+<p>At 5 V it no longer reads the ESP32-S3's 3.3 V signals reliably, so the I2C lines and the reset need a level shifter then. The interrupt line needs <code>open_drain_interrupt</code>, and a resistor of 1 kΩ in series, as the chip drives it to 5 V until the firmware has set it up.</p>
 </div>
 <h3 id="display_ssd1306"><code>display_ssd1306</code><a class="headerlink" href="#display_ssd1306" title="Permanent link">~</a></h3>
 <p>SSD1306 or SSD1309 OLED display, 128×64, on an I2C bus. See <a href="../i2c_display/">SSD1306 Display</a> for the screens and how to connect one.</p>
@@ -8488,7 +8499,7 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Contactors and equipment stop on an expander</p>
-<p>An expander keeps its outputs as they are while the ESP32-S3 cannot reach it. If an I2C wire breaks, <strong>the contactors on it stay closed</strong>, and a button on it is not noticed. The firmware raises <a href="../events/#gpio_expander_missing">GPIO_EXPANDER_MISSING</a> after half a second, which stops charging and discharging, and opens the contactors on the ESP32-S3's own pins after 10 more seconds. Have a way to cut the supply of the contactors by hand, keep the I2C wires short and away from the contactors' wiring, and power the expander from the board's own 3.3 V, so that it does not hold the contactors closed while the board is off.</p>
+<p>An expander keeps its outputs as they are while the ESP32-S3 cannot reach it. If an I2C wire breaks, <strong>the contactors on it stay closed</strong>, and a button on it is not noticed. The firmware raises <a href="../events/#gpio_expander_missing">GPIO_EXPANDER_MISSING</a> after half a second, which stops charging and discharging, and opens the contactors on the ESP32-S3's own pins after 10 more seconds. Have a way to cut the supply of the contactors by hand, keep the I2C wires short and away from the contactors' wiring, and power the expander from the board's own 3.3 V, so that it does not hold the contactors closed while the board is off. A <a href="#mcp23017"><code>reset_pin</code></a> with a pull-down resistor also opens them when the firmware crashes.</p>
 <p>If the expander itself loses its power or is reset, the contactors on it open. The firmware then opens the others too, and all of them stay open until the next reboot, see <a href="../events/#gpio_expander_reset">GPIO_EXPANDER_RESET</a>.</p>
 </div>
 <h3 id="buses">Buses<a class="headerlink" href="#buses" title="Permanent link">~</a></h3>
@@ -8680,6 +8691,10 @@
 </tr>
 <tr>
 <td>Expanders that share an <code>interrupt_pin</code> without <code>open_drain_interrupt</code>: it is used on them all the same</td>
+<td>warning</td>
+</tr>
+<tr>
+<td><code>reset_hold</code> of a <code>bms_power</code> on an expander whose <code>reset_pin</code> is above IO21: the hold is dropped and the port used</td>
 <td>warning</td>
 </tr>
 <tr>
