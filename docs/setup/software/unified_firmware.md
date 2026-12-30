@@ -964,7 +964,7 @@ The others stay on the ESP32-S3, because they need its speed or its hardware: bu
 On an expander some things are different:
 
 - **Inputs have a pull-up, but no pull-down**, so `pull` can only be `up` or `none`. The default of [`inverter_off_grid`](#inverter_off_grid) is `down`, so set it there.
-- **`A7` and `B7` can only be outputs.** The MCP23017's datasheet has it so since 2022, because reading them as inputs can disturb the I2C bus.
+- **`A7` and `B7` can only be outputs.** The MCP23017's [datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-MCP23S17-16-Bit-IO-Expander-with-Serial-Interface-DS20001952.pdf) has it so since 2022, because reading them as inputs can disturb the I2C bus.
 - **Contactors are not economized.** [PWM control](contactor_control_via_gpio_pins.md#pwm-control-for-lower-power-draw) needs a pin of the ESP32-S3, and a contactor on an expander stays fully on instead.
 - **A CAN controller with its `int` on an expander is polled.** The expander is too slow to pass on that line. An MCP2518FD stores enough frames for this to make no difference. An MCP2515 stores a single one, so polling it takes more CPU time, and frames can get lost on a busy bus: keep its `int` on the ESP32-S3 where you can.
 
