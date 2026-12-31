@@ -45,7 +45,7 @@ As with the contactor state, the state is colored: **AC** and **OK** in green, *
 
 **Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `powersupply_bat_low` port. With it off, nothing pauses: only the warnings are raised.
 
-![image](../../images/power-supply-monitoring-02.png)
+<img width="750" height="137" alt="image" src="https://github.com/user-attachments/assets/af37a744-fd2d-490c-876a-547f3be2641b" />
 
 #### When it pauses
 
