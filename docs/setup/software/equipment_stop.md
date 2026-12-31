@@ -56,7 +56,7 @@ Get a [Resistor kit](https://vi.aliexpress.com/item/1005006699173023.html) if yo
 
 To enable the Equipment Stop Button functionality, in the Webserver, Settings page and scroll down to the Hardware configuration.
 
-<img width="750" height="128" alt="image" src="https://github.com/user-attachments/assets/9172cb77-a75e-4ce1-98ff-b94158326d41" /> 
+![image](../../images/equipment-stop-03.png) 
 
 Set the Switch Behavior to either latching or momentary, depending on the type of button you are using.
 
