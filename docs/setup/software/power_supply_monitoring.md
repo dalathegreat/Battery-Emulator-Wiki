@@ -41,11 +41,15 @@ On the [main page](webserver_guide.md#system-status), the status card gets a **P
 
 As with the contactor state, the state is colored: **AC** and **OK** in green, **Battery** and **Low** (as in **on Battery** and **Battery Low**) in red.
 
+![image](../../images/power-supply-monitoring-02.png)
+![image](../../images/power-supply-monitoring-03.png)
+![image](../../images/power-supply-monitoring-04.png)
+
 ### Pausing before the backup battery runs out
 
 **Pause operation when power supply battery is low**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, is on by default. It is only shown when the board configuration enables a `powersupply_bat_low` port. With it off, nothing pauses: only the warnings are raised.
 
-<img width="750" height="137" alt="image" src="https://github.com/user-attachments/assets/af37a744-fd2d-490c-876a-547f3be2641b" />
+![image](../../images/power-supply-monitoring-05.png) 
 
 #### When it pauses
 
