@@ -162,7 +162,7 @@ The `board` object:
 | `name` | yes | Shown in the web interface and in the boot log. Up to 48 characters. |
 | `pin_layout` | no | Which wiring of the board the file describes, for example `Triple battery`. Files matching a board-specific firmware read `Default`, followed by the name of its IO option in brackets where it has one, as in `Default (WUP1 / WUP2)`. Shown after the name, as in *Waveshare ESP32-S3-RS485-CAN - Triple battery*, so that files for the same board can be told apart. Up to 64 characters. |
 | `mcu` | yes | The chip the file is written for: `esp32s3` or `esp32`. A file for another chip is refused. |
-| `flash_mb` | no | The board's flash size in MB: 4, 8, 16 or 32, as on the first line of the [Hardware configuration page](#the-hardware-configuration-page). The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as `UnifiedESP32_8M` for 8 and 16, and a file without it with every size. The firmware does not read it. |
+| `flash_mb` | no | The board's flash size in MB: 4, 8, 16 or 32, as on the first line of the [Hardware configuration page](#the-hardware-configuration-page). The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as `UnifiedESP32_8M` for 8 and 16, and a file without it with every size. A board with less flash refuses the file, one with more takes it. |
 | `revision` | no | Free text hardware revision or variant, for example `v2` or `MCP2518FD`. Up to 32 characters. |
 | `notes` | no | Free text, shown on the Hardware configuration page. Up to 240 characters. |
 
@@ -875,7 +875,9 @@ The firmware checks the file when it is uploaded and at every boot. Its findings
 
 A port that leaves out a pin its type requires - one marked required in the [port reference](#port-reference) - is rejected with an error such as `wup1 is required`.
 
-Problems with the file as a whole - broken JSON, a wrong `config_version` or `mcu` - make an upload fail and leave the active file in place.
+Problems with the file as a whole - broken JSON, a wrong `config_version` or `mcu`, or a `flash_mb` above what the board has - put the board into [minimal mode](#minimal-mode) when they turn up at boot.
+
+An upload with an error, in a port or in the file as a whole, is refused: nothing is written and the active file stays in place.
 
 ### ESP32-S3 pin rules
 
@@ -1039,7 +1041,7 @@ The [files in the main repository](https://github.com/dalathegreat/Battery-Emula
 
 Without a configuration file, the board starts in **minimal mode**: Wi-Fi, the web interface and the BOOT button on IO0 work, nothing else is touched. On a board with its button on another pin, like the DFRobot Edge101, the button only works once the configuration is loaded. The main page offers only the **Hardware configuration**, **Change Settings**, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.
 
-The board also falls back to minimal mode when a stored file no longer loads at boot - for example after a firmware update that checks the file more strictly. The file is then kept as `/board.invalid.json`, so it can be downloaded and fixed rather than guessed at.
+The board also falls back to minimal mode when a stored file does not load at boot - for example after a firmware update that checks the file more strictly, or when the web installer wrote a file for a board with more flash, as it does not know how much the board has. The file is then kept as `/board.invalid.json`, so it can be downloaded and fixed rather than guessed at.
 
 ## The Hardware configuration page
 
@@ -1055,7 +1057,7 @@ Open it with the **Hardware configuration** button on the [Settings page](webser
     For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them. Then come the port types the file does not mention, by type alone, as **not configured** - in minimal mode, all of them. The help button next to **Ports** links to the [Port reference](#port-reference).
 
 - **Validation**: every problem found in the file, each marked *Error* or *Warning*, naming the port and the pin. See [Validation](#validation).
-- **Upload a configuration**: choose a file, up to 16 KB, and press **Upload and reboot**. The file is checked before anything is written. A file that cannot be used at all - not valid JSON, or written for another format version or chip - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as `/board.json.bak`, and the board reboots with it. A port with an error is not used; the Validation card lists why. The help button next to the title links to [Compatible boards](#compatible-boards), where ready-made files can be downloaded.
+- **Upload a configuration**: choose a file, up to 16 KB, and press **Upload and reboot**. The file is checked before anything is written. A file with an error - see [Validation](#validation) - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as `/board.json.bak`, and the board reboots with it. The help button next to the title links to [Compatible boards](#compatible-boards), where ready-made files can be downloaded.
 - **Backup**: a download link for every configuration file on the board. `/board.json` on the board's address also serves the active file directly.
 
 The quickest way to adapt the configuration is to download the active file from the Backup card, edit it, and upload it back.
