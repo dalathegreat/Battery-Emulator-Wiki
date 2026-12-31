@@ -14,8 +14,8 @@ The [BE-Web-Installer](../installer.md) writes the firmware and your board's con
 
 1. Connect the board to the computer with a USB cable. Some boards only take a new firmware with their BOOT button held down: hold it while plugging in, and release it once flashing has started.
 2. Open the BE-Web-Installer and choose a release.
-3. Choose your board to flash a dedicated binary image, or choose the image **UnifiedESP32-S3_16M (for any ESP32-S3 board)** - in that case a **Choose a board configuration** selector appears below it.
-4. (optional) Choose your board configuration for the [Unified firmware](unified_firmware.md). The list shows the [compatible boards](unified_firmware.md#compatible-boards) as they were at that release, those with the flash size the image is built for, by name and pin layout. The other choices, which work either way, are:
+3. Choose your board to flash a dedicated binary image, or choose one of the images **UnifiedESP32-S3_16M (for any ESP32-S3 board)** and **UnifiedESP32_8M (for any ESP32 board with 8 MB of flash or more)** - in that case a **Choose a board configuration** selector appears below it.
+4. (optional) Choose your board configuration for the [Unified firmware](unified_firmware.md). The list shows the [compatible boards](unified_firmware.md#compatible-boards) as they were at that release, those with the image's chip and enough flash for it, by name and pin layout. The other choices, which work either way, are:
     - **None, configure later in the web UI** flashes the firmware alone. The board then starts in minimal mode, and you upload a configuration on its [Hardware configuration page](unified_firmware.md#the-hardware-configuration-page).
     - **Custom configuration file from disk...** flashes a file of your own, such as one adapted from a compatible board. The installer briefly checks that it is a valid configuration file. The board checks it in full when it starts, and lists what it finds on the Hardware configuration page.
 5. Press **Connect**, select the board's serial port, and install. Select **Erase device** when asked, for a clean start: it clears every setting stored on the board, the Wi-Fi credentials included. Without erasing, the settings are kept, and so is a configuration stored by an earlier installation - unless you chose a new one in step 4, which always replaces it.
@@ -43,7 +43,7 @@ If you are unable to use the Web Installer, you can download and flash a factory
 5. Connect it to your network as the installer describes.
 
 !!! note "Unified firmware"
-    Flash the `UnifiedESP32-S3_16M.factory.bin` image as described above. This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](unified_firmware.md#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](unified_firmware.md#the-hardware-configuration-page), and the board reboots with all its hardware in use.
+    Flash the `UnifiedESP32-S3_16M.factory.bin` image, or `UnifiedESP32_8M.factory.bin` on an ESP32 board, as described above. This writes the firmware only, and the `-e` option used there erases the board first, so it starts in [minimal mode](unified_firmware.md#minimal-mode). Upload your board's configuration file on the [Hardware configuration page](unified_firmware.md#the-hardware-configuration-page), and the board reboots with all its hardware in use.
 
 ## Upgrading over the air
 

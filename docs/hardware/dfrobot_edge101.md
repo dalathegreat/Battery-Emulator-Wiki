@@ -4,6 +4,9 @@ title: "DFRobot Edge101"
 
 **MCU / flash:** ESP32-WROOM-32E (Xtensa LX6 dual-core, 240 MHz), 16 MB flash, 520 KB SRAM, no PSRAM.
 
+!!! tip "Unified firmware"
+    This board can run the [Unified firmware](../setup/software/unified_firmware.md), the single binary for the ESP32 boards with 8 MB of flash or more, which takes the board's wiring from a configuration file. Configuration file for this board: [`dfrobot-edge101.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/dfrobot-edge101.json).
+
 The DFRobot Edge101 is a rugged board, with the following features.
 
 - Isolated CAN
@@ -17,6 +20,8 @@ The DFRobot Edge101 is a rugged board, with the following features.
 - 16MB Flash
 
 ![image](../images/dfrobot-edge101-01.png){ width="337" height="461" }
+
+The pin assignments below are the defaults of this board's dedicated firmware. With the [Unified firmware](../setup/software/unified_firmware.md) they can be changed, and more features added.
 
 | GPIO | Function |
 |---|---|
@@ -33,7 +38,7 @@ The DFRobot Edge101 is a rugged board, with the following features.
 | 39 | SD card MISO |
 
 !!! note "NOTE"
-    This board defines no contactor, precharge, [BMS Power](../setup/hardware/periodic_bms_reset.md), [Equipment stop](../setup/software/equipment_stop.md) or wake-up pins yet.
+    This board defines no contactor, precharge, [BMS Power](../setup/hardware/periodic_bms_reset.md), [Equipment stop](../setup/software/equipment_stop.md) or wake-up pins yet. With the [Unified firmware](../setup/software/unified_firmware.md#ports) you can add them to the configuration file yourself, on the pins of the [40-pin header](https://wiki.dfrobot.com/dfr0886/docs/23040) that are free.
 
 ![dfrobot101_verto](../images/dfrobot-edge101-02.jpg){ height="461" }
 

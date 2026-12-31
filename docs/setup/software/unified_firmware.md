@@ -4,18 +4,22 @@ title: "Unified firmware"
 
 # Unified firmware
 
-The Unified firmware is one firmware binary for every ESP32-S3 board. Instead of a separate build per board, with the board's wiring compiled in, it reads the wiring from a small **board configuration file** stored on the board itself. The file describes the board's hardware abstraction layer (HAL): which IO drives which contactor, where the CAN and RS485 transceivers are, whether there is a status LED, a display, an SD card, and so on.
+The Unified firmware is one firmware binary for every board with the same chip: there is one for the ESP32-S3 and one for the original ESP32. Instead of a separate build per board, with the board's wiring compiled in, it reads the wiring from a small **board configuration file** stored on the board itself. The file describes the board's hardware abstraction layer (HAL): which IO drives which contactor, where the CAN and RS485 transceivers are, whether there is a status LED, a display, an SD card, and so on.
 
 Because the description lives in a file rather than in the firmware:
 
-- the same binary runs on every [compatible board](#compatible-boards), and on any other ESP32-S3 board once someone writes a file for it;
+- the same binary runs on every [compatible board](#compatible-boards) with its chip, and on any other board with that chip once someone writes a file for it;
 - the wiring can be changed at runtime from the web interface, without recompiling or reflashing: upload a new file and the board reboots with it;
 - alternative wirings of the same board - a display instead of the status LED, a second CAN FD add-on - are described in the file and switched on and off there, instead of being separate firmware options;
 - firmware updates keep the configuration, since it is stored apart from the firmware.
 
 ## Compatible boards
 
-These boards have ready-made configuration files in the main repository, under [`web_data/board-config`](https://github.com/dalathegreat/Battery-Emulator/tree/main/web_data/board-config):
+These boards have ready-made configuration files in the main repository, under [`web_data/board-config`](https://github.com/dalathegreat/Battery-Emulator/tree/main/web_data/board-config).
+
+### ESP32-S3 boards
+
+These run the `UnifiedESP32-S3_16M` image:
 
 | Board | Pin layout | Configuration file |
 |---|---|---|
@@ -31,20 +35,42 @@ These boards have ready-made configuration files in the main repository, under [
 | [Waveshare ESP32-S3-RS485-CAN](../../hardware/waveshare_esp32_s3_rs485_can.md) | Triple battery with two MCP2518FD CAN FD add-ons | [`waveshare-esp32s3-rs485-can_triple.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-rs485-can_triple.json) |
 | [Waveshare ESP32-S3-CAN-2CH](../../hardware/waveshare_esp32_s3_can_2ch.md) | Default (factory interfaces) | [`waveshare-esp32s3-can-2ch.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/waveshare-esp32s3-can-2ch.json) |
 
+### ESP32 boards
+
+These run the `UnifiedESP32_8M` image:
+
+| Board | Pin layout | Configuration file |
+|---|---|---|
+| [Stark CMR](../../hardware/stark_cmr.md) v2 | Default (BMS Power pin 23) | [`stark-cmr.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/stark-cmr.json) |
+| [Stark CMR](../../hardware/stark_cmr.md) v2 | Default (BMS Power pin 25) | [`stark-cmr_bms-power-25.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/stark-cmr_bms-power-25.json) |
+| [DFRobot Edge101](../../hardware/dfrobot_edge101.md) | Default | [`dfrobot-edge101.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/dfrobot-edge101.json) |
+| [3LB](https://github.com/malcolmputer/3lb) v0.1 | Default | [`3lb.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/3lb.json) |
+
+The image needs 8 MB of flash or more, which leaves out the boards with 4 MB: the Stark CMR v1, the [LilyGo T-CAN485](../../hardware/lilygo_t_can485.md) and the [ESP32 DevKit V1](../../hardware/esp32_devkit_v1.md). The 3LB's file has the pins the firmware's source gives for it, those of board v0.1. On board v0.2 the CAN, CAN FD, RS485 and relay pins are different, so it needs a file of its own.
+
+### Pin layouts and other boards
+
 A board can have more than one file, one for each way it is wired - its pin layout. The installer and the [Hardware configuration page](#the-hardware-configuration-page) show each file by the board's name followed by the pin layout, such as *Waveshare ESP32-S3-RS485-CAN - Triple battery*. The *Default* layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see [Migrating from dedicated firmware](#migrating-from-dedicated-firmware).
 
 !!! note "T-2CAN and T-2CAN FD"
     The T-2CAN and T-2CAN FD files describe different hardware: pick from the ones that match the CAN controller fitted to your board. With the wrong one the CAN driver fails to start, and the [Events page](events.md) reports a [CAN-MCP add-on](events.md#canmcp2515_init_failure) or [CAN-FD](events.md#canmcp2518fd_init_failure) initialization failure. Upload the other one to the board in such a case.
 
-For any other ESP32-S3 board, start from the file closest to it and change the pins - the [configuration file](#the-configuration-file) section below describes every option - then [flash it with the firmware](software_installation.md#flashing-over-usb-with-the-web-installer) as a custom file, or upload it to a running board. Boards built around the original ESP32 (the Stark CMR, DFRobot Edge101, LilyGo T-CAN485 and ESP32 DevKit) keep their own firmware builds.
+For any other ESP32-S3 board with 16 MB of flash, or ESP32 board with 8 MB or more, start from the file closest to it and change the pins - the [configuration file](#the-configuration-file) section below describes every option - then [flash it with the firmware](software_installation.md#flashing-over-usb-with-the-web-installer) as a custom file, or upload it to a running board.
 
 ## Installing
 
-The firmware comes as `BE_<version>_UnifiedESP32-S3_16M.factory.bin`, the complete image for flashing over USB, and `BE_<version>_UnifiedESP32-S3_16M.ota.bin`, for updating a board that already runs Battery-Emulator. `_16M` is the flash size the image is built for: 16 MB, as on every [compatible board](#compatible-boards).
+For each chip, the firmware comes as a complete image for flashing over USB, and one for updating a board that already runs Battery-Emulator:
+
+| Board | Flashing over USB | Updating over the air |
+|---|---|---|
+| ESP32-S3, 16 MB of flash | `BE_<version>_UnifiedESP32-S3_16M.factory.bin` | `BE_<version>_UnifiedESP32-S3_16M.ota.bin` |
+| ESP32, 8 MB of flash or more | `BE_<version>_UnifiedESP32_8M.factory.bin` | `BE_<version>_UnifiedESP32_8M.ota.bin` |
+
+`_16M` and `_8M` are the flash sizes the images are built for.
 
 ### Migrating from dedicated firmware
 
-An ESP32-S3 board already running the dedicated Battery-Emulator firmware for it needs no USB flashing: you can install `BE_<version>_UnifiedESP32-S3_16M.ota.bin` right on top of it, through an [OTA update](ota_update.md). The board will reboot into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in [minimal mode](#minimal-mode): the main page says it is running on *Unconfigured hardware*, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept meanwhile so **plan for a short outage** as you need to do a second reboot.
+A [compatible board](#compatible-boards) already running the dedicated Battery-Emulator firmware for it needs no USB flashing: you can install the `.ota.bin` for its chip right on top of it, through an [OTA update](ota_update.md). The board will reboot into the Unified firmware - the first start takes a few seconds longer while it prepares the storage for the configuration file - and, with no configuration file yet, comes up in [minimal mode](#minimal-mode): the main page says it is running on *Unconfigured hardware*, and the battery and inverter communication and the contactor outputs stay off until it gets one. All its settings are kept meanwhile so **plan for a short outage** as you need to do a second reboot.
 
 To resume normal operation, the board needs the file from the [Compatible boards](#compatible-boards) table above whose pin layout starts with *Default*. It describes the board the way the dedicated firmware does - the same pins, CAN controllers and interfaces - so the board works as before, with the settings it already had. Where your board has more than one such file, look for:
 
@@ -58,6 +84,8 @@ To resume normal operation, the board needs the file from the [Compatible boards
 | LilyGo T-2CAN, T-2CAN FD | *Configurable port* | E-Stop / BMS Power | *Default (E-Stop / BMS Power)* |
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | Status LED (GPIO2) | *Default (Status LED)* |
 | Waveshare ESP32-S3-RS485-CAN | *GPIO 1/2 function* | I2C Display SSD1306 (GPIO1=SDA, GPIO2=SCL) | *Default (I2C Display)* |
+| Stark CMR v2 | *BMS Power pin* | Pin 23 (BMS POWER) | *Default (BMS Power pin 23)* |
+| Stark CMR v2 | *BMS Power pin* | Pin 25 (PRECHARGE) | *Default (BMS Power pin 25)* |
 
 Steps to do:
 
@@ -68,7 +96,7 @@ Steps to do:
 The board reboots, the main page names it instead of *Unconfigured hardware*, and it resumes working with its settings. If the [Events page](events.md) then reports a [CAN-MCP add-on](events.md#canmcp2515_init_failure) or [CAN-FD](events.md#canmcp2518fd_init_failure) initialization failure on a T-2CAN, the file is for the other version: upload that one instead.
 
 !!! warning "Safety first"
-    It’s recommended to pause battery and open your safety DC switch between the battery and the inverter, while you do the steps above. While in minimal mode Battery Emulator can’t communicate with either battery or inverter, as it has no ports set up.
+    It’s recommended to pause battery and open your safety DC switch between the battery and the inverter, while you do the steps above. While in minimal mode Battery Emulator can’t communicate with either battery or inverter, as it has no ports set up. On a Stark CMR this also switches off the BMS Power output, which the dedicated firmware keeps on.
 
 Where the dedicated firmware let two functions share a pin, as long as only one of them was used, the file enables one and keeps the other as a disabled port:
 
@@ -80,6 +108,10 @@ Where the dedicated firmware let two functions share a pin, as long as only one 
 | BECom, Waveshare ESP32-S3-RS485-CAN | Primary battery contactors | HIA4V1 precharge control |
 | Waveshare ESP32-S3-RS485-CAN | Second battery contactors, SMA inverter contactor enable | Battery wake-up |
 | Waveshare ESP32-S3-RS485-CAN: *Default (I2C Display)* | The display | Current sensor input |
+| Stark CMR | Equipment stop | SMA inverter contactor enable |
+| Stark CMR | Second battery contactors, and the output on IO25: precharge or BMS power | HIA4V1 precharge control |
+| Stark CMR | Positive contactor, and the output on IO25: precharge or BMS power | Battery wake-up |
+| Stark CMR | Second battery contactors | Precharge DAC of the Chargebyte CCS battery |
 
 If you used the other one, enable and disable the matching ports before uploading the file: the notes in the file say which ports share pins. Two things differ on purpose:
 
@@ -129,8 +161,8 @@ The `board` object:
 |---|---|---|
 | `name` | yes | Shown in the web interface and in the boot log. Up to 48 characters. |
 | `pin_layout` | no | Which wiring of the board the file describes, for example `Triple battery`. Files matching a board-specific firmware read `Default`, followed by the name of its IO option in brackets where it has one, as in `Default (WUP1 / WUP2)`. Shown after the name, as in *Waveshare ESP32-S3-RS485-CAN - Triple battery*, so that files for the same board can be told apart. Up to 64 characters. |
-| `mcu` | yes | The chip the file is written for: `esp32s3`. A file for another chip is refused. |
-| `flash_mb` | no | The board's flash size in MB: 4, 8, 16 or 32. The web installer offers the file only with the Unified image built for that size, such as `UnifiedESP32-S3_16M` for 16, and a file without it with every size. The firmware does not read it. |
+| `mcu` | yes | The chip the file is written for: `esp32s3` or `esp32`. A file for another chip is refused. |
+| `flash_mb` | no | The board's flash size in MB: 4, 8, 16 or 32. The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as `UnifiedESP32_8M` for 8 and 16, and a file without it with every size. The firmware does not read it. |
 | `revision` | no | Free text hardware revision or variant, for example `v2` or `MCP2518FD`. Up to 32 characters. |
 | `notes` | no | Free text, shown on the Hardware configuration page. Up to 240 characters. |
 
@@ -144,7 +176,7 @@ The `board` object:
 | `name` | no | Free text shown in the web interface. Defaults to the type. |
 | `enabled` | yes | Whether the board uses this port. |
 | `notes` | no | Free text, up to 240 characters. JSON has no comments, so this is where remarks go. |
-| `gpio` | depends on type | The pins, as `"role": IO number`. IO0-21 and IO26-48 exist on the ESP32-S3. |
+| `gpio` | depends on type | The pins, as `"role": IO number`. The ESP32-S3 has IO0-21 and IO26-48, the ESP32 IO0-19, 21-23, 25-27 and 32-39, of which IO34-39 can only be inputs. |
 
 Plus the options of each type, listed in the [port reference](#port-reference).
 
@@ -155,7 +187,7 @@ Every port type, with its pins - written as `gpio.<role>` below - and its option
 Each type ends with an example to paste into the `ports` list, with every key and the options at their defaults. A few options default to detecting or choosing something rather than to a value - the SPI controller, the CAN controllers' frequency and the display address - so their examples leave them out, with a note on how to add them. The display and DAC examples sit on the bus of the [`i2c`](#i2c) example, `i2c_1`, and the CAN controller examples on that of the [`spi`](#spi) example, `spi_1`. The SD card cannot share a bus with CAN controllers, so its example brings an `spi` port of its own, `spi_2`.
 
 !!! note "Pin numbers"
-    The pin numbers in the examples are only examples, and examples of different types may use the same pins. Adjust them to the wiring of your board, and delete the optional pins it does not have. The configuration files of the [compatible boards](#compatible-boards) show the pins each of those boards uses.
+    The pin numbers in the examples are only examples, for an ESP32-S3 - some do not exist on the ESP32 - and examples of different types may use the same pins. Adjust them to the wiring of your board, and delete the optional pins it does not have. The configuration files of the [compatible boards](#compatible-boards) show the pins each of those boards uses.
 
 ### `statusled`
 
@@ -293,7 +325,7 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
 | `gpio.pin` | IO | required | BMS power output. |
 | `active_low` | `true`, `false` | `false` | `true` when driving the pin high removes power from the BMS. See the note below. |
 | `always_on` | `true`, `false` | `false` | Switch BMS power on at boot even when neither BMS power reset is enabled in the web UI, for boards where the BMS has no power while the pin is undriven. An enabled reset still cuts it. Useful when you'd still feed the BMS power through this, but don't want to allow [periodic BMS reset](../hardware/periodic_bms_reset.md). |
-| `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21. |
+| `reset_hold` | `true`, `false` | `false` | Holds the pin at its level across a firmware restart or OTA update, so the BMS supply does not drop while the board reboots. Needs one of IO0-21 on the ESP32-S3, and one of IO0, 2, 4, 12-15, 25-27, 32 or 33 on the ESP32. |
 
 ```json
 {
@@ -315,7 +347,7 @@ Switches the 12 V supply of the battery's BMS/IGN, for the [periodic BMS reset](
 
 ### `nativecan`
 
-The ESP32-S3's own CAN controller, with an external transceiver.
+The chip's own CAN controller, with an external transceiver.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -346,9 +378,9 @@ An SPI bus, shared by the [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) and [
 |---|---|---|---|
 | `id` | text | required | The name devices give in `bus`. |
 | `gpio.sck` | IO | required | Clock. |
-| `gpio.mosi` | IO | required | Data from the ESP32-S3 to the devices (SDI on the MCP2518FD). |
-| `gpio.miso` | IO | required | Data from the devices to the ESP32-S3 (SDO on the MCP2518FD). |
-| `spi_bus` | `fspi`, `hspi` | whichever is free | Which of the two SPI controllers runs the bus. |
+| `gpio.mosi` | IO | required | Data from the board's chip to the devices (SDI on the MCP2518FD). |
+| `gpio.miso` | IO | required | Data from the devices to the board's chip (SDO on the MCP2518FD). |
+| `spi_bus` | `fspi`, `hspi` on the ESP32-S3; `hspi`, `vspi` on the ESP32 | whichever is free | Which of the two SPI controllers runs the bus. |
 
 ```json
 {
@@ -364,7 +396,7 @@ An SPI bus, shared by the [`mcp2515`](#mcp2515), [`mcp2518fd`](#mcp2518fd) and [
 }
 ```
 
-`spi_bus` is left out, so the bus gets whichever SPI controller is free. To choose one, add `"spi_bus": "fspi"` or `"spi_bus": "hspi"`.
+`spi_bus` is left out, so the bus gets whichever SPI controller is free. To choose one, add for example `"spi_bus": "hspi"`.
 
 ### `mcp2515`
 
@@ -509,7 +541,7 @@ Analog input for a current sensor, such as the [QNHCK2-16](../hardware/shunt_qnh
 
 | Key | Values | Default | Description |
 |---|---|---|---|
-| `gpio.pin` | IO1-10 | required | Sensor output. |
+| `gpio.pin` | IO1-10 on the ESP32-S3, IO32-39 on the ESP32 | required | Sensor output. |
 
 ```json
 {
@@ -669,7 +701,7 @@ Connector signals for the [CHAdeMO](../../battery/wip/chademo_vehicle.md) batter
 | `gpio.pin7` | IO | required | CHAdeMO pin 7. |
 | `gpio.pin10` | IO | required | CHAdeMO pin 10. |
 | `gpio.lock` | IO | required | Connector lock. |
-| `gpio.ct` | IO1-10 | optional | Current transformer, an analog input. |
+| `gpio.ct` | IO1-10 on the ESP32-S3, IO32-39 on the ESP32 | optional | Current transformer, an analog input. |
 
 ```json
 {
@@ -783,7 +815,7 @@ For the ports that carry a communication interface - `nativecan`, `mcp2515`, `mc
 
 Two options appear on several ports:
 
-- **`pull`** on an input: which of the chip's own pull resistors to switch on, `up`, `down` or `none` - for a board that fits its own resistor. The default is what Battery-Emulator always did on that input.
+- **`pull`** on an input: which of the chip's own pull resistors to switch on, `up`, `down` or `none` - for a board that fits its own resistor. The default is what Battery-Emulator always did on that input. The ESP32 has no pull resistors on IO34-39: an input there needs a resistor on the board, and `none`.
 - **`active_low`** on an input: which level is the signal the port is for, low for `true` and high for `false`. On [`sma_enable`](#sma_enable) that signal is the permission to close the contactors, on [`e_stop`](#e_stop) it is the stop.
 - **`active_low`** on an output: the board's hardware inverts the output - a transistor stage, an optocoupler, a relay module with active-low inputs - so the firmware drives it the other way round. `true` flips all the outputs of the port, a list such as `["en"]` only the pins it names. Contactors running the PWM economizer get the signal inverted in hardware, so the duty cycle still means the same. This describes the board, and is separate from the NC contactor setting in the web interface, which describes the contactors. On the inputs that have it - [`sma_enable`](#sma_enable), [`powersupply_ac_ok`](#powersupply_ac_ok) and [`powersupply_bat_low`](#powersupply_bat_low) - it says that the equipment signals by pulling the input low, see each of them.
 
@@ -829,7 +861,7 @@ SPI and I2C devices sit on a **bus port**. An [`spi`](#spi) port gives a bus its
 
 - An `id` is made of letters, digits, `_` and `-`, up to 32 characters. It must be unique among the enabled ports, but disabled alternatives may share one, so the devices follow whichever wiring of the bus is enabled.
 - Enable a bus port together with the devices on it.
-- The ESP32-S3 has two SPI and two I2C controllers, so at most two enabled `spi` ports and two enabled `i2c` ports.
+- There are two SPI and two I2C controllers for them, so at most two enabled `spi` ports and two enabled `i2c` ports.
 - The firmware claims a bus's pins once for all the devices on it, and sets every SPI chip select high at boot, so no device takes another one's traffic for its own.
 - **What may share an SPI bus** depends on the drivers. The CAN controllers' driver takes its bus over completely, so a bus with an `mcp2515` or `mcp2518fd` on it carries CAN controllers only: one MCP2515 and both MCP2518FD interfaces at most. The SD card needs a bus without CAN controllers.
 - Devices can only share a bus they are wired to: a chip with its own clock and data traces, like the T-2CAN's onboard CAN controller next to its add-on header, needs a bus port of its own.
@@ -880,6 +912,30 @@ USB is back after you upload a configuration that leaves both pins free.
 !!! warning "Before you wire anything to them"
     - **Keep the USB connector empty** if your board's connector goes to these pins, and power the board another way: a computer drives both lines, and many chargers connect them to each other.
     - **Do not put a contactor or precharge output on IO20**, unless the output is [`active_low`](#inputs-and-outputs). USB holds IO20 high from reset until the firmware starts, so the contactor would close at every reset. IO19 is not held high.
+
+### ESP32 pin rules
+
+What is said above about strapping pins, and about pins the firmware drives or reads, goes for the ESP32 too.
+
+| Pins | Rule | Finding |
+|---|---|---|
+| 20, 24, 28-31 | Do not exist on the ESP32 | error |
+| 6-11 | Used by the flash memory | error |
+| 34-39 as an output, or a bus line other than `miso`, `int` and `rx` | Inputs only | error |
+| 34-39 with `pull` at `up` or `down`, also when that is the default | These have no [pull resistors](#inputs-and-outputs). Fit one on the board and set `pull` to `none` | error |
+| A pin used by two enabled ports | Conflict | error |
+| 0 as an input, other than `longpress_reset` | Held low at reset, it starts the bootloader, so the board would not boot | error |
+| `reset_hold` on a pin other than IO0, 2, 4, 12-15, 25-27, 32 or 33 | Cannot hold its level, so the hold is dropped and the port used | warning |
+| `chademo.ct`, `current_sensor_adc.pin` outside IO32-39 | Only the first ADC works while Wi-Fi is on | error |
+| 12 | Strapping pin for the flash voltage: held high at reset, even by a pull-up resistor on a connected module, it keeps a board with the usual 3.3 V flash from booting | warning |
+| 2 as an input driven by external equipment | Strapping pin: held high at reset, the board boots, but cannot be flashed over USB | warning |
+| 0, 1, 3, 5, 14, 15 as an output that switches a contactor, the BMS supply, a wake-up line or a CHAdeMO signal | [Pulled up until the firmware starts](#outputs-that-are-high-at-reset) | warning |
+| 1, 3 | Serial port 0, which is the USB port on most boards: the bootloader prints on it after a reset, and [logging via USB serial](webserver_guide.md#usb-serial) stops when the port is set up | warning |
+| 16, 17 | Not available on modules with PSRAM: both on an ESP32-WROVER, IO16 on the Stark CMR v2. The firmware cannot check that | none |
+
+#### Outputs that are high at reset
+
+The ESP32 pulls IO0, 1, 3, 5, 14 and 15 up from reset until the firmware starts and sets them up. Whatever a high level switches on can be on meanwhile, at every reset, contactors included, unless a stronger pull-down resistor on the board keeps the line low. Where you can choose, put contactors on other pins, or on an [`active_low`](#inputs-and-outputs) output.
 
 ## Example
 
@@ -981,7 +1037,7 @@ The [files in the main repository](https://github.com/dalathegreat/Battery-Emula
 
 ## Minimal mode
 
-Without a configuration file, the board starts in **minimal mode**: Wi-Fi, the web interface and the BOOT button on IO0 work, nothing else is touched. The main page offers only the **Hardware configuration**, **Change Settings**, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.
+Without a configuration file, the board starts in **minimal mode**: Wi-Fi, the web interface and the BOOT button on IO0 work, nothing else is touched. On a board with its button on another pin, like the DFRobot Edge101, the button only works once the configuration is loaded. The main page offers only the **Hardware configuration**, **Change Settings**, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.
 
 The board also falls back to minimal mode when a stored file no longer loads at boot - for example after a firmware update that checks the file more strictly. The file is then kept as `/board.invalid.json`, so it can be downloaded and fixed rather than guessed at.
 
