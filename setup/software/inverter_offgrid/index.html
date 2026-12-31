@@ -6041,7 +6041,9 @@
 </tr>
 </tbody>
 </table>
-<p>While it is active, <strong>Power status</strong> on the <a href="../webserver_guide/#system-status">main page</a> shows OFF GRID after the usual state, whether the setting below is on or not. The event shows on the <a href="../events/">Events page</a>, and goes out over <a href="../mqtt/#event-discovery">MQTT</a> like every other event. An info event does not change the system status, so the <a href="../../../hardware/#status-led">status LED</a> does not change either. In the log, and on the <a href="../webserver_guide/#remote-syslog">remote syslog</a> at Notice severity, the event's message marks the start of the outage, and the line <code>Inverter back on grid</code> its end.</p>
+<p>While it is active, <strong>Power status</strong> on the <a href="../webserver_guide/#system-status">main page</a> shows OFF GRID after the usual state, whether the setting below is on or not. </p>
+<p><img width="800" height="222" alt="image" src="https://github.com/user-attachments/assets/4c4a9922-c662-4d75-a1e0-dc396fe3d1cb" /></p>
+<p>The event shows on the <a href="../events/">Events page</a>, and goes out over <a href="../mqtt/#event-discovery">MQTT</a> like every other event. An info event does not change the system status, so the <a href="../../../hardware/#status-led">status LED</a> does not change either. In the log, and on the <a href="../webserver_guide/#remote-syslog">remote syslog</a> at Notice severity, the event's message marks the start of the outage, and the line <code>Inverter back on grid</code> its end.</p>
 <p>With <strong>Keep battery available when inverter goes off grid</strong> on, the message also says that battery maintenance is skipped until the inverter is back on grid: what that covers is <a href="#keep-battery-available-when-inverter-goes-off-grid">described below</a>.</p>
 <p><img alt="image" src="../../../images/inverter-offgrid-03.png" /> </p>
 <h3 id="keep-battery-available-when-inverter-goes-off-grid">Keep battery available when inverter goes off grid<a class="headerlink" href="#keep-battery-available-when-inverter-goes-off-grid" title="Permanent link">~</a></h3>
