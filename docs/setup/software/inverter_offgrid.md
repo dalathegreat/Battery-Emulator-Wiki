@@ -34,7 +34,7 @@ While it is active, **Power status** on the [main page](webserver_guide.md#syste
 
 With **Keep battery available when inverter goes off grid** on, the message also says that battery maintenance is skipped until the inverter is back on grid: what that covers is [described below](#keep-battery-available-when-inverter-goes-off-grid).
 
-<img width="750" height="137" alt="image" src="https://github.com/user-attachments/assets/13c994e3-c1f7-4a99-a124-5f4ef66aade5" />
+<img width="747" height="161" alt="image" src="https://github.com/user-attachments/assets/e653e049-ea95-45e5-95e3-b75a02c197fd" />
 
 ### Keep battery available when inverter goes off grid
 
