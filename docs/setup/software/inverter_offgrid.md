@@ -34,6 +34,8 @@ While it is active, **Power status** on the [main page](webserver_guide.md#syste
 
 With **Keep battery available when inverter goes off grid** on, the message also says that battery maintenance is skipped until the inverter is back on grid: what that covers is [described below](#keep-battery-available-when-inverter-goes-off-grid).
 
+<img width="750" height="137" alt="image" src="https://github.com/user-attachments/assets/13c994e3-c1f7-4a99-a124-5f4ef66aade5" />
+
 ### Keep battery available when inverter goes off grid
 
 **Keep battery available when inverter goes off grid**, under [Hardware config](webserver_guide.md#hardware-config) on the Settings page, right below the options of the [Periodic BMS Power reset](../hardware/periodic_bms_reset.md#timed-trigger), is on by default. It is only shown when the board configuration enables an `inverter_off_grid` port.
