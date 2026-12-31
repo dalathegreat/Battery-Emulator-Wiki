@@ -164,7 +164,7 @@ The transformer can be a DIN rail bell transformer, from its 12 V AC output, or 
 !!! note "Three-phase"
     On a three-phase supply, the transformer only catches an outage that takes the phase it's connected to, but not the failure of another phase alone, which may still trigger the off-grid mechanism of the inverter.
 
-The LED is lit while the grid is there, so the input reads high on grid - the other way round from the Fronius example. And the grid comes back before the inverter does: once the grid is steady, the inverter waits a while before it reconnects - grid codes ask for a minute or more - and until then the battery still carries the house. `return_delay` covers that wait: the input has to read on grid for that many seconds, `0` to `300`, before the inverter counts as back on grid. Set it to the time your inverter waits, from its grid code settings or its manual. Longer is the safe side: it only holds back the resets a little longer once the inverter is back.
+The LED is lit while the grid is there, so the input reads high on grid - the other way round from the Fronius example. And the grid comes back before the inverter does: once the grid is steady, the inverter waits a while before it reconnects - grid codes ask for a minute or more - and until then the battery still carries the house. `return_delay` covers that wait: the input has to read on grid for that many seconds, `0` to `300`, before the inverter counts as back on grid. Set it to just a bit more than the time your inverter waits. Longer is the safe side: it only holds back the resets a little longer once the inverter is back.
 
 ```json
 {
