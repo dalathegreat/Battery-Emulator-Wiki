@@ -947,7 +947,7 @@ It can also gather its pins from several expanders. `mcp23017_io` is a list then
 
 The [Hardware configuration page](#the-hardware-configuration-page) shows such a pin as `precharge: expander_1 B1`.
 
-These pins can be on an expander:
+Which pins can be on an expander depends on its type. On an [`mcp23017`](#mcp23017), these can:
 
 | Port | Pins |
 |---|---|
@@ -1073,7 +1073,7 @@ USB is back after you upload a configuration that leaves both pins free.
 |---|---|
 | `mcp23017_io` needs an `mcp23017_id` and at least one pin, and `mcp23017_id` is not allowed anywhere else | error |
 | The id must be that of an enabled `mcp23017` port, which has no error itself | error |
-| Only the pins [listed above](#gpio-expanders) can be on an expander, each given once: in `gpio` or in `mcp23017_io` | error |
+| Only the pins [listed above](#gpio-expanders) for its type can be on an expander, each given once: in `gpio` or in `mcp23017_io` | error |
 | A pin of the expander used twice | error |
 | `A7` or `B7` as an input | error |
 | `pull` at `down`, including the default of `inverter_off_grid` | error |
