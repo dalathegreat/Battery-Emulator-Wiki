@@ -40,6 +40,9 @@ Its configuration file sets up the default GPIO layout below, which can be chang
 | 41 | CAN_2 (XL2515): MOSI |
 | 42 | CAN_2 (XL2515): MISO |
 
+!!! note "NOTE"
+    There are no predefined other pin for this board. With the [Unified firmware](../setup/software/unified_firmware.md#ports) you can add them to the configuration file as you prefer, on the pins that are free.
+
 ## Optional accessories
 
 ### Expansion header
