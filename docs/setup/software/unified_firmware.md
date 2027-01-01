@@ -406,7 +406,7 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 | `gpio.int` | IO | required, or `polling_interval` | Interrupt. |
 | `freq_hz` | 4000000, 20000000, 40000000 | detected | The controller's crystal or oscillator frequency, in Hz. |
 | `clkodiv` | 0-3 | 3 | Divider of the controller's clock output pin: 0 = 1, 1 = 2, 2 = 4, 3 = 10. |
-| `polling_interval` | 1-5 | - | Milliseconds between polls of the controller, in place of `gpio.int`. Only for a board whose INT line does not work, see [below](#polling-instead-of-int). |
+| `polling_interval` | 1-5 | - | Milliseconds between polls of the controller, in place of `gpio.int`. Only for a board whose INT line does not work, see below. |
 
 ```json
 {
@@ -429,7 +429,7 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 
     The firmware has two CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. `interface` says which of the two a controller is: which SPI lines a chip is wired to, and both controllers may sit on one bus - the BECom's do, told apart by their chip selects. A board with a single controller can leave it out, as interface 1. The MCP2515 has a single driver, and so a single interface, which is why `mcp2515` has no such key.
 
-#### Polling instead of INT
+**Polling instead of INT**
 
 The controller normally tells the firmware over its INT line that frames have arrived. If that line does not work on your board, because of a hardware fault or a design error, leave `int` out and give a `polling_interval` of 1. The firmware then asks the controller for new frames every millisecond:
 
