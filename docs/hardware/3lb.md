@@ -4,8 +4,8 @@ title: "3LB"
 
 **MCU / flash:** ESP32-WROOM-32E (Xtensa LX6 dual-core, 240 MHz), 16 MB flash.
 
-!!! warning "Unified firmware only"
-    This board is only supported through the [Unified firmware](../setup/software/unified_firmware.md): there is no separate firmware build for it. Install the `UnifiedESP32_8M` image together with the board's configuration file, [`3lb.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/3lb.json).
+!!! warning "Unified firmware"
+    This board is supported through the [Unified firmware](../setup/software/unified_firmware.md). Install the `UnifiedESP32_8M` image together with the board's configuration file, [`3lb.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/3lb.json).
 
 The **3LB** ("3 Lonely Boys") is an open source board designed by malcolmputer for the Battery-Emulator project. The KiCad project, the schematic and the Gerber files are published in the [3LB repository on GitHub](https://github.com/malcolmputer/3lb) under the CERN-OHL-S license, so you can have the board made from them.
 
