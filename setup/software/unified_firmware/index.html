@@ -8454,7 +8454,9 @@
 <p>Without a configuration file, the board starts in <strong>minimal mode</strong>: Wi-Fi, the web interface and the BOOT button on IO0 work, nothing else is touched. The main page offers only the <strong>Hardware configuration</strong>, <strong>Change Settings</strong>, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.</p>
 <p>The board also falls back to minimal mode when a stored file no longer loads at boot - for example after a firmware update that checks the file more strictly. The file is then kept as <code>/board.invalid.json</code>, so it can be downloaded and fixed rather than guessed at.</p>
 <h2 id="the-hardware-configuration-page">The Hardware configuration page<a class="headerlink" href="#the-hardware-configuration-page" title="Permanent link">~</a></h2>
-<p>Open it with the <strong>Hardware configuration</strong> button on the <a href="../webserver_guide/#settings">Settings page</a> - or on the main page in minimal mode - or at <code>/hardware</code> on the board's address. It shows:</p>
+<p>Open it with the <strong>Hardware configuration</strong> button on the <a href="../webserver_guide/#settings">Settings page</a> - or on the main page in minimal mode - or at <code>/hardware</code> on the board's address. </p>
+<p><img width="800" height="1556" alt="hw_page" src="https://github.com/user-attachments/assets/b1e8fa87-c3ae-4159-9eef-99ed2ac42c36" /></p>
+<p>It shows:</p>
 <ul>
 <li><strong>The board's name</strong>, followed by its pin layout when the file gives one - for example <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em> - with the revision and notes from the file below it.</li>
 <li>
