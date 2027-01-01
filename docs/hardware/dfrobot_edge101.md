@@ -38,7 +38,7 @@ The pin assignments below are the defaults of this board's dedicated firmware. W
 | 39 | SD card MISO |
 
 !!! note "NOTE"
-    This board defines no contactor, precharge, [BMS Power](../setup/hardware/periodic_bms_reset.md), [Equipment stop](../setup/software/equipment_stop.md) or wake-up pins yet. With the [Unified firmware](../setup/software/unified_firmware.md#ports) you can add them to the configuration file yourself, on the pins of the [40-pin header](https://wiki.dfrobot.com/dfr0886/docs/23040) that are free.
+    There's no predefined contactor, precharge, [BMS Power](../setup/hardware/periodic_bms_reset.md), [Equipment stop](../setup/software/equipment_stop.md) or wake-up pin for this board. With the [Unified firmware](../setup/software/unified_firmware.md#ports) you can add them to the configuration file as you prefer, on the pins of the [40-pin header](https://wiki.dfrobot.com/dfr0886/docs/23040) that are free.
 
 ![dfrobot101_verto](../images/dfrobot-edge101-02.jpg){ height="461" }
 
