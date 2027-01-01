@@ -921,10 +921,16 @@ With **Data** 1:
 !!! quote ""
     Equipment stop: current did not stop within 7 seconds, contactors opened under load. Check that the inverter follows a pause!
 
+With **Data** 2:
+
+!!! quote ""
+    Restart: current did not stop within 10 seconds, contactors opened under load. Check that the inverter follows a pause!
+
 Only with [contactor control via GPIO](contactor_control_via_gpio_pins.md). **Data**:
 
 - 0: the system was in FAULT for 10 seconds, so the contactors were opened, and they stay open until the next reboot. The other active error events tell why. An [equipment stop](#equipment_stop) is not counted while it lasts, but an error still active when it is released opens the contactors at once. The event is raised again continuously until the reboot.
 - 1: an [equipment stop](#equipment_stop) waited 7 seconds for the current to stop, then opened the contactors under load.
+- 2: a [restart](#restarting) waited 10 seconds for the current to stop, then opened the contactors under load. Raised once the board is back up, as the restart clears the events.
 
 #### AUTOMATIC_PRECHARGE_FAILURE
 
@@ -983,7 +989,7 @@ The [undercharged emergency recovery mode](../hardware/recovering_undercharged_b
 !!! quote ""
     The emulator is restarting.
 
-A restart was requested: by **Reboot Emulator**, by [MQTT](mqtt.md#subscriptions) `RESTART`, after a successful firmware update, after a board configuration upload of the [unified firmware](unified_firmware.md), by the [BOOT button](boot_button_functions.md), or by an inverter whose reboot command is accepted, see [INVERTER_REBOOT_DECLINED](#inverter_reboot_declined). Charging and discharging are paused, and the board restarts once the current has stopped, within 5 to 10 seconds. See [Reboot](webserver_guide.md#reboot).
+A restart was requested: by **Reboot Emulator**, by [MQTT](mqtt.md#subscriptions) `RESTART`, after a successful firmware update, after a board configuration upload of the [unified firmware](unified_firmware.md), by the [BOOT button](boot_button_functions.md), or by an inverter whose reboot command is accepted, see [INVERTER_REBOOT_DECLINED](#inverter_reboot_declined). Charging and discharging are paused, and the board restarts once the current has stopped, within 5 to 10 seconds. Contactors [controlled via GPIO](contactor_control_via_gpio_pins.md#restarts) are opened right before the restart. See [Reboot](webserver_guide.md#reboot).
 
 ### Firmware update
 

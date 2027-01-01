@@ -157,7 +157,7 @@ If a [charger](../chargers/index.md) is configured, an 🟧 orange card shows it
 
 ### Reboot
 
-**Reboot Emulator** restarts Battery Emulator. This can be useful to get out of a latched error blocking operation (critical cell condition, etc.). The emulator first pauses charging and discharging, and restarts once the current has stopped, after 5 to 10 seconds. The main page shows **Waiting for the emulator to restart** meanwhile, and reloads itself when the emulator is back.
+**Reboot Emulator** restarts Battery Emulator. This can be useful to get out of a latched error blocking operation (critical cell condition, etc.). The emulator first pauses charging and discharging. Once the current has stopped, after 5 to 10 seconds, it opens the contactors it [controls via GPIO](contactor_control_via_gpio_pins.md#restarts) and restarts. The main page shows **Waiting for the emulator to restart** meanwhile, and reloads itself when the emulator is back.
 
 !!! note "NOTE"
     Rebooting the Emulator might open contactors! If you have configured the hardware to control contactors via GPIO (see [Automatic Contactor Control](contactor_control_via_gpio_pins.md)), they will absolutely open during a reboot! CAN controlled contactors have undefined behavior during reboot.

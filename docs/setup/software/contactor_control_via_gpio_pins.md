@@ -12,6 +12,20 @@ The Battery-Emulator simulates an most of an entire car to get EV batteries to t
 
 It will also automatically open contactors when a critical FAULT event is encountered, if the FAULT event sticks for longer than 10 seconds contactors are opened. To recover from a latched fault, rebooting the emulator is required. An [equipment stop](equipment_stop.md) is not latched this way: the contactors close again once it is released. You can then check which event led to the unrecoverable contactor opening via the [Webserver events](events.md) view, where [ERROR_OPEN_CONTACTOR](events.md#error_open_contactor) marks the opening. This improves safety for batteries that require manual control over the contactors, compared to manual on/off switches that will stay in their set state when a critical FAULT occurs. So to summarize, if you have a battery that needs hardwired signals for contactors, this feature is highly recommended!
 
+### Restarts
+
+The contactors are also opened for every restart that is asked for: **Reboot Emulator**, [MQTT](mqtt.md#subscriptions) `RESTART`, a [firmware update](ota_update.md), the [BOOT button](boot_button_functions.md) or the inverter. In a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, that includes those of the 2ⁿᵈ and 3ʳᵈ battery.
+
+1. Charging and discharging are paused for at least 5 seconds.
+2. The contactors open once the current is below 1.8 A on every battery. If it still is not after 10 seconds, they open anyway, and [ERROR_OPEN_CONTACTOR](events.md#error_open_contactor) with Data 2 shows up once the board is back.
+3. The board restarts.
+4. The contactors close again with the usual precharge, at the earliest 10 seconds after boot and once the battery is detected.
+
+!!! warning "CAUTION"
+    Opening contactors under load wears them, and can weld them. If ERROR_OPEN_CONTACTOR shows up after a restart, find out why the inverter keeps charging or discharging during a pause.
+
+A crash or a loss of power leaves no time for a pause.
+
 ### Hardware requirements
 
 For the boards that were not designed specifically for Battery Emulator project, this is done by adding SSRs to some of the 3.3V digital output pins that are located on headers on most of the boards. Check out the pinout table for each board, which pins are defined for contactor control usage. 
@@ -36,7 +50,7 @@ By default a 100 millisecond long precharge is performed. This value should be s
     Normally EVs perform a much more robust precharge, measuring motor inverter voltage and basing precharge duration based on this info, but since we dont have this info available a simple timer is used. Not optimal, but better than nothing!
 
 !!! tip "TIP"
-    There is also an option to use **Use Normally Closed logic** for very rare contactor setups, and should for 99.99% of users not be enabled.
+    There is also an option to use **Use Normally Closed logic** for very rare contactor setups, and should for 99.99% of users not be enabled. Such contactors are not opened ahead of a [restart](#restarts): they close whenever their pin is not driven, so the restart would close them again without a precharge.
 
 In a [double](battery_2x.md) or [triple](battery_3x.md) battery setup, their contactor control also appear as options: **2ⁿᵈ battery contactor control via GPIO** and **3ʳᵈ battery contactor control via GPIO**.
 
