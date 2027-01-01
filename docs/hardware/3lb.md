@@ -43,7 +43,8 @@ This pin layout has been tested and confirmed working on a v0.1 board. The confi
 | 36 | SMA inverter contactor enable input |
 | 39 | CAN1 and CAN2 (MCP2517FD): SDO |
 
-The other relays are not used in this layout.
+!!! note "NOTE"
+    There are no predefined other pin for this board. With the [Unified firmware](../setup/software/unified_firmware.md#ports) you can add them to the configuration file as you prefer, on the pins that are free.
 
 !!! danger "CAUTION"
     Wire the contactors by this table. The schematic of the board suggests a different order for the relays, and a contactor on the wrong relay closes at the wrong moment, in the worst case without precharge.
