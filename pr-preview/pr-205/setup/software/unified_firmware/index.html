@@ -4882,23 +4882,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="mcp2518fd">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#polling-instead-of-int" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Polling instead of INT
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
         
           <li class="md-nav__item">
@@ -6377,23 +6360,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="mcp2518fd">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#polling-instead-of-int" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Polling instead of INT
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
         
           <li class="md-nav__item">
@@ -7583,7 +7549,7 @@
 <td><code>polling_interval</code></td>
 <td>1-5</td>
 <td>-</td>
-<td>Milliseconds between polls of the controller, in place of <code>gpio.int</code>. Only for a board whose INT line does not work, see <a href="#polling-instead-of-int">below</a>.</td>
+<td>Milliseconds between polls of the controller, in place of <code>gpio.int</code>. Only for a board whose INT line does not work, see below.</td>
 </tr>
 </tbody>
 </table>
@@ -7605,7 +7571,7 @@
 <p class="admonition-title">The interface key</p>
 <p>The firmware has two CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. <code>interface</code> says which of the two a controller is: which SPI lines a chip is wired to, and both controllers may sit on one bus - the BECom's do, told apart by their chip selects. A board with a single controller can leave it out, as interface 1. The MCP2515 has a single driver, and so a single interface, which is why <code>mcp2515</code> has no such key.</p>
 </div>
-<h4 id="polling-instead-of-int">Polling instead of INT<a class="headerlink" href="#polling-instead-of-int" title="Permanent link">~</a></h4>
+<p><strong>Polling instead of INT</strong></p>
 <p>The controller normally tells the firmware over its INT line that frames have arrived. If that line does not work on your board, because of a hardware fault or a design error, leave <code>int</code> out and give a <code>polling_interval</code> of 1. The firmware then asks the controller for new frames every millisecond:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcp2518fd"</span><span class="p">,</span>
