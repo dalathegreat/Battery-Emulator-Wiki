@@ -3820,6 +3820,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../hardware/3lb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3LB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../hardware/becom/" class="md-nav__link">
         
   
@@ -6937,13 +6965,13 @@
 <td><a href="https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/dfrobot-edge101.json"><code>dfrobot-edge101.json</code></a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/malcolmputer/3lb">3LB</a> v0.1</td>
+<td><a href="../../../hardware/3lb/">3LB</a> v0.1</td>
 <td>Default</td>
 <td><a href="https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/3lb.json"><code>3lb.json</code></a></td>
 </tr>
 </tbody>
 </table>
-<p>The image needs 8 MB of flash or more, which leaves out the boards with 4 MB: the Stark CMR v1, the <a href="../../../hardware/lilygo_t_can485/">LilyGo T-CAN485</a> and the <a href="../../../hardware/esp32_devkit_v1/">ESP32 DevKit V1</a>. The 3LB's file has the pins the firmware's source gives for it, those of board v0.1. On board v0.2 the CAN, CAN FD, RS485 and relay pins are different, so it needs a file of its own.</p>
+<p>The image needs 8 MB of flash or more, which leaves out the boards with 4 MB: the Stark CMR v1, the <a href="../../../hardware/lilygo_t_can485/">LilyGo T-CAN485</a> and the <a href="../../../hardware/esp32_devkit_v1/">ESP32 DevKit V1</a>. The <a href="../../../hardware/3lb/">3LB</a>'s file is for board v0.1. On board v0.2 the CAN, CAN FD, RS485 and relay pins are different, so it needs a file of its own.</p>
 <h3 id="pin-layouts-and-other-boards">Pin layouts and other boards<a class="headerlink" href="#pin-layouts-and-other-boards" title="Permanent link">~</a></h3>
 <p>A board can have more than one file, one for each way it is wired - its pin layout. The installer and the <a href="#the-hardware-configuration-page">Hardware configuration page</a> show each file by the board's name followed by the pin layout, such as <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em>. The <em>Default</em> layouts match the board's board-specific firmware, one for each choice of its IO option setting where it has one, named after that choice; see <a href="#migrating-from-dedicated-firmware">Migrating from dedicated firmware</a>.</p>
 <div class="admonition note">
@@ -7202,7 +7230,7 @@
 <tr>
 <td><code>flash_mb</code></td>
 <td>no</td>
-<td>The board's flash size in MB: 4, 8, 16 or 32, as on the first line of the <a href="#the-hardware-configuration-page">Hardware configuration page</a>. The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as <code>UnifiedESP32_8M</code> for 8 and 16, and a file without it with every size. The firmware does not read it.</td>
+<td>The board's flash size in MB: 4, 8, 16 or 32, as on the first line of the <a href="#the-hardware-configuration-page">Hardware configuration page</a>. The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as <code>UnifiedESP32_8M</code> for 8 and 16, and a file without it with every size. A board with less flash refuses the file, one with more takes it.</td>
 </tr>
 <tr>
 <td><code>revision</code></td>
@@ -8491,7 +8519,8 @@
 <li>a <strong>warning</strong> is shown, and the port is used anyway. <code>"strict": true</code> turns warnings into errors.</li>
 </ul>
 <p>A port that leaves out a pin its type requires - one marked required in the <a href="#port-reference">port reference</a> - is rejected with an error such as <code>wup1 is required</code>.</p>
-<p>Problems with the file as a whole - broken JSON, a wrong <code>config_version</code> or <code>mcu</code> - make an upload fail and leave the active file in place.</p>
+<p>Problems with the file as a whole - broken JSON, a wrong <code>config_version</code> or <code>mcu</code>, or a <code>flash_mb</code> above what the board has - put the board into <a href="#minimal-mode">minimal mode</a> when they turn up at boot.</p>
+<p>An upload with an error, in a port or in the file as a whole, is refused: nothing is written and the active file stays in place.</p>
 <h3 id="esp32-s3-pin-rules">ESP32-S3 pin rules<a class="headerlink" href="#esp32-s3-pin-rules" title="Permanent link">~</a></h3>
 <p>Some rules depend on whether the firmware drives a pin or reads a pin that something else drives, because the chip samples its strapping pins at reset, before the firmware runs. Receive lines - <code>rx</code>, <code>miso</code> - count as driven by something else.</p>
 <table>
@@ -8765,7 +8794,7 @@
 <p>The <a href="https://github.com/dalathegreat/Battery-Emulator/tree/main/web_data/board-config">files in the main repository</a> are complete examples for real boards, including alternative wirings, and the README there has more background on the format.</p>
 <h2 id="minimal-mode">Minimal mode<a class="headerlink" href="#minimal-mode" title="Permanent link">~</a></h2>
 <p>Without a configuration file, the board starts in <strong>minimal mode</strong>: Wi-Fi, the web interface and the BOOT button on IO0 work, nothing else is touched. On a board with its button on another pin, like the DFRobot Edge101, the button only works once the configuration is loaded. The main page offers only the <strong>Hardware configuration</strong>, <strong>Change Settings</strong>, OTA update and reboot buttons, and the Settings page only the network and web interface sections. Settings stored earlier are kept, and come back into use once a configuration is loaded.</p>
-<p>The board also falls back to minimal mode when a stored file no longer loads at boot - for example after a firmware update that checks the file more strictly. The file is then kept as <code>/board.invalid.json</code>, so it can be downloaded and fixed rather than guessed at.</p>
+<p>The board also falls back to minimal mode when a stored file does not load at boot - for example after a firmware update that checks the file more strictly, or when the web installer wrote a file for a board with more flash, as it does not know how much the board has. The file is then kept as <code>/board.invalid.json</code>, so it can be downloaded and fixed rather than guessed at.</p>
 <h2 id="the-hardware-configuration-page">The Hardware configuration page<a class="headerlink" href="#the-hardware-configuration-page" title="Permanent link">~</a></h2>
 <p>Open it with the <strong>Hardware configuration</strong> button on the <a href="../webserver_guide/#settings">Settings page</a> - or on the main page in minimal mode - or at <code>/hardware</code> on the board's address. It shows:</p>
 <ul>
@@ -8783,7 +8812,7 @@
 <li>
 <p><strong>Validation</strong>: every problem found in the file, each marked <em>Error</em> or <em>Warning</em>, naming the port and the pin. See <a href="#validation">Validation</a>.</p>
 </li>
-<li><strong>Upload a configuration</strong>: choose a file, up to 16 KB, and press <strong>Upload and reboot</strong>. The file is checked before anything is written. A file that cannot be used at all - not valid JSON, or written for another format version or chip - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as <code>/board.json.bak</code>, and the board reboots with it. A port with an error is not used; the Validation card lists why. The help button next to the title links to <a href="#compatible-boards">Compatible boards</a>, where ready-made files can be downloaded.</li>
+<li><strong>Upload a configuration</strong>: choose a file, up to 16 KB, and press <strong>Upload and reboot</strong>. The file is checked before anything is written. A file with an error - see <a href="#validation">Validation</a> - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as <code>/board.json.bak</code>, and the board reboots with it. The help button next to the title links to <a href="#compatible-boards">Compatible boards</a>, where ready-made files can be downloaded.</li>
 <li><strong>Backup</strong>: a download link for every configuration file on the board. <code>/board.json</code> on the board's address also serves the active file directly.</li>
 </ul>
 <p>The quickest way to adapt the configuration is to download the active file from the Backup card, edit it, and upload it back.</p>
