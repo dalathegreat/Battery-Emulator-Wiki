@@ -17,7 +17,7 @@ There are many hardware kits that can run the Battery-Emulator software. Amount 
 | [Waveshare ESP32-S3-RS485-CAN](waveshare_esp32_s3_rs485_can.md) | CAN & Modbus, DIN rail mount | 1 (+ 1 add-on) | ⭐⭐ | ✅ | ✅
 | [Waveshare ESP32-S3-CAN-2CH](waveshare_esp32_s3_can_2ch.md) | Dual isolated CAN, DIN rail mount, [Unified firmware](#unified-firmware) only | 2 | ⭐⭐ | ✅ | ✅
 | [DFRobot Edge101](dfrobot_edge101.md) | CAN & Modbus, metal enclosure, Massive I/O, DIN rail mount | 1 | ⭐⭐ | ✅ | ✅
-| [3LB](https://github.com/malcolmputer/3lb) | Open source triple-CAN (fully isolated) | 3 (+ ? add-on) | ⚠️ | ❔ | ✅ (v0.1)
+| [3LB](3lb.md) | Open source triple isolated CAN, 12 relays, DIN rail mount, [Unified firmware](#unified-firmware) only | 3 | ⚠️ | ✅ | ✅ (v0.1)
 | [LilyGo T-CAN485](lilygo_t_can485.md)   | CAN & Modbus! | 1 (+ 1 add-on) | ⭐ | [Reduced](#small-flash-boards) | ❌
 | [ESP32 Devkit V1](esp32_devkit_v1.md) | Build your own! For expert tinkerers | | ⭐ | [Reduced](#small-flash-boards) | ❌
 

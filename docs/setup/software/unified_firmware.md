@@ -44,9 +44,9 @@ These run the `UnifiedESP32_8M` image:
 | [Stark CMR](../../hardware/stark_cmr.md) v2 | Default (BMS Power pin 23) | [`stark-cmr.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/stark-cmr.json) |
 | [Stark CMR](../../hardware/stark_cmr.md) v2 | Default (BMS Power pin 25) | [`stark-cmr_bms-power-25.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/stark-cmr_bms-power-25.json) |
 | [DFRobot Edge101](../../hardware/dfrobot_edge101.md) | Default | [`dfrobot-edge101.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/dfrobot-edge101.json) |
-| [3LB](https://github.com/malcolmputer/3lb) v0.1 | Default | [`3lb.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/3lb.json) |
+| [3LB](../../hardware/3lb.md) v0.1 | Default | [`3lb.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/3lb.json) |
 
-The image needs 8 MB of flash or more, which leaves out the boards with 4 MB: the Stark CMR v1, the [LilyGo T-CAN485](../../hardware/lilygo_t_can485.md) and the [ESP32 DevKit V1](../../hardware/esp32_devkit_v1.md). The 3LB's file has the pins the firmware's source gives for it, those of board v0.1. On board v0.2 the CAN, CAN FD, RS485 and relay pins are different, so it needs a file of its own.
+The image needs 8 MB of flash or more, which leaves out the boards with 4 MB: the Stark CMR v1, the [LilyGo T-CAN485](../../hardware/lilygo_t_can485.md) and the [ESP32 DevKit V1](../../hardware/esp32_devkit_v1.md). The [3LB](../../hardware/3lb.md)'s file is for board v0.1. On board v0.2 the CAN, CAN FD, RS485 and relay pins are different, so it needs a file of its own.
 
 ### Pin layouts and other boards
 
