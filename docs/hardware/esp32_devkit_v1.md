@@ -49,6 +49,9 @@ The ESP32 DevKit V1 hardware can be used with Battery-Emulator, and has the foll
 !!! note "NOTE"
     The MCP2515/MCP2517 pins are defined in the HAL, but `available_interfaces()` for this board offers only Modbus, RS485 and native CAN, so the add-on interfaces cannot currently be selected in the UI.
 
+!!! note "NOTE"
+    There are no predefined other pin for this board. With the [Unified firmware](../setup/software/unified_firmware.md#ports) you can add them to the configuration file as you prefer, on the pins that are free.
+
 ## Overview of features
 
 ### Power
