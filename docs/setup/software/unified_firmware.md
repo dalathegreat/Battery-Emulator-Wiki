@@ -454,7 +454,9 @@ A port takes one of the two: with both `int` and `polling_interval`, or with nei
     Use `int` wherever it works. With it, the controller is served the moment a frame arrives, and also while the firmware writes to its flash memory, for example when you save settings or install an update. Polling stops during such a write, so frames can be lost.
 
 - The controller stores up to 24 frames between two polls. A fully loaded 500 kbit/s bus sends that many in about 5 ms, or less when the frames are short, which is why the interval cannot be longer than 5 ms and 1 is the value to use.
-- The controller keeps driving its INT output. If that is still wired to an IO, do not use the IO for another port.
+- With two controllers, each port has its own setting: one can poll while the other uses `int`, on the same SPI bus or on separate ones.
+- A polled controller lets go of its INT output, but only once the firmware has set it up, which it does when an interface in the settings uses the controller. Until then it drives INT high. If INT is still wired to an IO, do not use the IO for another port.
+- If the INT outputs of two controllers are wired together, poll both. With `int` on one of them, the other would block its interrupts whenever it is not in use.
 
 ### `rs485`
 
