@@ -933,7 +933,9 @@ What is said above about strapping pins, and about pins the firmware drives or r
 | 2 as an input driven by external equipment | Strapping pin: held high at reset, the board boots, but cannot be flashed over USB | warning |
 | 0, 1, 3, 5, 14, 15 as an output that switches a contactor, the BMS supply, a wake-up line or a CHAdeMO signal | [Pulled up until the firmware starts](#outputs-that-are-high-at-reset) | warning |
 | 1, 3 | Serial port 0, which is the USB port on most boards: the bootloader prints on it after a reset, and [logging via USB serial](webserver_guide.md#usb-serial) stops when the port is set up | warning |
-| 16, 17 | Not available on modules with PSRAM: both on an ESP32-WROVER, IO16 on the Stark CMR v2. The firmware cannot check that | none |
+| 16, 17 | Wired to the PSRAM on ESP32-WROVER series modules, where they [cannot be used for anything else](https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html). On the Stark CMR v2 only IO16 is | warning |
+
+The firmware cannot check which module a board has, so the warning about IO16 and IO17 also shows on boards where they are free. With the configuration files for the Stark CMR, the DFRobot Edge101 and the 3LB you can ignore it.
 
 #### Outputs that are high at reset
 
