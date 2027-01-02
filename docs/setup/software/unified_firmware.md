@@ -403,9 +403,10 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 | `interface` | 1, 2 | 1 | Which of the firmware's two CAN FD interfaces it is. See the note below. |
 | `bus` | bus id | required | The `spi` port it sits on, which both interfaces and an MCP2515 may share. |
 | `gpio.cs` | IO | required | Chip select. |
-| `gpio.int` | IO | required | Interrupt. |
+| `gpio.int` | IO | required, or `polling_interval` | Interrupt. |
 | `freq_hz` | 4000000, 20000000, 40000000 | detected | The controller's crystal or oscillator frequency, in Hz. |
 | `clkodiv` | 0-3 | 3 | Divider of the controller's clock output pin: 0 = 1, 1 = 2, 2 = 4, 3 = 10. |
+| `polling_interval` | 1-5 | - | Milliseconds between polls of the controller, in place of `gpio.int`. Only for a board whose INT line does not work, see below. |
 
 ```json
 {
@@ -427,6 +428,35 @@ MCP2517FD or MCP2518FD CAN FD controller on an SPI bus. Up to two, as interface 
 !!! note "The interface key"
 
     The firmware has two CAN FD interfaces for these controllers, each with a driver of its own. The interface settings of the batteries, the inverter, the charger and the shunt list them by the names of their ports, but store which interface was picked, not the port. `interface` says which of the two a controller is: which SPI lines a chip is wired to, and both controllers may sit on one bus - the BECom's do, told apart by their chip selects. A board with a single controller can leave it out, as interface 1. The MCP2515 has a single driver, and so a single interface, which is why `mcp2515` has no such key.
+
+**Polling instead of INT**
+
+The controller normally tells the firmware over its INT line that frames have arrived. If that line does not work on your board, because of a hardware fault or a design error, leave `int` out and give a `polling_interval` of 1. The firmware then asks the controller for new frames every millisecond:
+
+```json
+{
+  "type": "mcp2518fd",
+  "name": "CAN FD add-on",
+  "enabled": true,
+  "interface": 1,
+  "bus": "spi_1",
+  "polling_interval": 1,
+  "gpio": {
+    "cs": 41
+  }
+}
+```
+
+A port takes one of the two: with both `int` and `polling_interval`, or with neither, it is rejected.
+
+!!! warning "A last resort"
+
+    Use `int` wherever it works. With it, the controller is served the moment a frame arrives, and also while the firmware writes to its flash memory, for example when you save settings or install an update. Polling stops during such a write, so frames can be lost.
+
+- The controller stores up to 24 frames between two polls. A fully loaded 500 kbit/s bus sends that many in about 5 ms, or less when the frames are short, which is why the interval cannot be longer than 5 ms and 1 is the value to use.
+- With two controllers, each port has its own setting: one can poll while the other uses `int`, on the same SPI bus or on separate ones.
+- A polled controller lets go of its INT output, but only once the firmware has set it up, which it does when an interface in the settings uses the controller. Until then it drives INT high. If INT is still wired to an IO, do not use the IO for another port.
+- If the INT outputs of two controllers are wired together, poll both. With `int` on one of them, the other would block its interrupts whenever it is not in use.
 
 ### `rs485`
 
@@ -841,7 +871,7 @@ The firmware checks the file when it is uploaded and at every boot. Its findings
 - an **error** rejects that port: it reads as invalid and nothing of it is applied. The rest of the file still loads, so one wrong port does not put the board into minimal mode;
 - a **warning** is shown, and the port is used anyway. `"strict": true` turns warnings into errors.
 
-A port that leaves out a pin its type requires - one marked required in the [port reference](#port-reference) - is rejected with an error such as `wup1 is required`.
+A port that leaves out a pin its type requires - one marked required in the [port reference](#port-reference) - is rejected with an error such as `wup1 is required`. An [`mcp2518fd`](#mcp2518fd) needs either `int` or a `polling_interval`.
 
 Problems with the file as a whole - broken JSON, a wrong `config_version` or `mcu` - make an upload fail and leave the active file in place.
 
@@ -989,7 +1019,7 @@ The board also falls back to minimal mode when a stored file no longer loads at 
 
 Open it with the **Hardware configuration** button on the [Settings page](webserver_guide.md#settings) - or on the main page in minimal mode - or at `/hardware` on the board's address. 
 
-<img width="800" height="1556" alt="hw_page" src="https://github.com/user-attachments/assets/b1e8fa87-c3ae-4159-9eef-99ed2ac42c36" />
+![hw_page](../../images/unified-firmware-01.png)
 
 It shows:
 
