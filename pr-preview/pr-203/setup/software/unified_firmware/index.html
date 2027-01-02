@@ -8692,11 +8692,12 @@
 </tr>
 <tr>
 <td>16, 17</td>
-<td>Not available on modules with PSRAM: both on an ESP32-WROVER, IO16 on the Stark CMR v2. The firmware cannot check that</td>
-<td>none</td>
+<td>Wired to the PSRAM on ESP32-WROVER series modules, where they <a href="https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html">cannot be used for anything else</a>. On the Stark CMR v2 only IO16 is</td>
+<td>warning</td>
 </tr>
 </tbody>
 </table>
+<p>The firmware cannot check which module a board has, so the warning about IO16 and IO17 also shows on boards where they are free. With the configuration files for the Stark CMR, the DFRobot Edge101 and the 3LB you can ignore it.</p>
 <h4 id="outputs-that-are-high-at-reset">Outputs that are high at reset<a class="headerlink" href="#outputs-that-are-high-at-reset" title="Permanent link">~</a></h4>
 <p>The ESP32 pulls IO0, 1, 3, 5, 14 and 15 up from reset until the firmware starts and sets them up. Whatever a high level switches on can be on meanwhile, at every reset, contactors included, unless a stronger pull-down resistor on the board keeps the line low. Where you can choose, put contactors on other pins, or on an <a href="#inputs-and-outputs"><code>active_low</code></a> output.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">~</a></h2>
