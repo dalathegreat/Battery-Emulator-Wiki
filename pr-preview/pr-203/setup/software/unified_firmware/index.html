@@ -7230,7 +7230,7 @@
 <tr>
 <td><code>flash_mb</code></td>
 <td>no</td>
-<td>The board's flash size in MB: 4, 8, 16 or 32, as on the first line of the <a href="#the-hardware-configuration-page">Hardware configuration page</a>. The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as <code>UnifiedESP32_8M</code> for 8 and 16, and a file without it with every size. A board with less flash refuses the file, one with more takes it.</td>
+<td>The board's flash size in MB: 4, 8, 16 or 32, as shown on the <a href="#the-hardware-configuration-page">Hardware configuration page</a>. The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as <code>UnifiedESP32_8M</code> for 8 and 16, and a file without it with every size. A board with less flash refuses the file, one with more takes it.</td>
 </tr>
 <tr>
 <td><code>revision</code></td>
@@ -8799,7 +8799,6 @@
 <h2 id="the-hardware-configuration-page">The Hardware configuration page<a class="headerlink" href="#the-hardware-configuration-page" title="Permanent link">~</a></h2>
 <p>Open it with the <strong>Hardware configuration</strong> button on the <a href="../webserver_guide/#settings">Settings page</a> - or on the main page in minimal mode - or at <code>/hardware</code> on the board's address. It shows:</p>
 <ul>
-<li><strong>The chip the firmware runs on</strong>, on the first line: its model and revision, the size of its flash and its MAC address, for example <em>ESP32-D0WD (revision v1.0), Flash size: 8MB, MAC: 4c:11:ae:e5:e5:34</em>. The flash size is what the board really has, which can be more than the firmware image is built for.</li>
 <li><strong>The board's name</strong>, followed by its pin layout when the file gives one - for example <em>Waveshare ESP32-S3-RS485-CAN - Triple battery</em> - with the revision and notes from the file below it.</li>
 <li>
 <p><strong>Every port type the firmware supports</strong>, under <strong>Ports</strong>. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as <code>sck: IO12</code>, or as just <code>IO5</code> for a port whose only pin is <code>pin</code>. A <a href="#buses">bus</a> port shows its id after its pins, as <code>id: spi_1</code>, and a port on a bus the id of that bus, as <code>bus id: spi_1</code>, whether it is enabled or not. The statuses are:</p>
@@ -8811,7 +8810,7 @@
 <p>For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them. Then come the port types the file does not mention, by type alone, as <strong>not configured</strong> - in minimal mode, all of them. The help button next to <strong>Ports</strong> links to the <a href="#port-reference">Port reference</a>.</p>
 </li>
 <li>
-<p><strong>Validation</strong>: every problem found in the file, each marked <em>Error</em> or <em>Warning</em>, naming the port and the pin. See <a href="#validation">Validation</a>.</p>
+<p><strong>Validation</strong>: first the chip the firmware runs on, with its revision, the size of its flash and its MAC address, for example <em>ESP32-D0WD (revision v1.0), Flash size: 8MB, MAC: 4c:11:ae:e5:e5:34</em>. The flash size is what the board really has, which can be more than the firmware image is built for. Then every problem found in the file, each marked <em>Error</em> or <em>Warning</em>, naming the port and the pin. With none, the title reads <strong>Validation passed</strong>, and without a configuration file only the chip is shown. See <a href="#validation">Validation</a>.</p>
 </li>
 <li><strong>Upload a configuration</strong>: choose a file, up to 16 KB, and press <strong>Upload and reboot</strong>. The file is checked before anything is written. A file with an error - see <a href="#validation">Validation</a> - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as <code>/board.json.bak</code>, and the board reboots with it. The help button next to the title links to <a href="#compatible-boards">Compatible boards</a>, where ready-made files can be downloaded.</li>
 <li><strong>Backup</strong>: a download link for every configuration file on the board. <code>/board.json</code> on the board's address also serves the active file directly.</li>
