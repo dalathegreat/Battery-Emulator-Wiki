@@ -162,7 +162,7 @@ The `board` object:
 | `name` | yes | Shown in the web interface and in the boot log. Up to 48 characters. |
 | `pin_layout` | no | Which wiring of the board the file describes, for example `Triple battery`. Files matching a board-specific firmware read `Default`, followed by the name of its IO option in brackets where it has one, as in `Default (WUP1 / WUP2)`. Shown after the name, as in *Waveshare ESP32-S3-RS485-CAN - Triple battery*, so that files for the same board can be told apart. Up to 64 characters. |
 | `mcu` | yes | The chip the file is written for: `esp32s3` or `esp32`. A file for another chip is refused. |
-| `flash_mb` | no | The board's flash size in MB: 4, 8, 16 or 32, as on the first line of the [Hardware configuration page](#the-hardware-configuration-page). The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as `UnifiedESP32_8M` for 8 and 16, and a file without it with every size. A board with less flash refuses the file, one with more takes it. |
+| `flash_mb` | no | The board's flash size in MB: 4, 8, 16 or 32, as shown on the [Hardware configuration page](#the-hardware-configuration-page). The web installer offers the file only with the Unified images for its chip that fit into that much flash, such as `UnifiedESP32_8M` for 8 and 16, and a file without it with every size. A board with less flash refuses the file, one with more takes it. |
 | `revision` | no | Free text hardware revision or variant, for example `v2` or `MCP2518FD`. Up to 32 characters. |
 | `notes` | no | Free text, shown on the Hardware configuration page. Up to 240 characters. |
 
@@ -1049,7 +1049,6 @@ The board also falls back to minimal mode when a stored file does not load at bo
 
 Open it with the **Hardware configuration** button on the [Settings page](webserver_guide.md#settings) - or on the main page in minimal mode - or at `/hardware` on the board's address. It shows:
 
-- **The chip the firmware runs on**, on the first line: its model and revision, the size of its flash and its MAC address, for example *ESP32-D0WD (revision v1.0), Flash size: 8MB, MAC: 4c:11:ae:e5:e5:34*. The flash size is what the board really has, which can be more than the firmware image is built for.
 - **The board's name**, followed by its pin layout when the file gives one - for example *Waveshare ESP32-S3-RS485-CAN - Triple battery* - with the revision and notes from the file below it.
 - **Every port type the firmware supports**, under **Ports**. First the ports the file describes, in file order, with the pins each one claims and its status. The pins are shown as `sck: IO12`, or as just `IO5` for a port whose only pin is `pin`. A [bus](#buses) port shows its id after its pins, as `id: spi_1`, and a port on a bus the id of that bus, as `bus id: spi_1`, whether it is enabled or not. The statuses are:
     - **active** - enabled and applied;
@@ -1058,7 +1057,7 @@ Open it with the **Hardware configuration** button on the [Settings page](webser
 
     For the CAN and RS485 ports it also says which component - battery, inverter, shunt or charger - currently uses them. Then come the port types the file does not mention, by type alone, as **not configured** - in minimal mode, all of them. The help button next to **Ports** links to the [Port reference](#port-reference).
 
-- **Validation**: every problem found in the file, each marked *Error* or *Warning*, naming the port and the pin. See [Validation](#validation).
+- **Validation**: first the chip the firmware runs on, with its revision, the size of its flash and its MAC address, for example *ESP32-D0WD (revision v1.0), Flash size: 8MB, MAC: 4c:11:ae:e5:e5:34*. The flash size is what the board really has, which can be more than the firmware image is built for. Then every problem found in the file, each marked *Error* or *Warning*, naming the port and the pin. With none, the title reads **Validation passed**, and without a configuration file only the chip is shown. See [Validation](#validation).
 - **Upload a configuration**: choose a file, up to 16 KB, and press **Upload and reboot**. The file is checked before anything is written. A file with an error - see [Validation](#validation) - is refused with the reasons shown, and the board keeps running the configuration it had. Otherwise the file replaces the active one, which is kept as `/board.json.bak`, and the board reboots with it. The help button next to the title links to [Compatible boards](#compatible-boards), where ready-made files can be downloaded.
 - **Backup**: a download link for every configuration file on the board. `/board.json` on the board's address also serves the active file directly.
 
