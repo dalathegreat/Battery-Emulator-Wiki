@@ -923,7 +923,7 @@ With **Data** 1:
 
 Only with [contactor control via GPIO](contactor_control_via_gpio_pins.md). **Data**:
 
-- 0: the system was in FAULT for 10 seconds, so the contactors were opened, and they stay open until the next reboot. The other active error events tell why. An [equipment stop](#equipment_stop) is not counted while it lasts, but an error still active when it is released opens the contactors at once. The event is raised again continuously until the reboot.
+- 0: the system was in FAULT for 10 seconds, or a [GPIO expander was reset](#gpio_expander_reset) with contactors closed on it, so the contactors were opened, and they stay open until the next reboot. The other active error events tell why. An [equipment stop](#equipment_stop) is not counted while it lasts, but an error still active when it is released opens the contactors at once. The event is raised again continuously until the reboot.
 - 1: an [equipment stop](#equipment_stop) waited 7 seconds for the current to stop, then opened the contactors under load.
 
 #### AUTOMATIC_PRECHARGE_FAILURE
@@ -1094,6 +1094,24 @@ Two enabled functions need the same pin, so the one starting later is not starte
     Missing GPIO Assignment: The component '*component*' requires a GPIO pin this board does not assign to it. Check the board's pin options in the settings, or its board configuration.
 
 An enabled function needs a pin that the board, or with the [unified firmware](unified_firmware.md) its board configuration, does not have. Most pins are fixed for each board, and only a few can be chosen among the [board specific pin options](webserver_guide.md#hardware-config), so the fix is usually disabling the function, or using a board that supports it. If several functions are concerned, the message names the last one. Never cleared. **Data**: -1.
+
+#### GPIO_EXPANDER_MISSING
+
+🟥 **Error**
+
+!!! quote ""
+    GPIO expander *id* does not respond. Check its power supply, its wiring and its address!
+
+[Unified firmware](unified_firmware.md) only: a [GPIO expander](unified_firmware.md#gpio-expanders) that ports use has not responded for half a second. Check its supply and its I2C wires, that its RESET input is high, and whether the `address` in the board configuration is the one its A0, A1 and A2 pins are wired for. Until it responds, its inputs read as they last did, and its outputs cannot be switched: contactors on it stay as they are. Cleared when it responds again, but contactors that were opened by then because of the FAULT stay open until the next reboot, see [ERROR_OPEN_CONTACTOR](#error_open_contactor). **Data**: which of the enabled expanders it is, counted from 0 in the order of the file.
+
+#### GPIO_EXPANDER_RESET
+
+🟥 **Error**
+
+!!! quote ""
+    GPIO expander *id* was reset, which switched off its outputs. Contactors that it opened this way stay open until a reboot. Check its power supply!
+
+[Unified firmware](unified_firmware.md) only: a [GPIO expander](unified_firmware.md#gpio-expanders) lost its setup, which happens when its supply dips. The firmware notices within a tenth of a second and sets it up again, so its outputs were only off for a moment, and the event is cleared right away as a record. Contactors are the exception: closing them again would skip the precharge. So if one on the expander was closed, all contactors are opened and stay open until the next reboot, and so does the event. **Data**: which of the enabled expanders it is, counted from 0 in the order of the file.
 
 ### Power supply
 
