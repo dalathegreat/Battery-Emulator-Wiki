@@ -10,7 +10,12 @@ Get the SCMR and other related hardware via the official [web shop](https://shop
 
 ![SCMR02](../images/stark-cmr-02.jpg){ width="400px" }![SCMR01](../images/stark-cmr-03.jpg){ width="400px" }<br>
 
+!!! tip "Unified firmware"
+    The Stark CMR v2 can run the [Unified firmware](../setup/software/unified_firmware.md), the single binary for the ESP32 boards with 8 MB of flash or more, which takes the board's wiring from a configuration file. Configuration files for this board, one for each choice of the board-specific firmware's *BMS Power pin* setting: [`stark-cmr.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/stark-cmr.json) for pin 23 and [`stark-cmr_bms-power-25.json`](https://github.com/dalathegreat/Battery-Emulator/blob/main/web_data/board-config/stark-cmr_bms-power-25.json) for pin 25. The v1 has too little flash for it.
+
 ## Overview of features
+
+The pin assignments below are the defaults of this board's dedicated firmware. With the [Unified firmware](../setup/software/unified_firmware.md) they can be changed, and more features added.
 
 | GPIO | Function |
 |---|---|
@@ -113,6 +118,8 @@ Follow the [quickstart guide](https://github.com/dalathegreat/Battery-Emulator?t
 When updating this board [OTA](../setup/software/ota_update.md), be sure to select the software marked for this board. The files will be marked like this, signaling that this is **Stark** hardware.
 
 `BE_vX.Y.Z_StarkCMR.ota.bin`
+
+A Stark CMR v2 can also move over to the [Unified firmware](../setup/software/unified_firmware.md#migrating-from-dedicated-firmware) this way, with `BE_vX.Y.Z_UnifiedESP32_8M.ota.bin`. The board then waits for its configuration file before it uses any of its hardware.
 
 ## Interfaces
 
